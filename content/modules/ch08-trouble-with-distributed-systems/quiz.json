@@ -1,0 +1,197 @@
+[
+  {
+    "id": "ch08.q01",
+    "type": "single",
+    "prompt": "What makes partial failures especially hard to deal with?",
+    "options": [
+      "They always crash the whole system",
+      "They are nondeterministic, and you may not know whether an operation succeeded",
+      "They only happen in supercomputers",
+      "TCP hides them completely"
+    ],
+    "answer": 1,
+    "explanation": "Partial failures are nondeterministic, and you may not even know whether an operation succeeded.",
+    "section_ref": "ch08.s01",
+    "concepts": [
+      "partial-failure"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q02",
+    "type": "true_false",
+    "prompt": "A supercomputer typically handles a failed node by stopping the job and restarting it from a checkpoint.",
+    "answer": true,
+    "explanation": "HPC escalates partial failure into total failure; online services cannot afford that.",
+    "section_ref": "ch08.s01",
+    "concepts": [
+      "partial-failure"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q03",
+    "type": "scenario",
+    "prompt": "Your team runs a 2,000-node service and proposes \"if any node fails, pause the cluster, fix it and resume\". Critique the plan.",
+    "answer": "With thousands of commodity nodes something is always broken, so the cluster would spend much of its time paused; an online service must stay available with low latency. Instead tolerate partial failure: replicate, detect and route around failed nodes, replace bad VMs, and use rolling upgrades, testing fault paths with fault injection.",
+    "explanation": "Internet services must tolerate partial failure instead of escalating it.",
+    "section_ref": "ch08.s01",
+    "concepts": [
+      "partial-failure",
+      "fault-tolerance"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q04",
+    "type": "single",
+    "prompt": "A client sends a request and gets no response before its timeout. What can it conclude?",
+    "options": [
+      "The remote node has crashed",
+      "The request was never delivered",
+      "The request was processed but the response was lost",
+      "Nothing certain: any of these may have happened"
+    ],
+    "answer": 3,
+    "explanation": "In an asynchronous network, a lost request, a crashed node, a paused node and a lost or delayed response all look the same.",
+    "section_ref": "ch08.s02",
+    "concepts": [
+      "asynchronous-network",
+      "timeout"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q05",
+    "type": "multi",
+    "prompt": "Which contribute to variable network delays?",
+    "options": [
+      "Switch queues when many senders target one link",
+      "Busy CPUs delaying the receiving application",
+      "Virtual machines paused while others use the core",
+      "TCP flow control and retransmission timeouts"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Switch queues, OS run queues, hypervisor pauses and TCP flow control and retransmission all add queueing delay.",
+    "section_ref": "ch08.s02",
+    "concepts": [
+      "network-congestion"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q06",
+    "type": "scenario",
+    "prompt": "During a traffic spike, your cluster's failure detector (fixed 500 ms timeout) starts declaring overloaded nodes dead, moving their partitions to other nodes, which then also time out until most of the cluster is \"dead\". Explain and propose fixes.",
+    "answer": "The nodes were slow from overload, not dead; a short fixed timeout misread queueing delays as failures. Moving their load overloaded the others: a cascading failure. Fixes: measure round-trip distributions and set timeouts from them, or use an adaptive Phi Accrual detector; require several missed heartbeats; rate-limit or require approval for rebalancing; shed load instead of migrating it.",
+    "explanation": "Short timeouts under load cause cascading failures.",
+    "section_ref": "ch08.s02",
+    "concepts": [
+      "timeout",
+      "cascading-failure",
+      "phi-accrual-failure-detector"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch08.q07",
+    "type": "single",
+    "prompt": "Why do datacentre networks and the internet use packet switching rather than circuits with bounded delay?",
+    "options": [
+      "Circuits cannot carry digital data",
+      "Packet switching guarantees lower latency",
+      "Bursty traffic uses shared bandwidth far more efficiently than reserved circuits",
+      "Circuits require UDP"
+    ],
+    "answer": 2,
+    "explanation": "Packet switching shares bandwidth dynamically, maximising utilisation for bursty traffic; circuits waste reserved capacity.",
+    "section_ref": "ch08.s02",
+    "concepts": [
+      "synchronous-network",
+      "asynchronous-network"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q08",
+    "type": "single",
+    "prompt": "Which clock should you use to measure a request's duration for a timeout?",
+    "options": [
+      "A monotonic clock (CLOCK_MONOTONIC, System.nanoTime)",
+      "The time-of-day clock (CLOCK_REALTIME, currentTimeMillis)",
+      "The NTP server's clock",
+      "A logical clock"
+    ],
+    "answer": 0,
+    "explanation": "A monotonic clock only moves forward; a time-of-day clock can jump backwards when NTP resets it.",
+    "section_ref": "ch08.s03",
+    "concepts": [
+      "monotonic-clock",
+      "time-of-day-clock"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q09",
+    "type": "true_false",
+    "prompt": "With NTP-synchronised clocks, a packet can appear to arrive before it was sent.",
+    "answer": true,
+    "explanation": "Clock offsets between sender and receiver can exceed network delay, so timestamps can contradict causality.",
+    "section_ref": "ch08.s03",
+    "concepts": [
+      "ntp",
+      "clock-drift"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q10",
+    "type": "scenario",
+    "prompt": "A leaderless store resolves conflicts with last write wins using server timestamps. After one node's NTP daemon was silently blocked by a firewall for a week, users report that some updates \"don't stick\". Explain and propose changes.",
+    "answer": "The blocked node drifted behind. Writes it stamps carry earlier timestamps than older writes from other nodes, so LWW keeps the older values and silently discards the newer ones until the skew has passed. Fix: monitor clock offsets and remove nodes that drift too far; avoid LWW for data that must not be lost (use version vectors and sibling merging, CRDTs, or immutable keys); prefer logical clocks for ordering.",
+    "explanation": "Broken clocks cause silent data loss under LWW.",
+    "section_ref": "ch08.s03",
+    "concepts": [
+      "last-write-wins",
+      "clock-drift",
+      "logical-clock"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch08.q11",
+    "type": "single",
+    "prompt": "How does Spanner make timestamp order match causal order?",
+    "options": [
+      "It uses logical counters instead of clocks",
+      "It trusts NTP to within 1 microsecond",
+      "It waits out the clock's confidence interval before committing",
+      "It routes all transactions through one leader"
+    ],
+    "answer": 2,
+    "explanation": "TrueTime returns an uncertainty interval, and Spanner waits out its width before committing, so later transactions get non-overlapping intervals.",
+    "section_ref": "ch08.s03",
+    "concepts": [
+      "truetime"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch08.q12",
+    "type": "scenario",
+    "prompt": "A service computes request latency as end_wallclock - start_wallclock. Every few days the dashboards show negative latencies and huge spikes. Explain and fix.",
+    "answer": "The time-of-day clock is being adjusted: NTP resets (or leap seconds or VM pauses) make it jump backwards or forwards between the two readings. Measure durations with a monotonic clock (CLOCK_MONOTONIC, System.nanoTime, Go's monotonic reading), which only moves forward and is unaffected by NTP steps.",
+    "explanation": "Durations need a monotonic clock.",
+    "section_ref": "ch08.s03",
+    "concepts": [
+      "monotonic-clock",
+      "time-of-day-clock"
+    ],
+    "difficulty": 2
+  }
+]
