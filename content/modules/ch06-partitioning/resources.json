@@ -1,0 +1,61 @@
+{
+  "resources": [
+    {
+      "title": "Consistent Hashing and Random Trees (Karger et al., 1997)",
+      "url": "https://www.cs.princeton.edu/courses/archive/fall09/cos518/papers/chash.pdf",
+      "kind": "paper",
+      "why": "The original consistent hashing paper, written for web caches; read it to see why the book says the term is misused for database partitioning.",
+      "section_refs": [
+        "ch06.s02",
+        "ch06.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "MongoDB manual: Hashed sharding",
+      "url": "https://www.mongodb.com/docs/manual/core/hashed-sharding/",
+      "kind": "docs",
+      "why": "Hash partitioning in practice: even distribution, and range queries that turn into broadcasts.",
+      "section_refs": [
+        "ch06.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "DynamoDB: Using write sharding to distribute workloads evenly",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html",
+      "kind": "docs",
+      "why": "The book's hot-key technique as official guidance: random and calculated suffixes on partition keys.",
+      "section_refs": [
+        "ch06.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "DynamoDB: Using global secondary indexes",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+      "kind": "docs",
+      "why": "A term-partitioned global index that is updated asynchronously and is eventually consistent.",
+      "section_refs": [
+        "ch06.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "Apache HBase documentation: region splitting and pre-splitting",
+      "kind": "docs",
+      "author": "Apache HBase Team",
+      "why": "Dynamic partitioning and pre-splitting in a real key-range store.",
+      "note": "The old reference guide (hbase.apache.org/book.html) is marked legacy; find the current page under hbase.apache.org/docs."
+    },
+    {
+      "title": "Apache ZooKeeper overview",
+      "kind": "docs",
+      "author": "Apache ZooKeeper",
+      "why": "The coordination service many systems use to track the partition map.",
+      "note": "zookeeper.apache.org/doc/current/zookeeperOver.html returned 404; find the current overview page."
+    }
+  ]
+}
