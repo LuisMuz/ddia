@@ -290,10 +290,10 @@
         },
         {
           "name": "visual-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "tests done (26 vitest: reader, quiz, map, shell, import, terms, grading). Next: visual-review (make dev, screenshots of every screen incl. narrow width, critique, remove one accessory).",
+      "resume_note": "visual-review done. All P1.3 sub-steps done; finishing the unit.",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
