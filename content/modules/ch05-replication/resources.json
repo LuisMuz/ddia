@@ -49,15 +49,39 @@
         "ch05.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Dynamo: Amazon's Highly Available Key-value Store (DeCandia et al., 2007)",
+      "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "kind": "paper",
+      "why": "The paper behind \"Dynamo-style\": quorums, sloppy quorums, hinted handoff, anti-entropy with Merkle trees, and vector clocks.",
+      "section_refs": [
+        "ch05.s04",
+        "ch05.s05"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Apache Cassandra: Dynamo architecture",
+      "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+      "kind": "docs",
+      "why": "How a real leaderless database implements tunable consistency levels, hinted handoff, read repair and Merkle-tree repair.",
+      "section_refs": [
+        "ch05.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Local-first software: You own your data, in spite of the cloud (Kleppmann et al., 2019)",
+      "url": "https://www.inkandswitch.com/essay/local-first/",
+      "kind": "article",
+      "why": "Multi-leader replication on every device, built on CRDTs: the offline-client use case taken seriously.",
+      "section_refs": [
+        "ch05.s03",
+        "ch05.s05"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
-  "resources_todo": [
-    {
-      "title": "Local-first software",
-      "kind": "article",
-      "author": "Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, Mark McGranaghan",
-      "why": "Why apps that sync like multi-leader replicas, built on CRDTs, give users ownership and offline work.",
-      "note": "The Ink & Switch essay page returned an empty body to the fetcher on 2026-12-07; verify before adding."
-    }
-  ]
+  "resources_todo": []
 }
