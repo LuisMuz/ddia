@@ -58,7 +58,8 @@ Impala, Facebook Presto, Apache Tajo, Apache Drill) were young challengers, some
 
 - At the centre is a [[fact-table|fact table]], `fact_sales`. Each row is one event at a particular time, here one
   customer buying one product (for web analytics it might be one page view or click). Recording individual events
-  keeps analysis flexible, so fact tables grow enormous: big retailers hold tens of petabytes, mostly in fact tables.
+  keeps analysis flexible, so fact tables grow enormous: big enterprises such as Apple, Walmart or eBay hold tens of
+  petabytes of transaction history, mostly in fact tables. A basket of several products becomes several fact rows.
 - Some fact columns are attributes, such as the sale price and the supplier cost (so margins can be computed).
 - The others are [[foreign-key|foreign keys]] to [[dimension-table|dimension tables]], which describe the who, what,
   where, when, how and why of each event. `dim_product` holds each product's SKU, description, brand, category, fat
