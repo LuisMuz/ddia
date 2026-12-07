@@ -1,0 +1,340 @@
+[
+  {
+    "id": "ch02.f01",
+    "front": "Why does the choice of data model matter so much?",
+    "back": "It shapes how software is written and how you think about the problem: some operations become easy and fast, others awkward or unsupported.",
+    "concepts": [
+      "data-model"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f02",
+    "front": "What is the relational model, and who proposed it when?",
+    "back": "Codd's 1970 model: data organised into relations (tables), each an unordered collection of tuples (rows). Queried declaratively, with joins resolved by the database.",
+    "concepts": [
+      "relational-model"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f03",
+    "front": "What does \"NoSQL\" actually name, and where did the name come from?",
+    "back": "A 2009 hashtag that became a label for non-relational, often distributed databases. Driven by scale, open source, specialised queries and a wish for flexible schemas. It names a movement, not a single data model.",
+    "concepts": [
+      "nosql"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f04",
+    "front": "What is polyglot persistence?",
+    "back": "Using several kinds of datastore side by side in one application, each for the data and queries it handles best, instead of one database for everything.",
+    "concepts": [
+      "polyglot-persistence"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f05",
+    "front": "What is the impedance mismatch?",
+    "back": "The awkward translation needed between objects in application code and the tables, rows and columns of a relational database. Named after mismatched circuits in electronics.",
+    "concepts": [
+      "impedance-mismatch"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f06",
+    "front": "What do ORMs do, and what can they not do?",
+    "back": "A framework, such as ActiveRecord or Hibernate, that translates between application objects and relational tables, reducing boilerplate without fully hiding the impedance mismatch.",
+    "concepts": [
+      "object-relational-mapping"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f07",
+    "front": "What shape do one-to-many relationships give the data, and which model fits it?",
+    "back": "One record owning several related items, such as a user with many job positions. Together they form a tree, which fits a document naturally.",
+    "concepts": [
+      "one-to-many-relationship"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f08",
+    "front": "What is the document model good and bad at?",
+    "back": "Data stored as self-contained documents (usually JSON), with one-to-many structure nested inside. Used by MongoDB, CouchDB, RethinkDB and Espresso. Good locality; weaker support for joins.",
+    "concepts": [
+      "document-model"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f09",
+    "front": "What is data locality, and how do relational databases get it?",
+    "back": "Storing data that is read together in one place so one fetch gets it. Documents have it; Spanner interleaves child rows, Oracle has multi-table index clusters, Bigtable has column families.",
+    "concepts": [
+      "data-locality"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f10",
+    "front": "What is the key idea behind normalisation?",
+    "back": "Designing a schema so that each human-meaningful fact is stored once and referenced by ID elsewhere. Avoids duplicated copies that must all be updated and can drift apart.",
+    "concepts": [
+      "normalization"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f11",
+    "front": "Give an example of a many-to-one relationship. Why is it a problem for document databases?",
+    "back": "Many people living in one region. Normalising it needs joins, which document databases often support poorly, so the application ends up doing them.",
+    "concepts": [
+      "many-to-one-relationship"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f12",
+    "front": "What does a join do, and who does it when the database cannot?",
+    "back": "Combining records from different tables or collections by matching a reference (such as a foreign key) to the record it points at. Built into relational databases; often weak in document databases, where the application may have to do it.",
+    "concepts": [
+      "join"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f13",
+    "front": "Which résumé features turn a tree into many-to-many data?",
+    "back": "Organisations and schools as entities with their own pages, and recommendations that show the author's current photo: each needs references between documents.",
+    "concepts": [
+      "many-to-many-relationship"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f14",
+    "front": "Three ways to store a résumé's lists in a relational database?",
+    "back": "Separate tables with foreign keys (normalised); structured/XML/JSON column types queryable inside the row; or a JSON/XML text blob the database cannot query.",
+    "concepts": [
+      "relational-model",
+      "one-to-many-relationship"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f15",
+    "front": "Four forces behind NoSQL adoption (2010s)?",
+    "back": "Scale beyond easy relational limits (big data, high write rates); preference for open source; specialised queries; frustration with rigid schemas.",
+    "concepts": [
+      "nosql"
+    ],
+    "section_ref": "ch02.s01"
+  },
+  {
+    "id": "ch02.f16",
+    "front": "What does a query optimizer decide, and why was building one worth it?",
+    "back": "The part of a database that turns a declarative query into an execution plan, choosing indexes, join methods and order. Built once, it benefits every application on the database.",
+    "concepts": [
+      "query-optimizer"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f17",
+    "front": "What was the hierarchical model (IMS), and why does it sound familiar today?",
+    "back": "The data model of IBM's IMS (1968): every record is a tree of nested records with exactly one parent. Good for one-to-many, poor for many-to-many, with no joins, much like document databases.",
+    "concepts": [
+      "hierarchical-model"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f18",
+    "front": "What is denormalisation, and what does it cost?",
+    "back": "Deliberately duplicating data to avoid joins or speed up reads. The application must then keep every copy consistent when the data changes.",
+    "concepts": [
+      "denormalization"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f19",
+    "front": "How did the network (CODASYL) model extend the hierarchical model?",
+    "back": "A record could have several parents (e.g. one region record linked from all its users), so many-to-one and many-to-many could be modelled. Links were pointer-like, not foreign keys.",
+    "concepts": [
+      "network-model"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f20",
+    "front": "What is an access path, and who chooses it in CODASYL versus SQL?",
+    "back": "The route to a record. In CODASYL, the programmer coded the chain of links by hand. In SQL, the query optimizer chooses it automatically.",
+    "concepts": [
+      "access-path"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f21",
+    "front": "What is a foreign key?",
+    "back": "A column holding the identifier of a row in another table, used to express a reference that is resolved at read time with a join.",
+    "concepts": [
+      "foreign-key"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f22",
+    "front": "What is a document reference, and how does it compare to a foreign key?",
+    "back": "The document-model counterpart of a foreign key: a field holding another document's identifier, resolved at read time by a join or a follow-up query.",
+    "concepts": [
+      "document-reference"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f23",
+    "front": "What is shredding, and when does it hurt?",
+    "back": "Splitting a document-like tree into several relational tables, one per nested list. It can make schemas and application code needlessly complicated.",
+    "concepts": [
+      "shredding"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f24",
+    "front": "Why is \"schemaless\" misleading? What is the better term?",
+    "back": "The data's structure is implicit and only interpreted by the code that reads it, much like dynamic type checking. What \"schemaless\" databases actually do.",
+    "concepts": [
+      "schema-on-read"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f25",
+    "front": "What is schema-on-write, and what is it like in programming languages?",
+    "back": "The schema is explicit and the database checks that every write conforms to it, much like static type checking. Changing the format requires a migration.",
+    "concepts": [
+      "schema-on-write"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f26",
+    "front": "Which data model is most natural for highly interconnected data?",
+    "back": "Graphs. Documents are awkward, relational is acceptable, graph models are the most natural.",
+    "concepts": [
+      "document-model",
+      "relational-model"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f27",
+    "front": "How fast is ALTER TABLE ADD COLUMN, and what is the slow part of a schema change?",
+    "back": "Usually milliseconds (MySQL historically copied the whole table). The UPDATE that rewrites every row is slow anywhere; you can leave NULL and fill at read time.",
+    "concepts": [
+      "schema-on-write"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f28",
+    "front": "When does schema-on-read beat schema-on-write?",
+    "back": "When records are heterogeneous: many object types not worth a table each, or structure set by external systems you do not control.",
+    "concepts": [
+      "schema-on-read"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f29",
+    "front": "What did Codd's original paper allow that resembles JSON columns?",
+    "back": "Nonsimple domains: a value in a row could itself be a nested relation, decades before SQL added XML/JSON support.",
+    "concepts": [
+      "relational-model"
+    ],
+    "section_ref": "ch02.s02"
+  },
+  {
+    "id": "ch02.f30",
+    "front": "What makes a query language declarative? Name three examples from the chapter.",
+    "back": "You state what result you want, not how to compute it. SQL (and relational algebra), CSS selectors, XPath/XSL.",
+    "concepts": [
+      "declarative-query-language"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f31",
+    "front": "Why is imperative query code hard to optimise or parallelise?",
+    "back": "Code that tells the computer which operations to perform in which order, such as a loop over records. It fixes the method, so the system cannot safely reorder, optimise or parallelise it.",
+    "concepts": [
+      "imperative-query"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f32",
+    "front": "How does a MapReduce query compute shark sightings per month?",
+    "back": "map emits (\"1995-12\", count) per sighting; pairs are grouped by key; reduce sums each group, e.g. reduce(\"1995-12\", [3, 4]) = 7.",
+    "concepts": [
+      "mapreduce"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f33",
+    "front": "Why must map and reduce be pure functions?",
+    "back": "A function that uses only its inputs and has no side effects, so it gives the same result wherever, whenever and however often it runs. MapReduce requires map and reduce to be pure.",
+    "concepts": [
+      "pure-function"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f34",
+    "front": "What is MongoDB's aggregation pipeline, and why was it added?",
+    "back": "A declarative JSON-based language (MongoDB 2.2+) with stages like $match and $group. Easier than coordinating two functions, and optimisable.",
+    "concepts": [
+      "aggregation-pipeline"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f35",
+    "front": "Three reasons declarative queries beat imperative ones?",
+    "back": "Concise; the engine can optimise and change internals without breaking queries (fewer guarantees, e.g. no order); easier to run in parallel.",
+    "concepts": [
+      "declarative-query-language",
+      "imperative-query"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f36",
+    "front": "Two bugs of the imperative DOM code that highlights the selected item?",
+    "back": "The highlight stays after another item is selected (until reload), and using a faster DOM API means rewriting the code. CSS has neither problem.",
+    "concepts": [
+      "imperative-query",
+      "declarative-query-language"
+    ],
+    "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f37",
+    "front": "Is SQL limited to a single machine?",
+    "back": "No. Nothing in SQL ties it to one machine; it can run as MapReduce pipelines or on distributed SQL engines that do not use MapReduce.",
+    "concepts": [
+      "mapreduce",
+      "declarative-query-language"
+    ],
+    "section_ref": "ch02.s03"
+  }
+]
