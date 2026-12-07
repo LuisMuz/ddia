@@ -53,7 +53,8 @@ between services inside one organisation (middleware), and between organisations
 - **[[rest|REST]]** is a design philosophy, not a protocol. It builds on HTTP: simple data formats, URLs to identify
   resources, and HTTP's own features for caching, authentication and content negotiation. It is popular for
   cross-organisation integration and associated with microservices. OpenAPI (Swagger) can describe RESTful APIs and
-  generate documentation.
+  generate documentation. Even REST's own camp argues, for example over HATEOAS (hypermedia as the engine of
+  application state).
 - **[[soap|SOAP]]** is an XML-based protocol that aims to be independent of HTTP, with a sprawling family of WS-*
   standards. APIs are described in WSDL, which enables code generation of local classes. WSDL is not human-readable,
   messages are too complex to write by hand, and interoperability between vendors is often poor, so SOAP depends on
