@@ -1,0 +1,15 @@
+{
+  "slug": "rdf",
+  "term": "RDF",
+  "aliases": [
+    "Resource Description Framework",
+    "Turtle"
+  ],
+  "definition": "The triple-based data model of the semantic web, written in formats such as Turtle or RDF/XML. Subjects, predicates and objects are often URIs used as namespaces, so data from different sources can merge without name clashes.",
+  "related": [
+    "triple-store",
+    "sparql",
+    "semantic-web"
+  ],
+  "first_section": "ch02.s05"
+}

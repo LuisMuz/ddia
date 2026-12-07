@@ -462,7 +462,7 @@
       "id": "C02b",
       "phase": 2,
       "title": "Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C02a"
       ],
@@ -481,7 +481,7 @@
       "sub_steps": [
         {
           "name": "sections",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "terms",
@@ -517,7 +517,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

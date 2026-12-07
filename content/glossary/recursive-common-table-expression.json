@@ -1,0 +1,14 @@
+{
+  "slug": "recursive-common-table-expression",
+  "term": "Recursive common table expression",
+  "aliases": [
+    "Recursive CTE",
+    "WITH RECURSIVE"
+  ],
+  "definition": "A SQL feature (since SQL:1999) that defines a result set in terms of itself, so a query can follow a variable number of joins, as graph traversals need. Works, but is clumsy next to Cypher.",
+  "related": [
+    "graph-traversal",
+    "join"
+  ],
+  "first_section": "ch02.s04"
+}

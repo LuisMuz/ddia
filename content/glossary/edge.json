@@ -1,0 +1,14 @@
+{
+  "slug": "edge",
+  "term": "Edge",
+  "aliases": [
+    "Relationship",
+    "Arc"
+  ],
+  "definition": "A connection between two vertices. In a property graph it has a unique ID, a tail vertex (where it starts), a head vertex (where it ends), a label and properties.",
+  "related": [
+    "vertex",
+    "graph-model"
+  ],
+  "first_section": "ch02.s04"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "sparql",
+  "term": "SPARQL",
+  "aliases": [],
+  "definition": "The query language for RDF triple-stores (pronounced \"sparkle\"). It predates Cypher, whose pattern matching borrows from it; path expressions such as :bornIn / :within* make graph queries very concise.",
+  "related": [
+    "rdf",
+    "cypher",
+    "triple-store"
+  ],
+  "first_section": "ch02.s05"
+}

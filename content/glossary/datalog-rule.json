@@ -1,0 +1,12 @@
+{
+  "slug": "datalog-rule",
+  "term": "Datalog rule",
+  "aliases": [
+    "Rule"
+  ],
+  "definition": "A definition of the form head :- body. When every predicate in the body matches, the head is added as a derived fact. Rules can use other rules and themselves, so complex queries are built from small reusable pieces.",
+  "related": [
+    "datalog"
+  ],
+  "first_section": "ch02.s05"
+}

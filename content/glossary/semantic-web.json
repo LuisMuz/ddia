@@ -1,0 +1,11 @@
+{
+  "slug": "semantic-web",
+  "term": "Semantic web",
+  "aliases": [],
+  "definition": "The idea that websites publish machine-readable data alongside human-readable pages, so data from different sites can be combined automatically. Overhyped in the early 2000s and not realised, but its tools remain useful.",
+  "related": [
+    "rdf",
+    "triple-store"
+  ],
+  "first_section": "ch02.s05"
+}

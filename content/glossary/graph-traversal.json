@@ -1,0 +1,13 @@
+{
+  "slug": "graph-traversal",
+  "term": "Graph traversal",
+  "aliases": [
+    "Traversal"
+  ],
+  "definition": "Following a path through a chain of vertices along edges, forwards or backwards. Graph queries often need traversals of a length not known in advance.",
+  "related": [
+    "graph-model",
+    "recursive-common-table-expression"
+  ],
+  "first_section": "ch02.s04"
+}

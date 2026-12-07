@@ -1,0 +1,12 @@
+{
+  "slug": "property-graph",
+  "term": "Property graph",
+  "aliases": [],
+  "definition": "A graph model (Neo4j, Titan, InfiniteGraph) in which vertices and edges carry key-value properties and edges have labels. Any vertex may link to any other, and edges can be followed in both directions.",
+  "related": [
+    "graph-model",
+    "cypher",
+    "triple-store"
+  ],
+  "first_section": "ch02.s04"
+}

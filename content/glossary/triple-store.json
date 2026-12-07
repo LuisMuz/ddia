@@ -1,0 +1,12 @@
+{
+  "slug": "triple-store",
+  "term": "Triple-store",
+  "aliases": [],
+  "definition": "A database storing every fact as a (subject, predicate, object) triple. The object is either a value (a property) or another vertex (an edge). Mostly equivalent to a property graph. Examples: Datomic, AllegroGraph.",
+  "related": [
+    "rdf",
+    "sparql",
+    "property-graph"
+  ],
+  "first_section": "ch02.s05"
+}

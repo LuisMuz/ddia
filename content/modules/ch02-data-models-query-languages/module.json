@@ -114,7 +114,15 @@
         "The Cypher Query Language",
         "Graph Queries in SQL"
       ],
-      "terms": [],
+      "terms": [
+        "graph-model",
+        "vertex",
+        "edge",
+        "property-graph",
+        "cypher",
+        "graph-traversal",
+        "recursive-common-table-expression"
+      ],
       "key_takeaways": []
     },
     {
@@ -130,7 +138,14 @@
         "Triple-Stores and SPARQL",
         "The Foundation: Datalog"
       ],
-      "terms": [],
+      "terms": [
+        "triple-store",
+        "sparql",
+        "datalog",
+        "semantic-web",
+        "rdf",
+        "datalog-rule"
+      ],
       "key_takeaways": []
     }
   ]

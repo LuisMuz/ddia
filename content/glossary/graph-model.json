@@ -1,0 +1,16 @@
+{
+  "slug": "graph-model",
+  "term": "Graph data model",
+  "aliases": [
+    "Graph database",
+    "Graph"
+  ],
+  "definition": "Data modelled as vertices (things) connected by edges (relationships). Most natural when many-to-many relationships are common and queries follow paths of varying length.",
+  "related": [
+    "vertex",
+    "edge",
+    "property-graph",
+    "triple-store"
+  ],
+  "first_section": "ch02.s04"
+}

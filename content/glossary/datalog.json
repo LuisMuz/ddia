@@ -1,0 +1,12 @@
+{
+  "slug": "datalog",
+  "term": "Datalog",
+  "aliases": [],
+  "definition": "A query language studied since the 1980s and used by Datomic and Cascalog. Facts are predicate(subject, object), and queries are built from rules that derive new predicates. The foundation later graph languages build on.",
+  "related": [
+    "datalog-rule",
+    "sparql",
+    "triple-store"
+  ],
+  "first_section": "ch02.s05"
+}

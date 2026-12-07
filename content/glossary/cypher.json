@@ -1,0 +1,12 @@
+{
+  "slug": "cypher",
+  "term": "Cypher",
+  "aliases": [],
+  "definition": "A declarative query language for property graphs, created for Neo4j. Patterns use arrows, such as (p)-[:BORN_IN]->(place), and -[:WITHIN*0..]-> follows an edge type zero or more times.",
+  "related": [
+    "property-graph",
+    "sparql",
+    "declarative-query-language"
+  ],
+  "first_section": "ch02.s04"
+}
