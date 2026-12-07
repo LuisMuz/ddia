@@ -1,0 +1,348 @@
+[
+  {
+    "id": "ch03.f01",
+    "front": "What are the two main families of storage engine?",
+    "back": "Log-structured engines (append, then merge in the background: LSM-trees) and page-oriented engines (update fixed-size pages in place: B-trees).",
+    "concepts": [
+      "storage-engine"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f02",
+    "front": "What does \"log\" mean in this book, and why do databases like logs?",
+    "back": "An append-only sequence of records, often binary. Appending is the cheapest write, and immutable data simplifies crash recovery and concurrency.",
+    "concepts": [
+      "append-only-log"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f03",
+    "front": "What is the basic trade-off of adding an index?",
+    "back": "Well-chosen indexes speed up reads, but every index slows down writes, so databases make you pick them from your query patterns.",
+    "concepts": [
+      "index"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f04",
+    "front": "What do compaction and merging do in a log-structured engine?",
+    "back": "Rewriting log segments to keep only the most recent value for each key (and drop deleted ones), often merging several segments into one. Runs in the background in log-structured engines.",
+    "concepts": [
+      "compaction"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f05",
+    "front": "What is an LSM-tree? Name four systems that use the idea.",
+    "back": "A storage engine that buffers writes in a sorted in-memory memtable, flushes it as SSTables, and merges SSTables in the background. Used by LevelDB, RocksDB, Cassandra and HBase. High write throughput.",
+    "concepts": [
+      "lsm-tree"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f06",
+    "front": "How does a Bitcask-style hash index work, and when does it fit?",
+    "back": "An in-memory hash map from each key to the byte offset of its latest value in a data file, as in Bitcask. Fast reads and writes, but all keys must fit in memory and range queries are inefficient.",
+    "concepts": [
+      "hash-index"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f07",
+    "front": "Why split a log into segments?",
+    "back": "One file of a log that is closed at a size limit, after which writes go to a new file. Closed segments are immutable, so they can be compacted and merged in the background.",
+    "concepts": [
+      "log-segment"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f08",
+    "front": "How do you delete a key in a log-structured engine?",
+    "back": "A special record appended to mark a key as deleted. During merging it tells the process to discard all earlier values for that key.",
+    "concepts": [
+      "tombstone"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f09",
+    "front": "What is a range query, and which index types handle it well?",
+    "back": "A query for every key between a minimum and a maximum, such as all keys from kitty00000 to kitty99999. Efficient with sorted structures (SSTables, B-trees), not with hash indexes.",
+    "concepts": [
+      "range-query"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f10",
+    "front": "What is an SSTable, and what three advantages does sorting give?",
+    "back": "A segment file whose key-value pairs are sorted by key, with each key at most once. Allows mergesort-style merging, a sparse in-memory index and compressed blocks.",
+    "concepts": [
+      "sstable"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f11",
+    "front": "What is a memtable, and what protects it from crashes?",
+    "back": "An in-memory balanced tree (such as a red-black tree) that holds recent writes in key order until it is large enough to be written out as an SSTable. Backed by a log for crash recovery.",
+    "concepts": [
+      "memtable"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f12",
+    "front": "How does Lucene's full-text index relate to SSTables?",
+    "back": "For one term in a full-text index, the list of IDs of all documents containing it. Lucene keeps the mapping from terms to postings lists in SSTable-like sorted files.",
+    "concepts": [
+      "postings-list"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f13",
+    "front": "What does a Bloom filter do for an LSM-tree?",
+    "back": "A memory-efficient structure that approximates a set: it can say a key is definitely absent, or probably present. LSM engines use it to skip disk reads for keys that do not exist.",
+    "concepts": [
+      "bloom-filter"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f14",
+    "front": "What is size-tiered compaction, and who uses it?",
+    "back": "A compaction strategy that successively merges newer, smaller SSTables into older, larger ones. Used by HBase and available in Cassandra.",
+    "concepts": [
+      "size-tiered-compaction"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f15",
+    "front": "What is leveled compaction, and who uses it?",
+    "back": "A compaction strategy that splits the key range into small SSTables arranged in levels, so compaction proceeds more incrementally and uses less disk space. Used by LevelDB and RocksDB.",
+    "concepts": [
+      "leveled-compaction"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f16",
+    "front": "Five practical concerns in a real hash-indexed log engine?",
+    "back": "Binary file format; tombstones for deletes; crash recovery (snapshots of hash maps); checksums for partial writes; a single writer thread with concurrent readers.",
+    "concepts": [
+      "hash-index",
+      "tombstone"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f17",
+    "front": "Three reasons append-only beats overwriting in place?",
+    "back": "Sequential writes are faster (especially on HDDs); crash recovery and concurrency are simpler with immutable files; merging avoids fragmentation.",
+    "concepts": [
+      "append-only-log"
+    ],
+    "section_ref": "ch03.s01"
+  },
+  {
+    "id": "ch03.f18",
+    "front": "How does a B-tree lookup work?",
+    "back": "The most widely used index: a balanced tree of fixed-size pages, each covering a key range and pointing to child pages, updated in place. Depth O(log n); the standard index of relational databases.",
+    "concepts": [
+      "b-tree"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f19",
+    "front": "What is a write-ahead log for?",
+    "back": "An append-only file to which every change is written before it is applied to the main data structure, so a crash mid-update can be repaired by replaying the log.",
+    "concepts": [
+      "write-ahead-log"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f20",
+    "front": "How is a secondary index built when keys are not unique?",
+    "back": "An index on something other than the primary key, such as user_id. Its keys need not be unique, so values are lists of row IDs or keys get a row ID appended. Often essential for joins.",
+    "concepts": [
+      "secondary-index"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f21",
+    "front": "What is a B-tree page?",
+    "back": "A fixed-size unit (traditionally 4 KB) that a B-tree reads and writes as a whole. Pages have disk addresses, so one page can refer to another like a pointer.",
+    "concepts": [
+      "page"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f22",
+    "front": "What is the branching factor? How much can four levels hold?",
+    "back": "Child references per page, typically several hundred. Four levels of 4 KB pages with factor 500 hold up to 256 TB.",
+    "concepts": [
+      "branching-factor"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f23",
+    "front": "Why do B-trees need latches, and why do LSM-trees need fewer?",
+    "back": "In-place page updates could be seen half-done by another thread. LSM-trees merge in the background and swap segments atomically, so they need less of this.",
+    "concepts": [
+      "latch"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f24",
+    "front": "How does copy-on-write (LMDB) differ from overwriting with a WAL?",
+    "back": "Instead of overwriting a page, write the modified copy elsewhere and create new parent pages that point to it, as LMDB does. Avoids a WAL and helps concurrency through snapshots.",
+    "concepts": [
+      "copy-on-write"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f25",
+    "front": "What is write amplification, and where does it come from in each engine?",
+    "back": "One database write causing several disk writes over time. B-trees: WAL plus page (plus splits, whole-page writes). LSM-trees: repeated compaction. Costs throughput, wears SSDs.",
+    "concepts": [
+      "write-amplification"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f26",
+    "front": "What is a heap file, and what happens when a row grows?",
+    "back": "A file storing rows in no particular order; indexes hold references into it. Avoids duplicating rows across several indexes, but a row that grows may have to move.",
+    "concepts": [
+      "heap-file"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f27",
+    "front": "What is a clustered index? Give two database examples.",
+    "back": "An index that stores the full row inside the index itself, avoiding the hop to a heap file. In MySQL's InnoDB the primary key is always clustered; SQL Server allows one per table.",
+    "concepts": [
+      "clustered-index"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f28",
+    "front": "What is a covering index?",
+    "back": "An index that stores some of a table's columns alongside the key, so certain queries can be answered from the index alone. A middle ground between clustered and non-clustered.",
+    "concepts": [
+      "covering-index"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f29",
+    "front": "What can and can't a (last_name, first_name) index do?",
+    "back": "An index whose key combines several columns in a fixed order, like a phone book sorted by (last name, first name). It cannot serve queries on a later column alone.",
+    "concepts": [
+      "concatenated-index"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f30",
+    "front": "Why do map-rectangle queries need a multi-dimensional index?",
+    "back": "An index that can narrow several dimensions at once, such as latitude and longitude in a map rectangle. R-trees are the usual choice (e.g. PostGIS); space-filling curves are an alternative.",
+    "concepts": [
+      "multi-dimensional-index"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f31",
+    "front": "What is edit distance, and how does Lucene use it?",
+    "back": "The number of single-letter insertions, deletions or replacements between two words. Lucene can search for terms within a given edit distance, which tolerates typos.",
+    "concepts": [
+      "edit-distance"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f32",
+    "front": "Why are in-memory databases fast? (The answer is not \"no disk reads\".)",
+    "back": "They avoid the overhead of encoding in-memory structures into a disk format. The OS page cache would avoid disk reads anyway.",
+    "concepts": [
+      "in-memory-database"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f33",
+    "front": "What is anti-caching?",
+    "back": "Letting an in-memory database hold more data than RAM by evicting least-recently-used records to disk and loading them back on access, at record rather than page granularity. Indexes must still fit in memory.",
+    "concepts": [
+      "anti-caching"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f34",
+    "front": "Rule of thumb: LSM-tree vs B-tree speed?",
+    "back": "LSM-trees are typically faster for writes, B-trees for reads. Benchmarks depend on workload; test with yours.",
+    "concepts": [
+      "lsm-tree",
+      "b-tree"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f35",
+    "front": "Three advantages of LSM-trees over B-trees?",
+    "back": "Higher write throughput (sequential writes, sometimes less write amplification); better compression; less fragmentation, so smaller files.",
+    "concepts": [
+      "lsm-tree",
+      "write-amplification"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f36",
+    "front": "Three downsides of LSM-trees?",
+    "back": "Compaction can spike high-percentile latency; compaction may fall behind until the disk fills (monitor it); a key can exist in several places, unlike B-trees where range locks attach to the tree.",
+    "concepts": [
+      "lsm-tree",
+      "compaction"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f37",
+    "front": "Name four B-tree optimisations from the chapter.",
+    "back": "Copy-on-write instead of WAL; abbreviated keys in interior pages; leaf pages laid out sequentially; sibling pointers between leaves (also: fractal trees borrowing log ideas).",
+    "concepts": [
+      "b-tree"
+    ],
+    "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f38",
+    "front": "Four ways in-memory databases achieve durability?",
+    "back": "Battery-backed RAM; an append-only log on disk; periodic snapshots; replication to other machines.",
+    "concepts": [
+      "in-memory-database"
+    ],
+    "section_ref": "ch03.s02"
+  }
+]
