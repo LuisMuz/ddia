@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 20 / 38
-- **Next unit:** C08b
+- **Units done:** 21 / 38
+- **Next unit:** C09a
 
 ## Checkpoints
 
@@ -40,7 +40,7 @@
 | [x] | C07a | 2 | Ch 7 Transactions — ACID, weak isolation levels | 222–251 | done | C06 |
 | [x] | C07b | 2 | Ch 7 Transactions — serializability: serial, 2PL, SSI | 251–267 | done | C07a |
 | [x] | C08a | 2 | Ch 8 Distributed Trouble — partial failures, networks, clocks | 274–295 | done | C07b |
-| [ ] | C08b | 2 | Ch 8 Distributed Trouble — process pauses, knowledge/truth/lies | 295–311 | pending | C08a |
+| [x] | C08b | 2 | Ch 8 Distributed Trouble — process pauses, knowledge/truth/lies | 295–311 | done | C08a |
 | [ ] | C09a | 2 | Ch 9 Consistency — guarantees, linearizability | 322–339 | pending | C08b |
 | [ ] | C09b | 2 | Ch 9 Consistency — ordering, causality, total order broadcast | 339–352 | pending | C09a |
 | [ ] | C09c | 2 | Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination | 352–374 | pending | C09b |

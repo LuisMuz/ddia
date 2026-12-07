@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C08b Chapter 8: pauses, knowledge and truth
+- **Done:** section 8.4 (leases, pause sources, hard real-time, GC mitigation; pp. 295–300) and 8.5 (majority
+  decisions, fencing tokens, Byzantine faults, system models, safety and liveness, models vs reality, chapter summary;
+  pp. 300–311). 10 terms (ch08 total 23), quiz 23 (8 scenarios), 36 cards, a third exercise (fencing-token lab with
+  etcd), 8 verified resources (Kleppmann on locking, the Byzantine Generals and Lamport clocks papers added; PDFs
+  checked locally). Module meta set; chapter 8 is complete.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; diagrams checked visually.
+- **Next:** C09a (chapter 9, Consistency and Consensus).
+- **Open questions:** none. `resources_todo`: Bailis & Kingsbury "The Network is Reliable", PBFT.
+
 ## 2026-12-07 · C08a Chapter 8: faults, networks and clocks
 - **Done:** sections 8.1 (partial failure, HPC vs cloud, reliable from unreliable; pp. 273–277, now including the
   chapter introduction), 8.2 (asynchronous networks, faults in practice, detection, timeouts and queueing, circuit vs

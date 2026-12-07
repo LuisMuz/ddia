@@ -1148,7 +1148,7 @@
       "id": "C08b",
       "phase": 2,
       "title": "Ch 8 Distributed Trouble — process pauses, knowledge/truth/lies",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C08a"
       ],
@@ -1195,17 +1195,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch08 complete. Next: validate.",
+      "resume_note": "self-review: re-read pp. 295-311; covered sidebars (real-time meaning, Byzantine Generals naming) and the summary (limping nodes, single-machine advice). Fixed a wrong 'Crash-stop model' alias on crash-recovery. 8.5 range extended to p. 311 to include the summary.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 8.4-8.5 (pp. 295-311), 10 terms, ch08 quiz 23 (8 scenarios), 36 cards, 3 exercises, 8 verified resources + 2 todo; module complete. validate --strict clean; make test 111 + 28 passed; diagrams checked visually."
     },
     {
       "id": "C09a",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C08b",
+  "next_unit": "C09a",
   "totals": {
     "units": 38,
-    "done": 20
+    "done": 21
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
