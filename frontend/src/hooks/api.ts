@@ -1,5 +1,11 @@
 /** Data hooks: the only way components read or change server state. */
-import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 
 import { api, unwrap } from "../api/client";
 import type { AnswerIn, ExportFile, ProgressStatus, SearchKind } from "../api/types";
@@ -23,7 +29,8 @@ export function useModule(moduleId: string) {
 export function useSection(sectionId: string) {
   return useQuery({
     queryKey: queryKeys.section(sectionId),
-    queryFn: () => unwrap(api.GET("/api/sections/{section_id}", { params: { path: { section_id: sectionId } } })),
+    queryFn: () =>
+      unwrap(api.GET("/api/sections/{section_id}", { params: { path: { section_id: sectionId } } })),
   });
 }
 
@@ -46,7 +53,9 @@ export function useRecordVisit() {
   return useMutation({
     mutationFn: (sectionId: string) =>
       unwrap(
-        api.POST("/api/progress/sections/{section_id}/visit", { params: { path: { section_id: sectionId } } }),
+        api.POST("/api/progress/sections/{section_id}/visit", {
+          params: { path: { section_id: sectionId } },
+        }),
       ),
     onSuccess: () =>
       Promise.all([
@@ -60,7 +69,9 @@ export function useGlossary(module: string | null, q: string) {
   return useQuery({
     queryKey: queryKeys.glossary(module, q),
     queryFn: () =>
-      unwrap(api.GET("/api/glossary", { params: { query: { module: module ?? undefined, q: q || undefined } } })),
+      unwrap(
+        api.GET("/api/glossary", { params: { query: { module: module ?? undefined, q: q || undefined } } }),
+      ),
     placeholderData: keepPreviousData,
   });
 }
@@ -114,7 +125,8 @@ export function useSubmitAttempt(moduleId: string) {
 export function useNote(sectionId: string) {
   return useQuery({
     queryKey: queryKeys.note(sectionId),
-    queryFn: () => unwrap(api.GET("/api/notes/{section_id}", { params: { path: { section_id: sectionId } } })),
+    queryFn: () =>
+      unwrap(api.GET("/api/notes/{section_id}", { params: { path: { section_id: sectionId } } })),
   });
 }
 
@@ -123,7 +135,10 @@ export function useSaveNote(sectionId: string) {
   return useMutation({
     mutationFn: (body_md: string) =>
       unwrap(
-        api.PUT("/api/notes/{section_id}", { params: { path: { section_id: sectionId } }, body: { body_md } }),
+        api.PUT("/api/notes/{section_id}", {
+          params: { path: { section_id: sectionId } },
+          body: { body_md },
+        }),
       ),
     onSuccess: (note) => {
       client.setQueryData(queryKeys.note(sectionId), note);

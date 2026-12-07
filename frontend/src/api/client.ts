@@ -27,14 +27,14 @@ export class ApiError extends Error {
 
 function isErrorBody(value: unknown): value is ApiErrorBody {
   if (typeof value !== "object" || value === null || !("error" in value)) return false;
-  const err = (value as { error: unknown }).error;
+  const err = value.error;
   return typeof err === "object" && err !== null && "code" in err && "message" in err;
 }
 
 function validationMessage(value: unknown): string | null {
   // FastAPI request-validation errors: {"detail": [{"msg": ...}]}
   if (typeof value === "object" && value !== null && "detail" in value) {
-    const detail = (value as { detail: unknown }).detail;
+    const detail = value.detail;
     if (Array.isArray(detail) && detail.length > 0) {
       const first: unknown = detail[0];
       if (typeof first === "object" && first !== null && "msg" in first) return String(first.msg);
@@ -57,7 +57,9 @@ export async function unwrap<T>(
   try {
     result = await call;
   } catch (cause) {
-    throw new ApiError(0, "network_error", "The study server is not reachable. Is `make dev` running?", [cause]);
+    throw new ApiError(0, "network_error", "The study server is not reachable. Is `make dev` running?", [
+      cause,
+    ]);
   }
   const { data, error, response } = result;
   if (response.ok && data !== undefined) return data;
