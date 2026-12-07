@@ -1025,7 +1025,7 @@
       "id": "C07b",
       "phase": 2,
       "title": "Ch 7 Transactions — serializability: serial, 2PL, SSI",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C07a"
       ],
@@ -1080,7 +1080,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

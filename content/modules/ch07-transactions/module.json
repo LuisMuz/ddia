@@ -111,7 +111,7 @@
       "title": "Serializable Snapshot Isolation (SSI)",
       "book_pages": [
         261,
-        266
+        267
       ],
       "file": "sections/05-serializable-snapshot-isolation-ssi.md",
       "estimated_minutes": 18,
