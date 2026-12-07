@@ -193,5 +193,191 @@
       "time-of-day-clock"
     ],
     "difficulty": 2
+  },
+  {
+    "id": "ch08.q13",
+    "type": "single",
+    "prompt": "A leader checks that its lease has 10 seconds left and then processes a request. What can still go wrong with a monotonic clock?",
+    "options": [
+      "Nothing: monotonic clocks fix lease handling",
+      "The thread can be paused between the check and the action until the lease has expired",
+      "The lease service may grant two leases at once",
+      "Monotonic clocks cannot measure seconds"
+    ],
+    "answer": 1,
+    "explanation": "A pause between the check and the action (GC, VM suspension, swapping) can outlast the lease, and the thread does not notice.",
+    "section_ref": "ch08.s04",
+    "concepts": [
+      "lease",
+      "process-pause"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q14",
+    "type": "multi",
+    "prompt": "Which can pause a running thread for a long time without it noticing?",
+    "options": [
+      "A stop-the-world garbage collection",
+      "The VM being suspended for live migration",
+      "A page fault under memory pressure",
+      "An operator accidentally sending SIGSTOP"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "All of them: stop-the-world GC, VM suspension or live migration, swapping (page faults) and SIGSTOP.",
+    "section_ref": "ch08.s04",
+    "concepts": [
+      "process-pause"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q15",
+    "type": "true_false",
+    "prompt": "Hard real-time systems usually have higher throughput than ordinary server systems.",
+    "answer": false,
+    "explanation": "They prioritise meeting deadlines, often at the cost of throughput; real-time is not high-performance.",
+    "section_ref": "ch08.s04",
+    "concepts": [
+      "hard-real-time"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q16",
+    "type": "scenario",
+    "prompt": "A JVM service has p99.9 latency spikes of several seconds, matching full GC pauses. Real-time Java is not an option. Propose mitigations.",
+    "answer": "Treat GC as a planned outage: have the runtime warn the application, drain traffic from the node, then collect while it is idle, so clients never wait on the pause. Or keep long-lived objects small, collect only short-lived ones, and restart processes periodically before a full GC is needed, shifting traffic away first like a rolling upgrade. Also tune allocation patterns, consider low-pause collectors, and disable swap to avoid paging pauses.",
+    "explanation": "Pauses can be hidden from clients without real-time guarantees.",
+    "section_ref": "ch08.s04",
+    "concepts": [
+      "process-pause",
+      "rolling-upgrade"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q17",
+    "type": "single",
+    "prompt": "Why must a node accept being declared dead by a quorum even if it feels fine?",
+    "options": [
+      "Because quorums are always right about hardware",
+      "Because it saves network bandwidth",
+      "Because a node cannot trust its own judgement, and only one majority can exist at a time",
+      "Because nodes never pause"
+    ],
+    "answer": 2,
+    "explanation": "A node cannot trust its own view (asymmetric faults, pauses); only one majority can exist, so the quorum's decision is the truth.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "quorum"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch08.q18",
+    "type": "scenario",
+    "prompt": "A storage service lets clients write a file only while they hold a lease from a lock service. After a long GC pause, a client wrote with an expired lease and corrupted the file. Design a fix.",
+    "answer": "Use fencing tokens: the lock service returns a monotonically increasing number with each grant (ZooKeeper's zxid or cversion works), clients send it with every write, and the storage service remembers the highest token processed and rejects writes with older tokens. The check must be in the resource, not the client, because the paused client believes its lease is still valid. If storage cannot check tokens natively, embed the token in the file name or similar.",
+    "explanation": "The resource must fence stale lock holders.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "fencing-token",
+      "lease"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q19",
+    "type": "single",
+    "prompt": "Why does Byzantine fault tolerance not protect against a bug in your own software?",
+    "options": [
+      "All nodes run the same software, so the bug affects them all at once",
+      "BFT only handles network faults",
+      "BFT requires clocks",
+      "Bugs are always crash faults"
+    ],
+    "answer": 0,
+    "explanation": "All nodes run the same code, so the bug strikes every node; BFT needs more than two-thirds correct nodes.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "byzantine-fault"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q20",
+    "type": "single",
+    "prompt": "Which system model best fits most real datacentre systems?",
+    "options": [
+      "Synchronous with crash-stop faults",
+      "Asynchronous with Byzantine faults",
+      "Synchronous with Byzantine faults",
+      "Partially synchronous with crash-recovery faults"
+    ],
+    "answer": 3,
+    "explanation": "Bounds usually hold but are sometimes broken (partial synchrony), and nodes crash and recover with stable storage.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "system-model",
+      "partial-synchrony",
+      "crash-recovery"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q21",
+    "type": "multi",
+    "prompt": "For a fencing-token generator, which are safety properties?",
+    "options": [
+      "No two requests receive the same token",
+      "A request completed earlier always gets a lower token",
+      "A non-crashed requester eventually receives a token",
+      "Eventual consistency"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Uniqueness and monotonic sequence can be violated at a specific moment and cannot be undone; availability says a response comes eventually, a liveness property.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "safety-property",
+      "liveness-property"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch08.q22",
+    "type": "scenario",
+    "prompt": "Your team plans a distributed lock with Redis: SET with an expiry, and clients check their remaining TTL before writing to a shared database. Review the design using this chapter.",
+    "answer": "Checking the TTL on the client is unsafe: a GC pause, VM suspension or network delay after the check lets the lock expire while the client still writes, and the expiry depends on clocks that can jump. The database must reject stale holders with fencing tokens (a monotonically increasing number per grant, checked on each write). A single Redis node is also a single point of failure; decisions such as lock ownership should come from a quorum or consensus-backed service (ZooKeeper or etcd revisions double as fencing tokens).",
+    "explanation": "Locks need fencing at the resource, not client-side checks.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "fencing-token",
+      "lease",
+      "process-pause"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch08.q23",
+    "type": "scenario",
+    "prompt": "A quorum-based store assumes stable storage survives crashes. A server comes back after a firmware bug with empty disks and rejoins the cluster as if nothing happened. What breaks, and how should the implementation react?",
+    "answer": "Quorum correctness relies on nodes remembering what they acknowledged; a node with amnesia can let a read or write quorum miss the latest data, violating safety. The system model said this could not happen, but the implementation should still detect it, for example with a persistent node identity or epoch that an empty disk lacks, rejoining only as a new, empty replica that must catch up before counting toward quorums, or stopping for an operator. Models simplify reality, so 'impossible' cases still need handling.",
+    "explanation": "System models are abstractions; implementations must handle violated assumptions.",
+    "section_ref": "ch08.s05",
+    "concepts": [
+      "system-model",
+      "crash-recovery",
+      "quorum"
+    ],
+    "difficulty": 3
   }
 ]
