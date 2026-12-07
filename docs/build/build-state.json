@@ -438,7 +438,7 @@
         },
         {
           "name": "exercises",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "resources",
@@ -453,7 +453,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (37). Next: exercises (2 now; C02b adds graph ones, max 4 total).",
+      "resume_note": "exercises done (2 of max 4). Next: resources (verify URLs this session).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
