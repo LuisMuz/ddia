@@ -344,5 +344,196 @@
       "in-memory-database"
     ],
     "section_ref": "ch03.s02"
+  },
+  {
+    "id": "ch03.f39",
+    "front": "What is OLTP, and what is usually its bottleneck?",
+    "back": "Interactive, user-facing access: a few records per query, found by key through an index, with low-latency writes from user input. Disk seek time is often the bottleneck.",
+    "concepts": [
+      "oltp"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f40",
+    "front": "What is OLAP, and what is usually its bottleneck?",
+    "back": "Analytic access: fewer queries, each scanning millions of records and aggregating a few columns. Disk bandwidth (not seek time) is often the bottleneck.",
+    "concepts": [
+      "olap"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f41",
+    "front": "What is a data warehouse, and why keep it separate?",
+    "back": "A read-only copy of data from all OLTP systems, reshaped for analysis. Analysts can query it freely without slowing user-facing transactions, and it can use analytics-tuned storage.",
+    "concepts": [
+      "data-warehouse"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f42",
+    "front": "What are the three steps of ETL?",
+    "back": "Extract (dumps or a stream of changes from OLTP databases), Transform (into an analysis-friendly schema, cleaned), Load (into the warehouse).",
+    "concepts": [
+      "etl"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f43",
+    "front": "What is a star schema, and why the name?",
+    "back": "The common warehouse layout: a central fact table of events whose foreign keys point to surrounding dimension tables, like the rays of a star.",
+    "concepts": [
+      "star-schema"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f44",
+    "front": "What is a row in a fact table?",
+    "back": "The central warehouse table in which each row is one event, such as a sale or a click, with attributes (price, cost) and foreign keys to dimension tables. Often enormous and very wide.",
+    "concepts": [
+      "fact-table"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f45",
+    "front": "What do dimension tables hold? Why is even the date a dimension?",
+    "back": "The who, what, where, when, how and why of events (products, stores, customers, promotions). A date dimension can carry extra facts, such as public holidays, for queries.",
+    "concepts": [
+      "dimension-table"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f46",
+    "front": "Star vs snowflake schema: which do analysts prefer, and why?",
+    "back": "Usually the star: it is simpler to query. A snowflake normalises dimensions into sub-dimensions (brand, category), which adds joins.",
+    "concepts": [
+      "snowflake-schema"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f47",
+    "front": "Name the five rows of the book's OLTP vs OLAP comparison.",
+    "back": "Main read pattern (few by key vs aggregate over many); main write pattern (random low-latency vs bulk ETL or stream); users (customers vs analysts); data (latest state vs history of events); size (GB–TB vs TB–PB).",
+    "concepts": [
+      "oltp",
+      "olap"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f48",
+    "front": "Why do small companies rarely have a data warehouse?",
+    "back": "They have few OLTP systems and little data, so a normal SQL database or a spreadsheet is enough for analysis.",
+    "concepts": [
+      "data-warehouse"
+    ],
+    "section_ref": "ch03.s03"
+  },
+  {
+    "id": "ch03.f49",
+    "front": "What is column-oriented storage, and what makes it work?",
+    "back": "Storing all values of each column together (for example one file per column) instead of whole rows, so analytic queries read only the columns they use. Every column keeps rows in the same order.",
+    "concepts": [
+      "column-oriented-storage"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f50",
+    "front": "How does bitmap encoding work, and how does it answer IN and AND filters?",
+    "back": "Compressing a column with n distinct values into n bitmaps, one bit per row, set where the row has that value. Filters become fast bitwise AND and OR operations.",
+    "concepts": [
+      "bitmap-encoding"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f51",
+    "front": "What is run-length encoding, and where does it help most?",
+    "back": "Compression that stores a run of repeated values as the value and its count, such as nine zeros then one one. Very effective on sparse bitmaps and on sorted columns.",
+    "concepts": [
+      "run-length-encoding"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f52",
+    "front": "How should you pick the first sort key of a column store?",
+    "back": "From the most common filter, such as date_key for date-range queries. The first key gives range scans and the best compression; later keys break ties.",
+    "concepts": [
+      "sort-key"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f53",
+    "front": "Virtual view vs materialized view?",
+    "back": "A virtual view is a query shortcut, expanded on every read. A materialized view stores the results on disk; reads are faster, but every change to the source must update it.",
+    "concepts": [
+      "materialized-view"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f54",
+    "front": "What is a data cube, and what is its main limitation?",
+    "back": "A materialized grid of aggregates grouped by several dimensions, such as sales summed per date and product. Some queries become lookups, but only questions along its dimensions can be answered.",
+    "concepts": [
+      "data-cube"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f55",
+    "front": "Are Cassandra and HBase column stores?",
+    "back": "No. Within each column family they store all of a row's columns together with the row key, and do not use column compression; the Bigtable model is mostly row-oriented.",
+    "concepts": [
+      "column-family"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f56",
+    "front": "What is vectorized processing?",
+    "back": "Processing chunks of (compressed) column data that fit in the CPU cache in tight loops without per-record function calls, often with SIMD instructions, instead of one record at a time.",
+    "concepts": [
+      "vectorized-processing"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f57",
+    "front": "How do C-Store and Vertica use replication for sort orders?",
+    "back": "Each replica stores the same data sorted differently, so a query can use the copy whose order suits it best (like secondary indexes, but with no pointers: only columns of values).",
+    "concepts": [
+      "sort-key"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f58",
+    "front": "How does a column store accept writes?",
+    "back": "Like an LSM-tree: writes go to an in-memory store, then are merged with the column files and written out in bulk. Queries combine both, and the optimizer hides the difference.",
+    "concepts": [
+      "column-oriented-storage",
+      "lsm-tree"
+    ],
+    "section_ref": "ch03.s04"
+  },
+  {
+    "id": "ch03.f59",
+    "front": "Why are in-memory and CPU efficiency important in analytic engines?",
+    "back": "After disk bandwidth come memory-to-cache bandwidth, branch mispredictions, pipeline stalls and SIMD use; compressed column chunks processed in tight loops address them.",
+    "concepts": [
+      "vectorized-processing"
+    ],
+    "section_ref": "ch03.s04"
   }
 ]
