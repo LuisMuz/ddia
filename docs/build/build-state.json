@@ -776,7 +776,7 @@
       "id": "C05a",
       "phase": 2,
       "title": "Ch 5 Replication — leaders/followers, replication lag, multi-leader",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "B"
       ],
@@ -828,7 +828,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
