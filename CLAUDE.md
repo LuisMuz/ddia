@@ -5,10 +5,16 @@ Every session:
 1. Read docs/build/build-state.json and the top 2 entries of docs/build/SESSION_LOG.md.
 2. Resume the in_progress unit at its first non-done sub-step, else start next_unit.
 3. Read only what that unit needs (AGENT_PROMPT.md sections as referenced, one chapter extract range).
-4. Save after every sub-step: files → ledger → git commit "<unit>: <sub-step>".
+4. Save after every sub-step: files → ledger → git commit (format below).
 5. Finish with: validate/tests → ledger + resume_note → make state → SESSION_LOG entry → commit → short report.
 One unit per session. Never load the whole PDF. Never invent links. After checkpoint A, content units do not change app code.
 Full spec: AGENT_PROMPT.md
+
+Commits (user rule, overrides spec §10's "prefixed by the unit ID"): `<type>(<unit>): <imperative summary>`,
+lower-case summary, no trailing period, ≤ 72 chars, body for the why. Types: feat (user-facing capability),
+fix, refactor, perf, test, docs, style (formatting only), infra (tooling, deps, Makefile, build config),
+db (schema, migrations), content (files under content/), chore (ledger/state bookkeeping).
+E.g. `feat(P1.3): add course map chart`, `chore(P1.3): update ledger`, `docs: record commit convention`.
 
 Book: 1st edition, First Release (March 2017), 12 chapters. source/ddia.pdf → ddia-new.pdf. Book page = PDF page − 22.
 Frontend package manager: **bun** (bun install / bun run / bunx), never npm. Binary: ~/.bun/bin/bun (Makefile adds it to PATH).

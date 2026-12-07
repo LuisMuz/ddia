@@ -2,6 +2,21 @@
 
 Short records, newest first. Format: date, decision, why, alternatives.
 
+## D-012 · 2026-12-07 · Commit message convention
+- **Decision:** Every commit is `<type>(<unit>): <imperative summary>`, in the style of Conventional Commits.
+  The unit ID is the scope; leave it out for work outside a unit. Types:
+  - feat, fix, refactor, perf, test, docs, style
+  - infra: tooling, dependencies, Makefile, build config
+  - db: schema and migrations
+  - content: files under `content/`
+  - chore: ledger and state bookkeeping
+
+  The full rule is in `CLAUDE.md`. It replaces spec §10's "messages prefixed by the unit ID" and the earlier
+  `"<unit>: <sub-step>"` form. Older commits keep their old messages; history is not rewritten.
+- **Why:** User request, 2026-12-07. Typed messages make history scannable and tool-friendly, and the scope
+  still links each commit to the ledger.
+- **Alternatives:** Unit-only prefixes (the old form); a type with no unit scope (loses the ledger link).
+
 ## D-011 · 2026-12-06 · API design choices (P1.2)
 - **Decision:**
   - **Quiz:** `GET /api/quiz/{module}` returns answers and explanations. Hiding them until the learner
