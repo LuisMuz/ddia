@@ -656,7 +656,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "module-meta",
@@ -671,7 +671,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (3 total). Next: resources (2 slots left).",
+      "resume_note": "resources done (8). Next: module-meta (summary, objectives, takeaways, status complete).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
