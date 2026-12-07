@@ -2,6 +2,34 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · P1.3 Frontend
+- **Done:**
+  - App shell: route-glyph wordmark, Chart/Survey/Glossary nav, header search focused by `/`, skip link,
+    not-found and error screens.
+  - Course map, the one bold element: parts as regions, chapters as territories, sections as waypoints on a
+    winding strip. Strips alternate direction so the road between chapters stays in the gutter. Route segments
+    ink in as sections are done, the carmine pin marks the next section, and stubs are dashed. Weak concepts and
+    "Continue reading" sit above the chart.
+  - Reader: route rail; one Literata column with "Read: pp." under the title; term links with hover/focus
+    definition cards; lazy Mermaid themed from the tokens; check-yourself answers folded; key takeaways;
+    mark as done with the ink-in motion; prev/next. The margin holds an autosaving note and term sidenotes.
+  - Chapter overview, glossary and term pages, and search with kind filters.
+  - Quiz player: one question at a time, commit before reveal, "I don't know", self-grades for open
+    questions; results by section and concept; attempt history.
+  - Survey report: needs work, then continue reading, then coverage by part as a miniature of the chart, then
+    quiz results, recent activity, and export/import with a conflict prompt.
+  - Done green darkened to `#4E8A5E` after the dataviz validator failed the old pair against ochre (D-013).
+- **Verified:**
+  - `make test`: backend 109 passed, frontend 26 passed (reader, quiz player, map, shell shortcut, import
+    conflict, term links, grading).
+  - `make lint` is clean. `bun run build` succeeds.
+  - Every screen was checked in Chrome at desktop width and 390 px against demo content generated in the job's
+    temp folder (placeholder drafts for ch01–ch06 plus seeded progress; never committed).
+  - Removed accessories: contour rings behind regions, and the shadow on term cards.
+- **Next:** P1.4. Author Chapter 1 (pp. 3–22, sections ch01.s01–s04) to the full definition of done, run
+  `make validate`, then `make dev` and walk the smoke path in the browser.
+- **Open questions:** none.
+
 ## 2026-12-06 · P1.2 Backend API
 - **Done:**
   - Migration `0002`: the `content_meta` table plus FTS5 tables `fts_content` and `fts_notes`. Content sync now

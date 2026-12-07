@@ -242,7 +242,7 @@
       "id": "P1.3",
       "phase": 1,
       "title": "Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md)",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "P1.2"
       ],
@@ -293,10 +293,10 @@
           "status": "done"
         }
       ],
-      "resume_note": "visual-review done. All P1.3 sub-steps done; finishing the unit.",
+      "resume_note": "Done. Frontend in frontend/src: app shell/routes, features/{map,reader,module,quiz,glossary,search,survey}, components/{Waypoint,markdown}, hooks/api.ts. P1.4 next: author ch01 (pp. 3-22) to the full definition of done, then make dev and walk the smoke path.",
       "started": "2026-12-06",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "make test: backend 109 passed, frontend 26 passed (vitest); make lint clean; bun run build ok; every screen reviewed in Chrome at desktop and 390 px against demo content (job-local, not committed)"
     },
     {
       "id": "P1.4",
@@ -1982,10 +1982,10 @@
       "verified": null
     }
   ],
-  "next_unit": "P1.3",
+  "next_unit": "P1.4",
   "totals": {
     "units": 37,
-    "done": 4
+    "done": 5
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
