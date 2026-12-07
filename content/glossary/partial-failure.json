@@ -1,0 +1,11 @@
+{
+  "slug": "partial-failure",
+  "term": "Partial failure",
+  "aliases": [],
+  "definition": "Some parts of a distributed system broken in unpredictable ways while others work. Nondeterministic: an operation may sometimes succeed and sometimes fail, and you may not know which.",
+  "related": [
+    "fault-tolerance",
+    "timeout"
+  ],
+  "first_section": "ch08.s01"
+}

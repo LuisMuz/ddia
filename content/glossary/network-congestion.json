@@ -1,0 +1,13 @@
+{
+  "slug": "network-congestion",
+  "term": "Network congestion",
+  "aliases": [
+    "Queueing delay"
+  ],
+  "definition": "Packets waiting in switch, OS or hypervisor queues, or held back by TCP flow control, because a link or receiver is busy. The main source of variable, unbounded network delay.",
+  "related": [
+    "asynchronous-network",
+    "timeout"
+  ],
+  "first_section": "ch08.s02"
+}

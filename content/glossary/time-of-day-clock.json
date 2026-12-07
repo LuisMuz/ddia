@@ -1,0 +1,13 @@
+{
+  "slug": "time-of-day-clock",
+  "term": "Time-of-day clock",
+  "aliases": [
+    "Wall-clock time"
+  ],
+  "definition": "A clock returning the current date and time (seconds since the epoch), usually synchronised with NTP. It can jump backwards when reset, so it is unsuitable for measuring durations.",
+  "related": [
+    "monotonic-clock",
+    "ntp"
+  ],
+  "first_section": "ch08.s03"
+}

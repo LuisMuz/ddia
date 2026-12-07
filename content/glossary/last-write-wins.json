@@ -7,7 +7,8 @@
   "definition": "Resolving conflicts by keeping the write with the highest timestamp or ID and discarding the others. Simple and convergent, but silently loses concurrent writes.",
   "related": [
     "conflict-resolution",
-    "write-conflict"
+    "write-conflict",
+    "logical-clock"
   ],
   "first_section": "ch05.s03"
 }

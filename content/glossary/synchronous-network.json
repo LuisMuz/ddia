@@ -1,0 +1,13 @@
+{
+  "slug": "synchronous-network",
+  "term": "Synchronous network",
+  "aliases": [
+    "Circuit switching",
+    "Bounded delay"
+  ],
+  "definition": "A network that reserves fixed bandwidth along the whole route (a circuit), like the telephone network, so there is no queueing and delay is bounded. Inefficient for bursty traffic.",
+  "related": [
+    "asynchronous-network"
+  ],
+  "first_section": "ch08.s02"
+}

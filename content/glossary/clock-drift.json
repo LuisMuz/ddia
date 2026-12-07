@@ -1,0 +1,13 @@
+{
+  "slug": "clock-drift",
+  "term": "Clock drift",
+  "aliases": [
+    "Clock skew"
+  ],
+  "definition": "A quartz clock running faster or slower than real time (Google assumes up to 200 ppm), so clocks on different nodes diverge between synchronisations.",
+  "related": [
+    "ntp",
+    "truetime"
+  ],
+  "first_section": "ch08.s03"
+}

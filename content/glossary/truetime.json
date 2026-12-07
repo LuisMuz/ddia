@@ -1,0 +1,13 @@
+{
+  "slug": "truetime",
+  "term": "TrueTime",
+  "aliases": [
+    "Clock confidence interval"
+  ],
+  "definition": "Google Spanner's clock API, which returns an interval [earliest, latest] guaranteed to contain the real time. Spanner waits out the interval before committing so timestamps reflect causality.",
+  "related": [
+    "clock-drift",
+    "snapshot-isolation"
+  ],
+  "first_section": "ch08.s03"
+}

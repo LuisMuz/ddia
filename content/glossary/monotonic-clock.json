@@ -1,0 +1,10 @@
+{
+  "slug": "monotonic-clock",
+  "term": "Monotonic clock",
+  "aliases": [],
+  "definition": "A clock that only moves forward, for measuring durations such as timeouts on one machine. Its absolute value is meaningless and cannot be compared across machines.",
+  "related": [
+    "time-of-day-clock"
+  ],
+  "first_section": "ch08.s03"
+}

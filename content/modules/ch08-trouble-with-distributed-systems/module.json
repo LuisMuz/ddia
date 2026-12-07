@@ -30,7 +30,9 @@
         "Faults and Partial Failures",
         "Cloud Computing and Supercomputing"
       ],
-      "terms": [],
+      "terms": [
+        "partial-failure"
+      ],
       "key_takeaways": []
     },
     {
@@ -49,7 +51,14 @@
         "Timeouts and Unbounded Delays",
         "Synchronous Versus Asynchronous Networks"
       ],
-      "terms": [],
+      "terms": [
+        "asynchronous-network",
+        "timeout",
+        "network-congestion",
+        "synchronous-network",
+        "network-partition",
+        "phi-accrual-failure-detector"
+      ],
       "key_takeaways": []
     },
     {
@@ -67,7 +76,14 @@
         "Clock Synchronization and Accuracy",
         "Relying on Synchronized Clocks"
       ],
-      "terms": [],
+      "terms": [
+        "time-of-day-clock",
+        "monotonic-clock",
+        "ntp",
+        "clock-drift",
+        "logical-clock",
+        "truetime"
+      ],
       "key_takeaways": []
     },
     {

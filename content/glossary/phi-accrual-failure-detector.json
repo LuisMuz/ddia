@@ -1,0 +1,12 @@
+{
+  "slug": "phi-accrual-failure-detector",
+  "term": "Phi Accrual failure detector",
+  "aliases": [
+    "Adaptive timeout"
+  ],
+  "definition": "A failure detector that continuously measures response times and jitter and adapts its suspicion level instead of using a fixed timeout. Used in Akka and Cassandra.",
+  "related": [
+    "timeout"
+  ],
+  "first_section": "ch08.s02"
+}

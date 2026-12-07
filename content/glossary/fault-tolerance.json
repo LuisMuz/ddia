@@ -10,7 +10,8 @@
     "fault",
     "failure",
     "fault-injection",
-    "idempotence"
+    "idempotence",
+    "partial-failure"
   ],
   "first_section": "ch01.s02"
 }

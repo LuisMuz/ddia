@@ -1,0 +1,13 @@
+{
+  "slug": "ntp",
+  "term": "Network Time Protocol (NTP)",
+  "aliases": [
+    "NTP"
+  ],
+  "definition": "The common protocol for setting a computer's clock from a group of time servers. Its accuracy is limited by network delay, and misconfiguration or bad servers cause large errors.",
+  "related": [
+    "clock-drift",
+    "time-of-day-clock"
+  ],
+  "first_section": "ch08.s03"
+}

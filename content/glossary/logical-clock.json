@@ -1,0 +1,13 @@
+{
+  "slug": "logical-clock",
+  "term": "Logical clock",
+  "aliases": [
+    "Counter-based clock"
+  ],
+  "definition": "A clock based on incrementing counters that captures only the relative order of events, not time of day. Safer than physical (quartz) clocks for ordering events across nodes.",
+  "related": [
+    "last-write-wins",
+    "version-vector"
+  ],
+  "first_section": "ch08.s03"
+}

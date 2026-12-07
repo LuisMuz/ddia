@@ -5,7 +5,8 @@
   "definition": "A small fault in one component triggers faults in others, which trigger further faults, until a large part of the system is down.",
   "related": [
     "systematic-fault",
-    "failure"
+    "failure",
+    "timeout"
   ],
   "first_section": "ch01.s02"
 }

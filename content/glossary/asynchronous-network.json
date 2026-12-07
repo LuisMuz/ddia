@@ -1,0 +1,13 @@
+{
+  "slug": "asynchronous-network",
+  "term": "Asynchronous network",
+  "aliases": [
+    "Asynchronous packet network"
+  ],
+  "definition": "A network, like the internet or datacentre Ethernet, that gives no guarantee when or whether a packet arrives. A missing response cannot be explained, only timed out.",
+  "related": [
+    "timeout",
+    "synchronous-network"
+  ],
+  "first_section": "ch08.s02"
+}
