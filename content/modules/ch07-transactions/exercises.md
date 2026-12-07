@@ -66,3 +66,40 @@ from the section.
   but write skew on two different keys still slips through.
 
 </details>
+
+## Exercise 3: Three roads to serializability
+
+**Goal:** implement [[serial-execution|serial execution]], [[two-phase-locking|two-phase locking]] and
+[[serializable-snapshot-isolation|SSI]]-style checking on one workload and compare throughput, latency and aborts.
+
+**Steps:**
+
+1. Workload: 1,000 accounts and a mix of transfers (read two balances, write two) and on-call style transactions (read
+   a group of rows, write one). Run them from several Python threads, with a small artificial delay per statement to
+   mimic interactive round trips.
+2. *Serial:* run each transaction as a function on one worker thread fed by a queue (a "stored procedure"). Measure
+   throughput, then add one slow 200 ms transaction and watch the p99 latency.
+3. *2PL:* give each account a reader-writer lock; take shared locks on read and exclusive on write, hold all until
+   commit, and detect [[deadlock|deadlocks]] with a timeout or a wait-for graph, aborting and retrying one
+   transaction. Measure throughput, p99 and the deadlock rate as you raise the share of transactions touching a few hot
+   accounts.
+4. *Optimistic:* reuse the MVCC store from Exercise 2. Record each transaction's read set; at commit, abort if any key
+   it read was written by a transaction that committed after it started (a simplified SSI). Measure the abort rate as
+   contention grows.
+5. Confirm that all three keep the sum of balances constant and never leave a shift with zero doctors on call, while
+   plain snapshot isolation from Exercise 2 sometimes does.
+
+**Hints:** `threading.Lock` plus counters is enough for a readers-writer lock. Record per-transaction latency and use
+`statistics.quantiles(latencies, n=100)[98]` for p99.
+
+<details><summary>Solution outline</summary>
+
+- Serial execution is fast without the per-statement delay and with short transactions, but one slow transaction
+  stalls everything, and interactive delays destroy its throughput.
+- 2PL is correct but its p99 grows sharply with contention, and deadlocks appear once transactions lock rows in
+  different orders.
+- The optimistic checker has the best latency at low contention, but its abort rate (and wasted work) climbs on hot
+  accounts.
+- Snapshot isolation alone allows the zero-doctors write skew; all three serializable approaches prevent it.
+
+</details>
