@@ -1,0 +1,275 @@
+[
+  {
+    "id": "ch04.f01",
+    "front": "What is backward compatibility, and why is it usually easy?",
+    "back": "Newer code can read data written by older code. Usually easy, because the author of the new code knows the old format and can handle it explicitly.",
+    "concepts": [
+      "backward-compatibility"
+    ],
+    "section_ref": "ch04.s01"
+  },
+  {
+    "id": "ch04.f02",
+    "front": "What is forward compatibility, and why is it harder?",
+    "back": "Older code can read data written by newer code. Harder than backward compatibility, because old code must tolerate additions it does not know about, typically by ignoring them.",
+    "concepts": [
+      "forward-compatibility"
+    ],
+    "section_ref": "ch04.s01"
+  },
+  {
+    "id": "ch04.f03",
+    "front": "What are encoding and decoding? Why does the book avoid \"serialization\"?",
+    "back": "Translating in-memory data structures into a self-contained sequence of bytes for a file or the network; decoding (parsing, deserialization) is the reverse. Unrelated to encryption.",
+    "concepts": [
+      "encoding"
+    ],
+    "section_ref": "ch04.s01"
+  },
+  {
+    "id": "ch04.f04",
+    "front": "Why do binary JSON formats like MessagePack save so little space?",
+    "back": "Without a schema they must still store every field name; the example record is 66 bytes vs 81 in JSON. Schema-based formats get it to 32–34 bytes.",
+    "concepts": [
+      "messagepack"
+    ],
+    "section_ref": "ch04.s01"
+  },
+  {
+    "id": "ch04.f05",
+    "front": "Four subtle problems of JSON, XML and CSV?",
+    "back": "Ambiguous numbers (no integer/float split in JSON, number vs string in XML/CSV); no binary strings (Base64, +33%); optional, complex schemas often unused; CSV has no schema and vague escaping.",
+    "concepts": [
+      "encoding"
+    ],
+    "section_ref": "ch04.s01"
+  },
+  {
+    "id": "ch04.f06",
+    "front": "What is Thrift, and how do its two main binary protocols differ?",
+    "back": "Facebook's schema-based binary encoding and RPC framework. BinaryProtocol: type + tag + length per field (59 bytes for the example). CompactProtocol: type and tag in one byte, varints (34 bytes).",
+    "concepts": [
+      "thrift"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f07",
+    "front": "What is Protocol Buffers, and how does it represent lists?",
+    "back": "Google's schema-based binary encoding (33 bytes for the example). No list type: a repeated field just repeats its tag, so an optional field can later become repeated.",
+    "concepts": [
+      "protocol-buffers"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f08",
+    "front": "What is a field tag, and what are the rules for it?",
+    "back": "The number that stands for a field in the encoded data. Renaming the field is fine; changing the tag breaks all data; a removed field's tag may never be reused.",
+    "concepts": [
+      "field-tag"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f09",
+    "front": "How does Avro encode data without field tags?",
+    "back": "A schema-based binary encoding from the Hadoop project with no field tags: values are concatenated in schema order and decoded by resolving the writer's schema against the reader's by field name.",
+    "concepts": [
+      "avro"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f10",
+    "front": "What is the writer's schema in Avro, and how does a reader get it?",
+    "back": "The schema the data was encoded with. It comes from the file header, a version number looked up in a schema database, or a negotiation when a connection opens.",
+    "concepts": [
+      "writers-schema"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f11",
+    "front": "How does Avro resolve a reader's schema against a writer's schema?",
+    "back": "In Avro, the schema the reading code expects. It need only be compatible with the writer's schema: fields are matched by name, extras ignored, missing ones filled with defaults.",
+    "concepts": [
+      "readers-schema"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f12",
+    "front": "What are the rules for adding and removing fields in Thrift/Protobuf?",
+    "back": "New fields need a new tag and must be optional or have a default (a required one breaks backward compatibility). Only optional fields may be removed, and their tags are never reused.",
+    "concepts": [
+      "schema-evolution"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f13",
+    "front": "What is an IDL used for?",
+    "back": "A language for writing schemas or service interfaces independently of any programming language, from which code generators produce classes, as in Thrift, Protocol Buffers and Avro IDL.",
+    "concepts": [
+      "interface-definition-language"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f14",
+    "front": "How does a variable-length integer work?",
+    "back": "An integer encoding that uses only as many bytes as needed, with the top bit of each byte saying whether more follow. 1337 takes two bytes instead of eight.",
+    "concepts": [
+      "variable-length-integer"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f15",
+    "front": "What is an Avro object container file, and why is it self-describing?",
+    "back": "Avro's file format: the writer's schema once in the header, followed by many records. Self-describing, so tools can read it without code generation.",
+    "concepts": [
+      "object-container-file"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f16",
+    "front": "Example record sizes: JSON, MessagePack, Thrift Binary, Thrift Compact, Protobuf, Avro?",
+    "back": "81 (compact JSON), 66, 59, 34, 33 and 32 bytes.",
+    "concepts": [
+      "encoding",
+      "protocol-buffers",
+      "avro"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f17",
+    "front": "Four merits of schema-based binary encodings?",
+    "back": "Compact (no field names); the schema is always-current documentation; a schema database lets you check compatibility before deploying; code generation gives compile-time type checks.",
+    "concepts": [
+      "schema-evolution"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f18",
+    "front": "How does Avro handle null and renaming?",
+    "back": "Null only via a union type (null as default only if it is the first branch). Renaming via aliases in the reader's schema: backward compatible but not forward compatible.",
+    "concepts": [
+      "avro"
+    ],
+    "section_ref": "ch04.s02"
+  },
+  {
+    "id": "ch04.f19",
+    "front": "What does \"data outlives code\" mean for databases?",
+    "back": "Application code can be replaced in minutes, but stored data keeps its original encoding for years unless explicitly migrated, so a database holds records from many schema versions.",
+    "concepts": [
+      "data-outlives-code"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f20",
+    "front": "What is REST, and why does it dominate public APIs?",
+    "back": "A design philosophy for web services built on HTTP: simple data formats, URLs identifying resources, and HTTP features for caching, authentication and content negotiation. Dominant for public APIs.",
+    "concepts": [
+      "rest"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f21",
+    "front": "What is RPC, and why is its abstraction flawed?",
+    "back": "Making a request to a remote service look like a local function call. Flawed as an abstraction, because network calls can fail, time out ambiguously and vary in latency. gRPC and Thrift are modern RPC frameworks.",
+    "concepts": [
+      "remote-procedure-call"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f22",
+    "front": "Name five advantages of a message broker over direct RPC.",
+    "back": "Buffers when the recipient is down or overloaded; redelivers after crashes; sender needs no address of the recipient; one message to many recipients; sender and recipient decoupled.",
+    "concepts": [
+      "message-broker"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f23",
+    "front": "What is the actor model, and why does location transparency suit it?",
+    "back": "Concurrency through actors: each has private state and processes one asynchronous message at a time, and messages may be lost. Distributed frameworks (Akka, Orleans, Erlang OTP) send them across nodes.",
+    "concepts": [
+      "actor-model"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f24",
+    "front": "What is service-oriented architecture (microservices), and why does it need compatible APIs?",
+    "back": "Building an application as services, split by area of functionality, that call each other over the network. Each is owned by one team and deployed independently, so APIs must stay compatible.",
+    "concepts": [
+      "service-oriented-architecture"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f25",
+    "front": "What is SOAP, and why has it fallen out of favour?",
+    "back": "An XML-based protocol for web service requests, independent of HTTP, with many WS-* standards and APIs described in WSDL. Relies heavily on code generation and tooling.",
+    "concepts": [
+      "soap"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f26",
+    "front": "What is location transparency, and where does it work?",
+    "back": "Making remote calls look local. Misleading for RPC; works better for actors, which already assume messages can be lost even within a process.",
+    "concepts": [
+      "location-transparency"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f27",
+    "front": "What is idempotence, and why do network retries need it?",
+    "back": "An operation is idempotent if performing it several times has the same effect as once. Needed to retry network requests safely when a response was lost but the action happened.",
+    "concepts": [
+      "idempotence"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f28",
+    "front": "Six ways a network request differs from a local call?",
+    "back": "Can be lost; can time out with unknown outcome; retries may repeat the action; latency varies wildly; parameters must be encoded; languages and types may differ.",
+    "concepts": [
+      "remote-procedure-call",
+      "idempotence"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f29",
+    "front": "Common ways to version a REST API?",
+    "back": "A version number in the URL; the HTTP Accept header; or, with API keys, a version stored per client on the server and changed through an admin interface.",
+    "concepts": [
+      "rest"
+    ],
+    "section_ref": "ch04.s03"
+  },
+  {
+    "id": "ch04.f30",
+    "front": "How did Akka, Orleans and Erlang OTP (2017) handle rolling upgrades?",
+    "back": "Akka: Java serialization by default (no compatibility), swappable for Protobuf. Orleans: custom format; deploy a new cluster and move traffic. Erlang: record schema changes hard; upgrades need careful planning.",
+    "concepts": [
+      "actor-model"
+    ],
+    "section_ref": "ch04.s03"
+  }
+]
