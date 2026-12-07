@@ -168,5 +168,175 @@
       "clustered-index"
     ],
     "difficulty": 3
+  },
+  {
+    "id": "ch03.q11",
+    "type": "single",
+    "prompt": "Which query is typical of an OLAP workload?",
+    "options": [
+      "Fetch the shopping cart for user 42",
+      "Update the delivery address on order 9001",
+      "Insert a new comment on a blog post",
+      "Total revenue per store for January, compared with last year"
+    ],
+    "answer": 3,
+    "explanation": "Analytic queries scan many records, read a few columns and aggregate. The others fetch or change a few records by key, which is OLTP.",
+    "section_ref": "ch03.s03",
+    "concepts": [
+      "olap",
+      "oltp"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q12",
+    "type": "true_false",
+    "prompt": "In \"transaction processing\", a transaction must have the ACID properties.",
+    "answer": false,
+    "explanation": "Here it only means clients get low-latency reads and writes, as opposed to periodic batch jobs. ACID is a separate topic (Chapter 7).",
+    "section_ref": "ch03.s03",
+    "concepts": [
+      "oltp"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q13",
+    "type": "multi",
+    "prompt": "Which belong in the fact table of a retail star schema?",
+    "options": [
+      "One row per item sold, with its sale price",
+      "A product's brand, category and package size",
+      "Foreign keys to the date, product and store of each sale",
+      "Whether a given date is a public holiday"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Fact rows are events with attributes and foreign keys. Product descriptions and holiday flags describe the who/what/when, so they live in dimension tables.",
+    "section_ref": "ch03.s03",
+    "concepts": [
+      "fact-table",
+      "dimension-table",
+      "star-schema"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q14",
+    "type": "scenario",
+    "prompt": "Your analysts run ad hoc reports directly against the production PostgreSQL database. During end-of-month reporting, checkout latency spikes. What is the standard architectural fix?",
+    "options": [
+      "Add more secondary indexes to the production tables",
+      "Ask analysts to add LIMIT 100 to their queries",
+      "Copy data into a separate data warehouse through ETL and point analysts there",
+      "Turn the production database into a snowflake schema"
+    ],
+    "answer": 2,
+    "explanation": "Heavy scans compete with user-facing transactions. A separate warehouse, fed by ETL (batch or streamed changes), lets analysts query freely and can use analytics-tuned storage.",
+    "section_ref": "ch03.s03",
+    "concepts": [
+      "data-warehouse",
+      "etl",
+      "oltp"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q15",
+    "type": "scenario",
+    "prompt": "A team designs analytics for a ride-hailing app. They propose one wide table where each row is a ride and the rider's and driver's names, cities and car models are repeated as text. Critique this and propose a star schema.",
+    "answer": "Make fact_rides the fact table: one row per ride with attributes such as fare, distance and duration, plus foreign keys to dimension tables (dim_rider, dim_driver, dim_vehicle, dim_city, dim_date and perhaps dim_time). Descriptive details live once in the dimensions and can grow wide (car model, city region, holiday flags) without repeating in billions of fact rows. Snowflaking the dimensions further is possible but makes queries harder, so a star is usually preferred.",
+    "explanation": "Individual events as facts keep analysis flexible; the who/what/where/when go into dimension tables.",
+    "section_ref": "ch03.s03",
+    "concepts": [
+      "star-schema",
+      "fact-table",
+      "dimension-table"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch03.q16",
+    "type": "single",
+    "prompt": "Why can a column store answer \"sum of quantity over a billion sales\" much faster than a row store?",
+    "options": [
+      "It keeps all data in memory",
+      "It reads only the quantity column (compressed) instead of whole rows",
+      "It has no write-ahead log",
+      "It stores each row in its own file"
+    ],
+    "answer": 1,
+    "explanation": "It reads only the needed columns, compressed, instead of every row's 100+ attributes. Both layouts can use indexes; the difference is how much data is read and parsed.",
+    "section_ref": "ch03.s04",
+    "concepts": [
+      "column-oriented-storage"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q17",
+    "type": "true_false",
+    "prompt": "In a column store, each column file can be sorted independently by its own values.",
+    "answer": false,
+    "explanation": "Rows are reconstructed by position: entry k of every file is row k. Sorting columns independently would break that, so whole rows are sorted by chosen sort keys.",
+    "section_ref": "ch03.s04",
+    "concepts": [
+      "sort-key",
+      "column-oriented-storage"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q18",
+    "type": "scenario",
+    "prompt": "A column store table is sorted by date_key, then product_sk. Most queries filter on the last 30 days. Which column will compress best, and why?",
+    "options": [
+      "date_key, because as the first sort key it forms long runs of the same value",
+      "product_sk, because it has the most distinct values",
+      "customer_sk, because it is not a sort key",
+      "All columns compress equally"
+    ],
+    "answer": 0,
+    "explanation": "The first sort key forms long runs of repeated values, which run-length encoding shrinks to almost nothing. Later sort keys are more jumbled, and unsorted columns look random.",
+    "section_ref": "ch03.s04",
+    "concepts": [
+      "sort-key",
+      "run-length-encoding"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q19",
+    "type": "scenario",
+    "prompt": "Finance wants a dashboard of total sales per store per day, refreshed hourly, and also asks what share of revenue comes from items over $100. You build a data cube on (date, store, product). Which request does it serve, and what about the other?",
+    "answer": "The cube serves the per-store, per-day totals: they are precomputed along its dimensions, so the dashboard reads cells instead of scanning millions of rows (at the cost of updating the cube as data arrives). The share of revenue from items over $100 cannot come from the cube, because price is not one of its dimensions. That question needs the raw fact table, which is why warehouses keep raw data and use cubes only as a speed-up.",
+    "explanation": "Data cubes trade flexibility for speed on the questions they were built for.",
+    "section_ref": "ch03.s04",
+    "concepts": [
+      "data-cube",
+      "materialized-view"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch03.q20",
+    "type": "single",
+    "prompt": "How do column stores such as Vertica accept inserts without rewriting every compressed column file?",
+    "options": [
+      "They overwrite compressed pages in place with a WAL",
+      "They reject writes outside a nightly window",
+      "They buffer writes in memory and merge them into new column files in bulk",
+      "They store new rows in a separate row-oriented database forever"
+    ],
+    "answer": 2,
+    "explanation": "Writes go to an in-memory store and are merged into the column files in bulk, like an LSM-tree; queries combine both transparently.",
+    "section_ref": "ch03.s04",
+    "concepts": [
+      "column-oriented-storage",
+      "lsm-tree"
+    ],
+    "difficulty": 3
   }
 ]
