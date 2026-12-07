@@ -863,7 +863,7 @@
         },
         {
           "name": "quiz",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "flashcards",
@@ -890,7 +890,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "terms done (10). Next: quiz ch05.q14+.",
+      "resume_note": "quiz done (23 total). Next: flashcards.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
