@@ -250,7 +250,7 @@
       "sub_steps": [
         {
           "name": "setup-tokens",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "shell-routing",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "Started. Sub-step setup-tokens in progress.",
+      "resume_note": "setup-tokens done (frontend/ scaffold, src/index.css tokens, src/api/client.ts + types.ts, src/hooks/api.ts). Next: shell-routing (src/main.tsx, App shell header/nav/search, routes).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
