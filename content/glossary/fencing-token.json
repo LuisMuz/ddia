@@ -1,0 +1,11 @@
+{
+  "slug": "fencing-token",
+  "term": "Fencing token",
+  "aliases": [],
+  "definition": "A number, increasing on every lock or lease grant, sent with each request to the protected resource, which rejects any request carrying a token older than one it has already processed.",
+  "related": [
+    "lease",
+    "quorum"
+  ],
+  "first_section": "ch08.s05"
+}

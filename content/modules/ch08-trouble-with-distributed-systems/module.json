@@ -98,7 +98,11 @@
       "covers": [
         "Process Pauses"
       ],
-      "terms": [],
+      "terms": [
+        "lease",
+        "process-pause",
+        "hard-real-time"
+      ],
       "key_takeaways": []
     },
     {
@@ -116,7 +120,15 @@
         "Byzantine Faults",
         "System Model and Reality"
       ],
-      "terms": [],
+      "terms": [
+        "fencing-token",
+        "byzantine-fault",
+        "system-model",
+        "safety-property",
+        "liveness-property",
+        "partial-synchrony",
+        "crash-recovery"
+      ],
       "key_takeaways": []
     }
   ]

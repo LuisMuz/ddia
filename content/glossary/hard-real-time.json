@@ -1,0 +1,12 @@
+{
+  "slug": "hard-real-time",
+  "term": "Hard real-time system",
+  "aliases": [
+    "Real-time guarantees"
+  ],
+  "definition": "A system designed and tested to meet response deadlines in all circumstances (airbags, flight control). It needs a real-time OS, bounded allocation and heavy testing, and often trades away throughput.",
+  "related": [
+    "process-pause"
+  ],
+  "first_section": "ch08.s04"
+}

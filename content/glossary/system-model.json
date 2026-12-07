@@ -1,0 +1,12 @@
+{
+  "slug": "system-model",
+  "term": "System model",
+  "aliases": [],
+  "definition": "An abstraction stating what an algorithm may assume about timing (synchronous, partially synchronous, asynchronous) and node failures (crash-stop, crash-recovery, Byzantine).",
+  "related": [
+    "partial-synchrony",
+    "crash-recovery",
+    "byzantine-fault"
+  ],
+  "first_section": "ch08.s05"
+}

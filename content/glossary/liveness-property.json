@@ -1,0 +1,10 @@
+{
+  "slug": "liveness-property",
+  "term": "Liveness property",
+  "aliases": [],
+  "definition": "A correctness property meaning something good eventually happens; it may not hold now but can still be satisfied later. Often guaranteed only under caveats, such as a majority being up.",
+  "related": [
+    "safety-property"
+  ],
+  "first_section": "ch08.s05"
+}

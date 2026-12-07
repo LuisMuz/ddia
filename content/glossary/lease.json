@@ -1,0 +1,11 @@
+{
+  "slug": "lease",
+  "term": "Lease",
+  "aliases": [],
+  "definition": "A lock with a timeout: the holder may act (for example as leader) until it expires and must renew it; if the holder fails, another node can take over after expiry.",
+  "related": [
+    "fencing-token",
+    "process-pause"
+  ],
+  "first_section": "ch08.s04"
+}

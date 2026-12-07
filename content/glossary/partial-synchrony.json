@@ -1,0 +1,12 @@
+{
+  "slug": "partial-synchrony",
+  "term": "Partial synchrony",
+  "aliases": [
+    "Partially synchronous model"
+  ],
+  "definition": "A timing model in which delays, pauses and clock error are bounded most of the time but occasionally exceed the bounds arbitrarily; the realistic model for most systems.",
+  "related": [
+    "system-model"
+  ],
+  "first_section": "ch08.s05"
+}

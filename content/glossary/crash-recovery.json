@@ -1,0 +1,10 @@
+{
+  "slug": "crash-recovery",
+  "term": "Crash-recovery model",
+  "aliases": [],
+  "definition": "A node fault model in which nodes may crash and later recover, keeping data in stable storage but losing in-memory state. Crash-stop instead assumes crashed nodes never return.",
+  "related": [
+    "system-model"
+  ],
+  "first_section": "ch08.s05"
+}

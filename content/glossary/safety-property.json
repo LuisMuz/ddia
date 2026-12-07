@@ -1,0 +1,10 @@
+{
+  "slug": "safety-property",
+  "term": "Safety property",
+  "aliases": [],
+  "definition": "A correctness property meaning nothing bad happens; a violation occurs at a specific point in time and cannot be undone. Distributed algorithms must keep safety in every situation.",
+  "related": [
+    "liveness-property"
+  ],
+  "first_section": "ch08.s05"
+}

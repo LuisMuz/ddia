@@ -1,0 +1,13 @@
+{
+  "slug": "process-pause",
+  "term": "Process pause",
+  "aliases": [
+    "Stop-the-world pause"
+  ],
+  "definition": "A thread halted at an arbitrary point for an unbounded time, by garbage collection, VM suspension, disk I/O, swapping or SIGSTOP, which resumes without noticing that time has passed.",
+  "related": [
+    "lease",
+    "hard-real-time"
+  ],
+  "first_section": "ch08.s04"
+}

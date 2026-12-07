@@ -8,7 +8,8 @@
   "definition": "With n replicas, writes wait for w acknowledgements and reads for r responses; if w + r > n the sets overlap, so a read usually sees the latest write. Edge cases still return stale values.",
   "related": [
     "sloppy-quorum",
-    "leaderless-replication"
+    "leaderless-replication",
+    "fencing-token"
   ],
   "first_section": "ch05.s04"
 }

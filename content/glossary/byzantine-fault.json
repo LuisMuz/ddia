@@ -1,0 +1,13 @@
+{
+  "slug": "byzantine-fault",
+  "term": "Byzantine fault",
+  "aliases": [
+    "Byzantine Generals Problem",
+    "Byzantine fault tolerance"
+  ],
+  "definition": "A node behaving arbitrarily: sending corrupted, false or malicious messages. Tolerating it typically needs more than two-thirds of nodes correct; rarely worth it within one organisation's datacentre.",
+  "related": [
+    "system-model"
+  ],
+  "first_section": "ch08.s05"
+}
