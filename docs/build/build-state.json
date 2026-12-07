@@ -1271,7 +1271,7 @@
       "id": "C09b",
       "phase": 2,
       "title": "Ch 9 Consistency — ordering, causality, total order broadcast",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C09a"
       ],
@@ -1314,17 +1314,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (6 + 1 todo). Next: validate.",
+      "resume_note": "self-review: re-read pp. 339-352; covered the scope-of-ordering sidebar and footnotes (UUID total order, Spanner causality, atomic broadcast naming, register vs consensus, x86 model). Kept the 'causal-consistency' definition within 60 words.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 9.4-9.5 (pp. 339-352), 7 terms, ch09 quiz 23 (7 scenarios), 25 cards, 2 exercises, 6 verified resources + 1 todo. validate clean; make test 111 + 28 passed; diagrams render (checked)."
     },
     {
       "id": "C09c",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C09b",
+  "next_unit": "C09c",
   "totals": {
     "units": 38,
-    "done": 22
+    "done": 23
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

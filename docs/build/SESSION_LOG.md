@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C09b Chapter 9: ordering and total order broadcast
+- **Done:** sections 9.4 (causality as a partial order, causal vs linearizable consistency, sequence number
+  generators, Lamport timestamps, why timestamps cannot enforce uniqueness; pp. 339–348) and 9.5 (total order
+  broadcast, its uses, linearizable storage on a log and the reverse, equivalence to consensus; pp. 348–352). 7 terms,
+  quiz now 23 (7 scenarios), 25 cards, a second exercise (Lamport clocks and log-based uniqueness), 2 more resources
+  (Lamport, Schneider). Kreps's "The Log" (404) is in `resources_todo`.
+- **Verified:** `validate` clean; `make test` 111 + 28 passed; diagrams render.
+- **Next:** C09c (sections 9.6–9.7: atomic commit and 2PC, fault-tolerant consensus, coordination services; module
+  complete).
+- **Open questions:** none.
+
 ## 2026-12-07 · C09a Chapter 9: consistency guarantees and linearizability
 - **Done:** sections 9.1 (consensus as an abstraction, weakness of eventual consistency; pp. 321–324, now including
   the chapter introduction), 9.2 (definition of linearizability, vs serializability, when you need it; pp. 324–332) and
