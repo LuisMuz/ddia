@@ -1,0 +1,11 @@
+{
+  "slug": "object-container-file",
+  "term": "Object container file",
+  "aliases": [],
+  "definition": "Avro's file format: the writer's schema once in the header, followed by many records. Self-describing, so tools can read it without code generation.",
+  "related": [
+    "avro",
+    "writers-schema"
+  ],
+  "first_section": "ch04.s02"
+}

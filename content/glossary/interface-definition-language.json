@@ -1,0 +1,13 @@
+{
+  "slug": "interface-definition-language",
+  "term": "Interface definition language",
+  "aliases": [
+    "IDL"
+  ],
+  "definition": "A language for writing schemas or service interfaces independently of any programming language, from which code generators produce classes, as in Thrift, Protocol Buffers and Avro IDL.",
+  "related": [
+    "thrift",
+    "protocol-buffers"
+  ],
+  "first_section": "ch04.s02"
+}

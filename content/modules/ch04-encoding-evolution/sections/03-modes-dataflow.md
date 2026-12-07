@@ -140,7 +140,8 @@ rolling upgrades still need forward and backward compatibility, because new and 
 upgrades release without downtime and catch bad releases early, which is great for evolvability, but they mean
 different nodes run different versions, so all data must be backward and forward compatible. Language-specific
 formats usually fail at this; JSON, XML and CSV depend on how carefully you use them; Thrift, Protocol Buffers and
-Avro give compact, well-defined evolution. Data flows through databases (writer encodes, reader decodes), through RPC
+Avro give compact encodings with well-defined evolution rules, at the price of needing decoding before a human can
+read them. Data flows through databases (writer encodes, reader decodes), through RPC
 and REST (client encodes requests, server encodes responses), and through asynchronous messages (sender encodes,
 recipient decodes).
 
@@ -212,4 +213,4 @@ network shows you know the failure modes.
 ## Read in the book
 
 pp. 128–139 (Modes of Dataflow: through databases, through services with REST and RPC, message passing), plus the
-chapter summary on p. 139.
+chapter summary on pp. 139–140.

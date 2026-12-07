@@ -1,0 +1,12 @@
+{
+  "slug": "readers-schema",
+  "term": "Reader's schema",
+  "aliases": [],
+  "definition": "In Avro, the schema the reading code expects. It need only be compatible with the writer's schema: fields are matched by name, extras ignored, missing ones filled with defaults.",
+  "related": [
+    "writers-schema",
+    "avro",
+    "schema-evolution"
+  ],
+  "first_section": "ch04.s02"
+}

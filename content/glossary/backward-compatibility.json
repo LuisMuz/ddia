@@ -1,0 +1,12 @@
+{
+  "slug": "backward-compatibility",
+  "term": "Backward compatibility",
+  "aliases": [],
+  "definition": "Newer code can read data written by older code. Usually easy, because the author of the new code knows the old format and can handle it explicitly.",
+  "related": [
+    "forward-compatibility",
+    "schema-evolution",
+    "rolling-upgrade"
+  ],
+  "first_section": "ch04.s01"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "forward-compatibility",
+  "term": "Forward compatibility",
+  "aliases": [],
+  "definition": "Older code can read data written by newer code. Harder than backward compatibility, because old code must tolerate additions it does not know about, typically by ignoring them.",
+  "related": [
+    "backward-compatibility",
+    "schema-evolution"
+  ],
+  "first_section": "ch04.s01"
+}

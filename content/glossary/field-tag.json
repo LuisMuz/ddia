@@ -1,0 +1,14 @@
+{
+  "slug": "field-tag",
+  "term": "Field tag",
+  "aliases": [
+    "Tag number"
+  ],
+  "definition": "The number that identifies a field in Thrift and Protocol Buffers data, in place of its name. A field may be renamed, but its tag must never change or be reused.",
+  "related": [
+    "protocol-buffers",
+    "thrift",
+    "schema-evolution"
+  ],
+  "first_section": "ch04.s02"
+}

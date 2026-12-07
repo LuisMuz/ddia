@@ -1,0 +1,14 @@
+{
+  "slug": "protocol-buffers",
+  "term": "Protocol Buffers",
+  "aliases": [
+    "Protobuf"
+  ],
+  "definition": "Google's schema-based binary encoding. Fields carry numeric tags instead of names, integers are variable-length, and repeated fields replace lists. The encoding under gRPC.",
+  "related": [
+    "thrift",
+    "field-tag",
+    "schema-evolution"
+  ],
+  "first_section": "ch04.s02"
+}

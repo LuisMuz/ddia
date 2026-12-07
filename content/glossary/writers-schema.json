@@ -1,0 +1,11 @@
+{
+  "slug": "writers-schema",
+  "term": "Writer's schema",
+  "aliases": [],
+  "definition": "In Avro, the schema the writing application used to encode the data. A reader needs it to decode the bytes, getting it from a file header, a version lookup or a connection handshake.",
+  "related": [
+    "readers-schema",
+    "avro"
+  ],
+  "first_section": "ch04.s02"
+}

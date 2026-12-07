@@ -1,0 +1,13 @@
+{
+  "slug": "variable-length-integer",
+  "term": "Variable-length integer",
+  "aliases": [
+    "Varint"
+  ],
+  "definition": "An integer encoding that uses only as many bytes as needed, with the top bit of each byte saying whether more follow. 1337 takes two bytes instead of eight.",
+  "related": [
+    "protocol-buffers",
+    "avro"
+  ],
+  "first_section": "ch04.s02"
+}

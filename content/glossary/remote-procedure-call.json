@@ -1,0 +1,15 @@
+{
+  "slug": "remote-procedure-call",
+  "term": "Remote procedure call",
+  "aliases": [
+    "RPC"
+  ],
+  "definition": "Making a request to a remote service look like a local function call. Flawed as an abstraction, because network calls can fail, time out ambiguously and vary in latency. gRPC and Thrift are modern RPC frameworks.",
+  "related": [
+    "location-transparency",
+    "idempotence",
+    "rest"
+  ],
+  "first_section": "ch04.s03",
+  "long_explanation_md": "A network request differs from a local call in six ways: it can be lost; it can time out with an unknown outcome; retries may repeat the action unless it is **idempotent**; latency varies wildly; parameters must be encoded as bytes; and the two sides may use different languages and types."
+}

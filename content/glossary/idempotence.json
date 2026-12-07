@@ -1,0 +1,12 @@
+{
+  "slug": "idempotence",
+  "term": "Idempotence",
+  "aliases": [
+    "Idempotent"
+  ],
+  "definition": "An operation is idempotent if performing it several times has the same effect as once. Needed to retry network requests safely when a response was lost but the action happened.",
+  "related": [
+    "remote-procedure-call"
+  ],
+  "first_section": "ch04.s03"
+}

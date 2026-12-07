@@ -1,0 +1,13 @@
+{
+  "slug": "soap",
+  "term": "SOAP",
+  "aliases": [
+    "WSDL"
+  ],
+  "definition": "An XML-based protocol for web service requests, independent of HTTP, with many WS-* standards and APIs described in WSDL. Relies heavily on code generation and tooling.",
+  "related": [
+    "rest",
+    "service-oriented-architecture"
+  ],
+  "first_section": "ch04.s03"
+}

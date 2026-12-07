@@ -1,0 +1,16 @@
+{
+  "slug": "encoding",
+  "term": "Encoding",
+  "aliases": [
+    "Serialization",
+    "Marshalling",
+    "Decoding"
+  ],
+  "definition": "Translating in-memory data structures into a self-contained sequence of bytes for a file or the network; decoding (parsing, deserialization) is the reverse. Unrelated to encryption.",
+  "related": [
+    "messagepack",
+    "protocol-buffers",
+    "avro"
+  ],
+  "first_section": "ch04.s01"
+}

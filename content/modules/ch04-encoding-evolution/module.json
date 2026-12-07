@@ -31,7 +31,12 @@
         "Language-Specific Formats",
         "JSON, XML, and Binary Variants"
       ],
-      "terms": [],
+      "terms": [
+        "backward-compatibility",
+        "forward-compatibility",
+        "encoding",
+        "messagepack"
+      ],
       "key_takeaways": []
     },
     {
@@ -48,7 +53,18 @@
         "Avro",
         "The Merits of Schemas"
       ],
-      "terms": [],
+      "terms": [
+        "thrift",
+        "protocol-buffers",
+        "field-tag",
+        "avro",
+        "writers-schema",
+        "readers-schema",
+        "schema-evolution",
+        "interface-definition-language",
+        "variable-length-integer",
+        "object-container-file"
+      ],
       "key_takeaways": []
     },
     {
@@ -66,7 +82,17 @@
         "Dataflow Through Services: REST and RPC",
         "Message-Passing Dataflow"
       ],
-      "terms": [],
+      "terms": [
+        "data-outlives-code",
+        "rest",
+        "remote-procedure-call",
+        "message-broker",
+        "actor-model",
+        "service-oriented-architecture",
+        "soap",
+        "location-transparency",
+        "idempotence"
+      ],
       "key_takeaways": []
     }
   ]

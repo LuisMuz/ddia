@@ -1,0 +1,12 @@
+{
+  "slug": "schema-evolution",
+  "term": "Schema evolution",
+  "aliases": [],
+  "definition": "Changing a schema over time while keeping backward and forward compatibility, for example by adding only optional fields or fields with defaults, and never reusing removed field tags.",
+  "related": [
+    "backward-compatibility",
+    "forward-compatibility",
+    "field-tag"
+  ],
+  "first_section": "ch04.s02"
+}

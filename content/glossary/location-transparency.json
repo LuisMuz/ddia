@@ -1,0 +1,11 @@
+{
+  "slug": "location-transparency",
+  "term": "Location transparency",
+  "aliases": [],
+  "definition": "Making remote communication look identical to local communication. Misleading for RPC, since network calls fail differently; works better for actors, which already assume messages can be lost.",
+  "related": [
+    "remote-procedure-call",
+    "actor-model"
+  ],
+  "first_section": "ch04.s03"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "data-outlives-code",
+  "term": "Data outlives code",
+  "aliases": [],
+  "definition": "Application code can be replaced in minutes, but stored data keeps its original encoding for years unless explicitly migrated, so a database holds records from many schema versions.",
+  "related": [
+    "schema-evolution",
+    "backward-compatibility"
+  ],
+  "first_section": "ch04.s03"
+}

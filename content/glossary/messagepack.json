@@ -1,0 +1,13 @@
+{
+  "slug": "messagepack",
+  "term": "MessagePack",
+  "aliases": [
+    "Binary JSON"
+  ],
+  "definition": "A binary encoding of JSON's data model, one of many (BSON, Smile, UBJSON…). Without a schema it must store every field name, so it saves little space over textual JSON.",
+  "related": [
+    "encoding",
+    "protocol-buffers"
+  ],
+  "first_section": "ch04.s01"
+}

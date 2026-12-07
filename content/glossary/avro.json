@@ -1,0 +1,15 @@
+{
+  "slug": "avro",
+  "term": "Avro",
+  "aliases": [
+    "Apache Avro"
+  ],
+  "definition": "A schema-based binary encoding from the Hadoop project with no field tags: values are concatenated in schema order and decoded by resolving the writer's schema against the reader's by field name.",
+  "related": [
+    "writers-schema",
+    "readers-schema",
+    "object-container-file"
+  ],
+  "first_section": "ch04.s02",
+  "long_explanation_md": "**Evolution rules:** add or remove only fields that have a default; null is allowed only through a union type such as `union { null, long }`; renaming uses aliases in the reader's schema (backward compatible only).\n\n**Finding the writer's schema:** in a file header (object container file), by a version number stored with each record and looked up in a schema database, or negotiated when a connection opens."
+}

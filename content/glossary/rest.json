@@ -1,0 +1,14 @@
+{
+  "slug": "rest",
+  "term": "REST",
+  "aliases": [
+    "RESTful API",
+    "Representational State Transfer"
+  ],
+  "definition": "A design philosophy for web services built on HTTP: simple data formats, URLs identifying resources, and HTTP features for caching, authentication and content negotiation. Dominant for public APIs.",
+  "related": [
+    "soap",
+    "remote-procedure-call"
+  ],
+  "first_section": "ch04.s03"
+}

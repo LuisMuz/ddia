@@ -1,0 +1,14 @@
+{
+  "slug": "thrift",
+  "term": "Thrift",
+  "aliases": [
+    "Apache Thrift"
+  ],
+  "definition": "A schema-based binary encoding and RPC framework from Facebook. Fields are identified by numeric tags; it has BinaryProtocol and the more compact CompactProtocol.",
+  "related": [
+    "protocol-buffers",
+    "field-tag",
+    "interface-definition-language"
+  ],
+  "first_section": "ch04.s02"
+}

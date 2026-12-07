@@ -1,0 +1,14 @@
+{
+  "slug": "message-broker",
+  "term": "Message broker",
+  "aliases": [
+    "Message queue",
+    "Message-oriented middleware"
+  ],
+  "definition": "An intermediary that stores messages and delivers them to consumers of a queue or topic. It buffers, redelivers, decouples sender from recipient and allows fan-out; communication is usually one-way.",
+  "related": [
+    "actor-model",
+    "remote-procedure-call"
+  ],
+  "first_section": "ch04.s03"
+}
