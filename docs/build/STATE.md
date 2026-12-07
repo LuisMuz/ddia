@@ -62,6 +62,6 @@
 
 ### P1.2 — in_progress
 
-course-modules-sections [ ], progress [ ], glossary [ ], search-fts5 [ ], quiz-attempts [ ], notes [ ], dashboard [ ], export-import [ ], tests [ ], openapi-types [ ]
+course-modules-sections [x], progress [x], glossary [x], search-fts5 [x], quiz-attempts [x], notes [x], dashboard [x], export-import [x], tests [ ], openapi-types [ ]
 
-Resume note: Started. Sub-step course-modules-sections in progress.
+Resume note: All endpoints implemented and smoke-tested against data/ddia.db copy. Next: tests (tests/api/*: per-router tests with an api fixture: synced content + TestClient), then openapi-types (make types: openapi.json + bunx openapi-typescript).
