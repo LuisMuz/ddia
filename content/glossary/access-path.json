@@ -1,0 +1,11 @@
+{
+  "slug": "access-path",
+  "term": "Access path",
+  "aliases": [],
+  "definition": "The route taken to reach a record. In CODASYL, a chain of links that application code followed by hand; in relational databases, a plan chosen automatically by the query optimizer.",
+  "related": [
+    "network-model",
+    "query-optimizer"
+  ],
+  "first_section": "ch02.s02"
+}

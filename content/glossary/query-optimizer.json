@@ -1,0 +1,13 @@
+{
+  "slug": "query-optimizer",
+  "term": "Query optimizer",
+  "aliases": [
+    "Query planner"
+  ],
+  "definition": "The part of a database that turns a declarative query into an execution plan, choosing indexes, join methods and order. Built once, it benefits every application on the database.",
+  "related": [
+    "access-path",
+    "declarative-query-language"
+  ],
+  "first_section": "ch02.s02"
+}

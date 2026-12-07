@@ -1,0 +1,10 @@
+{
+  "slug": "pure-function",
+  "term": "Pure function",
+  "aliases": [],
+  "definition": "A function that uses only its inputs and has no side effects, so it gives the same result wherever, whenever and however often it runs. MapReduce requires map and reduce to be pure.",
+  "related": [
+    "mapreduce"
+  ],
+  "first_section": "ch02.s03"
+}

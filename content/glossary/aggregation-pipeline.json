@@ -1,0 +1,11 @@
+{
+  "slug": "aggregation-pipeline",
+  "term": "Aggregation pipeline",
+  "aliases": [],
+  "definition": "MongoDB's declarative query language (since 2.2): a JSON list of stages such as $match and $group, about as expressive as a subset of SQL and easier to optimise than MapReduce.",
+  "related": [
+    "mapreduce",
+    "declarative-query-language"
+  ],
+  "first_section": "ch02.s03"
+}

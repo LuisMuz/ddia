@@ -1,0 +1,12 @@
+{
+  "slug": "object-relational-mapping",
+  "term": "Object-relational mapping",
+  "aliases": [
+    "ORM"
+  ],
+  "definition": "A framework, such as ActiveRecord or Hibernate, that translates between application objects and relational tables, reducing boilerplate without fully hiding the impedance mismatch.",
+  "related": [
+    "impedance-mismatch"
+  ],
+  "first_section": "ch02.s01"
+}

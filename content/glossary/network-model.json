@@ -1,0 +1,14 @@
+{
+  "slug": "network-model",
+  "term": "Network model",
+  "aliases": [
+    "CODASYL model",
+    "CODASYL"
+  ],
+  "definition": "A 1970s data model standardised by CODASYL that generalised the hierarchy by letting a record have several parents. Records were linked by pointer-like references and reached by following access paths.",
+  "related": [
+    "hierarchical-model",
+    "access-path"
+  ],
+  "first_section": "ch02.s02"
+}

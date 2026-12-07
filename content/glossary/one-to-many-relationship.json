@@ -1,0 +1,11 @@
+{
+  "slug": "one-to-many-relationship",
+  "term": "One-to-many relationship",
+  "aliases": [],
+  "definition": "One record owning several related items, such as a user with many job positions. Together they form a tree, which fits a document naturally.",
+  "related": [
+    "document-model",
+    "many-to-one-relationship"
+  ],
+  "first_section": "ch02.s01"
+}

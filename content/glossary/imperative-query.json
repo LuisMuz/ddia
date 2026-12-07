@@ -1,0 +1,12 @@
+{
+  "slug": "imperative-query",
+  "term": "Imperative query",
+  "aliases": [
+    "Imperative code"
+  ],
+  "definition": "Code that tells the computer which operations to perform in which order, such as a loop over records. It fixes the method, so the system cannot safely reorder, optimise or parallelise it.",
+  "related": [
+    "declarative-query-language"
+  ],
+  "first_section": "ch02.s03"
+}

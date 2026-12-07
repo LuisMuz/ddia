@@ -1,0 +1,12 @@
+{
+  "slug": "join",
+  "term": "Join",
+  "aliases": [],
+  "definition": "Combining records from different tables or collections by matching a reference (such as a foreign key) to the record it points at. Built into relational databases; often weak in document databases, where the application may have to do it.",
+  "related": [
+    "foreign-key",
+    "many-to-many-relationship",
+    "relational-model"
+  ],
+  "first_section": "ch02.s01"
+}

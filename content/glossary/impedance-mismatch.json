@@ -1,0 +1,13 @@
+{
+  "slug": "impedance-mismatch",
+  "term": "Impedance mismatch",
+  "aliases": [
+    "Object-relational mismatch"
+  ],
+  "definition": "The awkward translation needed between objects in application code and the tables, rows and columns of a relational database. Named after mismatched circuits in electronics.",
+  "related": [
+    "object-relational-mapping",
+    "document-model"
+  ],
+  "first_section": "ch02.s01"
+}

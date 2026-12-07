@@ -1,0 +1,12 @@
+{
+  "slug": "foreign-key",
+  "term": "Foreign key",
+  "aliases": [],
+  "definition": "A column holding the identifier of a row in another table, used to express a reference that is resolved at read time with a join.",
+  "related": [
+    "join",
+    "document-reference",
+    "normalization"
+  ],
+  "first_section": "ch02.s02"
+}

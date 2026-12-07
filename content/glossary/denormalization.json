@@ -1,0 +1,13 @@
+{
+  "slug": "denormalization",
+  "term": "Denormalization",
+  "aliases": [
+    "Denormalisation"
+  ],
+  "definition": "Deliberately duplicating data to avoid joins or speed up reads. The application must then keep every copy consistent when the data changes.",
+  "related": [
+    "normalization",
+    "join"
+  ],
+  "first_section": "ch02.s02"
+}

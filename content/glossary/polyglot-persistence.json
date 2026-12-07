@@ -1,0 +1,10 @@
+{
+  "slug": "polyglot-persistence",
+  "term": "Polyglot persistence",
+  "aliases": [],
+  "definition": "Using several kinds of datastore side by side in one application, each for the data and queries it handles best, instead of one database for everything.",
+  "related": [
+    "nosql"
+  ],
+  "first_section": "ch02.s01"
+}

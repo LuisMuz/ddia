@@ -1,0 +1,11 @@
+{
+  "slug": "document-reference",
+  "term": "Document reference",
+  "aliases": [],
+  "definition": "The document-model counterpart of a foreign key: a field holding another document's identifier, resolved at read time by a join or a follow-up query.",
+  "related": [
+    "foreign-key",
+    "document-model"
+  ],
+  "first_section": "ch02.s02"
+}

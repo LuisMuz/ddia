@@ -1,0 +1,13 @@
+{
+  "slug": "hierarchical-model",
+  "term": "Hierarchical model",
+  "aliases": [
+    "IMS"
+  ],
+  "definition": "The data model of IBM's IMS (1968): every record is a tree of nested records with exactly one parent. Good for one-to-many, poor for many-to-many, with no joins, much like document databases.",
+  "related": [
+    "network-model",
+    "document-model"
+  ],
+  "first_section": "ch02.s02"
+}

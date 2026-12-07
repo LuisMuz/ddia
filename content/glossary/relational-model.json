@@ -1,0 +1,16 @@
+{
+  "slug": "relational-model",
+  "term": "Relational model",
+  "aliases": [
+    "Relational database",
+    "RDBMS"
+  ],
+  "definition": "Codd's 1970 model: data organised into relations (tables), each an unordered collection of tuples (rows). Queried declaratively, with joins resolved by the database.",
+  "related": [
+    "data-model",
+    "document-model",
+    "join",
+    "query-optimizer"
+  ],
+  "first_section": "ch02.s01"
+}

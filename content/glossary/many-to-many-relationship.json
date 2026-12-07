@@ -1,0 +1,11 @@
+{
+  "slug": "many-to-many-relationship",
+  "term": "Many-to-many relationship",
+  "aliases": [],
+  "definition": "Records on both sides linking to many records on the other, such as users and the organisations they worked for. Needs references and joins, and is most natural in relational or graph models.",
+  "related": [
+    "join",
+    "many-to-one-relationship"
+  ],
+  "first_section": "ch02.s01"
+}

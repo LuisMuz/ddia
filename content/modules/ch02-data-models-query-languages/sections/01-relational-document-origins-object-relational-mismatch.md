@@ -12,13 +12,13 @@ general-purpose model (tables, documents, a graph). The database represents that
 represents bytes as physical signals. Each layer hides the one below behind a cleaner model. This chapter is about the
 second layer, the one you choose when you pick a database.
 
-**The relational model.** Edgar Codd proposed it in 1970: data lives in *relations* (tables), each an unordered
+**The relational model.** Edgar Codd proposed the [[relational-model|relational model]] in 1970: data lives in *relations* (tables), each an unordered
 collection of *tuples* (rows). People doubted it could be fast, but by the mid-1980s relational databases and SQL were
 the default, and they stayed dominant for 25–30 years. They began in business data processing (transactions and batch
 jobs on mainframes) and then generalised to almost everything on the web. Rivals came and went: the network and
 hierarchical models in the 1970s, object databases around 1990, XML databases in the 2000s.
 
-**NoSQL.** The name started as a Twitter hashtag for a 2009 meetup about distributed, non-relational databases, and
+**NoSQL.** The name [[nosql|NoSQL]] started as a Twitter hashtag for a 2009 meetup about distributed, non-relational databases, and
 was later read as "Not Only SQL". It names a movement, not a technology. Its drivers: scaling to very large datasets
 or write rates, a preference for open source, query patterns the relational model handles poorly, and frustration
 with rigid schemas. The likely future is [[polyglot-persistence|polyglot persistence]]: relational and non-relational
@@ -48,7 +48,7 @@ several queries or a multi-way join. That is [[data-locality|locality]].
 Seattle Area". Pointing at one shared entity gives consistent spelling, no ambiguity, one place to rename, translated
 display, and smarter search (the region list knows Seattle is in Washington). An ID means nothing to humans, so it
 never has to change; text that humans read gets duplicated and must be updated everywhere. Removing that duplication
-is [[normalization]].
+is [[normalization|normalization]].
 
 But normalising needs [[many-to-one-relationship|many-to-one relationships]] (many people, one region), and those
 need [[join|joins]]. Joins are natural in relational databases and often weak or missing in document databases

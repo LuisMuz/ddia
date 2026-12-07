@@ -1,0 +1,12 @@
+{
+  "slug": "many-to-one-relationship",
+  "term": "Many-to-one relationship",
+  "aliases": [],
+  "definition": "Many records referring to the same entity, such as many people living in one region. Needed for normalisation, and resolved with joins.",
+  "related": [
+    "normalization",
+    "join",
+    "many-to-many-relationship"
+  ],
+  "first_section": "ch02.s01"
+}

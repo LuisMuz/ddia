@@ -32,7 +32,21 @@
         "The Object-Relational Mismatch",
         "Many-to-One and Many-to-Many Relationships"
       ],
-      "terms": [],
+      "terms": [
+        "data-model",
+        "relational-model",
+        "nosql",
+        "polyglot-persistence",
+        "impedance-mismatch",
+        "object-relational-mapping",
+        "one-to-many-relationship",
+        "document-model",
+        "data-locality",
+        "normalization",
+        "many-to-one-relationship",
+        "join",
+        "many-to-many-relationship"
+      ],
       "key_takeaways": []
     },
     {
@@ -48,7 +62,18 @@
         "Are Document Databases Repeating History?",
         "Relational Versus Document Databases Today"
       ],
-      "terms": [],
+      "terms": [
+        "query-optimizer",
+        "hierarchical-model",
+        "denormalization",
+        "network-model",
+        "access-path",
+        "foreign-key",
+        "document-reference",
+        "shredding",
+        "schema-on-read",
+        "schema-on-write"
+      ],
       "key_takeaways": []
     },
     {
@@ -65,7 +90,13 @@
         "Declarative Queries on the Web",
         "MapReduce Querying"
       ],
-      "terms": [],
+      "terms": [
+        "declarative-query-language",
+        "imperative-query",
+        "mapreduce",
+        "pure-function",
+        "aggregation-pipeline"
+      ],
       "key_takeaways": []
     },
     {

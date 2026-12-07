@@ -1,0 +1,11 @@
+{
+  "slug": "data-model",
+  "term": "Data model",
+  "aliases": [],
+  "definition": "The general-purpose structure in which you express your application's data, such as relational tables, JSON documents or a graph. It shapes how software is written and which operations are easy or hard.",
+  "related": [
+    "relational-model",
+    "document-model"
+  ],
+  "first_section": "ch02.s01"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "schema-on-write",
+  "term": "Schema-on-write",
+  "aliases": [],
+  "definition": "The schema is explicit and the database checks that every write conforms to it, much like static type checking. Changing the format requires a migration.",
+  "related": [
+    "schema-on-read",
+    "relational-model"
+  ],
+  "first_section": "ch02.s02"
+}

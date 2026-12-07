@@ -1,0 +1,16 @@
+{
+  "slug": "document-model",
+  "term": "Document model",
+  "aliases": [
+    "Document database",
+    "Document store"
+  ],
+  "definition": "Data stored as self-contained documents (usually JSON), with one-to-many structure nested inside. Used by MongoDB, CouchDB, RethinkDB and Espresso. Good locality; weaker support for joins.",
+  "related": [
+    "relational-model",
+    "data-locality",
+    "schema-on-read",
+    "one-to-many-relationship"
+  ],
+  "first_section": "ch02.s01"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "nosql",
+  "term": "NoSQL",
+  "aliases": [
+    "Not Only SQL"
+  ],
+  "definition": "A 2009 hashtag that became a label for non-relational, often distributed databases. Driven by scale, open source, specialised queries and a wish for flexible schemas. It names a movement, not a single data model.",
+  "related": [
+    "polyglot-persistence",
+    "document-model"
+  ],
+  "first_section": "ch02.s01"
+}

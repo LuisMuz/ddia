@@ -1,0 +1,14 @@
+{
+  "slug": "declarative-query-language",
+  "term": "Declarative query language",
+  "aliases": [
+    "Declarative query"
+  ],
+  "definition": "A language in which you state what result you want (conditions, sorting, grouping) but not how to compute it, leaving the plan to the system. SQL, CSS selectors and XPath are examples.",
+  "related": [
+    "imperative-query",
+    "query-optimizer",
+    "aggregation-pipeline"
+  ],
+  "first_section": "ch02.s03"
+}

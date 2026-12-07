@@ -1,0 +1,14 @@
+{
+  "slug": "normalization",
+  "term": "Normalization",
+  "aliases": [
+    "Normalisation"
+  ],
+  "definition": "Designing a schema so that each human-meaningful fact is stored once and referenced by ID elsewhere. Avoids duplicated copies that must all be updated and can drift apart.",
+  "related": [
+    "denormalization",
+    "many-to-one-relationship",
+    "foreign-key"
+  ],
+  "first_section": "ch02.s01"
+}

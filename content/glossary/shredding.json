@@ -1,0 +1,11 @@
+{
+  "slug": "shredding",
+  "term": "Shredding",
+  "aliases": [],
+  "definition": "Splitting a document-like tree into several relational tables, one per nested list. It can make schemas and application code needlessly complicated.",
+  "related": [
+    "document-model",
+    "relational-model"
+  ],
+  "first_section": "ch02.s02"
+}
