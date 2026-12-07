@@ -965,7 +965,7 @@
       "id": "C07a",
       "phase": 2,
       "title": "Ch 7 Transactions — ACID, weak isolation levels",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C06"
       ],
@@ -1009,17 +1009,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (5). Next: module-meta (partial; module stays stub until C07b).",
+      "resume_note": "self-review: re-read pp. 221-251; all subsections and footnotes covered (BASE, read uncommitted, lock-based read committed, txid wraparound, PostgreSQL range types). Fixed an inaccurate DynamoDB 'lightweight transactions' example in 7.1.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 7.1-7.3 (pp. 221-251), 19 terms, quiz 15 (5 scenarios), 26 cards, 2 exercises, 5 verified resources. validate clean; make test 111 + 28 passed; 3 sequence diagrams render (checked visually)."
     },
     {
       "id": "C07b",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C07a",
+  "next_unit": "C07b",
   "totals": {
     "units": 38,
-    "done": 17
+    "done": 18
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

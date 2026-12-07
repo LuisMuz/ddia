@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C07a Chapter 7: ACID and weak isolation
+- **Done:** sections 7.1 (why transactions, ACID letter by letter, durability caveats, single- vs multi-object
+  operations, retries; pp. 221–233, now including the chapter introduction), 7.2 (read committed, read skew,
+  snapshot isolation and MVCC visibility, repeatable-read naming; pp. 233–242) and 7.3 (lost updates and fixes, write
+  skew, phantoms, materializing conflicts; pp. 242–251). 19 terms, quiz 15 (5 scenarios), 26 cards, 2 exercises
+  (PostgreSQL anomaly lab, a tiny MVCC store), 5 verified resources (Berenson et al. checked from its PDF).
+- **Verified:** `validate` clean; `make test` 111 + 28 passed; sequence diagrams checked visually.
+- **Next:** C07b (sections 7.4–7.5: serial execution, 2PL, SSI; module complete).
+- **Open questions:** none.
+
 ## 2026-12-07 · C06 Chapter 6: Partitioning (module complete)
 - **Done:** five sections (pp. 199–217): partitioning with replication; key-range, hash and compound-key
   partitioning and hot keys; local vs global secondary indexes; rebalancing (mod N, fixed, dynamic, per-node,
