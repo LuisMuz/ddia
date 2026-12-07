@@ -1,0 +1,15 @@
+{
+  "slug": "epoch-number",
+  "term": "Epoch number",
+  "aliases": [
+    "Term number",
+    "Ballot number",
+    "View number"
+  ],
+  "definition": "A monotonically increasing number identifying a leadership period in consensus algorithms (term in Raft, ballot in Paxos, view in Viewstamped Replication). The leader is unique per epoch, and a higher epoch wins.",
+  "related": [
+    "consensus",
+    "fencing-token"
+  ],
+  "first_section": "ch09.s07"
+}

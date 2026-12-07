@@ -1,0 +1,12 @@
+{
+  "slug": "in-doubt-transaction",
+  "term": "In-doubt transaction",
+  "aliases": [
+    "Uncertain transaction"
+  ],
+  "definition": "A 2PC participant's transaction after it voted yes but before it learns the coordinator's decision. It can neither commit nor abort alone, so it keeps holding its locks.",
+  "related": [
+    "two-phase-commit"
+  ],
+  "first_section": "ch09.s06"
+}

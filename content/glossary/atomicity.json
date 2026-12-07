@@ -7,7 +7,8 @@
   "definition": "In ACID, if a fault occurs partway through a transaction's writes, the transaction aborts and all its writes are discarded, so it can be retried safely. About faults, not concurrency.",
   "related": [
     "transaction",
-    "isolation"
+    "isolation",
+    "atomic-commit"
   ],
   "first_section": "ch07.s01"
 }

@@ -10,7 +10,8 @@
     "deadlock",
     "predicate-lock",
     "index-range-lock",
-    "pessimistic-concurrency-control"
+    "pessimistic-concurrency-control",
+    "two-phase-commit"
   ],
   "first_section": "ch07.s04"
 }

@@ -1,0 +1,13 @@
+{
+  "slug": "flp-result",
+  "term": "FLP result",
+  "aliases": [
+    "Impossibility of consensus"
+  ],
+  "definition": "Fischer, Lynch and Paterson's proof that no deterministic algorithm can always reach consensus if a node may crash, in the asynchronous model without clocks or timeouts. Timeouts or randomness make consensus solvable in practice.",
+  "related": [
+    "consensus",
+    "system-model"
+  ],
+  "first_section": "ch09.s06"
+}

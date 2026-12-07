@@ -8,7 +8,8 @@
   "related": [
     "request-routing",
     "gossip-protocol",
-    "leader-election"
+    "leader-election",
+    "consensus"
   ],
   "first_section": "ch06.s05"
 }

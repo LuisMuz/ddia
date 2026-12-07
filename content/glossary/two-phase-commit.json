@@ -1,0 +1,14 @@
+{
+  "slug": "two-phase-commit",
+  "term": "Two-phase commit (2PC)",
+  "aliases": [
+    "2PC"
+  ],
+  "definition": "An atomic commit protocol: a coordinator asks participants to prepare (each promising it can commit), records its decision, then tells all to commit or abort. Blocks if the coordinator fails after participants vote yes.",
+  "related": [
+    "atomic-commit",
+    "in-doubt-transaction",
+    "xa-transactions"
+  ],
+  "first_section": "ch09.s06"
+}

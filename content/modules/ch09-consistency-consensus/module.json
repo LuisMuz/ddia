@@ -130,7 +130,13 @@
         "Atomic Commit and Two-Phase Commit (2PC)",
         "Distributed Transactions in Practice"
       ],
-      "terms": [],
+      "terms": [
+        "atomic-commit",
+        "two-phase-commit",
+        "in-doubt-transaction",
+        "xa-transactions",
+        "flp-result"
+      ],
       "key_takeaways": []
     },
     {
@@ -146,7 +152,11 @@
         "Fault-Tolerant Consensus",
         "Membership and Coordination Services"
       ],
-      "terms": [],
+      "terms": [
+        "consensus",
+        "epoch-number",
+        "membership-service"
+      ],
       "key_takeaways": []
     }
   ]

@@ -1,0 +1,12 @@
+{
+  "slug": "xa-transactions",
+  "term": "XA transactions",
+  "aliases": [
+    "X/Open XA"
+  ],
+  "definition": "A 1991 standard C API for two-phase commit across heterogeneous systems such as different databases and message brokers; used through Java's JTA. The coordinator is often a library in the application process.",
+  "related": [
+    "two-phase-commit"
+  ],
+  "first_section": "ch09.s06"
+}
