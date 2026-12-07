@@ -1,0 +1,16 @@
+{
+  "slug": "column-oriented-storage",
+  "term": "Column-oriented storage",
+  "aliases": [
+    "Column store",
+    "Columnar storage"
+  ],
+  "definition": "Storing all values of each column together (for example one file per column) instead of whole rows, so analytic queries read only the columns they use. Every column keeps rows in the same order.",
+  "related": [
+    "olap",
+    "bitmap-encoding",
+    "column-family"
+  ],
+  "first_section": "ch03.s04",
+  "long_explanation_md": "**Why it is fast for analytics:** a query touching 3 of 100+ columns reads 3 files; repetitive columns compress well (bitmaps, run-length encoding); compressed chunks are processed in tight vectorized loops.\n\n**Costs:** reassembling whole rows touches every file, and in-place updates are impossible with compressed, sorted columns, so writes go to an in-memory store and are merged in bulk, as in an LSM-tree."
+}

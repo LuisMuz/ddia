@@ -1,0 +1,11 @@
+{
+  "slug": "snowflake-schema",
+  "term": "Snowflake schema",
+  "aliases": [],
+  "definition": "A variant of the star schema in which dimension tables are broken into sub-dimensions (brand and category tables for products). More normalised, but harder for analysts to query.",
+  "related": [
+    "star-schema",
+    "normalization"
+  ],
+  "first_section": "ch03.s03"
+}

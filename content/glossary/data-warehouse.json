@@ -1,0 +1,14 @@
+{
+  "slug": "data-warehouse",
+  "term": "Data warehouse",
+  "aliases": [
+    "Warehouse"
+  ],
+  "definition": "A separate, read-only database holding copies of data from a company's OLTP systems, reshaped for analysis, so analysts can run heavy queries without affecting operations.",
+  "related": [
+    "etl",
+    "star-schema",
+    "olap"
+  ],
+  "first_section": "ch03.s03"
+}

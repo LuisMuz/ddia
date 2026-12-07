@@ -1,0 +1,13 @@
+{
+  "slug": "etl",
+  "term": "ETL",
+  "aliases": [
+    "Extract-Transform-Load",
+    "Extract–Transform–Load"
+  ],
+  "definition": "The process of getting data into a warehouse: extract it from OLTP databases (dumps or a stream of changes), transform and clean it into an analysis-friendly schema, then load it.",
+  "related": [
+    "data-warehouse"
+  ],
+  "first_section": "ch03.s03"
+}

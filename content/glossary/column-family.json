@@ -1,0 +1,11 @@
+{
+  "slug": "column-family",
+  "term": "Column family",
+  "aliases": [],
+  "definition": "In Bigtable, Cassandra and HBase, a group of columns stored together with the row key. Despite the name the model is mostly row-oriented, without column compression.",
+  "related": [
+    "column-oriented-storage",
+    "sstable"
+  ],
+  "first_section": "ch03.s04"
+}

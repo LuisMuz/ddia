@@ -1,0 +1,13 @@
+{
+  "slug": "run-length-encoding",
+  "term": "Run-length encoding",
+  "aliases": [
+    "RLE"
+  ],
+  "definition": "Compression that stores a run of repeated values as the value and its count, such as nine zeros then one one. Very effective on sparse bitmaps and on sorted columns.",
+  "related": [
+    "bitmap-encoding",
+    "sort-key"
+  ],
+  "first_section": "ch03.s04"
+}

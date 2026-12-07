@@ -1,0 +1,13 @@
+{
+  "slug": "data-cube",
+  "term": "Data cube",
+  "aliases": [
+    "OLAP cube"
+  ],
+  "definition": "A materialized grid of aggregates grouped by several dimensions, such as sales summed per date and product. Some queries become lookups, but only questions along its dimensions can be answered.",
+  "related": [
+    "materialized-view",
+    "dimension-table"
+  ],
+  "first_section": "ch03.s04"
+}

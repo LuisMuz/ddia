@@ -1,0 +1,13 @@
+{
+  "slug": "vectorized-processing",
+  "term": "Vectorized processing",
+  "aliases": [
+    "Vectorized execution"
+  ],
+  "definition": "Processing chunks of (compressed) column data that fit in the CPU cache in tight loops without per-record function calls, often with SIMD instructions, instead of one record at a time.",
+  "related": [
+    "column-oriented-storage",
+    "bitmap-encoding"
+  ],
+  "first_section": "ch03.s04"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "dimension-table",
+  "term": "Dimension table",
+  "aliases": [
+    "Dimension"
+  ],
+  "definition": "A warehouse table describing the who, what, where, when, how and why of events, such as products, stores, customers or dates, referenced by foreign keys from the fact table.",
+  "related": [
+    "fact-table",
+    "star-schema"
+  ],
+  "first_section": "ch03.s03"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "oltp",
+  "term": "OLTP",
+  "aliases": [
+    "Online transaction processing",
+    "Transaction processing"
+  ],
+  "definition": "The access pattern of interactive applications: many small queries that look up a few records by key through an index, and low-latency inserts and updates from user input.",
+  "related": [
+    "olap",
+    "index"
+  ],
+  "first_section": "ch03.s03"
+}

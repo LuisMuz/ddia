@@ -1,0 +1,15 @@
+{
+  "slug": "star-schema",
+  "term": "Star schema",
+  "aliases": [
+    "Dimensional modeling",
+    "Dimensional modelling"
+  ],
+  "definition": "The common warehouse layout: a central fact table of events whose foreign keys point to surrounding dimension tables, like the rays of a star.",
+  "related": [
+    "fact-table",
+    "dimension-table",
+    "snowflake-schema"
+  ],
+  "first_section": "ch03.s03"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "olap",
+  "term": "OLAP",
+  "aliases": [
+    "Online analytic processing",
+    "Analytics"
+  ],
+  "definition": "The access pattern of analytics: fewer queries, each scanning a huge number of records, reading a few columns and computing aggregates such as counts, sums and averages for analysts.",
+  "related": [
+    "oltp",
+    "data-warehouse",
+    "column-oriented-storage"
+  ],
+  "first_section": "ch03.s03"
+}

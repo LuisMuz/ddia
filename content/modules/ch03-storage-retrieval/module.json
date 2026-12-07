@@ -98,7 +98,16 @@
         "Data Warehousing",
         "Stars and Snowflakes: Schemas for Analytics"
       ],
-      "terms": [],
+      "terms": [
+        "oltp",
+        "olap",
+        "data-warehouse",
+        "etl",
+        "star-schema",
+        "fact-table",
+        "dimension-table",
+        "snowflake-schema"
+      ],
       "key_takeaways": []
     },
     {
@@ -117,7 +126,16 @@
         "Writing to Column-Oriented Storage",
         "Aggregation: Data Cubes and Materialized Views"
       ],
-      "terms": [],
+      "terms": [
+        "column-oriented-storage",
+        "bitmap-encoding",
+        "run-length-encoding",
+        "sort-key",
+        "materialized-view",
+        "data-cube",
+        "column-family",
+        "vectorized-processing"
+      ],
       "key_takeaways": []
     }
   ]

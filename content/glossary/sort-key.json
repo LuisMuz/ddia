@@ -1,0 +1,13 @@
+{
+  "slug": "sort-key",
+  "term": "Sort key",
+  "aliases": [
+    "Sort order"
+  ],
+  "definition": "A column by which a column store sorts whole rows. The first key speeds range filters and compresses into long runs; later keys break ties. C-Store and Vertica keep several sort orders across replicas.",
+  "related": [
+    "column-oriented-storage",
+    "run-length-encoding"
+  ],
+  "first_section": "ch03.s04"
+}
