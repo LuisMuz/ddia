@@ -12,10 +12,19 @@
     218,
     220
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "When data or write load outgrows one machine, you split the dataset into partitions spread across a cluster, and replicate each one. This chapter compares key-range and hash partitioning and shows how to handle hot spots. It also covers secondary indexes (local or global), the strategies for rebalancing partitions as nodes join and leave, and how requests find the node that owns a key.",
+  "learning_objectives": [
+    "Explain why partitioning is needed beyond replication and how the two are combined",
+    "Choose between key-range, hash and compound-key partitioning for a given access pattern",
+    "Recognise skew and hot spots, and relieve a hot key by splitting it",
+    "Compare document-partitioned (local) and term-partitioned (global) secondary indexes by read cost, write cost and freshness",
+    "Explain why hash mod N fails and compare fixed, dynamic and per-node partitioning strategies for rebalancing",
+    "Describe request routing options and how routers learn partition assignments through a coordination service or gossip"
+  ],
+  "prerequisites": [
+    "ch05"
+  ],
   "sections": [
     {
       "id": "ch06.s01",
@@ -32,7 +41,12 @@
       "terms": [
         "partitioning"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Partitioning splits data so each record lives in exactly one partition; partitions spread over a shared-nothing cluster.",
+        "Replication alone cannot scale data volume or writes; partitioning can.",
+        "Partitions are replicated: each node leads some partitions and follows others.",
+        "The partitioning and replication schemes are largely independent choices."
+      ]
     },
     {
       "id": "ch06.s02",
@@ -56,7 +70,12 @@
         "hash-partitioning",
         "consistent-hashing"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Skew makes partitioning ineffective; a hot spot is a partition with disproportionate load.",
+        "Key-range partitioning makes range scans efficient but sequential keys create hot spots.",
+        "Hash partitioning spreads keys evenly but loses their order; compound keys get both.",
+        "A single hot key needs application help, such as a random suffix, at the cost of extra reads."
+      ]
     },
     {
       "id": "ch06.s03",
@@ -77,7 +96,12 @@
         "scatter-gather",
         "global-index"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Secondary indexes do not map neatly to partitions.",
+        "Local indexes keep writes on one partition but need scatter/gather reads.",
+        "Global indexes serve reads from one partition but writes touch several.",
+        "Global index updates are usually asynchronous, so the index can lag."
+      ]
     },
     {
       "id": "ch06.s04",
@@ -98,7 +122,12 @@
         "dynamic-partitioning",
         "pre-splitting"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Rebalancing should leave load fair, stay online and move minimal data.",
+        "hash mod N moves almost every key when N changes.",
+        "Fixed partitions, dynamic splitting and fixed partitions per node trade partition count against size.",
+        "Automatic rebalancing plus failure detection can cascade; a human in the loop is safer."
+      ]
     },
     {
       "id": "ch06.s05",
@@ -120,7 +149,12 @@
         "gossip-protocol",
         "mpp"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Request routing can happen in any node, a routing tier or a partition-aware client.",
+        "All routers must agree on the partition-to-node map as it changes.",
+        "Coordination services like ZooKeeper hold the authoritative map; Cassandra and Riak use gossip instead.",
+        "MPP databases go beyond single-key access by running complex queries in parallel across partitions."
+      ]
     }
   ]
 }
