@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 9 / 38
-- **Next unit:** F-diagram-labels
+- **Units done:** 10 / 38
+- **Next unit:** C03a
 
 ## Checkpoints
 
@@ -29,7 +29,7 @@
 | [x] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | done | P1.4 |
 | [x] | C02a | 2 | Ch 2 Data Models — relational vs document, query languages | 28–49 | done | A |
 | [x] | C02b | 2 | Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog | 49–63 | done | C02a |
-| [ ] | F-diagram-labels | 3 | Framework: Mermaid node labels must fit their boxes (clipped when text wraps) |  | pending | C02b |
+| [x] | F-diagram-labels | 3 | Framework: Mermaid node labels must fit their boxes (clipped when text wraps) |  | done | C02b |
 | [ ] | C03a | 2 | Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees | 70–90 | pending | C02b, F-diagram-labels |
 | [ ] | C03b | 2 | Ch 3 Storage — OLTP vs OLAP, column-oriented storage | 90–103 | pending | C03a |
 | [ ] | C04 | 2 | Ch 4 Encoding and Evolution | 111–139 | pending | C03b |

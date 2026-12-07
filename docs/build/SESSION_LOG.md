@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · F-diagram-labels Clipped diagram labels
+- **Done:** found the cause. Mermaid measures label text in an element attached to `<body>` (Archivo at 87.5%
+  stretch), but in the reader labels inherited `.prose-read`'s 100%, so wider text wrapped an extra line and was
+  clipped. `.prose-read .mermaid-figure` now sets 87.5%, which also matches the UI type. A test pins the class and
+  the rule.
+- **Verified:** a browser check compared each label's content size with its box in all nine diagrams (Chapters 1
+  and 2): none overflow, including the four labels that clipped before. Frontend 28 tests pass; lint, typecheck and
+  build pass.
+- **Next:** C03a.
+- **Open questions:** none.
+
 ## 2026-12-07 · C02b Chapter 2: graph models (module complete)
 - **Done:** sections 2.4–2.5 (pp. 49–64: property graphs, Cypher, recursive CTEs, triple-stores, RDF, SPARQL, graph
   vs CODASYL, Datalog, chapter summary). 13 more terms (41 in the chapter), 10 more questions (25; 44% scenario),

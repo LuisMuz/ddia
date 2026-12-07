@@ -525,7 +525,7 @@
       "id": "F-diagram-labels",
       "phase": 3,
       "title": "Framework: Mermaid node labels must fit their boxes (clipped when text wraps)",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C02b"
       ],
@@ -545,13 +545,13 @@
         },
         {
           "name": "verify-all-diagrams",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "diagnose/fix/test done: labels inherited font-stretch 100% from .prose-read but Mermaid measured them at the body's 87.5%; .prose-read .mermaid-figure now sets 87.5%. Next: verify-all-diagrams (visual).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Cause: labels rendered at font-stretch 100% (from .prose-read) but measured by Mermaid at 87.5%. Fix in index.css; test pins it. Browser check: no overflowing label in all 9 diagrams (ch01 s01-s04, ch02 s01-s05); frontend 28 tests, lint, typecheck, build pass."
     },
     {
       "id": "C03a",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "F-diagram-labels",
+  "next_unit": "C03a",
   "totals": {
     "units": 38,
-    "done": 9
+    "done": 10
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
