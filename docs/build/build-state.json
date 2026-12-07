@@ -226,14 +226,14 @@
         },
         {
           "name": "tests",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "openapi-types",
           "status": "pending"
         }
       ],
-      "resume_note": "All endpoints implemented and smoke-tested against data/ddia.db copy. Next: tests (tests/api/*: per-router tests with an api fixture: synced content + TestClient), then openapi-types (make types: openapi.json + bunx openapi-typescript).",
+      "resume_note": "tests done (106 passing). Next: openapi-types (app/openapi_dump.py, make types -> frontend/src/api/openapi.json + schema.d.ts via bunx openapi-typescript, drift test).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
