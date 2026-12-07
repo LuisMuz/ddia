@@ -62,3 +62,37 @@ deterministic. `random.seed` makes runs repeatable.
   Spanner invests in GPS and atomic clocks.
 
 </details>
+
+## Exercise 3: Break a lock with a pause, then fence it
+
+**Goal:** reproduce the [[process-pause|paused]] [[lease|lease]] holder bug and fix it with
+[[fencing-token|fencing tokens]].
+
+**Steps:**
+
+1. Run etcd (or ZooKeeper) in Docker. Write a client that acquires a lease-based lock (an etcd lease with a 5-second
+   TTL), then appends a line to a shared "file" held by a tiny HTTP storage service you write.
+2. Start two clients. In client 1, after it checks that it holds the lock, simulate a pause: `kill -STOP <pid>` for 10
+   seconds, then `kill -CONT <pid>`. Show that client 2 acquires the lock meanwhile and that both clients write: the
+   file is "corrupted".
+3. Add fencing: send the lock's etcd revision (the key's `create_revision` or `mod_revision`) as the token with every
+   write. The storage service keeps the highest token seen and rejects lower ones. Repeat step 2 and show the paused
+   client's write is rejected.
+4. Write the properties as tests: uniqueness (no two grants share a token) and monotonic sequence. Then add a
+   [[liveness-property|liveness]] check with a timeout: a client that does not crash eventually gets the lock. Kill
+   the etcd leader in a three-node cluster and observe which property can be temporarily unmet.
+5. Bonus: make one client "lie" by sending a huge fake token. Discuss why fencing does not defend against
+   [[byzantine-fault|Byzantine]] clients, and what the storage service could do instead (authenticate tokens).
+
+**Hints:** `etcdctl lease grant 5` and `etcdctl put --lease=<id>` are enough for a crude lock; the official
+`etcd3` Python client or Go's `concurrency.Mutex` give you the revision directly.
+
+<details><summary>Solution outline</summary>
+
+- Without fencing, client 1 resumes believing it holds the lock and its write lands after client 2's: the classic
+  HBase-style corruption.
+- With fencing, storage sees token 34 before 33 and rejects 33; the check had to be in the resource.
+- Losing the etcd leader blocks lock acquisition briefly (liveness), but uniqueness and ordering (safety) never break.
+- A forged high token wins under fencing alone: fencing guards against honest mistakes, not malicious nodes.
+
+</details>
