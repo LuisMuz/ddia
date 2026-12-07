@@ -236,5 +236,153 @@
       "phantom"
     ],
     "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f27",
+    "front": "What does serializable isolation guarantee, and what are its three implementations?",
+    "back": "The result equals some serial (one-at-a-time) order, so all race conditions are prevented. Implemented by actual serial execution, two-phase locking, or serializable snapshot isolation (SSI).",
+    "concepts": [
+      "serializability"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f28",
+    "front": "Actual serial execution: what is it, and when is it viable?",
+    "back": "Running transactions one at a time on a single thread, which is serializable by definition. Viable when data fits in memory and transactions are short stored procedures, as in VoltDB, Redis and Datomic.",
+    "concepts": [
+      "serial-execution"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f29",
+    "front": "Why do serial-execution databases require stored procedures?",
+    "back": "Interactive transactions would leave the single thread idle during network round trips. Submitting the whole transaction as a stored procedure lets it run start to finish from memory without waiting.",
+    "concepts": [
+      "stored-procedure"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f30",
+    "front": "How does two-phase locking work?",
+    "back": "Reads take shared locks, writes take exclusive locks (upgrading if needed); all are held until commit or abort. Readers block writers and writers block readers. Phase 1 acquires, phase 2 releases everything.",
+    "concepts": [
+      "two-phase-locking"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f31",
+    "front": "What is a predicate lock?",
+    "back": "A lock on all objects matching a search condition, including ones that do not exist yet, so two-phase locking can prevent phantoms. Slow to check when there are many locks.",
+    "concepts": [
+      "predicate-lock"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f32",
+    "front": "What is an index-range (next-key) lock, and why use it?",
+    "back": "An approximation of a predicate lock that locks a broader range of an index (such as all bookings for one room), safely covering phantoms at much lower cost. Falls back to a table lock without a suitable index.",
+    "concepts": [
+      "index-range-lock"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f33",
+    "front": "What is a deadlock, and how do databases handle it?",
+    "back": "Two or more transactions each waiting for a lock the other holds. The database detects it and aborts one transaction, which the application must retry. Frequent under two-phase locking.",
+    "concepts": [
+      "deadlock"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f34",
+    "front": "Four constraints of serial execution?",
+    "back": "Every transaction small and fast; active dataset in memory; write throughput fits one core (or partitions without cross-partition coordination); cross-partition transactions limited (about 1,000/s in VoltDB).",
+    "concepts": [
+      "serial-execution"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f35",
+    "front": "Three criticisms of stored procedures, and the modern answer?",
+    "back": "Vendor-specific dated languages; hard to debug, version, test and monitor; a bad procedure hurts a shared database. Modern systems use Java, Groovy, Clojure or Lua.",
+    "concepts": [
+      "stored-procedure"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f36",
+    "front": "Why does 2PL have unstable latency?",
+    "back": "Any possible conflict forces waiting, waits are unbounded, queues form on hot objects, one slow transaction can stall many, and frequent deadlocks waste retried work.",
+    "concepts": [
+      "two-phase-locking",
+      "deadlock"
+    ],
+    "section_ref": "ch07.s04"
+  },
+  {
+    "id": "ch07.f37",
+    "front": "What is SSI?",
+    "back": "An optimistic algorithm that adds conflict detection to snapshot isolation: it tracks stale reads and writes that affect earlier reads, and aborts transactions whose premise changed. Used by PostgreSQL's serializable level.",
+    "concepts": [
+      "serializable-snapshot-isolation"
+    ],
+    "section_ref": "ch07.s05"
+  },
+  {
+    "id": "ch07.f38",
+    "front": "What is pessimistic concurrency control? Give two examples.",
+    "back": "Wait whenever something might go wrong. Two-phase locking blocks on locks; serial execution is the extreme, effectively one exclusive lock on the whole database or partition.",
+    "concepts": [
+      "pessimistic-concurrency-control"
+    ],
+    "section_ref": "ch07.s05"
+  },
+  {
+    "id": "ch07.f39",
+    "front": "What is optimistic concurrency control, and when does it perform well?",
+    "back": "Letting transactions proceed without blocking and checking at commit whether isolation was violated, aborting and retrying if so. Efficient at low contention, wasteful at high contention.",
+    "concepts": [
+      "optimistic-concurrency-control"
+    ],
+    "section_ref": "ch07.s05"
+  },
+  {
+    "id": "ch07.f40",
+    "front": "SSI's two detection cases?",
+    "back": "1) Stale MVCC reads: the transaction ignored a write that has since committed; checked at commit. 2) Writes that affect prior reads: index-range read records act as non-blocking tripwires that notify readers.",
+    "concepts": [
+      "serializable-snapshot-isolation"
+    ],
+    "section_ref": "ch07.s05"
+  },
+  {
+    "id": "ch07.f41",
+    "front": "SSI vs 2PL vs serial execution in one line each?",
+    "back": "2PL: pessimistic blocking, unstable latency. Serial: no concurrency, one core per partition. SSI: optimistic, no blocking, predictable latency, aborts under contention.",
+    "concepts": [
+      "serializable-snapshot-isolation",
+      "two-phase-locking",
+      "serial-execution"
+    ],
+    "section_ref": "ch07.s05"
+  },
+  {
+    "id": "ch07.f42",
+    "front": "Which isolation level prevents which anomaly? (chapter summary)",
+    "back": "Read committed: dirty reads and writes. Snapshot isolation: read skew (and lost updates in some engines). Only serializable: write skew and phantoms in read-write transactions.",
+    "concepts": [
+      "isolation",
+      "serializability"
+    ],
+    "section_ref": "ch07.s05"
   }
 ]
