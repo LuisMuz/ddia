@@ -76,6 +76,8 @@ def main(argv: list[str]) -> None:
         u["status"], u["completed"], u["verified"] = "done", today, rest[0]
         for s in u["sub_steps"]:
             s["status"] = "done"
+        if uid in state.get("checkpoints", {}):
+            state["checkpoints"][uid].update({"status": "done", "date": today})
     elif cmd == "show":
         print(json.dumps(u, indent=2, ensure_ascii=False))
         return

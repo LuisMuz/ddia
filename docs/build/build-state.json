@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "book": {
-    "edition": "1st (2017) — O'Reilly Sixth Early Release, 2016-07-11; 11 chapters present (no ch12)",
+    "edition": "1st edition — O'Reilly Sixth Early Release (2016-07-11), pre-print; Ch 12 absent",
     "chapters": 11,
     "pdf": "source/ddia.pdf"
   },
@@ -19,19 +19,42 @@
       "status": "pending",
       "date": null,
       "git_tag": "v0.2-part1",
-      "depends_on": []
+      "depends_on": [
+        "P1.4",
+        "C02a",
+        "C02b",
+        "C03a",
+        "C03b",
+        "C04"
+      ]
     },
     "C": {
       "status": "pending",
       "date": null,
       "git_tag": "v0.3-part2",
-      "depends_on": []
+      "depends_on": [
+        "C05a",
+        "C05b",
+        "C06",
+        "C07a",
+        "C07b",
+        "C08a",
+        "C08b",
+        "C09a",
+        "C09b",
+        "C09c"
+      ]
     },
     "D": {
       "status": "pending",
       "date": null,
       "git_tag": "v0.4-part3",
-      "depends_on": []
+      "depends_on": [
+        "C10a",
+        "C10b",
+        "C11a",
+        "C11b"
+      ]
     }
   },
   "units": [
@@ -73,7 +96,7 @@
       "id": "P0.2",
       "phase": 0,
       "title": "Extract PDF: edition, toc.json, chapter extracts, course.json, stub modules, Phase 2 units",
-      "status": "in_progress",
+      "status": "needs_review",
       "depends_on": [
         "P0.1"
       ],
@@ -101,13 +124,13 @@
         },
         {
           "name": "phase2-units",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "toc.json, 11 extracts, course.json and 11 stub modules done (51 sections). Next: add Phase 2 units + checkpoints B/C/D to ledger.",
+      "resume_note": "All sub-steps done; awaiting user confirmation (spec §11.4) of edition (Sixth Early Release, 11 ch, no ch12), section splits D-003, unit splits D-005, stack. On confirmation: run scripts/ledger.py finish P0.2 '<verification>' then start P1.1. Apply any requested changes first (re-run scripts/build_stubs.py; it only overwrites stub modules).",
       "started": "2026-12-06",
       "completed": null,
-      "verified": null
+      "verified": "extracts: all pages present for 11 chapters; 166/166 TOC headings found in extracts; footers stripped; make state clean"
     },
     {
       "id": "P1.1",
@@ -311,6 +334,10 @@
           "status": "pending"
         },
         {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
           "name": "validate",
           "status": "pending"
         },
@@ -324,6 +351,1359 @@
         }
       ],
       "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null,
+      "scope": {
+        "module": "ch01",
+        "sections": [
+          "ch01.s01",
+          "ch01.s02",
+          "ch01.s03",
+          "ch01.s04"
+        ]
+      }
+    },
+    {
+      "id": "A",
+      "phase": 1,
+      "title": "Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice",
+      "status": "pending",
+      "depends_on": [
+        "P1.4"
+      ],
+      "book_pages": null,
+      "sub_steps": [
+        {
+          "name": "architecture-doc",
+          "status": "pending"
+        },
+        {
+          "name": "state-files",
+          "status": "pending"
+        },
+        {
+          "name": "git-tag",
+          "status": "pending"
+        },
+        {
+          "name": "user-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C02a",
+      "phase": 2,
+      "title": "Ch 2 Data Models — relational vs document, query languages",
+      "status": "pending",
+      "depends_on": [
+        "A"
+      ],
+      "book_pages": [
+        26,
+        48
+      ],
+      "scope": {
+        "module": "ch02",
+        "sections": [
+          "ch02.s01",
+          "ch02.s02",
+          "ch02.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C02b",
+      "phase": 2,
+      "title": "Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog",
+      "status": "pending",
+      "depends_on": [
+        "C02a"
+      ],
+      "book_pages": [
+        48,
+        62
+      ],
+      "scope": {
+        "module": "ch02",
+        "sections": [
+          "ch02.s04",
+          "ch02.s05"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C03a",
+      "phase": 2,
+      "title": "Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees",
+      "status": "pending",
+      "depends_on": [
+        "C02b"
+      ],
+      "book_pages": [
+        68,
+        87
+      ],
+      "scope": {
+        "module": "ch03",
+        "sections": [
+          "ch03.s01",
+          "ch03.s02"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C03b",
+      "phase": 2,
+      "title": "Ch 3 Storage — OLTP vs OLAP, column-oriented storage",
+      "status": "pending",
+      "depends_on": [
+        "C03a"
+      ],
+      "book_pages": [
+        87,
+        100
+      ],
+      "scope": {
+        "module": "ch03",
+        "sections": [
+          "ch03.s03",
+          "ch03.s04"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C04",
+      "phase": 2,
+      "title": "Ch 4 Encoding and Evolution",
+      "status": "pending",
+      "depends_on": [
+        "C03b"
+      ],
+      "book_pages": [
+        107,
+        135
+      ],
+      "scope": {
+        "module": "ch04",
+        "sections": [
+          "ch04.s01",
+          "ch04.s02",
+          "ch04.s03"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "B",
+      "phase": 2,
+      "title": "Checkpoint B: cross-link terms within Part I, validator clean across the part, tag v0.2-part1",
+      "status": "pending",
+      "depends_on": [
+        "C04"
+      ],
+      "book_pages": null,
+      "sub_steps": [
+        {
+          "name": "cross-link",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "state",
+          "status": "pending"
+        },
+        {
+          "name": "git-tag",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C05a",
+      "phase": 2,
+      "title": "Ch 5 Replication — leaders/followers, replication lag, multi-leader",
+      "status": "pending",
+      "depends_on": [
+        "B"
+      ],
+      "book_pages": [
+        146,
+        171
+      ],
+      "scope": {
+        "module": "ch05",
+        "sections": [
+          "ch05.s01",
+          "ch05.s02",
+          "ch05.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C05b",
+      "phase": 2,
+      "title": "Ch 5 Replication — leaderless, quorums, concurrent writes",
+      "status": "pending",
+      "depends_on": [
+        "C05a"
+      ],
+      "book_pages": [
+        171,
+        186
+      ],
+      "scope": {
+        "module": "ch05",
+        "sections": [
+          "ch05.s04",
+          "ch05.s05"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C06",
+      "phase": 2,
+      "title": "Ch 6 Partitioning",
+      "status": "pending",
+      "depends_on": [
+        "C05b"
+      ],
+      "book_pages": [
+        191,
+        208
+      ],
+      "scope": {
+        "module": "ch06",
+        "sections": [
+          "ch06.s01",
+          "ch06.s02",
+          "ch06.s03",
+          "ch06.s04",
+          "ch06.s05"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C07a",
+      "phase": 2,
+      "title": "Ch 7 Transactions — ACID, weak isolation levels",
+      "status": "pending",
+      "depends_on": [
+        "C06"
+      ],
+      "book_pages": [
+        214,
+        242
+      ],
+      "scope": {
+        "module": "ch07",
+        "sections": [
+          "ch07.s01",
+          "ch07.s02",
+          "ch07.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C07b",
+      "phase": 2,
+      "title": "Ch 7 Transactions — serializability: serial, 2PL, SSI",
+      "status": "pending",
+      "depends_on": [
+        "C07a"
+      ],
+      "book_pages": [
+        242,
+        258
+      ],
+      "scope": {
+        "module": "ch07",
+        "sections": [
+          "ch07.s04",
+          "ch07.s05"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C08a",
+      "phase": 2,
+      "title": "Ch 8 Distributed Trouble — partial failures, networks, clocks",
+      "status": "pending",
+      "depends_on": [
+        "C07b"
+      ],
+      "book_pages": [
+        266,
+        287
+      ],
+      "scope": {
+        "module": "ch08",
+        "sections": [
+          "ch08.s01",
+          "ch08.s02",
+          "ch08.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C08b",
+      "phase": 2,
+      "title": "Ch 8 Distributed Trouble — process pauses, knowledge/truth/lies",
+      "status": "pending",
+      "depends_on": [
+        "C08a"
+      ],
+      "book_pages": [
+        287,
+        302
+      ],
+      "scope": {
+        "module": "ch08",
+        "sections": [
+          "ch08.s04",
+          "ch08.s05"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C09a",
+      "phase": 2,
+      "title": "Ch 9 Consistency — guarantees, linearizability",
+      "status": "pending",
+      "depends_on": [
+        "C08b"
+      ],
+      "book_pages": [
+        312,
+        329
+      ],
+      "scope": {
+        "module": "ch09",
+        "sections": [
+          "ch09.s01",
+          "ch09.s02",
+          "ch09.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C09b",
+      "phase": 2,
+      "title": "Ch 9 Consistency — ordering, causality, total order broadcast",
+      "status": "pending",
+      "depends_on": [
+        "C09a"
+      ],
+      "book_pages": [
+        329,
+        343
+      ],
+      "scope": {
+        "module": "ch09",
+        "sections": [
+          "ch09.s04",
+          "ch09.s05"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C09c",
+      "phase": 2,
+      "title": "Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination",
+      "status": "pending",
+      "depends_on": [
+        "C09b"
+      ],
+      "book_pages": [
+        343,
+        365
+      ],
+      "scope": {
+        "module": "ch09",
+        "sections": [
+          "ch09.s06",
+          "ch09.s07"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C",
+      "phase": 2,
+      "title": "Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2",
+      "status": "pending",
+      "depends_on": [
+        "C09c"
+      ],
+      "book_pages": null,
+      "sub_steps": [
+        {
+          "name": "cross-link",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "state",
+          "status": "pending"
+        },
+        {
+          "name": "git-tag",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C10a",
+      "phase": 2,
+      "title": "Ch 10 Batch — Unix tools, MapReduce",
+      "status": "pending",
+      "depends_on": [
+        "C"
+      ],
+      "book_pages": [
+        379,
+        406
+      ],
+      "scope": {
+        "module": "ch10",
+        "sections": [
+          "ch10.s01",
+          "ch10.s02",
+          "ch10.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C10b",
+      "phase": 2,
+      "title": "Ch 10 Batch — beyond MapReduce",
+      "status": "pending",
+      "depends_on": [
+        "C10a"
+      ],
+      "book_pages": [
+        406,
+        417
+      ],
+      "scope": {
+        "module": "ch10",
+        "sections": [
+          "ch10.s04"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C11a",
+      "phase": 2,
+      "title": "Ch 11 Streams — transmitting event streams, databases and streams",
+      "status": "pending",
+      "depends_on": [
+        "C10b"
+      ],
+      "book_pages": [
+        426,
+        448
+      ],
+      "scope": {
+        "module": "ch11",
+        "sections": [
+          "ch11.s01",
+          "ch11.s02"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C11b",
+      "phase": 2,
+      "title": "Ch 11 Streams — processing streams, joins, fault tolerance",
+      "status": "pending",
+      "depends_on": [
+        "C11a"
+      ],
+      "book_pages": [
+        448,
+        463
+      ],
+      "scope": {
+        "module": "ch11",
+        "sections": [
+          "ch11.s03",
+          "ch11.s04"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "D",
+      "phase": 2,
+      "title": "Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3",
+      "status": "pending",
+      "depends_on": [
+        "C11b"
+      ],
+      "book_pages": null,
+      "sub_steps": [
+        {
+          "name": "cross-link",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "state",
+          "status": "pending"
+        },
+        {
+          "name": "git-tag",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C12",
+      "phase": 2,
+      "title": "Ch 12 The Future of Data Systems — NOT in this PDF (early release); needs a copy that contains Ch 12",
+      "status": "blocked",
+      "depends_on": [],
+      "book_pages": null,
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "Blocked: source/ddia.pdf is the Sixth Early Release (2016-07-11) with 11 chapters. To unblock, the user supplies a PDF containing Ch 12; then re-run P0.2 extraction for it and add a ch12 stub. Checkpoint D does not depend on C12.",
       "started": null,
       "completed": null,
       "verified": null
@@ -521,9 +1901,14 @@
       "verified": null
     }
   ],
-  "next_unit": "P0.2",
+  "next_unit": null,
   "totals": {
-    "units": 12,
+    "units": 36,
     "done": 1
+  },
+  "unit_conventions": {
+    "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
+    "split_chapters": "In a/b/c units each unit writes its own sections, terms, quiz questions, flashcards, at least one exercise and resources for its sections, appending to the module's files. The unit with scope.finalizes_module=true also does module-meta: summary, learning_objectives, prerequisites, key takeaways from the book's Summary, content_status=complete (earlier units set content_status=draft).",
+    "page_refs": "book_pages use this copy's printed page numbers; PDF page = book page + 22."
   }
 }
