@@ -382,7 +382,7 @@
         },
         {
           "name": "state-files",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "git-tag",
@@ -393,7 +393,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "architecture-doc done (docs/ARCHITECTURE.md). Next: state-files, git tag v0.1-architecture, review request.",
+      "resume_note": "state-files done (README current, STATE rendered). Next: tag v0.1-architecture, then review request in the report and continue with C02a.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null

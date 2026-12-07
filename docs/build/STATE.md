@@ -26,7 +26,7 @@
 | [x] | P1.2 | 1 | Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types |  | done | P1.1 |
 | [x] | P1.3 | 1 | Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md) |  | done | P1.2 |
 | [x] | P1.4 | 1 | Vertical slice: author Chapter 1 to full definition of done, verify end to end | 3–22 | done | P1.3 |
-| [ ] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | pending | P1.4 |
+| [~] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | in_progress | P1.4 |
 | [ ] | C02a | 2 | Ch 2 Data Models — relational vs document, query languages | 28–49 | pending | A |
 | [ ] | C02b | 2 | Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog | 49–63 | pending | C02a |
 | [ ] | C03a | 2 | Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees | 70–90 | pending | C02b |
@@ -57,3 +57,11 @@
 | [ ] | X4 | 3 | Mixed practice, final exam, interview drill |  | pending | X3 |
 | [ ] | X5 | 3 | Polish: dark mode, responsive layout, accessibility, README |  | pending | X4 |
 | [ ] | X6 | 3 | Final audit: links, quiz answers vs explanations, validator over everything |  | pending | X5 |
+
+## Active, blocked or awaiting review
+
+### A — in_progress
+
+architecture-doc [x], state-files [x], git-tag [ ], user-review [ ]
+
+Resume note: state-files done (README current, STATE rendered). Next: tag v0.1-architecture, then review request in the report and continue with C02a.

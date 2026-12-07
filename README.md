@@ -3,12 +3,13 @@
 A local, single-user study companion for *Designing Data-Intensive Applications* (Martin Kleppmann):
 modules, glossary, search, quizzes, flashcards, exercises and progress tracking. Read the book alongside it.
 
-> Status: under construction. See `docs/build/STATE.md` for build progress.
+> Status: the app is complete and Chapter 1 is fully written; chapters 2–12 are being added one at a time.
+> See `docs/build/STATE.md` for build progress.
 
 ## Requirements
 
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/) for the backend (`make setup` runs `uv sync` in `backend/`)
-- [Bun](https://bun.sh) for the frontend (from P1.3): `bun install`, `bun run dev`. Not npm.
+- [Bun](https://bun.sh) for the frontend: `cd frontend && bun install`. Not npm.
 - `poppler-utils` (`pdftotext`, `pdfinfo`) for the one-time PDF extraction
 
 ## Your copy of the book
@@ -26,11 +27,16 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 | `make migrate` | Apply Alembic migrations |
 | `make api` | Run the API at http://127.0.0.1:8000 (interactive docs at `/docs`) |
 | `make types` | Regenerate `frontend/src/api/openapi.json` and `schema.d.ts` after API changes |
-| `make test` / `make lint` | pytest; ruff + mypy |
+| `make test` / `make lint` | pytest and Vitest; ruff, mypy, eslint and prettier |
 | `make state` | Regenerate `docs/build/STATE.md` from the ledger |
 | `make extract` | Phase 0 PDF extraction |
 | `make check-tools` | Show Python, uv, bun and pdftotext versions |
-| `make dev` | Added in P1.3 |
+| `make dev` | Sync content, then run the API (:8000) and the app at http://localhost:5173 |
+
+## Use it
+
+`make setup`, `cd frontend && bun install`, then `make dev` and open http://localhost:5173. Your progress lives in
+`data/ddia.db`; export it from the Survey page to keep a backup.
 
 ## Content workflow
 
@@ -43,5 +49,6 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 ## Docs
 
 - `AGENT_PROMPT.md`: full build spec. `CLAUDE.md`: session protocol.
+- `docs/ARCHITECTURE.md`: how content, app code and learner state fit together, and how to add a chapter.
 - `docs/DESIGN.md`: visual design brief.
 - `docs/build/`: build ledger, session log and decisions.
