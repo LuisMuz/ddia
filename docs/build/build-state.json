@@ -585,7 +585,7 @@
         },
         {
           "name": "quiz",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "flashcards",
@@ -608,7 +608,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "terms done (31). Next: quiz for s01-s02 (ch03.q01-q10).",
+      "resume_note": "quiz done (10). Next: flashcards.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
