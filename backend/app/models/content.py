@@ -28,9 +28,7 @@ class ContentPart(Base):
 
 class ContentModule(Base):
     __tablename__ = "content_modules"
-    __table_args__ = (
-        CheckConstraint("content_status IN ('stub', 'draft', 'complete')", name="content_status"),
-    )
+    __table_args__ = (CheckConstraint("content_status IN ('stub', 'draft', 'complete')", name="content_status"),)
 
     id: Mapped[str] = mapped_column(String(8), primary_key=True)
     part_number: Mapped[int] = mapped_column(ForeignKey("content_parts.number", ondelete="CASCADE"))
@@ -88,12 +86,8 @@ class ContentSectionTerm(Base):
 
     __tablename__ = "content_section_terms"
 
-    section_id: Mapped[str] = mapped_column(
-        ForeignKey("content_sections.id", ondelete="CASCADE"), primary_key=True
-    )
-    term_slug: Mapped[str] = mapped_column(
-        ForeignKey("content_terms.slug", ondelete="CASCADE"), primary_key=True
-    )
+    section_id: Mapped[str] = mapped_column(ForeignKey("content_sections.id", ondelete="CASCADE"), primary_key=True)
+    term_slug: Mapped[str] = mapped_column(ForeignKey("content_terms.slug", ondelete="CASCADE"), primary_key=True)
     # "listed": in module.json terms; "linked": only referenced inline with [[slug]].
     relation: Mapped[str] = mapped_column(String(16))
 
@@ -101,9 +95,7 @@ class ContentSectionTerm(Base):
 class ContentQuestion(Base):
     __tablename__ = "content_questions"
     __table_args__ = (
-        CheckConstraint(
-            "type IN ('single', 'multi', 'true_false', 'short_answer', 'scenario')", name="question_type"
-        ),
+        CheckConstraint("type IN ('single', 'multi', 'true_false', 'short_answer', 'scenario')", name="question_type"),
         CheckConstraint("difficulty BETWEEN 1 AND 3", name="difficulty"),
     )
 
@@ -136,14 +128,10 @@ class ContentFlashcard(Base):
 class ContentResource(Base):
     __tablename__ = "content_resources"
     __table_args__ = (
-        CheckConstraint(
-            "kind IN ('video', 'paper', 'article', 'docs', 'course', 'talk')", name="resource_kind"
-        ),
+        CheckConstraint("kind IN ('video', 'paper', 'article', 'docs', 'course', 'talk')", name="resource_kind"),
     )
 
-    module_id: Mapped[str] = mapped_column(
-        ForeignKey("content_modules.id", ondelete="CASCADE"), primary_key=True
-    )
+    module_id: Mapped[str] = mapped_column(ForeignKey("content_modules.id", ondelete="CASCADE"), primary_key=True)
     position: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
     title: Mapped[str] = mapped_column(String(300))
     url: Mapped[str] = mapped_column(String(1000))

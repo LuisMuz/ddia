@@ -19,9 +19,7 @@ DEFAULT_USER_ID = 1
 
 class LearnerSectionProgress(Base):
     __tablename__ = "learner_section_progress"
-    __table_args__ = (
-        CheckConstraint("status IN ('not_started', 'reading', 'done')", name="progress_status"),
-    )
+    __table_args__ = (CheckConstraint("status IN ('not_started', 'reading', 'done')", name="progress_status"),)
 
     user_id: Mapped[int] = mapped_column(Integer, primary_key=True, default=DEFAULT_USER_ID)
     section_id: Mapped[str] = mapped_column(String(16), primary_key=True)
@@ -51,15 +49,11 @@ class LearnerQuizAttempt(Base):
 class LearnerQuizAnswer(Base):
     __tablename__ = "learner_quiz_answers"
     __table_args__ = (
-        CheckConstraint(
-            "self_grade IS NULL OR self_grade IN ('correct', 'partial', 'wrong')", name="self_grade"
-        ),
+        CheckConstraint("self_grade IS NULL OR self_grade IN ('correct', 'partial', 'wrong')", name="self_grade"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    attempt_id: Mapped[int] = mapped_column(
-        ForeignKey("learner_quiz_attempts.id", ondelete="CASCADE"), index=True
-    )
+    attempt_id: Mapped[int] = mapped_column(ForeignKey("learner_quiz_attempts.id", ondelete="CASCADE"), index=True)
     question_id: Mapped[str] = mapped_column(String(16), index=True)
     # What the learner chose: int, list[int], bool, or free text.
     response: Mapped[Any] = mapped_column(JSON)
