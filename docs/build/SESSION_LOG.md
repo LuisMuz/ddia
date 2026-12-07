@@ -2,6 +2,26 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-06 · P1.1 Backend core
+- **Done:**
+  - `backend/` set up with uv: FastAPI, Pydantic v2, SQLAlchemy 2.1, Alembic, pytest, ruff, mypy (strict).
+  - `app/config.py`: settings, mastery thresholds, definition-of-done numbers. `app/db.py`.
+  - `app/errors.py`: DomainError plus 5 typed errors, mapped to HTTP in one place.
+  - ORM models: 8 `content_*` tables and 4 `learner_*` tables. Alembic `0001` migration.
+  - `app/content/`: schemas, loader, markdown helpers, validator (error/warning/info), sync
+    (upserts plus `id-migrations.json` applied to learner rows), CLI.
+  - Makefile targets: setup, test, lint, validate, content-sync, migrate. `content/id-migrations.json`.
+- **Verified:**
+  - `make test`: 67 passed. These include proof that re-sync keeps learner data unchanged even after deleting
+    sections or questions, that sync is idempotent, that invalid content is refused with the DB unchanged, and
+    that ID migrations rename learner rows.
+  - Migrations match the models (no autogenerate diff), and downgrade then upgrade works.
+  - `make lint` clean. `make validate` gives 0/0/0 on the repo's content. `make content-sync` ran twice on
+    `data/ddia.db` (3 parts, 12 modules, 58 sections).
+- **Next:** P1.2, the backend API: every Phase 1 endpoint, the FTS5 index (add it to content sync and a migration),
+  export/import, tests, and OpenAPI → TypeScript type generation.
+- **Open questions:** none.
+
 ## 2026-12-06 · P0.2 rework after user review (final edition, bun)
 - **User feedback:**
   1. Use the 12-chapter PDF `ddia-new.pdf` and remove the old one.

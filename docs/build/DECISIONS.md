@@ -2,6 +2,35 @@
 
 Short records, newest first. Format: date, decision, why, alternatives.
 
+## D-010 · 2026-12-06 · Validator severities and section template format
+- **Decision:** Validation issues have three levels:
+  - error: schema problems, broken references, template headings missing or out of order. Always fails, and sync refuses to run.
+  - warning: spec §9 definition-of-done gaps on `complete` modules. Fails `make validate`, which is strict.
+  - info: the same checks on `draft` modules.
+
+  Section files are checked for exactly the nine `##` headings of spec §4, in order. "Check yourself" items and
+  exercise solutions are folded `<details><summary>…</summary>…</details>` blocks. Terms are linked as `[[slug]]` or
+  `[[slug|text]]`. Exercises are `## Exercise …` headings in `exercises.md`.
+- **Why:** Split chapters (a/b units) stay `draft` between sessions without failing CI. A unit is done only when
+  its module validates clean in strict mode.
+- **Alternatives:** One severity (blocks partial work); no structure checks (template drift).
+
+## D-009 · 2026-12-06 · Backend tooling and data layout
+- **Decision:**
+  - uv manages `backend/.venv`; `requires-python >= 3.12`, developed on 3.14.
+  - Plain SQLAlchemy 2 typed ORM, not SQLModel.
+  - Content tables are prefixed `content_`, learner tables `learner_`. Learner tables have no foreign keys into
+    content tables; they use stable ID strings.
+  - Content sync upserts each table and deletes stale content rows in one transaction, and the database is
+    migrated to head first.
+  - The migration ID is `0001`; app types are rendered as plain `sa.*` types, so migrations never import app code.
+  - `httpx2` is used for TestClient (Starlette deprecated `httpx`).
+  - The DB lives at `data/ddia.db` (gitignored); override with `DDIA_DB_PATH` and `DDIA_CONTENT_DIR`.
+- **Why:** Content rows can then be replaced freely without touching learner data, which proves the
+  "re-sync keeps progress" guarantee (`tests/test_sync.py`). SQLModel adds little over SQLAlchemy 2's `Mapped[]` typing.
+- **Alternatives:** Foreign keys from learner to content (cascades would delete progress); delete-all-and-reinsert
+  sync (works, but hides the upsert counts).
+
 ## D-008 · 2026-12-06 · Frontend package manager: bun
 - **Decision:** Use bun for the frontend (`bun install`, `bun run`, `bunx`), not npm. The stack is otherwise as in
   spec §3. Bun is installed at `~/.bun/bin/bun`. The Makefile adds that directory to PATH, so make targets work

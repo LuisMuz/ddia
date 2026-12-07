@@ -138,7 +138,7 @@
       "id": "P1.1",
       "phase": 1,
       "title": "Backend core: ORM models, Alembic, content schemas, validator, content-sync CLI, typed errors, tests",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "P0.2"
       ],
@@ -174,13 +174,13 @@
         },
         {
           "name": "tests",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "sync-cli + errors done (app/content/sync.py, cli.py, app/migrations.py; make validate/content-sync/migrate/lint/test targets). Next: tests (backend/tests: schemas, validator fixtures, sync idempotency + learner data preserved, id migrations, alembic drift, errors handler).",
       "started": "2026-12-06",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-06",
+      "verified": "make test: 67 passed (schemas, markdown, validator, sync idempotency + learner data preserved + id migrations, alembic drift/downgrade, errors->HTTP, CLI, repo content); make lint clean (ruff + mypy strict); make validate 0 errors/0 warnings; make content-sync OK twice"
     },
     {
       "id": "P1.2",
@@ -233,7 +233,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "Not started. Read docs/build/DECISIONS.md D-009/D-010 and backend/app/{models,content}/ first. Plan: repositories -> services -> routers per spec §3 API table; FTS5 virtual table via new Alembic migration 0002 + populate in content sync (sections, terms, questions; notes in search too); export/import JSON; generate OpenAPI JSON for frontend codegen (P1.3 uses bun + openapi-typescript).",
       "started": null,
       "completed": null,
       "verified": null
@@ -1982,10 +1982,10 @@
       "verified": null
     }
   ],
-  "next_unit": "P1.1",
+  "next_unit": "P1.2",
   "totals": {
     "units": 37,
-    "done": 2
+    "done": 3
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

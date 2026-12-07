@@ -7,7 +7,7 @@ modules, glossary, search, quizzes, flashcards, exercises and progress tracking.
 
 ## Requirements
 
-- Python 3.12+ (from P1.1)
+- Python 3.12+ and [uv](https://docs.astral.sh/uv/) for the backend (`make setup` runs `uv sync` in `backend/`)
 - [Bun](https://bun.sh) for the frontend (from P1.3): `bun install`, `bun run dev`. Not npm.
 - `poppler-utils` (`pdftotext`, `pdfinfo`) for the one-time PDF extraction
 
@@ -20,10 +20,23 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 
 | Target | Does |
 | --- | --- |
+| `make setup` | Install backend dependencies into `backend/.venv` (uv) |
+| `make validate` | Validate `content/` (strict: definition-of-done warnings fail) |
+| `make content-sync` | Validate, migrate `data/ddia.db`, upsert content. Never touches learner data |
+| `make migrate` | Apply Alembic migrations |
+| `make test` / `make lint` | pytest; ruff + mypy |
 | `make state` | Regenerate `docs/build/STATE.md` from the ledger |
 | `make extract` | Phase 0 PDF extraction |
-| `make check-tools` | Show Python, bun and pdftotext versions |
-| `make dev` / `test` / `validate` / `content-sync` | Added in Phase 1 |
+| `make check-tools` | Show Python, uv, bun and pdftotext versions |
+| `make dev` | Added in P1.3 |
+
+## Content workflow
+
+1. Edit files under `content/` (schemas: `backend/app/content/schemas.py`).
+2. `make validate`. Errors are broken data or references. Warnings are definition-of-done gaps in
+   modules marked `complete`. Draft modules only report info (`--verbose`).
+3. `make content-sync` loads the content into SQLite.
+4. Never renumber an ID. If one must change, add it to `content/id-migrations.json`; sync renames learner rows.
 
 ## Docs
 
