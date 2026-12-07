@@ -138,7 +138,7 @@
       "id": "P1.1",
       "phase": 1,
       "title": "Backend core: ORM models, Alembic, content schemas, validator, content-sync CLI, typed errors, tests",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "P0.2"
       ],
@@ -177,8 +177,8 @@
           "status": "pending"
         }
       ],
-      "resume_note": "Not started. Begin with project-setup: backend/ pyproject (FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, pytest, ruff, mypy) in a .venv.",
-      "started": null,
+      "resume_note": "Started. Sub-step project-setup in progress.",
+      "started": "2026-12-06",
       "completed": null,
       "verified": null
     },
