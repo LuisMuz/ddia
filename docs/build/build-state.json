@@ -776,7 +776,7 @@
       "id": "C05a",
       "phase": 2,
       "title": "Ch 5 Replication — leaders/followers, replication lag, multi-leader",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "B"
       ],
@@ -829,8 +829,8 @@
       ],
       "resume_note": "self-review done. Next: finish C05a, then C05b.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 5.1-5.3 (pp. 145-148, 151-177), 27 terms, 13 questions (6 scenarios), 31 cards, 2 exercises, 5 verified resources + 1 todo. validate --strict clean; make test 111 + 28 passed; diagrams render without errors or overflow. Module stays stub until C05b."
     },
     {
       "id": "C05b",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C05a",
+  "next_unit": "C05b",
   "totals": {
     "units": 38,
-    "done": 14
+    "done": 15
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

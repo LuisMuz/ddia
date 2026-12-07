@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C05a Chapter 5: leaders, replication lag, multi-leader
+- **Done:** sections 5.1 (Part II introduction, leader-based replication, sync vs async, new followers, failover,
+  replication log formats; pp. 145–148, 151–161), 5.2 (eventual consistency, read-your-writes, monotonic reads,
+  consistent prefix reads; pp. 161–168) and 5.3 (multi-leader use cases, conflicts and resolution, topologies;
+  pp. 168–177). 27 terms, 13 questions (6 scenarios), 31 cards, 2 exercises (PostgreSQL lag lab; two-leader calendar
+  with LWW, siblings and a CRDT), 5 resources opened on 2026-12-07 plus 1 in `resources_todo` (local-first essay:
+  empty page). Module stays `stub` until C05b.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; all diagrams render (first sequence diagrams
+  in the course).
+- **Next:** C05b, sections 5.4–5.5 (leaderless replication, quorums, concurrent writes; pp. 177–192).
+- **Open questions:** none.
+
 ## 2026-12-07 · Checkpoint B: Part I complete
 - **Done:** cross-linked Part I: 37 first plain mentions of terms from other sections now link to their glossary
   entries (for example indexes and message queues in chapter 1, LSM-trees and B-trees in 3.4, Avro and rolling
