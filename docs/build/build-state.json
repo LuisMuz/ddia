@@ -668,10 +668,10 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch03 complete. Next: validate (make validate, content-sync, test, diagram render).",
+      "resume_note": "self-review done. Next: finish C03b, then C04.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
