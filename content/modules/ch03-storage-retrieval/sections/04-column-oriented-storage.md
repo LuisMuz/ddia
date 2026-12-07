@@ -112,9 +112,11 @@ flowchart LR
   Q["Query: sum of quantity by date and product"] --> C1[(date_key column)]
   Q --> C2[(product_sk column)]
   Q --> C3[(quantity column)]
-  C4[(store_sk column)]
-  C5[(customer_sk column)]
-  C6[(… 100+ other columns)]
+  subgraph SKIP["Never read by this query"]
+    C4[(store_sk column)]
+    C5[(customer_sk column)]
+    C6[(… 100+ other columns)]
+  end
   C1 & C2 & C3 --> J["Line up entry k of each file = row k"]
   J --> R[Aggregate]
 ```
