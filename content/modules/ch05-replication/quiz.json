@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ch05.q01",
+    "type": "single",
+    "prompt": "In leader-based replication, where can clients send writes?",
+    "options": [
+      "Only to the leader",
+      "To any replica",
+      "Only to followers",
+      "To the follower with the least lag"
+    ],
+    "answer": 0,
+    "explanation": "Only the leader accepts writes; followers are read-only for clients and apply the leader's changes in order.",
+    "section_ref": "ch05.s01",
+    "concepts": [
+      "leader-based-replication",
+      "leader"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q02",
+    "type": "true_false",
+    "prompt": "With fully asynchronous replication, a write confirmed to the client can still be lost.",
+    "answer": true,
+    "explanation": "If the leader fails unrecoverably before followers receive the write, it is gone even though the client was told it succeeded.",
+    "section_ref": "ch05.s01",
+    "concepts": [
+      "asynchronous-replication"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q03",
+    "type": "multi",
+    "prompt": "Which are risks of automatic failover?",
+    "options": [
+      "The new leader may lack the old leader's last writes",
+      "Two nodes may both act as leader",
+      "All followers start accepting writes at once",
+      "A short timeout can trigger failovers during a load spike"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Unreplicated writes can be discarded, split brain can occur, and a short timeout can cause needless failovers. Followers do not become writable all at once.",
+    "section_ref": "ch05.s01",
+    "concepts": [
+      "failover",
+      "split-brain"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q04",
+    "type": "scenario",
+    "prompt": "Your team wants zero-downtime upgrades of the database software: upgrade followers first, then fail over to one. The database replicates by shipping its write-ahead log. What is the risk?",
+    "options": [
+      "WAL shipping cannot replicate deletes",
+      "WAL shipping is statement-based and nondeterministic",
+      "The WAL is tied to the storage format, so mixed versions may not replicate; a logical log would allow it",
+      "Followers cannot be promoted when using WAL shipping"
+    ],
+    "answer": 2,
+    "explanation": "A WAL describes byte changes in disk blocks, so leader and followers usually must run the same storage format and version. A logical (row-based) log decouples replication from storage internals.",
+    "section_ref": "ch05.s01",
+    "concepts": [
+      "wal-shipping",
+      "logical-log"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch05.q05",
+    "type": "scenario",
+    "prompt": "A follower must be added to a busy production database without downtime. Describe the steps and why simply copying the data files fails.",
+    "answer": "Copying files while writes continue captures different parts of the database at different moments, giving an inconsistent copy, and locking the database would cause downtime. Instead: take a consistent snapshot of the leader without a global lock, associated with an exact position in the replication log (PostgreSQL's log sequence number, MySQL's binlog coordinates); copy it to the new node; have the follower request all changes since that position; once it has applied the backlog it has caught up and follows the live stream.",
+    "explanation": "The snapshot's log position is what links the copy to the stream of later changes.",
+    "section_ref": "ch05.s01",
+    "concepts": [
+      "follower",
+      "replication"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q06",
+    "type": "single",
+    "prompt": "A user posts a comment and immediately reloads; the comment is missing. Which guarantee was violated?",
+    "options": [
+      "Monotonic reads",
+      "Read-after-write consistency",
+      "Consistent prefix reads",
+      "Linearizability of other users' writes"
+    ],
+    "answer": 1,
+    "explanation": "Read-after-write (read-your-writes) consistency guarantees users see their own updates. Monotonic reads is about not going backward in time.",
+    "section_ref": "ch05.s02",
+    "concepts": [
+      "read-after-write-consistency"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q07",
+    "type": "true_false",
+    "prompt": "Eventual consistency guarantees that replicas catch up within a few seconds.",
+    "answer": false,
+    "explanation": "\"Eventually\" is deliberately vague: there is no bound on replication lag, which can reach minutes under load or network trouble.",
+    "section_ref": "ch05.s02",
+    "concepts": [
+      "eventual-consistency",
+      "replication-lag"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q08",
+    "type": "scenario",
+    "prompt": "A news site load-balances reads randomly across five asynchronous replicas. Readers report that a breaking-news comment appears, then disappears on refresh, then appears again. Which fix addresses this most directly?",
+    "options": [
+      "Make all replicas synchronous",
+      "Read everything from the leader for one minute",
+      "Use last write wins",
+      "Route each user's reads to the same replica, chosen by a hash of the user ID"
+    ],
+    "answer": 3,
+    "explanation": "Reads hitting replicas with different lag break monotonic reads. Pinning each user to one replica (e.g. by hashing the user ID) means they never see older data after newer.",
+    "section_ref": "ch05.s02",
+    "concepts": [
+      "monotonic-reads"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q09",
+    "type": "scenario",
+    "prompt": "Users edit their profile on the desktop site and then check it in the mobile app, where the change is sometimes missing. Your read-your-writes logic stores the last-write timestamp in a browser cookie. Explain why it fails and how to fix it.",
+    "answer": "The cookie lives on one device, so the phone's requests know nothing about the desktop write and may be served by a lagging replica. The last-write metadata must be centralised on the server side (per user, not per device). And if replicas span datacenters, the two devices may be routed to different datacenters, so requests from all of a user's devices may need routing to the same datacenter (or the leader's) for reads that must be fresh.",
+    "explanation": "Cross-device read-after-write consistency needs centralised metadata and consistent routing.",
+    "section_ref": "ch05.s02",
+    "concepts": [
+      "read-after-write-consistency",
+      "replication-lag"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch05.q10",
+    "type": "single",
+    "prompt": "What is the main reason to use multi-leader replication across datacenters?",
+    "options": [
+      "It eliminates write conflicts",
+      "It makes transactions cheaper",
+      "Writes complete in the local datacenter, and each datacenter keeps working if another fails",
+      "It removes the need for followers"
+    ],
+    "answer": 2,
+    "explanation": "Each datacenter's leader accepts writes locally and replicates asynchronously, hiding inter-datacenter latency and tolerating outages and network problems.",
+    "section_ref": "ch05.s03",
+    "concepts": [
+      "multi-leader-replication"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q11",
+    "type": "multi",
+    "prompt": "Which conflict resolution approaches are convergent but can lose data?",
+    "options": [
+      "Last write wins by timestamp",
+      "Writes from the higher-numbered replica always win",
+      "Store all conflicting versions and resolve on read",
+      "Merge the values, e.g. \"B/C\""
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Highest-timestamp (last write wins) and replica-priority both discard concurrent writes. Recording all versions keeps information; merging keeps both values.",
+    "section_ref": "ch05.s03",
+    "concepts": [
+      "conflict-resolution",
+      "last-write-wins"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q12",
+    "type": "scenario",
+    "prompt": "A shopping cart replicated with multi-leader resolution keeps every item added on any replica, but deletions are lost on merge. What do customers see, and what kind of tool is designed to avoid hand-written merge bugs like this?",
+    "options": [
+      "Deleted items reappear; CRDTs provide data types that merge adds and removes correctly",
+      "Carts empty randomly; use statement-based replication",
+      "Prices change; use synchronous replication",
+      "Nothing visible; conflicts only affect logs"
+    ],
+    "answer": 0,
+    "explanation": "Removed items reappear, as happened at Amazon. CRDTs (e.g. a set CRDT that tracks removals) merge concurrent adds and removes automatically and sensibly.",
+    "section_ref": "ch05.s03",
+    "concepts": [
+      "crdt",
+      "conflict-resolution"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q13",
+    "type": "scenario",
+    "prompt": "A three-region deployment uses multi-leader replication with an all-to-all topology. A row inserted in region A and then updated in region C sometimes fails to apply in region B with \"row not found\". Explain the cause and the remedy.",
+    "answer": "Links have different speeds, so the update from C can overtake the insert from A on the way to B, which then sees an update to a row that does not exist yet: a causality problem. Attaching timestamps does not fix it because clocks are not reliably in sync. Causal ordering needs techniques such as version vectors; in practice, check whether your replication tool provides causal ordering at all, and test it.",
+    "explanation": "Dense topologies tolerate failures but can deliver writes out of causal order.",
+    "section_ref": "ch05.s03",
+    "concepts": [
+      "replication-topology",
+      "multi-leader-replication"
+    ],
+    "difficulty": 3
+  }
+]
