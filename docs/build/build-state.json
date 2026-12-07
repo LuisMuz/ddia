@@ -341,7 +341,7 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
@@ -352,7 +352,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "module-meta done; ch01 complete. Next: validate (make content-sync, make test).",
+      "resume_note": "validate done: content-sync 0 errors/0 warnings (35 terms, 20 questions, 46 cards, 8 resources); make test 109 + 26 passed. Next: self-review, then smoke-path.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null,
