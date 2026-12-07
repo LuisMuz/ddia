@@ -1,12 +1,21 @@
 import { Link } from "react-router";
 
 import type { SectionDetail } from "../../api/types";
+import { NoteEditor } from "./NoteEditor";
 
-/** The reader's right margin: the section's terms as sidenotes. The notes editor joins it in the notes step. */
+/** The reader's right margin: the learner's note, then the section's terms as sidenotes. */
 export function MarginNotes({ section }: { section: SectionDetail }) {
-  if (section.terms.length === 0) return null;
   return (
-    <section aria-labelledby="margin-terms" className="xl:sticky xl:top-6">
+    <div className="space-y-8 xl:sticky xl:top-6">
+      {section.body_md !== null && <NoteEditor sectionId={section.id} />}
+      {section.terms.length > 0 && <Terms section={section} />}
+    </div>
+  );
+}
+
+function Terms({ section }: { section: SectionDetail }) {
+  return (
+    <section aria-labelledby="margin-terms">
       <h2 id="margin-terms" className="text-sm font-semibold">
         Terms in this section
       </h2>
