@@ -117,5 +117,115 @@
       "linearizability"
     ],
     "section_ref": "ch09.s03"
+  },
+  {
+    "id": "ch09.f14",
+    "front": "What is a partial order? Give the distributed-systems example.",
+    "back": "An ordering in which some pairs of elements are incomparable, like sets where neither contains the other. Causality is a partial order: concurrent operations are not ordered.",
+    "concepts": [
+      "partial-order"
+    ],
+    "section_ref": "ch09.s04"
+  },
+  {
+    "id": "ch09.f15",
+    "front": "What is a total order? Give a consistency model that has one.",
+    "back": "An ordering in which any two elements can be compared, like numbers. Linearizability totally orders all operations along a single timeline.",
+    "concepts": [
+      "total-order"
+    ],
+    "section_ref": "ch09.s04"
+  },
+  {
+    "id": "ch09.f16",
+    "front": "What is causal consistency, and why is it attractive?",
+    "back": "A consistency model in which everyone sees causally related operations in causal order (if you see an effect you also see its cause), while concurrent operations may appear in any order. The strongest model that stays available during network partitions.",
+    "concepts": [
+      "causal-consistency"
+    ],
+    "section_ref": "ch09.s04"
+  },
+  {
+    "id": "ch09.f17",
+    "front": "How do Lamport timestamps work, and what can't they tell you?",
+    "back": "Timestamps are (counter, node ID) pairs. Everyone sends the maximum counter seen; receivers jump to it. This gives a total order consistent with causality, but cannot tell concurrent operations from dependent ones.",
+    "concepts": [
+      "lamport-timestamp"
+    ],
+    "section_ref": "ch09.s04"
+  },
+  {
+    "id": "ch09.f18",
+    "front": "Why can't Lamport timestamps enforce a unique username on their own?",
+    "back": "The total order is known only after collecting every operation; a concurrent claim with a lower timestamp may still be on its way, so deciding now would mean asking every node.",
+    "concepts": [
+      "lamport-timestamp"
+    ],
+    "section_ref": "ch09.s04"
+  },
+  {
+    "id": "ch09.f19",
+    "front": "Three noncausal sequence number generators?",
+    "back": "Per-node odd/even (or node-ID bits); physical time-of-day timestamps; preallocated blocks. Scalable, but not consistent with causality.",
+    "concepts": [
+      "logical-clock"
+    ],
+    "section_ref": "ch09.s04"
+  },
+  {
+    "id": "ch09.f20",
+    "front": "What is total order broadcast?",
+    "back": "A protocol that delivers every message reliably to all nodes in the same order, fixing the order at delivery time. Equivalent to consensus; the basis of replicated logs.",
+    "concepts": [
+      "total-order-broadcast"
+    ],
+    "section_ref": "ch09.s05"
+  },
+  {
+    "id": "ch09.f21",
+    "front": "What is state machine replication?",
+    "back": "Keeping replicas consistent by having each one apply the same deterministic operations in the same order, usually delivered by total order broadcast.",
+    "concepts": [
+      "state-machine-replication"
+    ],
+    "section_ref": "ch09.s05"
+  },
+  {
+    "id": "ch09.f22",
+    "front": "What does a log-based username service give you if reads come from local replicas?",
+    "back": "Sequential (timeline) consistency: all nodes agree on one order, but reads may be stale, so it is slightly weaker than linearizability.",
+    "concepts": [
+      "sequential-consistency"
+    ],
+    "section_ref": "ch09.s05"
+  },
+  {
+    "id": "ch09.f23",
+    "front": "Five uses of total order broadcast?",
+    "back": "Database replication (state machine replication); serial transactions via stored procedures; a shared log; fencing tokens (zxid); linearizable compare-and-set.",
+    "concepts": [
+      "total-order-broadcast"
+    ],
+    "section_ref": "ch09.s05"
+  },
+  {
+    "id": "ch09.f24",
+    "front": "Three ways to make reads linearizable on top of a log?",
+    "back": "Sequence the read through the log; fetch the latest log position and wait for it (ZooKeeper sync()); read from a synchronously updated replica (chain replication).",
+    "concepts": [
+      "total-order-broadcast",
+      "linearizability"
+    ],
+    "section_ref": "ch09.s05"
+  },
+  {
+    "id": "ch09.f25",
+    "front": "Key difference between total order broadcast and timestamp ordering?",
+    "back": "Total order broadcast fixes the order at delivery and has no gaps (wait for 5 before 6); timestamps can always be overtaken by an unseen lower one.",
+    "concepts": [
+      "total-order-broadcast",
+      "lamport-timestamp"
+    ],
+    "section_ref": "ch09.s05"
   }
 ]
