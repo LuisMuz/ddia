@@ -25,8 +25,10 @@ leaked secret cannot be un-leaked, so there prevention beats recovery.
 
 1. **Hardware faults.** Disks, RAM, power and network cables fail all the time at scale. With a disk
    [[mean-time-to-failure]] of roughly 10–50 years, a cluster of 10,000 disks loses about one disk a day. The classic
-   answer is redundancy inside a machine: RAID, dual power supplies, hot-swappable parts, backup generators. That
-   used to be enough. Now data volumes push applications onto many machines, and cloud platforms such as AWS favour
+   answer is redundancy inside a machine: RAID, dual power supplies, hot-swappable CPUs, batteries and diesel
+   generators. For most applications that used to be enough: a whole machine rarely died, and if it did, restoring a
+   backup onto a new machine meant tolerable downtime. Only the few applications that needed high availability ran
+   redundant machines. Now data volumes push applications onto many machines, and cloud platforms such as AWS favour
    flexibility over the reliability of any one virtual machine, which can vanish without warning. So systems
    increasingly tolerate the loss of *whole machines* in software. A bonus: such a system can be patched one node at
    a time, a [[rolling-upgrade]], with no planned downtime.
