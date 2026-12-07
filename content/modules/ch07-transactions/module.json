@@ -1,0 +1,103 @@
+{
+  "id": "ch07",
+  "part": 2,
+  "order": 7,
+  "title": "Transactions",
+  "slug": "transactions",
+  "book_pages": [
+    213,
+    258
+  ],
+  "references_pages": [
+    259,
+    264
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch07.s01",
+      "title": "The slippery concept of a transaction",
+      "book_pages": [
+        214,
+        224
+      ],
+      "file": "sections/01-slippery-concept-transaction.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "The slippery concept of a transaction",
+        "The meaning of ACID",
+        "Single-object and multi-object operations"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch07.s02",
+      "title": "Weak Isolation: Read Committed and Snapshot Isolation",
+      "book_pages": [
+        224,
+        233
+      ],
+      "file": "sections/02-weak-isolation-read-committed-snapshot-isolation.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Weak isolation levels",
+        "Read committed",
+        "Snapshot isolation and repeatable read"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch07.s03",
+      "title": "Weak Isolation: Lost Updates, Write Skew and Phantoms",
+      "book_pages": [
+        233,
+        242
+      ],
+      "file": "sections/03-weak-isolation-lost-updates-write-skew.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Preventing lost updates",
+        "Preventing write skew and phantoms"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch07.s04",
+      "title": "Serializability: Actual Serial Execution and Two-Phase Locking",
+      "book_pages": [
+        242,
+        252
+      ],
+      "file": "sections/04-serializability-actual-serial-execution-two-phase.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "Serializability",
+        "Actual serial execution",
+        "Two-phase locking (2PL)"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch07.s05",
+      "title": "Serializable Snapshot Isolation (SSI)",
+      "book_pages": [
+        252,
+        257
+      ],
+      "file": "sections/05-serializable-snapshot-isolation-ssi.md",
+      "estimated_minutes": 18,
+      "covers": [
+        "Serializable snapshot isolation (SSI)"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

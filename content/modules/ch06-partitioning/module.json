@@ -1,0 +1,104 @@
+{
+  "id": "ch06",
+  "part": 2,
+  "order": 6,
+  "title": "Partitioning",
+  "slug": "partitioning",
+  "book_pages": [
+    191,
+    208
+  ],
+  "references_pages": [
+    209,
+    212
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch06.s01",
+      "title": "Partitioning and replication",
+      "book_pages": [
+        192,
+        193
+      ],
+      "file": "sections/01-partitioning-replication.md",
+      "estimated_minutes": 10,
+      "covers": [
+        "Partitioning and replication"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch06.s02",
+      "title": "Partitioning of key-value data",
+      "book_pages": [
+        193,
+        197
+      ],
+      "file": "sections/02-partitioning-key-value-data.md",
+      "estimated_minutes": 15,
+      "covers": [
+        "Partitioning of key-value data",
+        "Partitioning by key range",
+        "Partitioning by hash of key",
+        "Skewed workloads and relieving hot spots"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch06.s03",
+      "title": "Partitioning and secondary indexes",
+      "book_pages": [
+        197,
+        201
+      ],
+      "file": "sections/03-partitioning-secondary-indexes.md",
+      "estimated_minutes": 15,
+      "covers": [
+        "Partitioning and secondary indexes",
+        "Partitioning secondary indexes by document",
+        "Partitioning secondary indexes by term"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch06.s04",
+      "title": "Rebalancing partitions",
+      "book_pages": [
+        201,
+        205
+      ],
+      "file": "sections/04-rebalancing-partitions.md",
+      "estimated_minutes": 15,
+      "covers": [
+        "Rebalancing partitions",
+        "Strategies for rebalancing",
+        "Operations: automatic or manual rebalancing"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch06.s05",
+      "title": "Request routing",
+      "book_pages": [
+        205,
+        208
+      ],
+      "file": "sections/05-request-routing.md",
+      "estimated_minutes": 12,
+      "covers": [
+        "Request routing",
+        "Parallel query execution"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

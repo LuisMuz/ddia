@@ -1,0 +1,54 @@
+{
+  "id": "ddia",
+  "title": "Designing Data-Intensive Applications",
+  "author": "Martin Kleppmann",
+  "edition": "1st edition, O'Reilly Sixth Early Release (2016-07-11)",
+  "page_numbers": "Printed page numbers of the learner's copy (Sixth Early Release, 2016). The final 2017 print edition paginates differently.",
+  "parts": [
+    {
+      "number": 1,
+      "title": "Foundations of Data Systems",
+      "intro_pages": null,
+      "modules": [
+        "ch01",
+        "ch02",
+        "ch03",
+        "ch04"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Distributed Data",
+      "intro_pages": [
+        141,
+        144
+      ],
+      "modules": [
+        "ch05",
+        "ch06",
+        "ch07",
+        "ch08",
+        "ch09"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Derived Data",
+      "intro_pages": [
+        375,
+        376
+      ],
+      "modules": [
+        "ch10",
+        "ch11"
+      ]
+    }
+  ],
+  "missing_from_source": [
+    {
+      "chapter": 12,
+      "title": "The Future of Data Systems",
+      "reason": "Not present in this early-release PDF; see unit C12 in the build ledger."
+    }
+  ]
+}

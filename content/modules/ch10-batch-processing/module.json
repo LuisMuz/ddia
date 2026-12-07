@@ -1,0 +1,90 @@
+{
+  "id": "ch10",
+  "part": 3,
+  "order": 10,
+  "title": "Batch Processing",
+  "slug": "batch-processing",
+  "book_pages": [
+    377,
+    417
+  ],
+  "references_pages": [
+    418,
+    424
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch10.s01",
+      "title": "Batch Processing with Unix Tools",
+      "book_pages": [
+        379,
+        385
+      ],
+      "file": "sections/01-batch-processing-unix-tools.md",
+      "estimated_minutes": 21,
+      "covers": [
+        "Batch Processing with Unix Tools",
+        "Simple log analysis",
+        "The Unix philosophy"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch10.s02",
+      "title": "MapReduce: Job Execution and Joins",
+      "book_pages": [
+        385,
+        398
+      ],
+      "file": "sections/02-mapreduce-job-execution-joins.md",
+      "estimated_minutes": 42,
+      "covers": [
+        "MapReduce and Distributed Filesystems",
+        "MapReduce job execution",
+        "Reduce-side joins and grouping",
+        "Map-side joins"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch10.s03",
+      "title": "MapReduce: Workflow Outputs and Comparison with Databases",
+      "book_pages": [
+        398,
+        406
+      ],
+      "file": "sections/03-mapreduce-workflow-outputs-comparison-databases.md",
+      "estimated_minutes": 27,
+      "covers": [
+        "The output of batch workflows",
+        "Comparing MapReduce to distributed databases"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch10.s04",
+      "title": "Beyond MapReduce",
+      "book_pages": [
+        406,
+        416
+      ],
+      "file": "sections/04-beyond-mapreduce.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "Beyond MapReduce",
+        "Materialization of intermediate state",
+        "Graphs and iterative processing",
+        "High-level APIs and languages"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

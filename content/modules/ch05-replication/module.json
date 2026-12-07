@@ -1,0 +1,110 @@
+{
+  "id": "ch05",
+  "part": 2,
+  "order": 5,
+  "title": "Replication",
+  "slug": "replication",
+  "book_pages": [
+    145,
+    186
+  ],
+  "references_pages": [
+    187,
+    190
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch05.s01",
+      "title": "Leaders and Followers",
+      "book_pages": [
+        146,
+        155
+      ],
+      "file": "sections/01-leaders-followers.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Leaders and Followers",
+        "Synchronous vs. asynchronous replication",
+        "Setting up new followers",
+        "Handling node outages",
+        "Implementation of replication logs"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch05.s02",
+      "title": "Problems With Replication Lag",
+      "book_pages": [
+        155,
+        161
+      ],
+      "file": "sections/02-problems-replication-lag.md",
+      "estimated_minutes": 21,
+      "covers": [
+        "Problems With Replication Lag",
+        "Reading your own writes",
+        "Monotonic reads",
+        "Consistent prefix reads",
+        "Solutions for replication lag"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch05.s03",
+      "title": "Multi-leader replication",
+      "book_pages": [
+        161,
+        171
+      ],
+      "file": "sections/03-multi-leader-replication.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "Multi-leader replication",
+        "Use cases for multi-leader replication",
+        "Handling write conflicts",
+        "Multi-leader replication topologies"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch05.s04",
+      "title": "Leaderless Replication and Quorums",
+      "book_pages": [
+        171,
+        178
+      ],
+      "file": "sections/04-leaderless-replication-quorums.md",
+      "estimated_minutes": 24,
+      "covers": [
+        "Leaderless replication",
+        "Writing to the database when a node is down",
+        "Limitations of quorum consistency",
+        "Sloppy quorums and hinted handoff"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch05.s05",
+      "title": "Detecting Concurrent Writes",
+      "book_pages": [
+        178,
+        186
+      ],
+      "file": "sections/05-detecting-concurrent-writes.md",
+      "estimated_minutes": 27,
+      "covers": [
+        "Detecting concurrent writes"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

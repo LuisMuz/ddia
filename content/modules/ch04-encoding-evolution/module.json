@@ -1,0 +1,73 @@
+{
+  "id": "ch04",
+  "part": 1,
+  "order": 4,
+  "title": "Encoding and Evolution",
+  "slug": "encoding-evolution",
+  "book_pages": [
+    107,
+    135
+  ],
+  "references_pages": [
+    136,
+    140
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch04.s01",
+      "title": "Formats for Encoding Data: Language-Specific Formats, JSON and XML",
+      "book_pages": [
+        108,
+        113
+      ],
+      "file": "sections/01-formats-encoding-data-language-specific-formats.md",
+      "estimated_minutes": 18,
+      "covers": [
+        "Formats for Encoding Data",
+        "Language-specific formats",
+        "JSON, XML and binary variants"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch04.s02",
+      "title": "Thrift, Protocol Buffers and Avro",
+      "book_pages": [
+        113,
+        124
+      ],
+      "file": "sections/02-thrift-protocol-buffers-avro.md",
+      "estimated_minutes": 36,
+      "covers": [
+        "Thrift and Protocol Buffers",
+        "Avro",
+        "The merits of schemas"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch04.s03",
+      "title": "Modes of Data Flow",
+      "book_pages": [
+        124,
+        135
+      ],
+      "file": "sections/03-modes-data-flow.md",
+      "estimated_minutes": 36,
+      "covers": [
+        "Modes of Data Flow",
+        "Data flow through databases",
+        "Data flow through services: REST and RPC",
+        "Message passing data flow"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

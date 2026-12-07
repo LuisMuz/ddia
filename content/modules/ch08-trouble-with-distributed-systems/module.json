@@ -1,0 +1,107 @@
+{
+  "id": "ch08",
+  "part": 2,
+  "order": 8,
+  "title": "The Trouble with Distributed Systems",
+  "slug": "trouble-with-distributed-systems",
+  "book_pages": [
+    265,
+    302
+  ],
+  "references_pages": [
+    303,
+    310
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch08.s01",
+      "title": "Faults and Partial Failures",
+      "book_pages": [
+        266,
+        269
+      ],
+      "file": "sections/01-faults-partial-failures.md",
+      "estimated_minutes": 12,
+      "covers": [
+        "Faults and Partial Failures",
+        "Cloud computing and supercomputing"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch08.s02",
+      "title": "Unreliable Networks",
+      "book_pages": [
+        269,
+        278
+      ],
+      "file": "sections/02-unreliable-networks.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Unreliable Networks",
+        "Network faults in practice",
+        "Detecting faults",
+        "Timeouts and unbounded delays",
+        "Synchronous vs. asynchronous networks"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch08.s03",
+      "title": "Unreliable Clocks",
+      "book_pages": [
+        278,
+        287
+      ],
+      "file": "sections/03-unreliable-clocks.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Unreliable Clocks",
+        "Monotonic vs. time-of-day clocks",
+        "Clock synchronization and accuracy",
+        "Relying on synchronized clocks"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch08.s04",
+      "title": "Process Pauses",
+      "book_pages": [
+        287,
+        291
+      ],
+      "file": "sections/04-process-pauses.md",
+      "estimated_minutes": 15,
+      "covers": [
+        "Process pauses"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch08.s05",
+      "title": "Knowledge, Truth and Lies",
+      "book_pages": [
+        291,
+        302
+      ],
+      "file": "sections/05-knowledge-truth-lies.md",
+      "estimated_minutes": 36,
+      "covers": [
+        "Knowledge, Truth and Lies",
+        "The truth is defined by the majority",
+        "Byzantine faults",
+        "System model and reality"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

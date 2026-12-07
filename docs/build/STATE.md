@@ -37,6 +37,6 @@
 
 ### P0.2 — in_progress
 
-detect-edition [x], toc [ ], extracts [ ], course-json [ ], stub-modules [ ], phase2-units [ ]
+detect-edition [x], toc [x], extracts [x], course-json [x], stub-modules [x], phase2-units [ ]
 
-Resume note: Edition detected (Sixth Early Release). Next: write scripts/extract_pdf.py → source/toc.json + source/extracted/chNN.md.
+Resume note: toc.json, 11 extracts, course.json and 11 stub modules done (51 sections). Next: add Phase 2 units + checkpoints B/C/D to ledger.

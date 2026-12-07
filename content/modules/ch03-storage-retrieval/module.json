@@ -1,0 +1,91 @@
+{
+  "id": "ch03",
+  "part": 1,
+  "order": 3,
+  "title": "Storage and Retrieval",
+  "slug": "storage-retrieval",
+  "book_pages": [
+    67,
+    100
+  ],
+  "references_pages": [
+    101,
+    106
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch03.s01",
+      "title": "Hash Indexes, SSTables and LSM-Trees",
+      "book_pages": [
+        68,
+        77
+      ],
+      "file": "sections/01-hash-indexes-sstables-lsm-trees.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Data Structures that Power Your Database",
+        "Hash indexes",
+        "SSTables and LSM-trees"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch03.s02",
+      "title": "B-Trees and Other Indexing Structures",
+      "book_pages": [
+        77,
+        87
+      ],
+      "file": "sections/02-b-trees-other-indexing-structures.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "B-trees",
+        "Other indexing structures",
+        "Keeping everything in memory"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch03.s03",
+      "title": "Transaction Processing or Analytics?",
+      "book_pages": [
+        87,
+        93
+      ],
+      "file": "sections/03-transaction-processing-or-analytics.md",
+      "estimated_minutes": 21,
+      "covers": [
+        "Transaction Processing or Analytics?",
+        "Data warehousing",
+        "Stars and snowflakes: schemas for analytics"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch03.s04",
+      "title": "Column-oriented storage",
+      "book_pages": [
+        93,
+        100
+      ],
+      "file": "sections/04-column-oriented-storage.md",
+      "estimated_minutes": 24,
+      "covers": [
+        "Column-oriented storage",
+        "Column compression",
+        "Sort order in column storage",
+        "Writing to column-oriented storage",
+        "Aggregation: Data cubes and materialized views"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

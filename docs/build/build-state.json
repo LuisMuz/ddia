@@ -85,26 +85,26 @@
         },
         {
           "name": "toc",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "extracts",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "course-json",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "stub-modules",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "phase2-units",
           "status": "pending"
         }
       ],
-      "resume_note": "Edition detected (Sixth Early Release). Next: write scripts/extract_pdf.py → source/toc.json + source/extracted/chNN.md.",
+      "resume_note": "toc.json, 11 extracts, course.json and 11 stub modules done (51 sections). Next: add Phase 2 units + checkpoints B/C/D to ledger.",
       "started": "2026-12-06",
       "completed": null,
       "verified": null

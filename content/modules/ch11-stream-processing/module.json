@@ -1,0 +1,90 @@
+{
+  "id": "ch11",
+  "part": 3,
+  "order": 11,
+  "title": "Stream Processing",
+  "slug": "stream-processing",
+  "book_pages": [
+    425,
+    463
+  ],
+  "references_pages": [
+    464,
+    469
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch11.s01",
+      "title": "Transmitting Event Streams",
+      "book_pages": [
+        426,
+        436
+      ],
+      "file": "sections/01-transmitting-event-streams.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "Transmitting Event Streams",
+        "Messaging systems",
+        "Partitioned logs"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch11.s02",
+      "title": "Databases and streams",
+      "book_pages": [
+        436,
+        448
+      ],
+      "file": "sections/02-databases-streams.md",
+      "estimated_minutes": 39,
+      "covers": [
+        "Databases and streams",
+        "Keeping systems in sync",
+        "Change data capture",
+        "Event sourcing",
+        "State, streams, and immutability"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch11.s03",
+      "title": "Processing Streams: Uses and Reasoning About Time",
+      "book_pages": [
+        448,
+        457
+      ],
+      "file": "sections/03-processing-streams-uses-reasoning-about-time.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Processing Streams",
+        "Uses of stream processing",
+        "Reasoning about time"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch11.s04",
+      "title": "Stream Joins and Fault Tolerance",
+      "book_pages": [
+        457,
+        462
+      ],
+      "file": "sections/04-stream-joins-fault-tolerance.md",
+      "estimated_minutes": 18,
+      "covers": [
+        "Stream joins",
+        "Fault tolerance"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}
