@@ -1,0 +1,348 @@
+[
+  {
+    "id": "ch01.q01",
+    "type": "single",
+    "prompt": "What usually limits a data-intensive application?",
+    "options": [
+      "Raw CPU power",
+      "The amount, complexity and rate of change of its data",
+      "The number of programming languages it uses",
+      "Screen rendering speed"
+    ],
+    "answer": 1,
+    "explanation": "The chapter contrasts data-intensive with compute-intensive: the bottleneck is the amount, complexity or rate of change of data, not raw CPU.",
+    "section_ref": "ch01.s01",
+    "concepts": [
+      "data-intensive-application"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q02",
+    "type": "multi",
+    "prompt": "Which examples does the chapter give of tools that blur the line between data-system categories?",
+    "options": [
+      "Redis used as a message queue",
+      "Memcached as an application cache",
+      "Apache Kafka with database-like durability",
+      "Solr as a full-text search server"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Redis is a datastore also used as a message queue, and Kafka is a message queue with database-like durability. Memcached and Solr are mentioned as single-purpose parts of a composite system.",
+    "section_ref": "ch01.s01",
+    "concepts": [
+      "data-system"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q03",
+    "type": "true_false",
+    "prompt": "When an application keeps a Memcached cache and an Elasticsearch index next to its main database, the tools normally keep each other in sync automatically.",
+    "answer": false,
+    "explanation": "They do not know about each other. It is normally the application code's job to update or invalidate the cache and reindex on writes.",
+    "section_ref": "ch01.s01",
+    "concepts": [
+      "data-system"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q04",
+    "type": "scenario",
+    "prompt": "Your API serves product pages from a cache and writes price changes to the database. A customer sees an old price for ten minutes after an update. Which statement best describes the situation?",
+    "options": [
+      "The database is unreliable and should be replaced",
+      "Caches can never be used for data that changes",
+      "Your composite data system lacks a rule for invalidating or updating the cache on writes, so its guarantee is weaker than clients assume",
+      "This is a scalability problem that more cache servers would fix"
+    ],
+    "answer": 2,
+    "explanation": "Once you combine tools behind an API you are a data system designer: the API's consistency guarantee depends on how your code keeps the cache in step with the database on writes.",
+    "section_ref": "ch01.s01",
+    "concepts": [
+      "data-system",
+      "data-intensive-application"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q05",
+    "type": "short_answer",
+    "prompt": "Name the three concerns Chapter 1 says matter in most software systems, and say in a few words what each means.",
+    "answer": "Reliability: keeps working correctly when things go wrong. Scalability: has reasonable ways to cope with growth in data, traffic or complexity. Maintainability: many people can operate and evolve it productively over time.",
+    "explanation": "These three frame the whole book; the rest of Chapter 1 defines each precisely.",
+    "section_ref": "ch01.s01",
+    "concepts": [
+      "reliability",
+      "scalability",
+      "maintainability"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q06",
+    "type": "single",
+    "prompt": "Which statement correctly distinguishes a fault from a failure?",
+    "options": [
+      "A fault is one component deviating from its spec; a failure is the whole system no longer providing service",
+      "A fault is caused by people; a failure is caused by hardware",
+      "They are synonyms",
+      "A failure is a small fault that was logged"
+    ],
+    "answer": 0,
+    "explanation": "A fault is one component deviating from spec; a failure is the system as a whole no longer serving users. Fault tolerance stops the first turning into the second.",
+    "section_ref": "ch01.s02",
+    "concepts": [
+      "fault",
+      "failure"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q07",
+    "type": "scenario",
+    "prompt": "A storage cluster has 10,000 hard disks with an MTTF of about 10 to 50 years. About how often should operators expect a disk to die, and what follows for the design?",
+    "options": [
+      "About once a year, so manual recovery is fine",
+      "About once a day, so recovery must be automatic and routine",
+      "Almost never, because MTTF is decades",
+      "Every hour, so the cluster can never be reliable"
+    ],
+    "answer": 1,
+    "explanation": "10,000 disks with multi-decade MTTFs means roughly one disk failure per day. At that rate, replacing and recovering must be routine and automatic, not an emergency.",
+    "section_ref": "ch01.s02",
+    "concepts": [
+      "mean-time-to-failure",
+      "fault-tolerance"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q08",
+    "type": "true_false",
+    "prompt": "Hardware faults on different machines are usually strongly correlated, which is why they cause most outages.",
+    "answer": false,
+    "explanation": "Hardware faults are mostly random and independent (weak correlations exist, e.g. shared rack temperature). Systematic software faults are the correlated kind and cause many more failures; in the cited study, operator configuration errors were the leading cause.",
+    "section_ref": "ch01.s02",
+    "concepts": [
+      "systematic-fault",
+      "fault"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q09",
+    "type": "scenario",
+    "prompt": "At midnight every application server in your fleet hangs at the same moment because of a time-handling bug in the kernel. Which category of fault is this, and why is it especially dangerous?",
+    "options": [
+      "A hardware fault; it is dangerous because disks are old",
+      "A human error; it is dangerous because operators panic",
+      "A systematic software fault; it hits every node at once, so redundancy of identical machines does not help",
+      "A cascading failure caused by a single slow dependency"
+    ],
+    "answer": 2,
+    "explanation": "This mirrors the 2012 leap-second bug. A software bug present on every node is a systematic fault: it is correlated, so redundancy across identical machines does not help.",
+    "section_ref": "ch01.s02",
+    "concepts": [
+      "systematic-fault",
+      "cascading-failure"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q10",
+    "type": "scenario",
+    "prompt": "Your team proposes running a tool in production that randomly kills service instances during business hours. A manager objects that this adds risk. Give the argument for doing it, and one condition that makes it safe.",
+    "answer": "Error-handling and recovery paths rarely run, so they are often buggy; killing instances on purpose exercises them continuously and proves the system tolerates the fault before a real one happens (as with Netflix's Chaos Monkey). It needs good monitoring and the ability to recover quickly, and it should start with faults the design already claims to tolerate.",
+    "explanation": "Deliberate fault injection raises the fault rate to lower the failure rate. It only makes sense for faults the system is designed to tolerate, with monitoring in place.",
+    "section_ref": "ch01.s02",
+    "concepts": [
+      "fault-injection",
+      "fault-tolerance",
+      "telemetry"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch01.q11",
+    "type": "single",
+    "prompt": "Why did Twitter's switch to fan-out on write make sense for home timelines?",
+    "options": [
+      "Writes were more frequent than reads",
+      "It reduced the total number of stored tweets",
+      "Timeline reads outnumbered tweet posts by almost two orders of magnitude",
+      "It made posting a tweet cheaper"
+    ],
+    "answer": 2,
+    "explanation": "Timeline reads (300k/s) outnumber posts (4.6k/s on average) by almost two orders of magnitude, so doing the work once at write time is cheaper overall.",
+    "section_ref": "ch01.s03",
+    "concepts": [
+      "fan-out",
+      "load-parameters"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q12",
+    "type": "multi",
+    "prompt": "Which of these contribute to a request's response time as the client sees it?",
+    "options": [
+      "Time the server spends processing it (service time)",
+      "Network delays",
+      "Time spent waiting in a queue",
+      "The service's throughput in requests per second"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Response time is service time plus network and queueing delays. Throughput is a separate measure of work per unit time.",
+    "section_ref": "ch01.s03",
+    "concepts": [
+      "response-time",
+      "latency",
+      "throughput"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q13",
+    "type": "scenario",
+    "prompt": "Your service's median response time is 80 ms, but users complain that pages are slow. Each page triggers 20 backend calls in parallel. What is the most likely explanation?",
+    "options": [
+      "The median is wrong because averages are always misleading",
+      "The servers need vertical scaling",
+      "Users are measuring the wrong thing",
+      "Each page waits for the slowest of 20 calls, so rare slow calls make many pages slow (tail latency amplification)"
+    ],
+    "answer": 3,
+    "explanation": "A page is as slow as its slowest call. With 20 calls, even a small fraction of slow calls makes a large fraction of pages slow: tail latency amplification. Look at p99/p999, measured at the client.",
+    "section_ref": "ch01.s03",
+    "concepts": [
+      "tail-latency-amplification",
+      "tail-latency",
+      "percentile"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch01.q14",
+    "type": "scenario",
+    "prompt": "You have p99 response times from 12 servers for the last hour. A colleague averages them for the dashboard. What should you do instead?",
+    "options": [
+      "Combine the servers' response-time histograms and compute p99 from the result",
+      "Take the maximum of the 12 values",
+      "Average them, but weight by request count",
+      "Report the median of the 12 values"
+    ],
+    "answer": 0,
+    "explanation": "Averaging percentiles is mathematically meaningless. Merge the response-time histograms from all servers, then compute the p99 from the merged histogram.",
+    "section_ref": "ch01.s03",
+    "concepts": [
+      "percentile",
+      "telemetry"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch01.q15",
+    "type": "scenario",
+    "prompt": "A load test sends a new request only after the previous response arrives, and reports excellent response times. Why might production be much slower, and how should the test be changed?",
+    "answer": "Because the client waits, queues never build up, so queueing delay (a large part of high-percentile response time) is hidden. The load generator should send requests at the target rate independently of responses, and response time should be measured at the client.",
+    "explanation": "The chapter warns that closed-loop load generators keep queues artificially short and skew measurements.",
+    "section_ref": "ch01.s03",
+    "concepts": [
+      "response-time",
+      "head-of-line-blocking"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q16",
+    "type": "single",
+    "prompt": "According to the chapter, where does most of the cost of software lie?",
+    "options": [
+      "In initial development",
+      "In hardware purchases",
+      "In user interface design",
+      "In ongoing maintenance after the initial development"
+    ],
+    "answer": 3,
+    "explanation": "Most cost is ongoing maintenance: fixing bugs, operating, investigating failures, porting, adapting to new uses, repaying technical debt, adding features.",
+    "section_ref": "ch01.s04",
+    "concepts": [
+      "maintainability"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q17",
+    "type": "true_false",
+    "prompt": "Making a system simpler, in the chapter's sense, means removing features.",
+    "answer": false,
+    "explanation": "Simplicity means removing accidental complexity, which comes from the implementation rather than the problem. Functionality can stay.",
+    "section_ref": "ch01.s04",
+    "concepts": [
+      "simplicity",
+      "accidental-complexity"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch01.q18",
+    "type": "scenario",
+    "prompt": "A storage system restarts failed nodes on its own and gives operators no way to pause it. During a maintenance window it keeps 'healing' nodes the team is deliberately taking down. Which operability principle is being violated?",
+    "options": [
+      "Avoid dependence on individual machines",
+      "Self-heal where appropriate, but give administrators manual control over the system state",
+      "Provide good documentation",
+      "Integrate with standard tools"
+    ],
+    "answer": 1,
+    "explanation": "Good operability means self-healing where appropriate while still giving administrators manual control, and predictable behaviour with few surprises.",
+    "section_ref": "ch01.s04",
+    "concepts": [
+      "operability"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch01.q19",
+    "type": "scenario",
+    "prompt": "Your codebase has a special case in the billing service to work around a timezone bug in the reporting service, plus three caching hacks added during an incident. Which concept describes this complexity, and what is the chapter's main tool against it?",
+    "options": [
+      "Essential complexity; more tests",
+      "Evolvability; refactoring one file at a time",
+      "Operability; better monitoring",
+      "Accidental complexity; good abstractions"
+    ],
+    "answer": 3,
+    "explanation": "Workarounds and performance hacks come from the implementation, not the users' problem: accidental complexity. Good abstractions hide detail behind clean, reusable interfaces and are the main tool against it.",
+    "section_ref": "ch01.s04",
+    "concepts": [
+      "accidental-complexity",
+      "abstraction",
+      "big-ball-of-mud"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch01.q20",
+    "type": "short_answer",
+    "prompt": "Explain what evolvability means and why the chapter says it depends on simplicity and abstraction.",
+    "answer": "Evolvability is how easily a whole data system can be changed for new or unanticipated requirements: agility at system level rather than within a few files. Simple, well-abstracted systems are easier to understand, so changes are safer and cheaper.",
+    "explanation": "The chapter uses evolvability for system-level agility, illustrated by refactoring Twitter's timeline architecture from one approach to the other.",
+    "section_ref": "ch01.s04",
+    "concepts": [
+      "evolvability",
+      "simplicity",
+      "abstraction"
+    ],
+    "difficulty": 2
+  }
+]
