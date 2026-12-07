@@ -1,0 +1,65 @@
+{
+  "resources": [
+    {
+      "title": "Protocol Buffers Language Guide (proto3)",
+      "url": "https://protobuf.dev/programming-guides/proto3/",
+      "kind": "docs",
+      "why": "The official guide, including its \"Updating A Message Type\" list of which schema changes are safe on the wire.",
+      "section_refs": [
+        "ch04.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Apache Avro Specification",
+      "url": "https://avro.apache.org/docs/1.11.1/specification/",
+      "kind": "docs",
+      "why": "The exact rules for binary encoding, object container files and writer/reader schema resolution.",
+      "section_refs": [
+        "ch04.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Schema evolution in Avro, Protocol Buffers and Thrift (Martin Kleppmann, 2012)",
+      "url": "https://martin.kleppmann.com/2012/12/05/schema-evolution-in-avro-protocol-buffers-thrift.html",
+      "kind": "article",
+      "why": "The author's own byte-by-byte comparison that section 4.2 grew out of.",
+      "section_refs": [
+        "ch04.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Introduction to gRPC",
+      "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+      "kind": "docs",
+      "why": "How a modern RPC framework uses Protocol Buffers as its IDL and wire format.",
+      "section_refs": [
+        "ch04.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Designing robust and predictable APIs with idempotency (Stripe, 2017)",
+      "url": "https://stripe.com/blog/idempotency",
+      "kind": "article",
+      "why": "Idempotency keys and retries with backoff: the practical answer to RPC's duplicate-request problem.",
+      "section_refs": [
+        "ch04.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Fallacies of distributed computing (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing",
+      "kind": "article",
+      "why": "The classic list of false assumptions (\"the network is reliable\", \"latency is zero\") behind RPC's flawed abstraction.",
+      "section_refs": [
+        "ch04.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": []
+}

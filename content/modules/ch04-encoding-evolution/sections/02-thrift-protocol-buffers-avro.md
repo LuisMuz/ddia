@@ -155,8 +155,8 @@ flowchart LR
 
 ## In real systems
 
-- Protocol Buffers' proto3 syntax removed `required` altogether, after experience showed that required fields make
-  removing a field impossible; the evolution rules above are why.
+- Protocol Buffers' newer proto3 syntax has no `required` label at all (fields are optional, implicit, repeated or
+  map), which sidesteps the "a required field can never be removed" trap described above.
 - Kafka deployments often keep Avro or Protobuf schemas in a schema registry, which stores each version, prefixes
   messages with a schema ID, and rejects incompatible changes: the "database of schema versions" in practice.
 - Avro and Parquet files are common formats for dumps and data lakes because they carry their schema with them.
