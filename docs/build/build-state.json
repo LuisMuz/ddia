@@ -1108,7 +1108,7 @@
       "sub_steps": [
         {
           "name": "sections",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "terms",
@@ -1139,7 +1139,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "sections done (s01-s03). Next: terms.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
