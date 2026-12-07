@@ -1,0 +1,14 @@
+{
+  "slug": "leaderless-replication",
+  "term": "Leaderless replication",
+  "aliases": [
+    "Dynamo-style replication"
+  ],
+  "definition": "Replication without a leader: clients (or a coordinator) send each write to several replicas and read from several in parallel. Used by Dynamo, Riak, Cassandra and Voldemort; no failover is needed.",
+  "related": [
+    "quorum",
+    "read-repair",
+    "anti-entropy"
+  ],
+  "first_section": "ch05.s04"
+}

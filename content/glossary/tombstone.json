@@ -5,7 +5,8 @@
   "definition": "A special record appended to mark a key as deleted. During merging it tells the process to discard all earlier values for that key.",
   "related": [
     "compaction",
-    "log-segment"
+    "log-segment",
+    "siblings"
   ],
   "first_section": "ch03.s01"
 }

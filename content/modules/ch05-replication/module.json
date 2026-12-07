@@ -118,7 +118,14 @@
         "Limitations of Quorum Consistency",
         "Sloppy Quorums and Hinted Handoff"
       ],
-      "terms": [],
+      "terms": [
+        "leaderless-replication",
+        "quorum",
+        "read-repair",
+        "anti-entropy",
+        "sloppy-quorum",
+        "hinted-handoff"
+      ],
       "key_takeaways": []
     },
     {
@@ -133,7 +140,12 @@
       "covers": [
         "Detecting Concurrent Writes"
       ],
-      "terms": [],
+      "terms": [
+        "happens-before",
+        "concurrency",
+        "version-vector",
+        "siblings"
+      ],
       "key_takeaways": []
     }
   ]

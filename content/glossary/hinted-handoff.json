@@ -1,0 +1,10 @@
+{
+  "slug": "hinted-handoff",
+  "term": "Hinted handoff",
+  "aliases": [],
+  "definition": "After a network problem heals, nodes that temporarily accepted writes for others under a sloppy quorum forward them to the proper home nodes.",
+  "related": [
+    "sloppy-quorum"
+  ],
+  "first_section": "ch05.s04"
+}

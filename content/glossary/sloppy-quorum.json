@@ -1,0 +1,11 @@
+{
+  "slug": "sloppy-quorum",
+  "term": "Sloppy quorum",
+  "aliases": [],
+  "definition": "Accepting writes (and reads) on reachable nodes outside a value's usual n home nodes when those are unreachable. Raises write availability but loses the read/write overlap until hinted handoff.",
+  "related": [
+    "hinted-handoff",
+    "quorum"
+  ],
+  "first_section": "ch05.s04"
+}

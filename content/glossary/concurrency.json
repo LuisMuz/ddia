@@ -1,0 +1,14 @@
+{
+  "slug": "concurrency",
+  "term": "Concurrency",
+  "aliases": [
+    "Concurrent operations"
+  ],
+  "definition": "Two operations are concurrent if neither happens before the other, meaning neither knew about the other, regardless of physical time. Concurrent writes to the same key conflict.",
+  "related": [
+    "happens-before",
+    "siblings",
+    "last-write-wins"
+  ],
+  "first_section": "ch05.s05"
+}

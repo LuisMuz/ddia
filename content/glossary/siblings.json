@@ -1,0 +1,14 @@
+{
+  "slug": "siblings",
+  "term": "Siblings",
+  "aliases": [
+    "Concurrent values"
+  ],
+  "definition": "The concurrently written values that a database keeps for one key instead of discarding them, as Riak calls them. The application merges them, using tombstones to remember deletions.",
+  "related": [
+    "version-vector",
+    "tombstone",
+    "crdt"
+  ],
+  "first_section": "ch05.s05"
+}

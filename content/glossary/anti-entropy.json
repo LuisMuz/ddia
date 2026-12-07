@@ -1,0 +1,11 @@
+{
+  "slug": "anti-entropy",
+  "term": "Anti-entropy",
+  "aliases": [],
+  "definition": "A background process that compares replicas and copies missing data between them, in no particular order and sometimes with long delays. Repairs rarely read values too.",
+  "related": [
+    "read-repair",
+    "leaderless-replication"
+  ],
+  "first_section": "ch05.s04"
+}
