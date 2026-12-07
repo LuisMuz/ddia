@@ -1,0 +1,12 @@
+{
+  "slug": "failover",
+  "term": "Failover",
+  "aliases": [],
+  "definition": "Promoting a follower to leader when the leader fails, then pointing clients and other followers at it. Automatic failover risks lost writes, split brain and needless failovers from bad timeouts.",
+  "related": [
+    "split-brain",
+    "leader"
+  ],
+  "first_section": "ch05.s01",
+  "long_explanation_md": "**Steps:** detect the failure (usually a timeout); choose a new leader (election or controller, preferring the most up-to-date replica); reconfigure clients and make the old leader step down.\n\n**Risks:** unreplicated writes discarded; reused keys breaking other systems (the GitHub incident); split brain; timeouts too short (needless failovers) or too long (slow recovery)."
+}

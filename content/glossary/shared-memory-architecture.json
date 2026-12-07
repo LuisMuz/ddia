@@ -1,0 +1,12 @@
+{
+  "slug": "shared-memory-architecture",
+  "term": "Shared-memory architecture",
+  "aliases": [],
+  "definition": "Scaling by buying one bigger machine whose CPUs share memory and disks. Cost grows faster than linearly, bottlenecks limit gains, and it stays in one location.",
+  "related": [
+    "shared-disk-architecture",
+    "shared-nothing-architecture",
+    "vertical-scaling"
+  ],
+  "first_section": "ch05.s01"
+}

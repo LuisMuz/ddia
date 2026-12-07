@@ -1,0 +1,10 @@
+{
+  "slug": "replication-topology",
+  "term": "Replication topology",
+  "aliases": [],
+  "definition": "The paths along which writes travel between leaders: circular, star (tree) or all-to-all. Sparse topologies break when a node fails; dense ones can deliver writes out of causal order.",
+  "related": [
+    "multi-leader-replication"
+  ],
+  "first_section": "ch05.s03"
+}

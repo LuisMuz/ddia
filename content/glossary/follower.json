@@ -1,0 +1,16 @@
+{
+  "slug": "follower",
+  "term": "Follower",
+  "aliases": [
+    "Read replica",
+    "Secondary",
+    "Slave",
+    "Hot standby"
+  ],
+  "definition": "A replica that receives the leader's stream of changes and applies them in order. Read-only for clients; after a crash it catches up by requesting the changes it missed.",
+  "related": [
+    "leader",
+    "replication-lag"
+  ],
+  "first_section": "ch05.s01"
+}

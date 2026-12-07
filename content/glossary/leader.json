@@ -1,0 +1,15 @@
+{
+  "slug": "leader",
+  "term": "Leader",
+  "aliases": [
+    "Master",
+    "Primary"
+  ],
+  "definition": "The replica that accepts writes in leader-based replication. It writes each change locally, then sends it to the followers through the replication log.",
+  "related": [
+    "follower",
+    "leader-based-replication",
+    "failover"
+  ],
+  "first_section": "ch05.s01"
+}

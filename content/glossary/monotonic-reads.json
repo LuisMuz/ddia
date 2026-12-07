@@ -1,0 +1,11 @@
+{
+  "slug": "monotonic-reads",
+  "term": "Monotonic reads",
+  "aliases": [],
+  "definition": "A guarantee that once a user has seen newer data, later reads never return older data. Often implemented by routing each user's reads to the same replica.",
+  "related": [
+    "read-after-write-consistency",
+    "consistent-prefix-reads"
+  ],
+  "first_section": "ch05.s02"
+}

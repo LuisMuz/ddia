@@ -1,0 +1,13 @@
+{
+  "slug": "last-write-wins",
+  "term": "Last write wins",
+  "aliases": [
+    "LWW"
+  ],
+  "definition": "Resolving conflicts by keeping the write with the highest timestamp or ID and discarding the others. Simple and convergent, but silently loses concurrent writes.",
+  "related": [
+    "conflict-resolution",
+    "write-conflict"
+  ],
+  "first_section": "ch05.s03"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "wal-shipping",
+  "term": "WAL shipping",
+  "aliases": [
+    "Write-ahead log shipping",
+    "Physical replication"
+  ],
+  "definition": "Replicating by sending the storage engine's own write-ahead log to followers, which rebuild identical data structures. Exact, but tied to the storage format, which can block zero-downtime upgrades.",
+  "related": [
+    "write-ahead-log",
+    "logical-log"
+  ],
+  "first_section": "ch05.s01"
+}

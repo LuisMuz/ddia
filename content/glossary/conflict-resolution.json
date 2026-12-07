@@ -1,0 +1,14 @@
+{
+  "slug": "conflict-resolution",
+  "term": "Conflict resolution",
+  "aliases": [
+    "Convergent conflict resolution"
+  ],
+  "definition": "Deciding the final value after a write conflict so that all replicas converge: last write wins, replica priority, merging values, or keeping all versions for application code or the user.",
+  "related": [
+    "last-write-wins",
+    "crdt",
+    "write-conflict"
+  ],
+  "first_section": "ch05.s03"
+}

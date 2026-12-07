@@ -1,0 +1,14 @@
+{
+  "slug": "logical-log",
+  "term": "Logical log",
+  "aliases": [
+    "Row-based replication",
+    "Logical replication"
+  ],
+  "definition": "A replication log that describes changes per row (new values for inserts, row identity for deletes and updates), independent of storage internals, so versions can differ and outside systems can parse it.",
+  "related": [
+    "change-data-capture",
+    "wal-shipping"
+  ],
+  "first_section": "ch05.s01"
+}

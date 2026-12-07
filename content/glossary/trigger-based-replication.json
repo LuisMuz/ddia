@@ -1,0 +1,11 @@
+{
+  "slug": "trigger-based-replication",
+  "term": "Trigger-based replication",
+  "aliases": [],
+  "definition": "Replication in the application layer: triggers log changes to a table that an external process copies elsewhere. Flexible (subsets, other databases, custom conflict logic) but slower and more fragile.",
+  "related": [
+    "change-data-capture",
+    "conflict-resolution"
+  ],
+  "first_section": "ch05.s01"
+}

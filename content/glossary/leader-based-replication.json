@@ -1,0 +1,16 @@
+{
+  "slug": "leader-based-replication",
+  "term": "Leader-based replication",
+  "aliases": [
+    "Single-leader replication",
+    "Master-slave replication",
+    "Active/passive replication"
+  ],
+  "definition": "One replica, the leader, accepts all writes and streams changes to the followers, which apply them in the same order. Reads may go to any replica.",
+  "related": [
+    "leader",
+    "follower",
+    "failover"
+  ],
+  "first_section": "ch05.s01"
+}

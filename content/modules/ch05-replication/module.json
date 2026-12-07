@@ -33,7 +33,23 @@
         "Handling Node Outages",
         "Implementation of Replication Logs"
       ],
-      "terms": [],
+      "terms": [
+        "replication",
+        "leader-based-replication",
+        "leader",
+        "follower",
+        "failover",
+        "shared-memory-architecture",
+        "shared-disk-architecture",
+        "synchronous-replication",
+        "asynchronous-replication",
+        "split-brain",
+        "statement-based-replication",
+        "wal-shipping",
+        "logical-log",
+        "change-data-capture",
+        "trigger-based-replication"
+      ],
       "key_takeaways": []
     },
     {
@@ -52,7 +68,13 @@
         "Consistent Prefix Reads",
         "Solutions for Replication Lag"
       ],
-      "terms": [],
+      "terms": [
+        "eventual-consistency",
+        "read-after-write-consistency",
+        "monotonic-reads",
+        "consistent-prefix-reads",
+        "replication-lag"
+      ],
       "key_takeaways": []
     },
     {
@@ -70,7 +92,15 @@
         "Handling Write Conflicts",
         "Multi-Leader Replication Topologies"
       ],
-      "terms": [],
+      "terms": [
+        "multi-leader-replication",
+        "write-conflict",
+        "replication-topology",
+        "last-write-wins",
+        "conflict-resolution",
+        "crdt",
+        "operational-transformation"
+      ],
       "key_takeaways": []
     },
     {

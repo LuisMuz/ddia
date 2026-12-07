@@ -1,0 +1,13 @@
+{
+  "slug": "synchronous-replication",
+  "term": "Synchronous replication",
+  "aliases": [
+    "Semi-synchronous replication"
+  ],
+  "definition": "The leader waits for a follower to confirm a write before reporting success. The follower is always up to date, but if it is slow or down, writes block; usually only one follower is synchronous.",
+  "related": [
+    "asynchronous-replication",
+    "leader-based-replication"
+  ],
+  "first_section": "ch05.s01"
+}

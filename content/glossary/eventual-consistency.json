@@ -1,0 +1,12 @@
+{
+  "slug": "eventual-consistency",
+  "term": "Eventual consistency",
+  "aliases": [],
+  "definition": "The promise that if writes stop, replicas will eventually converge to the same data. It sets no bound on how long that takes, so reads in the meantime may be stale.",
+  "related": [
+    "replication-lag",
+    "read-after-write-consistency",
+    "monotonic-reads"
+  ],
+  "first_section": "ch05.s02"
+}

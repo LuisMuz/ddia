@@ -1,0 +1,13 @@
+{
+  "slug": "operational-transformation",
+  "term": "Operational transformation",
+  "aliases": [
+    "OT"
+  ],
+  "definition": "The conflict resolution algorithm behind collaborative editors such as Google Docs and Etherpad, which transforms concurrent edits to an ordered list (the characters of a text) so they apply consistently.",
+  "related": [
+    "crdt",
+    "conflict-resolution"
+  ],
+  "first_section": "ch05.s03"
+}

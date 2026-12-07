@@ -1,0 +1,12 @@
+{
+  "slug": "asynchronous-replication",
+  "term": "Asynchronous replication",
+  "aliases": [],
+  "definition": "The leader sends changes to followers without waiting for them. Writes never block on followers, but followers lag, and confirmed writes can be lost if the leader fails.",
+  "related": [
+    "synchronous-replication",
+    "replication-lag",
+    "eventual-consistency"
+  ],
+  "first_section": "ch05.s01"
+}

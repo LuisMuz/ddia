@@ -1,0 +1,13 @@
+{
+  "slug": "change-data-capture",
+  "term": "Change data capture",
+  "aliases": [
+    "CDC"
+  ],
+  "definition": "Reading a database's stream of changes (often its logical log) and sending them to other systems such as warehouses, caches or search indexes.",
+  "related": [
+    "logical-log",
+    "replication"
+  ],
+  "first_section": "ch05.s01"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "consistent-prefix-reads",
+  "term": "Consistent prefix reads",
+  "aliases": [],
+  "definition": "A guarantee that writes made in a certain order are seen by readers in that same order, so effects never appear before their causes. Mostly a problem in partitioned databases.",
+  "related": [
+    "monotonic-reads",
+    "eventual-consistency"
+  ],
+  "first_section": "ch05.s02"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "read-after-write-consistency",
+  "term": "Read-after-write consistency",
+  "aliases": [
+    "Read-your-writes consistency"
+  ],
+  "definition": "A guarantee that a user always sees their own updates after making them, for example after reloading a page. It promises nothing about other users' updates.",
+  "related": [
+    "monotonic-reads",
+    "replication-lag"
+  ],
+  "first_section": "ch05.s02"
+}

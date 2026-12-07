@@ -1,0 +1,13 @@
+{
+  "slug": "write-conflict",
+  "term": "Write conflict",
+  "aliases": [
+    "Conflict"
+  ],
+  "definition": "Two writes changing the same data concurrently on different replicas, such as two titles for one page or two bookings of one room. Must be avoided or resolved.",
+  "related": [
+    "conflict-resolution",
+    "multi-leader-replication"
+  ],
+  "first_section": "ch05.s03"
+}

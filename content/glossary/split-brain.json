@@ -1,0 +1,11 @@
+{
+  "slug": "split-brain",
+  "term": "Split brain",
+  "aliases": [],
+  "definition": "A fault where two nodes both believe they are the leader and both accept writes, risking lost or corrupted data. Fencing (STONITH) shuts one down, but must be designed carefully.",
+  "related": [
+    "failover",
+    "leader"
+  ],
+  "first_section": "ch05.s01"
+}

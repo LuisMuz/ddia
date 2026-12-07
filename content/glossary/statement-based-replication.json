@@ -1,0 +1,11 @@
+{
+  "slug": "statement-based-replication",
+  "term": "Statement-based replication",
+  "aliases": [],
+  "definition": "Replicating by sending each write statement (INSERT, UPDATE, DELETE) to followers to re-execute. Compact, but nondeterministic functions, ordering dependencies and side effects make replicas diverge.",
+  "related": [
+    "logical-log",
+    "wal-shipping"
+  ],
+  "first_section": "ch05.s01"
+}

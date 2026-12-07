@@ -1,0 +1,15 @@
+{
+  "slug": "multi-leader-replication",
+  "term": "Multi-leader replication",
+  "aliases": [
+    "Master-master replication",
+    "Active/active replication"
+  ],
+  "definition": "Several nodes accept writes and replicate to each other. Suits multiple datacenters, offline clients and collaborative editing, but concurrent writes cause conflicts that must be resolved.",
+  "related": [
+    "write-conflict",
+    "conflict-resolution",
+    "replication-topology"
+  ],
+  "first_section": "ch05.s03"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "shared-disk-architecture",
+  "term": "Shared-disk architecture",
+  "aliases": [
+    "NAS",
+    "SAN"
+  ],
+  "definition": "Several machines with their own CPUs and RAM sharing an array of disks over a fast network. Used for some data warehouses, but locking and contention limit scalability.",
+  "related": [
+    "shared-memory-architecture",
+    "shared-nothing-architecture"
+  ],
+  "first_section": "ch05.s01"
+}
