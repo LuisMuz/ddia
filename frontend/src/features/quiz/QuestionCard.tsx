@@ -32,7 +32,8 @@ export function QuestionCard({ question, number, total, onAnswered, onNext, isLa
   function reveal(skipped: boolean) {
     const answered: Answered = { response: skipped ? null : response, selfGrade: null, skipped };
     setRevealed(answered);
-    if (!question.self_graded) onAnswered(answered);
+    // A skip is final: there is no answer of your own to grade against the model answer.
+    if (!question.self_graded || skipped) onAnswered(answered);
   }
 
   function grade(g: SelfGrade) {
@@ -42,7 +43,7 @@ export function QuestionCard({ question, number, total, onAnswered, onNext, isLa
 
   const autoCorrect =
     revealed && !question.self_graded && !revealed.skipped && isCorrect(question, revealed.response);
-  const canContinue = locked && (!question.self_graded || selfGrade !== null);
+  const canContinue = revealed !== null && (!question.self_graded || revealed.skipped || selfGrade !== null);
 
   return (
     <div>
@@ -126,7 +127,7 @@ export function QuestionCard({ question, number, total, onAnswered, onNext, isLa
               section {sectionNumber(question.section_ref)}
             </Link>
           </p>
-          {question.self_graded && (
+          {question.self_graded && !revealed.skipped && (
             <fieldset className="mt-4">
               <legend className="text-sm font-medium">How close was your answer?</legend>
               <div className="mt-2 flex flex-wrap gap-2">

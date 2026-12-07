@@ -85,6 +85,26 @@ describe("QuizPage", () => {
     expect(within(concepts).getAllByRole("link")[0]).toHaveTextContent("Quorum");
   });
 
+  it("scores a skipped open question as missed without asking for a self-grade", async () => {
+    const calls = quizApi();
+    const { user } = await start();
+    for (let i = 0; i < 3; i++) {
+      await user.click(screen.getByRole("button", { name: /I don.t know/ }));
+      if (i === 2) {
+        expect(screen.queryByRole("button", { name: "Partly" })).not.toBeInTheDocument();
+        await user.click(screen.getByRole("button", { name: "See results" }));
+      } else {
+        await user.click(screen.getByRole("button", { name: "Next question" }));
+      }
+    }
+    const post = calls.find((c) => c.method === "POST");
+    expect((post?.body as { answers: unknown[] }).answers[2]).toEqual({
+      question_id: "ch05.q03",
+      response: null,
+      self_grade: "wrong",
+    });
+  });
+
   it("explains an empty quiz instead of starting one", async () => {
     mockApi({
       "GET /api/quiz/ch05": { ...quiz(), questions: [] },

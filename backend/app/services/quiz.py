@@ -27,6 +27,8 @@ def grade(q: ContentQuestion, answer: AnswerIn, thresholds: MasteryThresholds) -
     if is_self_graded(q):
         if answer.self_grade is None:
             raise InvalidRequestError(f"{q.id} is self-graded: send self_grade (correct, partial or wrong)")
+        if answer.response is None or (isinstance(answer.response, str) and not answer.response.strip()):
+            return 0.0  # nothing was answered, so there is nothing to self-grade
         return {"correct": 1.0, "partial": thresholds.partial_credit, "wrong": 0.0}[answer.self_grade]
     if answer.self_grade is not None:
         raise InvalidRequestError(f"{q.id} is graded automatically: do not send self_grade")

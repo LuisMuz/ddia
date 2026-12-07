@@ -96,3 +96,10 @@ def test_grade_short_answer_uses_self_grade() -> None:
     q = ContentQuestion(id="ch01.q01", type="short_answer", options=None, answer="model")
     th = MasteryThresholds(partial_credit=0.25)
     assert grade(q, AnswerIn(question_id=q.id, response="x", self_grade="partial"), th) == 0.25
+
+
+def test_self_grade_without_a_response_scores_zero() -> None:
+    q = ContentQuestion(id="ch01.q01", type="short_answer", options=None, answer="model")
+    th = MasteryThresholds()
+    assert grade(q, AnswerIn(question_id=q.id, response=None, self_grade="correct"), th) == 0.0
+    assert grade(q, AnswerIn(question_id=q.id, response="  ", self_grade="partial"), th) == 0.0
