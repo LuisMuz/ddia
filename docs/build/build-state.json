@@ -993,7 +993,7 @@
         },
         {
           "name": "quiz",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "flashcards",
@@ -1016,7 +1016,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "terms done (19). Next: quiz.",
+      "resume_note": "quiz done (15). Next: flashcards.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
