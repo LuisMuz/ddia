@@ -254,7 +254,7 @@
         },
         {
           "name": "shell-routing",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "course-map",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "setup-tokens done (frontend/ scaffold, src/index.css tokens, src/api/client.ts + types.ts, src/hooks/api.ts). Next: shell-routing (src/main.tsx, App shell header/nav/search, routes).",
+      "resume_note": "shell-routing done (src/app/AppShell.tsx, routes.tsx, components/RouteGlyph, QueryState, feature stubs). Next: course-map (src/features/map).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
