@@ -1148,7 +1148,7 @@
       "id": "C08b",
       "phase": 2,
       "title": "Ch 8 Distributed Trouble — process pauses, knowledge/truth/lies",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C08a"
       ],
@@ -1203,7 +1203,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
