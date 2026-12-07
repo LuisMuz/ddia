@@ -434,7 +434,7 @@
         },
         {
           "name": "flashcards",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "exercises",
@@ -453,7 +453,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "quiz done (15). Next: flashcards (one per term + key facts).",
+      "resume_note": "flashcards done (37). Next: exercises (2 now; C02b adds graph ones, max 4 total).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
