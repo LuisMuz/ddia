@@ -266,7 +266,7 @@
         },
         {
           "name": "glossary",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "search",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "reader done (features/reader: ReaderPage, RouteRail, MarginNotes; components/markdown; features/module/ModulePage). Next: glossary (features/glossary GlossaryPage + TermPage).",
+      "resume_note": "glossary done (features/glossary). Next: search (features/search/SearchPage).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
