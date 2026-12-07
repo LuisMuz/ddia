@@ -317,7 +317,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -352,7 +352,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "sections done (4 files). Next: terms (35 glossary entries linked from the sections).",
+      "resume_note": "terms done (35 in content/glossary, listed per section). Next: quiz (>=3 per section, >=30% scenario, difficulties 1-3).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null,
