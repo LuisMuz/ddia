@@ -1088,7 +1088,7 @@
       "id": "C08a",
       "phase": 2,
       "title": "Ch 8 Distributed Trouble — partial failures, networks, clocks",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C07b"
       ],
@@ -1140,7 +1140,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
