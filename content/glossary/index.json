@@ -1,0 +1,12 @@
+{
+  "slug": "index",
+  "term": "Index",
+  "aliases": [],
+  "definition": "An extra structure derived from the data that helps find records quickly. It speeds up some reads but slows every write, because it must be updated too, so you choose indexes from your query patterns.",
+  "related": [
+    "hash-index",
+    "b-tree",
+    "secondary-index"
+  ],
+  "first_section": "ch03.s01"
+}

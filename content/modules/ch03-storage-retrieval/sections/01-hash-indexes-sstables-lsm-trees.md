@@ -22,7 +22,7 @@ humans.
 Adding or dropping one changes performance, never the contents. Indexes slow writes because each one must be updated
 on every write. So databases do not index everything; you choose indexes from your query patterns.
 
-**Hash indexes.** Keep an in-memory hash map from each key to the byte offset of its latest value in the log. A
+**Hash indexes.** The simplest [[hash-index|hash index]] keeps an in-memory hash map from each key to the byte offset of its latest value in the log. A
 write appends and updates the offset; a read looks up the offset and does one seek (or none, if the file is in the
 OS cache). This is essentially Bitcask, Riak's default engine. It is fast, provided every *key* fits in RAM (values
 can be far larger than memory). It suits many writes to relatively few keys, such as play counts per video URL.

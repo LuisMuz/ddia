@@ -1,0 +1,14 @@
+{
+  "slug": "multi-dimensional-index",
+  "term": "Multi-dimensional index",
+  "aliases": [
+    "R-tree",
+    "Spatial index"
+  ],
+  "definition": "An index that can narrow several dimensions at once, such as latitude and longitude in a map rectangle. R-trees are the usual choice (e.g. PostGIS); space-filling curves are an alternative.",
+  "related": [
+    "concatenated-index",
+    "range-query"
+  ],
+  "first_section": "ch03.s02"
+}

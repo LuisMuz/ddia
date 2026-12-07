@@ -1,0 +1,11 @@
+{
+  "slug": "in-memory-database",
+  "term": "In-memory database",
+  "aliases": [],
+  "definition": "A database that keeps all data in RAM and serves reads from memory. Durability, if any, comes from logs, snapshots, replication or special hardware. Faster mainly by avoiding disk encoding.",
+  "related": [
+    "anti-caching",
+    "storage-engine"
+  ],
+  "first_section": "ch03.s02"
+}

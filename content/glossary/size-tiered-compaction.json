@@ -1,0 +1,11 @@
+{
+  "slug": "size-tiered-compaction",
+  "term": "Size-tiered compaction",
+  "aliases": [],
+  "definition": "A compaction strategy that successively merges newer, smaller SSTables into older, larger ones. Used by HBase and available in Cassandra.",
+  "related": [
+    "leveled-compaction",
+    "compaction"
+  ],
+  "first_section": "ch03.s01"
+}

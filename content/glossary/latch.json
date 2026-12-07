@@ -1,0 +1,10 @@
+{
+  "slug": "latch",
+  "term": "Latch",
+  "aliases": [],
+  "definition": "A lightweight lock protecting an in-memory or on-disk data structure, such as B-tree pages, from concurrent threads seeing it in an inconsistent state.",
+  "related": [
+    "b-tree"
+  ],
+  "first_section": "ch03.s02"
+}

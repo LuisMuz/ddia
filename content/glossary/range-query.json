@@ -1,0 +1,14 @@
+{
+  "slug": "range-query",
+  "term": "Range query",
+  "aliases": [
+    "Range scan"
+  ],
+  "definition": "A query for every key between a minimum and a maximum, such as all keys from kitty00000 to kitty99999. Efficient with sorted structures (SSTables, B-trees), not with hash indexes.",
+  "related": [
+    "sstable",
+    "b-tree",
+    "hash-index"
+  ],
+  "first_section": "ch03.s01"
+}

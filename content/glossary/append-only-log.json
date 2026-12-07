@@ -1,0 +1,14 @@
+{
+  "slug": "append-only-log",
+  "term": "Append-only log",
+  "aliases": [
+    "Log"
+  ],
+  "definition": "A sequence of records that is only ever added to at the end, never modified in place. Appending is the cheapest possible write; many databases use logs internally.",
+  "related": [
+    "log-segment",
+    "write-ahead-log",
+    "compaction"
+  ],
+  "first_section": "ch03.s01"
+}

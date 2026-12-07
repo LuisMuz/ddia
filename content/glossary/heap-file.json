@@ -1,0 +1,11 @@
+{
+  "slug": "heap-file",
+  "term": "Heap file",
+  "aliases": [],
+  "definition": "A file storing rows in no particular order; indexes hold references into it. Avoids duplicating rows across several indexes, but a row that grows may have to move.",
+  "related": [
+    "clustered-index",
+    "secondary-index"
+  ],
+  "first_section": "ch03.s02"
+}

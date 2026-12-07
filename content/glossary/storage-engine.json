@@ -1,0 +1,12 @@
+{
+  "slug": "storage-engine",
+  "term": "Storage engine",
+  "aliases": [],
+  "definition": "The part of a database that stores data on disk or in memory and finds it again. Log-structured engines (LSM-trees) and page-oriented engines (B-trees) are the two main families.",
+  "related": [
+    "lsm-tree",
+    "b-tree",
+    "index"
+  ],
+  "first_section": "ch03.s01"
+}

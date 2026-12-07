@@ -1,0 +1,11 @@
+{
+  "slug": "copy-on-write",
+  "term": "Copy-on-write",
+  "aliases": [],
+  "definition": "Instead of overwriting a page, write the modified copy elsewhere and create new parent pages that point to it, as LMDB does. Avoids a WAL and helps concurrency through snapshots.",
+  "related": [
+    "b-tree",
+    "write-ahead-log"
+  ],
+  "first_section": "ch03.s02"
+}

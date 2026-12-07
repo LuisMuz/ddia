@@ -1,0 +1,11 @@
+{
+  "slug": "leveled-compaction",
+  "term": "Leveled compaction",
+  "aliases": [],
+  "definition": "A compaction strategy that splits the key range into small SSTables arranged in levels, so compaction proceeds more incrementally and uses less disk space. Used by LevelDB and RocksDB.",
+  "related": [
+    "size-tiered-compaction",
+    "compaction"
+  ],
+  "first_section": "ch03.s01"
+}

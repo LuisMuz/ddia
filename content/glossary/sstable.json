@@ -1,0 +1,14 @@
+{
+  "slug": "sstable",
+  "term": "SSTable",
+  "aliases": [
+    "Sorted String Table"
+  ],
+  "definition": "A segment file whose key-value pairs are sorted by key, with each key at most once. Allows mergesort-style merging, a sparse in-memory index and compressed blocks.",
+  "related": [
+    "memtable",
+    "lsm-tree",
+    "compaction"
+  ],
+  "first_section": "ch03.s01"
+}

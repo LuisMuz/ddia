@@ -1,0 +1,15 @@
+{
+  "slug": "compaction",
+  "term": "Compaction",
+  "aliases": [
+    "Merging"
+  ],
+  "definition": "Rewriting log segments to keep only the most recent value for each key (and drop deleted ones), often merging several segments into one. Runs in the background in log-structured engines.",
+  "related": [
+    "log-segment",
+    "tombstone",
+    "size-tiered-compaction",
+    "leveled-compaction"
+  ],
+  "first_section": "ch03.s01"
+}

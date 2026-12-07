@@ -1,0 +1,14 @@
+{
+  "slug": "concatenated-index",
+  "term": "Concatenated index",
+  "aliases": [
+    "Composite index",
+    "Multi-column index"
+  ],
+  "definition": "An index whose key combines several columns in a fixed order, like a phone book sorted by (last name, first name). It cannot serve queries on a later column alone.",
+  "related": [
+    "multi-dimensional-index",
+    "index"
+  ],
+  "first_section": "ch03.s02"
+}

@@ -31,7 +31,23 @@
         "Hash Indexes",
         "SSTables and LSM-Trees"
       ],
-      "terms": [],
+      "terms": [
+        "storage-engine",
+        "append-only-log",
+        "index",
+        "compaction",
+        "lsm-tree",
+        "hash-index",
+        "log-segment",
+        "tombstone",
+        "range-query",
+        "sstable",
+        "memtable",
+        "postings-list",
+        "bloom-filter",
+        "size-tiered-compaction",
+        "leveled-compaction"
+      ],
       "key_takeaways": []
     },
     {
@@ -48,7 +64,24 @@
         "Comparing B-Trees and LSM-Trees",
         "Other Indexing Structures"
       ],
-      "terms": [],
+      "terms": [
+        "b-tree",
+        "write-ahead-log",
+        "secondary-index",
+        "page",
+        "branching-factor",
+        "latch",
+        "copy-on-write",
+        "write-amplification",
+        "heap-file",
+        "clustered-index",
+        "covering-index",
+        "concatenated-index",
+        "multi-dimensional-index",
+        "edit-distance",
+        "in-memory-database",
+        "anti-caching"
+      ],
       "key_takeaways": []
     },
     {

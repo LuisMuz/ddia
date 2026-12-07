@@ -1,0 +1,11 @@
+{
+  "slug": "clustered-index",
+  "term": "Clustered index",
+  "aliases": [],
+  "definition": "An index that stores the full row inside the index itself, avoiding the hop to a heap file. In MySQL's InnoDB the primary key is always clustered; SQL Server allows one per table.",
+  "related": [
+    "heap-file",
+    "covering-index"
+  ],
+  "first_section": "ch03.s02"
+}

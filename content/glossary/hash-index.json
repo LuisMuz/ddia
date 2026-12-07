@@ -1,0 +1,12 @@
+{
+  "slug": "hash-index",
+  "term": "Hash index",
+  "aliases": [],
+  "definition": "An in-memory hash map from each key to the byte offset of its latest value in a data file, as in Bitcask. Fast reads and writes, but all keys must fit in memory and range queries are inefficient.",
+  "related": [
+    "index",
+    "append-only-log",
+    "range-query"
+  ],
+  "first_section": "ch03.s01"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "write-amplification",
+  "term": "Write amplification",
+  "aliases": [],
+  "definition": "One write to the database causing several writes to disk over the data's lifetime, from WALs, whole-page writes or repeated compaction. Limits write throughput and wears out SSDs.",
+  "related": [
+    "lsm-tree",
+    "b-tree",
+    "compaction"
+  ],
+  "first_section": "ch03.s02"
+}

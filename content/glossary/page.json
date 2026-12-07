@@ -1,0 +1,13 @@
+{
+  "slug": "page",
+  "term": "Page",
+  "aliases": [
+    "Block"
+  ],
+  "definition": "A fixed-size unit (traditionally 4 KB) that a B-tree reads and writes as a whole. Pages have disk addresses, so one page can refer to another like a pointer.",
+  "related": [
+    "b-tree",
+    "branching-factor"
+  ],
+  "first_section": "ch03.s02"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "anti-caching",
+  "term": "Anti-caching",
+  "aliases": [],
+  "definition": "Letting an in-memory database hold more data than RAM by evicting least-recently-used records to disk and loading them back on access, at record rather than page granularity. Indexes must still fit in memory.",
+  "related": [
+    "in-memory-database"
+  ],
+  "first_section": "ch03.s02"
+}

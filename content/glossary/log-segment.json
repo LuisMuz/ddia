@@ -1,0 +1,13 @@
+{
+  "slug": "log-segment",
+  "term": "Log segment",
+  "aliases": [
+    "Segment"
+  ],
+  "definition": "One file of a log that is closed at a size limit, after which writes go to a new file. Closed segments are immutable, so they can be compacted and merged in the background.",
+  "related": [
+    "append-only-log",
+    "compaction"
+  ],
+  "first_section": "ch03.s01"
+}

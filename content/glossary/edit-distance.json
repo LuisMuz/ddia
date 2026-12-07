@@ -1,0 +1,12 @@
+{
+  "slug": "edit-distance",
+  "term": "Edit distance",
+  "aliases": [
+    "Levenshtein distance"
+  ],
+  "definition": "The number of single-letter insertions, deletions or replacements between two words. Lucene can search for terms within a given edit distance, which tolerates typos.",
+  "related": [
+    "postings-list"
+  ],
+  "first_section": "ch03.s02"
+}

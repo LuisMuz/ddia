@@ -1,0 +1,13 @@
+{
+  "slug": "covering-index",
+  "term": "Covering index",
+  "aliases": [
+    "Index with included columns"
+  ],
+  "definition": "An index that stores some of a table's columns alongside the key, so certain queries can be answered from the index alone. A middle ground between clustered and non-clustered.",
+  "related": [
+    "clustered-index",
+    "secondary-index"
+  ],
+  "first_section": "ch03.s02"
+}

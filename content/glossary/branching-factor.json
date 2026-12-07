@@ -1,0 +1,11 @@
+{
+  "slug": "branching-factor",
+  "term": "Branching factor",
+  "aliases": [],
+  "definition": "The number of child-page references in one B-tree page, typically several hundred. A higher branching factor means fewer levels: four levels of 4 KB pages with factor 500 hold up to 256 TB.",
+  "related": [
+    "b-tree",
+    "page"
+  ],
+  "first_section": "ch03.s02"
+}

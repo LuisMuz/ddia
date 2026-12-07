@@ -1,0 +1,11 @@
+{
+  "slug": "bloom-filter",
+  "term": "Bloom filter",
+  "aliases": [],
+  "definition": "A memory-efficient structure that approximates a set: it can say a key is definitely absent, or probably present. LSM engines use it to skip disk reads for keys that do not exist.",
+  "related": [
+    "lsm-tree",
+    "sstable"
+  ],
+  "first_section": "ch03.s01"
+}

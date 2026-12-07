@@ -1,0 +1,17 @@
+{
+  "slug": "lsm-tree",
+  "term": "LSM-tree",
+  "aliases": [
+    "Log-Structured Merge-Tree",
+    "LSM storage engine"
+  ],
+  "definition": "A storage engine that buffers writes in a sorted in-memory memtable, flushes it as SSTables, and merges SSTables in the background. Used by LevelDB, RocksDB, Cassandra and HBase. High write throughput.",
+  "related": [
+    "sstable",
+    "memtable",
+    "compaction",
+    "b-tree"
+  ],
+  "first_section": "ch03.s01",
+  "long_explanation_md": "**Write path:** append to a log (crash safety) and insert into the memtable; when the memtable reaches a few megabytes, write it out as a new SSTable.\n\n**Read path:** memtable, then SSTables from newest to oldest, with Bloom filters to skip files that cannot contain the key.\n\n**Background:** merge and compact SSTables (size-tiered or leveled), dropping overwritten values and tombstoned keys."
+}

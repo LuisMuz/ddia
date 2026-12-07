@@ -1,0 +1,12 @@
+{
+  "slug": "secondary-index",
+  "term": "Secondary index",
+  "aliases": [],
+  "definition": "An index on something other than the primary key, such as user_id. Its keys need not be unique, so values are lists of row IDs or keys get a row ID appended. Often essential for joins.",
+  "related": [
+    "index",
+    "heap-file",
+    "clustered-index"
+  ],
+  "first_section": "ch03.s02"
+}

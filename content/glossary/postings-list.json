@@ -1,0 +1,13 @@
+{
+  "slug": "postings-list",
+  "term": "Postings list",
+  "aliases": [
+    "Inverted index"
+  ],
+  "definition": "For one term in a full-text index, the list of IDs of all documents containing it. Lucene keeps the mapping from terms to postings lists in SSTable-like sorted files.",
+  "related": [
+    "sstable",
+    "edit-distance"
+  ],
+  "first_section": "ch03.s01"
+}
