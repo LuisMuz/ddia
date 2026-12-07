@@ -262,7 +262,7 @@
         },
         {
           "name": "reader",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "glossary",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "course-map done (src/features/map: CourseMapPage, RegionChart, geometry, MapLegend; components/Waypoint; lib/sections, lib/inkIn). Demo data for screenshots: job tmp demo.py (not committed). Next: reader (src/features/reader).",
+      "resume_note": "reader done (features/reader: ReaderPage, RouteRail, MarginNotes; components/markdown; features/module/ModulePage). Next: glossary (features/glossary GlossaryPage + TermPage).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
