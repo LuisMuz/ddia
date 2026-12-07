@@ -6,7 +6,7 @@
   "slug": "consistency-consensus",
   "book_pages": [
     321,
-    374
+    375
   ],
   "references_pages": [
     375,
@@ -138,7 +138,7 @@
       "title": "Fault-Tolerant Consensus and Coordination Services",
       "book_pages": [
         364,
-        373
+        375
       ],
       "file": "sections/07-fault-tolerant-consensus-coordination-services.md",
       "estimated_minutes": 30,

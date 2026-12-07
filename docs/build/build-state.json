@@ -1330,7 +1330,7 @@
       "id": "C09c",
       "phase": 2,
       "title": "Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C09b"
       ],
@@ -1385,7 +1385,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
