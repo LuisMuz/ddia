@@ -60,6 +60,26 @@
         "ch09.s05"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "PostgreSQL documentation: PREPARE TRANSACTION",
+      "url": "https://www.postgresql.org/docs/current/sql-prepare-transaction.html",
+      "kind": "docs",
+      "why": "Two-phase commit as a real database exposes it, with the warnings about prepared transactions holding locks.",
+      "section_refs": [
+        "ch09.s06"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "In Search of an Understandable Consensus Algorithm (Extended Version) (Ongaro and Ousterhout, 2014)",
+      "url": "https://raft.github.io/raft.pdf",
+      "kind": "paper",
+      "why": "The Raft paper: terms, leader election with overlapping majorities and log replication, written to be understood.",
+      "section_refs": [
+        "ch09.s07"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": [
@@ -69,6 +89,13 @@
       "author": "Jay Kreps (LinkedIn Engineering, 2013)",
       "why": "Logs as the unifying abstraction behind replication, total order broadcast and stream processing.",
       "note": "The LinkedIn engineering URL returned 404; find the current location."
+    },
+    {
+      "title": "Impossibility of Distributed Consensus with One Faulty Process",
+      "kind": "paper",
+      "author": "Michael J. Fischer, Nancy A. Lynch and Michael S. Paterson (JACM, 1985)",
+      "why": "The FLP result discussed in section 9.6.",
+      "note": "Verified this session at groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf, but the module is at the 8-resource cap; swap it in if another resource is dropped."
     }
   ]
 }
