@@ -640,7 +640,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -671,7 +671,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "sections done (s03-s04). Next: terms.",
+      "resume_note": "terms done (16). Next: quiz ch03.q11+.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
