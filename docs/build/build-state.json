@@ -965,7 +965,7 @@
       "id": "C07a",
       "phase": 2,
       "title": "Ch 7 Transactions — ACID, weak isolation levels",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C06"
       ],
@@ -1017,7 +1017,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
