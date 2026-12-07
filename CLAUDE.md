@@ -7,7 +7,10 @@ Every session:
 3. Read only what that unit needs (AGENT_PROMPT.md sections as referenced, one chapter extract range).
 4. Save after every sub-step: files → ledger → git commit (format below).
 5. Finish with: validate/tests → ledger + resume_note → make state → SESSION_LOG entry → commit → short report.
-One unit per session. Never load the whole PDF. Never invent links. After checkpoint A, content units do not change app code.
+Autonomous (user rule, 2026-12-07): after a unit is done, start next_unit at once; never wait for "continue".
+Keep going until the ledger is all done. If a session ends (usage limit), the next session resumes from the ledger.
+At Checkpoint A, still write the review request in the report, but keep going; apply the user's feedback when it comes.
+One unit at a time. Never load the whole PDF. Never invent links. After checkpoint A, content units do not change app code.
 Full spec: AGENT_PROMPT.md
 
 Commits (user rule, overrides spec §10's "prefixed by the unit ID"): `<type>(<unit>): <imperative summary>`,
