@@ -1,0 +1,10 @@
+{
+  "slug": "register",
+  "term": "Register",
+  "aliases": [],
+  "definition": "In distributed systems theory, a single object that can be read and written, such as one key, row or document. Linearizability is defined in terms of registers.",
+  "related": [
+    "linearizability"
+  ],
+  "first_section": "ch09.s02"
+}

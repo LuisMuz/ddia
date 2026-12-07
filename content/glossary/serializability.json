@@ -8,7 +8,8 @@
   "related": [
     "serial-execution",
     "two-phase-locking",
-    "serializable-snapshot-isolation"
+    "serializable-snapshot-isolation",
+    "strict-serializability"
   ],
   "first_section": "ch07.s04"
 }

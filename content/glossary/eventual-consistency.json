@@ -6,7 +6,8 @@
   "related": [
     "replication-lag",
     "read-after-write-consistency",
-    "monotonic-reads"
+    "monotonic-reads",
+    "linearizability"
   ],
   "first_section": "ch05.s02"
 }

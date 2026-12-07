@@ -29,7 +29,9 @@
       "covers": [
         "Consistency Guarantees"
       ],
-      "terms": [],
+      "terms": [
+        "consistency-model"
+      ],
       "key_takeaways": []
     },
     {
@@ -46,7 +48,12 @@
         "What Makes a System Linearizable?",
         "Relying on Linearizability"
       ],
-      "terms": [],
+      "terms": [
+        "linearizability",
+        "register",
+        "leader-election",
+        "strict-serializability"
+      ],
       "key_takeaways": []
     },
     {
@@ -62,7 +69,10 @@
         "Implementing Linearizable Systems",
         "The Cost of Linearizability"
       ],
-      "terms": [],
+      "terms": [
+        "cap-theorem",
+        "memory-barrier"
+      ],
       "key_takeaways": []
     },
     {

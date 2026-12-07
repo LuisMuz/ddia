@@ -7,7 +7,8 @@
   "definition": "A separate, consensus-based service such as ZooKeeper that stores authoritative cluster metadata, like the partition-to-node map, and notifies subscribers when it changes.",
   "related": [
     "request-routing",
-    "gossip-protocol"
+    "gossip-protocol",
+    "leader-election"
   ],
   "first_section": "ch06.s05"
 }

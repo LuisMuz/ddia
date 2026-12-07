@@ -8,7 +8,8 @@
   "definition": "A network fault that cuts one part of a system off from the rest while each part keeps running. Unrelated to data partitions (shards).",
   "related": [
     "partial-failure",
-    "split-brain"
+    "split-brain",
+    "cap-theorem"
   ],
   "first_section": "ch08.s02"
 }

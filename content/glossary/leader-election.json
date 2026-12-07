@@ -1,0 +1,11 @@
+{
+  "slug": "leader-election",
+  "term": "Leader election",
+  "aliases": [],
+  "definition": "Choosing exactly one node to act as leader, for example by having nodes race for a lock. The lock must be linearizable, so coordination services built on consensus are usually used.",
+  "related": [
+    "coordination-service",
+    "split-brain"
+  ],
+  "first_section": "ch09.s02"
+}

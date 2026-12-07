@@ -1,0 +1,12 @@
+{
+  "slug": "memory-barrier",
+  "term": "Memory barrier",
+  "aliases": [
+    "Memory fence"
+  ],
+  "definition": "An instruction that forces a CPU core's pending writes and reads to be ordered with respect to other cores. Without it, multi-core RAM is not linearizable because each core has caches and store buffers.",
+  "related": [
+    "linearizability"
+  ],
+  "first_section": "ch09.s03"
+}

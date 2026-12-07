@@ -1,0 +1,13 @@
+{
+  "slug": "strict-serializability",
+  "term": "Strict serializability",
+  "aliases": [
+    "Strong one-copy serializability"
+  ],
+  "definition": "Providing both serializability (transactions behave as if run serially) and linearizability (that order respects real time). Two-phase locking and actual serial execution typically provide it.",
+  "related": [
+    "serializability",
+    "linearizability"
+  ],
+  "first_section": "ch09.s02"
+}

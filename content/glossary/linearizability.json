@@ -1,0 +1,16 @@
+{
+  "slug": "linearizability",
+  "term": "Linearizability",
+  "aliases": [
+    "Atomic consistency",
+    "Strong consistency",
+    "External consistency"
+  ],
+  "definition": "Making a replicated system behave as if there were one copy of the data with atomic operations: once any read returns a new value, every later read must too. A recency guarantee on single objects.",
+  "related": [
+    "register",
+    "strict-serializability",
+    "cap-theorem"
+  ],
+  "first_section": "ch09.s02"
+}
