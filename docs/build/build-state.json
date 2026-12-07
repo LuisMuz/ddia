@@ -462,7 +462,7 @@
       "id": "C02b",
       "phase": 2,
       "title": "Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C02a"
       ],
@@ -518,8 +518,8 @@
       ],
       "resume_note": "self-review done (2 small gaps filled). Next: render check of s04-s05 diagrams, then finish C02b.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 2.4-2.5 (pp. 49-64), 13 terms (41 in ch02), 10 questions (25), 19 cards (56), exercise 3, 8th resource; module complete. validate --strict clean; make test 111 + 27 passed; diagrams render (one clipped label tracked in F-diagram-labels)."
     },
     {
       "id": "F-diagram-labels",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C02b",
+  "next_unit": "F-diagram-labels",
   "totals": {
-    "units": 37,
-    "done": 8
+    "units": 38,
+    "done": 9
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

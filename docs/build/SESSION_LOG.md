@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C02b Chapter 2: graph models (module complete)
+- **Done:** sections 2.4–2.5 (pp. 49–64: property graphs, Cypher, recursive CTEs, triple-stores, RDF, SPARQL, graph
+  vs CODASYL, Datalog, chapter summary). 13 more terms (41 in the chapter), 10 more questions (25; 44% scenario),
+  19 more cards (56), a third exercise (emigration query as a recursive CTE and as Datalog-style rules), and the
+  Neo4j Cypher manual as the eighth resource. Module metadata written; `content_status: complete`.
+- **Verified:** `validate --strict` clean with the full definition-of-done checks; `make test` 111 + 27 passed;
+  every chapter 2 diagram renders. Post-2017 notes were checked on the web: GQL (ISO/IEC 39075, 2024) was confirmed;
+  the SQL:2023 year for SQL/PGQ could not be confirmed, so it was dropped.
+- **Found:** Mermaid labels that wrap to an extra line get clipped (ch01.s04 and ch02.s05). This is app code, so it
+  became unit `F-diagram-labels` before C03a (D-014).
+- **Next:** F-diagram-labels, then C03a.
+- **Open questions:** none.
+
 ## 2026-12-07 · C02a Chapter 2: models and query languages
 - **Done:** sections 2.1–2.3 (pp. 27–49: relational vs document, the IMS/CODASYL history, schema-on-read, locality,
   convergence, declarative queries, CSS, MapReduce, aggregation pipeline). 28 glossary terms, 15 quiz questions

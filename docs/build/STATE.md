@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 8 / 38
-- **Next unit:** C02b
+- **Units done:** 9 / 38
+- **Next unit:** F-diagram-labels
 
 ## Checkpoints
 
@@ -28,7 +28,7 @@
 | [x] | P1.4 | 1 | Vertical slice: author Chapter 1 to full definition of done, verify end to end | 3–22 | done | P1.3 |
 | [x] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | done | P1.4 |
 | [x] | C02a | 2 | Ch 2 Data Models — relational vs document, query languages | 28–49 | done | A |
-| [~] | C02b | 2 | Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog | 49–63 | in_progress | C02a |
+| [x] | C02b | 2 | Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog | 49–63 | done | C02a |
 | [ ] | F-diagram-labels | 3 | Framework: Mermaid node labels must fit their boxes (clipped when text wraps) |  | pending | C02b |
 | [ ] | C03a | 2 | Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees | 70–90 | pending | C02b, F-diagram-labels |
 | [ ] | C03b | 2 | Ch 3 Storage — OLTP vs OLAP, column-oriented storage | 90–103 | pending | C03a |
@@ -58,11 +58,3 @@
 | [ ] | X4 | 3 | Mixed practice, final exam, interview drill |  | pending | X3 |
 | [ ] | X5 | 3 | Polish: dark mode, responsive layout, accessibility, README |  | pending | X4 |
 | [ ] | X6 | 3 | Final audit: links, quiz answers vs explanations, validator over everything |  | pending | X5 |
-
-## Active, blocked or awaiting review
-
-### C02b — in_progress
-
-sections [x], terms [x], quiz [x], flashcards [x], exercises [x], resources [x], module-meta [x], validate [x], self-review [x]
-
-Resume note: self-review done (2 small gaps filled). Next: render check of s04-s05 diagrams, then finish C02b.
