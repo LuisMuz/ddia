@@ -370,7 +370,7 @@
       "id": "A",
       "phase": 1,
       "title": "Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "P1.4"
       ],
@@ -378,7 +378,7 @@
       "sub_steps": [
         {
           "name": "architecture-doc",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "state-files",
@@ -393,8 +393,8 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
-      "started": null,
+      "resume_note": "architecture-doc done (docs/ARCHITECTURE.md). Next: state-files, git tag v0.1-architecture, review request.",
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
