@@ -28,3 +28,6 @@ data/
 .idea/
 .DS_Store
 .env
+
+# Backend
+backend/.venv/
