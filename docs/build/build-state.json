@@ -270,7 +270,7 @@
         },
         {
           "name": "search",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz-player",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "glossary done (features/glossary). Next: search (features/search/SearchPage).",
+      "resume_note": "search done (features/search/SearchPage). Next: quiz-player (features/quiz/QuizPage).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
