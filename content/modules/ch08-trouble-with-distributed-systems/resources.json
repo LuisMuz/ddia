@@ -1,0 +1,70 @@
+{
+  "resources": [
+    {
+      "title": "Timeouts, retries, and backoff with jitter (Marc Brooker, Amazon Builders' Library)",
+      "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+      "kind": "article",
+      "why": "How Amazon chooses timeouts and avoids retry storms, the practical side of unbounded delays.",
+      "section_refs": [
+        "ch08.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Akka: Phi Accrual Failure Detector",
+      "url": "https://doc.akka.io/docs/akka/current/typed/failure-detector.html",
+      "kind": "docs",
+      "why": "A production adaptive failure detector, with the formula and the knobs (threshold, acceptable heartbeat pause).",
+      "section_refs": [
+        "ch08.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Safe and Effective Fine-grained TCP Retransmissions for Datacenter Communication (Vasudevan et al., SIGCOMM 2009)",
+      "url": "https://www.cs.cmu.edu/~dga/papers/incast-sigcomm2009.pdf",
+      "kind": "paper",
+      "why": "Many senders to one receiver overflow switch queues (TCP incast); shows how retransmission timeouts turn queueing into huge delays.",
+      "section_refs": [
+        "ch08.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "The trouble with timestamps (Kyle Kingsbury, 2013)",
+      "url": "https://aphyr.com/posts/299-the-trouble-with-timestamps",
+      "kind": "article",
+      "why": "Why wall-clock last-write-wins in Cassandra and Riak loses writes, with concrete reasoning about clock skew.",
+      "section_refs": [
+        "ch08.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Spanner: Google's Globally-Distributed Database (Corbett et al., OSDI 2012)",
+      "url": "https://research.google/pubs/spanner-googles-globally-distributed-database-2/",
+      "kind": "paper",
+      "why": "TrueTime's uncertainty intervals and commit-wait, the clock-based alternative to coordination.",
+      "section_refs": [
+        "ch08.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "The Network is Reliable",
+      "kind": "article",
+      "author": "Peter Bailis and Kyle Kingsbury (ACM Queue, 2014)",
+      "why": "A catalogue of real network failures behind the chapter's claims.",
+      "note": "queue.acm.org returned 403 to automated fetches; verify in a browser."
+    },
+    {
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "kind": "paper",
+      "author": "Leslie Lamport (1978)",
+      "why": "The origin of logical clocks and the happens-before relation.",
+      "note": "The CACM page returned 403; find an open copy (for example on lamport.azurewebsites.net)."
+    }
+  ]
+}
