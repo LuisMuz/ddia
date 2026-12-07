@@ -2,6 +2,14 @@
 
 Short records, newest first. Format: date, decision, why, alternatives.
 
+## D-014 · 2026-12-07 · Framework unit for clipped diagram labels
+- **Decision:** add unit `F-diagram-labels` after C02b and make C03a depend on it.
+- **Why:** C02b's render check found Mermaid labels that wrap to an extra line and get clipped (ch01.s04, ch02.s05).
+  After Checkpoint A, content units must not change app code, and rewording labels chapter by chapter would hide a
+  bug that every later diagram can hit.
+- **Alternatives:** shorten labels in content only (fragile; the bug returns with every new diagram), or fix it inside
+  C02b (breaks the rule that content units do not touch app code).
+
 ## D-013 · 2026-12-07 · Frontend structure and design choices (P1.3)
 - **Decision:**
   - Stack as spec'd, with TypeScript pinned to ~6.0: typescript-eslint does not support TS 6.1+ yet.
