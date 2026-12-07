@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C05b Chapter 5: leaderless replication and concurrent writes (module complete)
+- **Done:** sections 5.4 (Dynamo-style replication, read repair, anti-entropy, quorums and their limits, sloppy quorums,
+  hinted handoff, multi-datacenter; pp. 177–184) and 5.5 (LWW, happens-before, the version-number algorithm, siblings
+  and tombstones, version vectors, chapter summary; pp. 184–193). 10 terms (37 in the chapter), quiz 23 (10
+  scenarios), 46 cards, exercise 3 (leaderless store simulator), resources at the cap of 8 (Dynamo paper checked from
+  its PDF; the local-first essay verified at its /essay/ URL and moved out of `resources_todo`). ch05 is `complete`.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; diagrams render without errors or overflow.
+- **Next:** C06 (Chapter 6, Partitioning).
+- **Open questions:** none.
+
 ## 2026-12-07 · C05a Chapter 5: leaders, replication lag, multi-leader
 - **Done:** sections 5.1 (Part II introduction, leader-based replication, sync vs async, new followers, failover,
   replication log formats; pp. 145–148, 151–161), 5.2 (eventual consistency, read-your-writes, monotonic reads,

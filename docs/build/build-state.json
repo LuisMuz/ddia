@@ -836,7 +836,7 @@
       "id": "C05b",
       "phase": 2,
       "title": "Ch 5 Replication — leaderless, quorums, concurrent writes",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C05a"
       ],
@@ -883,17 +883,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch05 complete. Next: validate (tests, sync, diagrams).",
+      "resume_note": "self-review: re-read pp. 177-193; no gaps found. Diagrams for 5.4 (sequence) and 5.5 (flowchart) render cleanly.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 5.4-5.5 (pp. 177-193), 10 terms (37 in the chapter), quiz 23 (10 scenarios), 46 cards, 3 exercises, 8 verified resources; ch05 complete. validate --strict clean; make test 111 + 28 passed; diagrams render without errors or overflow."
     },
     {
       "id": "C06",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C05b",
+  "next_unit": "C06",
   "totals": {
     "units": 38,
-    "done": 15
+    "done": 16
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
