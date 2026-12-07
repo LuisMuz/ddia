@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ch06.f01",
+    "front": "What is partitioning, and what are its other names?",
+    "back": "Splitting data so each record belongs to exactly one partition, spread across nodes to scale data and load. Also shard (MongoDB, Elasticsearch), region (HBase), tablet (Bigtable), vnode (Cassandra, Riak), vBucket (Couchbase).",
+    "concepts": [
+      "partitioning"
+    ],
+    "section_ref": "ch06.s01"
+  },
+  {
+    "id": "ch06.f02",
+    "front": "How are partitioning and leader-based replication combined?",
+    "back": "Each partition has a leader on one node and followers on others; a node stores several partitions, leading some and following others.",
+    "concepts": [
+      "partitioning",
+      "leader-based-replication"
+    ],
+    "section_ref": "ch06.s01"
+  },
+  {
+    "id": "ch06.f03",
+    "front": "What is skew in partitioning?",
+    "back": "Uneven partitioning, where some partitions hold more data or receive more queries than others, so adding nodes no longer adds proportional capacity.",
+    "concepts": [
+      "skew"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f04",
+    "front": "What is a hot spot, and what causes one?",
+    "back": "A partition (or key) receiving disproportionately high load, which becomes the bottleneck. Caused by sequential keys under key-range partitioning or by a single very popular key.",
+    "concepts": [
+      "hot-spot"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f05",
+    "front": "Key-range partitioning: how does it work, and what is its strength and weakness?",
+    "back": "Assigning each partition a continuous range of keys, kept sorted, like encyclopedia volumes. Range scans are efficient, but sequential keys such as timestamps can concentrate writes on one partition.",
+    "concepts": [
+      "key-range-partitioning"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f06",
+    "front": "Hash partitioning: how does it work, and what does it give up?",
+    "back": "Assigning each partition a range of hash values and placing a key by the hash of the key. Spreads keys evenly but destroys their order, making range queries expensive.",
+    "concepts": [
+      "hash-partitioning"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f07",
+    "front": "What is consistent hashing, and why does the book avoid the term?",
+    "back": "Karger et al.'s method of spreading load over internet-wide caches using random boundaries, without central control. 'Consistent' is unrelated to replica or ACID consistency and the term is often misused; say hash partitioning.",
+    "concepts": [
+      "consistent-hashing"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f08",
+    "front": "How does Cassandra combine hash and range partitioning?",
+    "back": "A compound primary key: only the first column is hashed to pick the partition; the remaining columns sort rows within it, so a fixed first column allows efficient range scans, e.g. (user_id, update_timestamp).",
+    "concepts": [
+      "hash-partitioning",
+      "concatenated-index"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f09",
+    "front": "How do you relieve a single hot key, and at what cost?",
+    "back": "Add a random suffix (e.g. two digits) to split its writes over 100 keys on different partitions. Reads must fetch and merge all 100, and you must track which keys are split.",
+    "concepts": [
+      "hot-spot"
+    ],
+    "section_ref": "ch06.s02"
+  },
+  {
+    "id": "ch06.f10",
+    "front": "What is a local (document-partitioned) secondary index?",
+    "back": "A secondary index partitioned by document: each partition indexes only its own records. Writes touch one partition, but queries on the index must scatter/gather across all partitions.",
+    "concepts": [
+      "local-index"
+    ],
+    "section_ref": "ch06.s03"
+  },
+  {
+    "id": "ch06.f11",
+    "front": "What is scatter/gather, and why is it costly?",
+    "back": "Sending a query to all partitions in parallel and combining the results. Needed for queries on local secondary indexes; expensive and prone to tail latency amplification.",
+    "concepts": [
+      "scatter-gather"
+    ],
+    "section_ref": "ch06.s03"
+  },
+  {
+    "id": "ch06.f12",
+    "front": "What is a global (term-partitioned) secondary index?",
+    "back": "A secondary index covering all data but partitioned by the indexed term. Reads go to one partition; a write may update several index partitions, so updates are often asynchronous.",
+    "concepts": [
+      "global-index"
+    ],
+    "section_ref": "ch06.s03"
+  },
+  {
+    "id": "ch06.f13",
+    "front": "Local vs global secondary index: write and read cost?",
+    "back": "Local: a write touches one partition; a read scatters to all. Global: a write may touch several index partitions (usually asynchronous); a read goes to one partition.",
+    "concepts": [
+      "local-index",
+      "global-index"
+    ],
+    "section_ref": "ch06.s03"
+  },
+  {
+    "id": "ch06.f14",
+    "front": "What is rebalancing, and what three requirements should it meet?",
+    "back": "Moving partitions between nodes as load grows, data grows or nodes fail. Requirements: fair load afterwards, reads and writes continue meanwhile, move no more data than necessary.",
+    "concepts": [
+      "rebalancing"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f15",
+    "front": "How does dynamic partitioning work?",
+    "back": "Splitting a partition when it grows past a size threshold and merging small neighbours, so the partition count follows the data volume. Used by HBase, RethinkDB and MongoDB.",
+    "concepts": [
+      "dynamic-partitioning"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f16",
+    "front": "What is pre-splitting, and why is it needed?",
+    "back": "Configuring an initial set of partitions on an empty database so writes do not all hit a single partition before the first dynamic split. For key ranges, it requires knowing the key distribution.",
+    "concepts": [
+      "pre-splitting"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f17",
+    "front": "Why is hash mod N bad for rebalancing? Give the book's example.",
+    "back": "Changing N moves almost every key. hash = 123456 goes to node 6 with 10 nodes, node 3 with 11, node 0 with 12.",
+    "concepts": [
+      "rebalancing"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f18",
+    "front": "Fixed number of partitions: how does adding a node work, and what is the catch?",
+    "back": "Create many more partitions than nodes; a new node steals whole partitions from others; key-to-partition mapping never changes. The count caps cluster size, and partition size grows with the data.",
+    "concepts": [
+      "rebalancing"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f19",
+    "front": "Three rebalancing strategies by what stays fixed?",
+    "back": "Fixed number of partitions (size grows with data); dynamic partitioning (size bounded, count grows with data); fixed partitions per node (count grows with nodes, size fairly stable; Cassandra).",
+    "concepts": [
+      "rebalancing",
+      "dynamic-partitioning"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f20",
+    "front": "Why keep a human in the loop for rebalancing?",
+    "back": "Rebalancing is expensive; combined with automatic failure detection, a slow node can be declared dead and have load moved off it, overloading everything and cascading.",
+    "concepts": [
+      "rebalancing"
+    ],
+    "section_ref": "ch06.s04"
+  },
+  {
+    "id": "ch06.f21",
+    "front": "What is request routing?",
+    "back": "Getting a request to the node that owns the relevant partition, decided by any node, a routing tier or a partition-aware client, all of which must track partition reassignments.",
+    "concepts": [
+      "request-routing"
+    ],
+    "section_ref": "ch06.s05"
+  },
+  {
+    "id": "ch06.f22",
+    "front": "What is service discovery?",
+    "back": "The general problem of finding which network address serves a given piece of software or data, especially when it runs redundantly on several machines and assignments change.",
+    "concepts": [
+      "service-discovery"
+    ],
+    "section_ref": "ch06.s05"
+  },
+  {
+    "id": "ch06.f23",
+    "front": "What role does a coordination service like ZooKeeper play in partitioned databases?",
+    "back": "A separate, consensus-based service such as ZooKeeper that stores authoritative cluster metadata, like the partition-to-node map, and notifies subscribers when it changes.",
+    "concepts": [
+      "coordination-service"
+    ],
+    "section_ref": "ch06.s05"
+  },
+  {
+    "id": "ch06.f24",
+    "front": "How do gossip-based systems such as Cassandra and Riak route requests?",
+    "back": "Nodes exchange cluster-state changes among themselves; a client can send a request to any node, which forwards it to the owner. No external coordination service, but more complex nodes.",
+    "concepts": [
+      "gossip-protocol"
+    ],
+    "section_ref": "ch06.s05"
+  },
+  {
+    "id": "ch06.f25",
+    "front": "What do MPP databases do with a complex analytic query?",
+    "back": "Analytic databases whose optimiser breaks a complex query (joins, filters, grouping, aggregation) into stages and partitions executed in parallel across many nodes.",
+    "concepts": [
+      "mpp"
+    ],
+    "section_ref": "ch06.s05"
+  },
+  {
+    "id": "ch06.f26",
+    "front": "Three places a routing decision can be made?",
+    "back": "Any node (forwards if needed), a partition-aware routing tier, or a partition-aware client connecting directly.",
+    "concepts": [
+      "request-routing"
+    ],
+    "section_ref": "ch06.s05"
+  }
+]
