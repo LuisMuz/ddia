@@ -186,7 +186,7 @@
       "id": "P1.2",
       "phase": 1,
       "title": "Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "P1.1"
       ],
@@ -233,8 +233,8 @@
           "status": "pending"
         }
       ],
-      "resume_note": "Not started. Read docs/build/DECISIONS.md D-009/D-010 and backend/app/{models,content}/ first. Plan: repositories -> services -> routers per spec §3 API table; FTS5 virtual table via new Alembic migration 0002 + populate in content sync (sections, terms, questions; notes in search too); export/import JSON; generate OpenAPI JSON for frontend codegen (P1.3 uses bun + openapi-typescript).",
-      "started": null,
+      "resume_note": "Started. Sub-step course-modules-sections in progress.",
+      "started": "2026-12-06",
       "completed": null,
       "verified": null
     },

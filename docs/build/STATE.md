@@ -23,7 +23,7 @@
 | [x] | P0.1 | 0 | Repo scaffold, .gitignore, CLAUDE.md, ledger + state files |  | done |  |
 | [x] | P0.2 | 0 | Extract PDF: edition, toc.json, chapter extracts, course.json, stub modules, Phase 2 units |  | done | P0.1 |
 | [x] | P1.1 | 1 | Backend core: ORM models, Alembic, content schemas, validator, content-sync CLI, typed errors, tests |  | done | P0.2 |
-| [ ] | P1.2 | 1 | Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types |  | pending | P1.1 |
+| [~] | P1.2 | 1 | Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types |  | in_progress | P1.1 |
 | [ ] | P1.3 | 1 | Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md) |  | pending | P1.2 |
 | [ ] | P1.4 | 1 | Vertical slice: author Chapter 1 to full definition of done, verify end to end | 3–22 | pending | P1.3 |
 | [ ] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | pending | P1.4 |
@@ -57,3 +57,11 @@
 | [ ] | X4 | 3 | Mixed practice, final exam, interview drill |  | pending | X3 |
 | [ ] | X5 | 3 | Polish: dark mode, responsive layout, accessibility, README |  | pending | X4 |
 | [ ] | X6 | 3 | Final audit: links, quiz answers vs explanations, validator over everything |  | pending | X5 |
+
+## Active, blocked or awaiting review
+
+### P1.2 — in_progress
+
+course-modules-sections [ ], progress [ ], glossary [ ], search-fts5 [ ], quiz-attempts [ ], notes [ ], dashboard [ ], export-import [ ], tests [ ], openapi-types [ ]
+
+Resume note: Started. Sub-step course-modules-sections in progress.
