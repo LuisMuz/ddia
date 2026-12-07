@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C09c Chapter 9: two-phase commit and consensus (paused here)
+- **Done:** sections 9.6 (atomic commit, 2PC as a system of promises, coordinator failure, 3PC, XA and in-doubt locks;
+  pp. 352–364) and 9.7 (consensus properties, epochs and overlapping quorums, limits of consensus, coordination and
+  membership services, chapter summary; pp. 364–375). The module range is now 321–375 so the summary, which ends on
+  p. 375, is covered. 8 terms (ch09 total 22), quiz now 35 (11 scenarios), 40 cards, a third exercise (strand a
+  PostgreSQL 2PC, then compare with etcd Raft elections), 8 verified resources (PostgreSQL PREPARE TRANSACTION and the
+  Raft paper added). Module meta set; chapter 9 is complete and so is all of Part II's content.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; all ch09 diagrams checked visually (the 9.7
+  quorum flow was redrawn horizontally).
+- **Next:** Checkpoint C (cross-link Part II terms, validator clean across the part, tag v0.3-part2). The user asked to
+  stop after this module, so the session paused before starting it.
+- **Open questions:** Checkpoint A review feedback is still open. `resources_todo` in ch09: Kreps "The Log" (404),
+  FLP paper (verified, but no slot left under the 8-resource cap).
+
 ## 2026-12-07 · C09b Chapter 9: ordering and total order broadcast
 - **Done:** sections 9.4 (causality as a partial order, causal vs linearizable consistency, sequence number
   generators, Lamport timestamps, why timestamps cannot enforce uniqueness; pp. 339–348) and 9.5 (total order

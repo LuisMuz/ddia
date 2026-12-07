@@ -1330,7 +1330,7 @@
       "id": "C09c",
       "phase": 2,
       "title": "Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C09b"
       ],
@@ -1377,17 +1377,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch09 complete. Next: validate.",
+      "resume_note": "self-review: re-read pp. 352-375; covered sidebars (FLP, 2PC vs 2PL) and footnotes (atomic commit vs consensus, uniform consensus). Module and 9.7 extended to p. 375 so the summary is included. Redrew the 9.7 diagram horizontally.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 9.6-9.7 (pp. 352-375), 8 terms (ch09 total 22), quiz 35 (11 scenarios), 40 cards, 3 exercises, 8 verified resources + 2 todo; module complete. validate --strict clean; make test 111 + 28 passed; all 7 ch09 diagrams checked visually."
     },
     {
       "id": "C",
@@ -1416,7 +1416,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "Not started. The user asked to stop after the chapter 9 module (2026-12-07), so the session paused here. Start Checkpoint C next session: cross-link terms within Part II (ch05-ch09), make validate --strict clean across the part, make state, tag v0.3-part2.",
       "started": null,
       "completed": null,
       "verified": null
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C09c",
+  "next_unit": "C",
   "totals": {
     "units": 38,
-    "done": 23
+    "done": 24
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
