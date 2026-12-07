@@ -1,0 +1,172 @@
+[
+  {
+    "id": "ch03.q01",
+    "type": "single",
+    "prompt": "What is the main limitation of a Bitcask-style hash index?",
+    "options": [
+      "Values must be smaller than one disk block",
+      "It cannot handle frequent updates to the same key",
+      "Every key must fit in memory, and range queries are inefficient",
+      "It needs a write-ahead log for every read"
+    ],
+    "answer": 2,
+    "explanation": "The hash map from keys to offsets lives in memory, so all keys must fit in RAM (values need not). Range queries are also inefficient.",
+    "section_ref": "ch03.s01",
+    "concepts": [
+      "hash-index"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q02",
+    "type": "multi",
+    "prompt": "Which advantages do SSTables have over unsorted log segments with hash indexes?",
+    "options": [
+      "Segments can be merged efficiently even when larger than memory",
+      "The in-memory index can be sparse",
+      "Keys can be updated in place inside the file",
+      "Groups of records can be compressed into blocks"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Sorting enables mergesort-style merging larger than memory, a sparse index, and compressible blocks. Writes still go through a memtable; SSTables are not updated in place.",
+    "section_ref": "ch03.s01",
+    "concepts": [
+      "sstable"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q03",
+    "type": "true_false",
+    "prompt": "In an LSM storage engine, the log kept alongside the memtable must be sorted by key.",
+    "answer": false,
+    "explanation": "Its only job is to rebuild the memtable after a crash, so order does not matter; it is discarded once the memtable is written out as an SSTable.",
+    "section_ref": "ch03.s01",
+    "concepts": [
+      "memtable",
+      "lsm-tree"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q04",
+    "type": "scenario",
+    "prompt": "A key-value service built on an LSM engine gets many lookups for keys that were never written (e.g. checking whether a coupon code exists). Lookups are slow. What is the most direct fix?",
+    "options": [
+      "Switch to a hash index on disk",
+      "Add Bloom filters so SSTables that cannot contain the key are skipped",
+      "Disable compaction",
+      "Store the keys in a heap file"
+    ],
+    "answer": 1,
+    "explanation": "A missing key forces checks of the memtable and every SSTable. Bloom filters say \"definitely not here\" per SSTable and skip those disk reads.",
+    "section_ref": "ch03.s01",
+    "concepts": [
+      "bloom-filter",
+      "lsm-tree"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q05",
+    "type": "scenario",
+    "prompt": "You track a play counter per video URL: millions of increments per hour, but only about 100,000 distinct URLs. A teammate suggests a Bitcask-style engine. Is that reasonable? Explain, including how disk usage is kept under control.",
+    "answer": "Yes: the workload has many writes per key and few enough keys to keep the whole hash map in RAM, which is exactly Bitcask's sweet spot. Writes are sequential appends; reads are one seek or a cache hit. Disk usage is controlled by closing segments at a size limit and compacting and merging them in the background, keeping only the latest count per URL.",
+    "explanation": "This is the chapter's own cat-video example for hash-indexed logs.",
+    "section_ref": "ch03.s01",
+    "concepts": [
+      "hash-index",
+      "compaction",
+      "log-segment"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q06",
+    "type": "single",
+    "prompt": "Why does a B-tree need a write-ahead log?",
+    "options": [
+      "Pages are overwritten in place, so a crash during a multi-page change could corrupt the tree",
+      "To make reads faster",
+      "Because B-trees cannot store values in leaf pages",
+      "To compress pages on disk"
+    ],
+    "answer": 0,
+    "explanation": "B-tree writes overwrite pages in place, and operations such as splits touch several pages; a crash midway would corrupt the tree, so changes go to the WAL first.",
+    "section_ref": "ch03.s02",
+    "concepts": [
+      "write-ahead-log",
+      "b-tree"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q07",
+    "type": "true_false",
+    "prompt": "A B-tree with a branching factor of 500 needs many levels to hold terabytes of data.",
+    "answer": false,
+    "explanation": "Depth grows as O(log n) with a large base: four levels of 4 KB pages with a branching factor of 500 hold up to 256 TB.",
+    "section_ref": "ch03.s02",
+    "concepts": [
+      "branching-factor",
+      "b-tree"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch03.q08",
+    "type": "scenario",
+    "prompt": "A write-heavy LSM-based database runs fine for months, then reads slow down and disk usage climbs steadily although data volume is flat. What is likely happening, and what should have caught it?",
+    "options": [
+      "The B-tree pages are fragmented",
+      "The Bloom filters are too large",
+      "Clustered indexes are duplicating rows",
+      "Compaction cannot keep up with incoming writes; monitoring of pending compactions should have flagged it"
+    ],
+    "answer": 3,
+    "explanation": "As data grows, compaction needs more bandwidth; if it falls behind, unmerged segments pile up, filling the disk and slowing reads. Engines usually do not throttle writes, so explicit monitoring is needed.",
+    "section_ref": "ch03.s02",
+    "concepts": [
+      "compaction",
+      "lsm-tree",
+      "write-amplification"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch03.q09",
+    "type": "scenario",
+    "prompt": "Your table has an index on (last_name, first_name). Which query can use it efficiently?",
+    "options": [
+      "WHERE first_name = 'Ada'",
+      "WHERE first_name LIKE 'A%'",
+      "WHERE last_name = 'Lovelace' AND first_name = 'Ada'",
+      "WHERE phone = '555-0100'"
+    ],
+    "answer": 2,
+    "explanation": "A concatenated index is sorted by its first column, then the next, like a phone book. It serves last_name alone or both columns, not first_name alone.",
+    "section_ref": "ch03.s02",
+    "concepts": [
+      "concatenated-index"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch03.q10",
+    "type": "scenario",
+    "prompt": "A product page query reads only (product_id, name, price) but the table has 40 columns stored in a heap file. Reads are dominated by the hop from the index to the heap. Suggest an index design and its cost.",
+    "answer": "Add a covering index (an index with included columns) on product_id that also stores name and price, so the query is answered from the index alone. The cost is extra storage and slower writes, since every change to those columns updates the index too, and the database must keep the copies consistent.",
+    "explanation": "Clustered and covering indexes trade write cost and space for read speed.",
+    "section_ref": "ch03.s02",
+    "concepts": [
+      "covering-index",
+      "heap-file",
+      "clustered-index"
+    ],
+    "difficulty": 3
+  }
+]
