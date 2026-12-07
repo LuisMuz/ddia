@@ -186,3 +186,44 @@
 .waypoint:focus-within .waypoint-tip {
   display: block;
 }
+
+/* Term cards open on hover and on keyboard focus. */
+.term-link:hover .term-card,
+.term-link:focus-within .term-card {
+  display: block;
+}
+
+/* Check yourself: the answer stays folded until the learner asks for it (retrieval before reveal). */
+.prose-read details {
+  border-left: 3px solid var(--color-water-deep);
+  padding: 0.35rem 0 0.35rem 1rem;
+}
+.prose-read details[open] {
+  border-left-color: var(--color-ink);
+}
+.prose-read summary {
+  cursor: pointer;
+  font-weight: 560;
+  list-style: none;
+}
+.prose-read summary::-webkit-details-marker {
+  display: none;
+}
+.prose-read summary::after {
+  content: "Show answer";
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-ui);
+  font-stretch: 87.5%;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.prose-read details[open] summary::after {
+  content: "Hide answer";
+}
+.prose-read details[open] > summary {
+  margin-bottom: 0.4rem;
+}

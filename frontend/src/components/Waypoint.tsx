@@ -1,12 +1,14 @@
 import { useState } from "react";
 
-import { takeInkIn } from "../lib/inkIn";
+import { takeInkIn, type InkSurface } from "../lib/inkIn";
 import type { WaypointState } from "../lib/sections";
 
 interface WaypointProps {
   state: WaypointState;
   /** Section id, used to play the ink-in animation once after the section is marked done. */
   sectionId?: string;
+  /** Where the waypoint is drawn; each surface plays a queued ink-in once. */
+  surface?: InkSurface;
   size?: number;
   className?: string;
 }
@@ -15,8 +17,11 @@ interface WaypointProps {
  * A section's status as a shape (never colour alone): hollow = not started, half = reading,
  * filled green = done, ochre with a contour ring = mastered, dashed = coming soon.
  */
-export function Waypoint({ state, sectionId, size = 22, className }: WaypointProps) {
-  const [inking] = useState(() => sectionId !== undefined && state !== "uncharted" && takeInkIn(sectionId));
+export function Waypoint({ state, sectionId, surface = "map", size = 22, className }: WaypointProps) {
+  const [inking] = useState(
+    () =>
+      sectionId !== undefined && (state === "done" || state === "mastered") && takeInkIn(sectionId, surface),
+  );
   const filled = state === "done" || state === "mastered";
   return (
     <svg
