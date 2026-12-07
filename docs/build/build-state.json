@@ -1271,7 +1271,7 @@
       "id": "C09b",
       "phase": 2,
       "title": "Ch 9 Consistency — ordering, causality, total order broadcast",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C09a"
       ],
@@ -1322,7 +1322,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
