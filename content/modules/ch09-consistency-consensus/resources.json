@@ -1,0 +1,46 @@
+{
+  "resources": [
+    {
+      "title": "Jepsen: Consistency models",
+      "url": "https://jepsen.io/consistency",
+      "kind": "docs",
+      "why": "A clickable map of consistency models and how they relate, from eventual consistency up to strict serializability.",
+      "section_refs": [
+        "ch09.s01",
+        "ch09.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Linearizability: A Correctness Condition for Concurrent Objects (Herlihy and Wing, 1990)",
+      "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf",
+      "kind": "paper",
+      "why": "The original, precise definition of linearizability that this chapter explains informally.",
+      "section_refs": [
+        "ch09.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Please stop calling databases CP or AP (Martin Kleppmann, 2015)",
+      "url": "https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html",
+      "kind": "article",
+      "why": "Why CAP's narrow definitions make the CP/AP labels misleading, and what to reason about instead.",
+      "section_refs": [
+        "ch09.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "CAP Twelve Years Later: How the \"Rules\" Have Changed (Eric Brewer, 2012)",
+      "url": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/",
+      "kind": "article",
+      "why": "CAP's author on why \"two of three\" misleads and how to manage partitions explicitly.",
+      "section_refs": [
+        "ch09.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": []
+}
