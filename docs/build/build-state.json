@@ -158,7 +158,7 @@
         },
         {
           "name": "schemas",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validator",
@@ -177,7 +177,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "alembic done (backend/alembic, revision 0001; upgrade/check/downgrade verified). Next: content schemas in app/content/schemas.py.",
+      "resume_note": "schemas done (app/content/schemas.py; real course.json + 12 module stubs validate). Next: loader + validator (app/content/loader.py, markdown.py, validator.py).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
