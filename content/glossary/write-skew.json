@@ -1,0 +1,12 @@
+{
+  "slug": "write-skew",
+  "term": "Write skew",
+  "aliases": [],
+  "definition": "Two transactions read the same data, then each updates different objects based on it, together breaking an invariant (such as zero doctors on call). Not prevented by snapshot isolation; needs serializability or explicit locks.",
+  "related": [
+    "phantom",
+    "lost-update",
+    "snapshot-isolation"
+  ],
+  "first_section": "ch07.s03"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "snapshot-isolation",
+  "term": "Snapshot isolation",
+  "aliases": [],
+  "definition": "Each transaction reads from a consistent snapshot of data committed when it started, so long reads see a frozen state. Implemented with MVCC; readers and writers never block each other. Write skew remains possible.",
+  "related": [
+    "mvcc",
+    "read-skew",
+    "repeatable-read",
+    "write-skew"
+  ],
+  "first_section": "ch07.s02"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "read-skew",
+  "term": "Read skew",
+  "aliases": [
+    "Nonrepeatable read"
+  ],
+  "definition": "Seeing different parts of the database at different points in time within one transaction, such as two account balances on either side of a transfer. Allowed by read committed; prevented by snapshot isolation.",
+  "related": [
+    "snapshot-isolation",
+    "read-committed"
+  ],
+  "first_section": "ch07.s02"
+}

@@ -31,7 +31,15 @@
         "The Meaning of ACID",
         "Single-Object and Multi-Object Operations"
       ],
-      "terms": [],
+      "terms": [
+        "transaction",
+        "acid",
+        "atomicity",
+        "acid-consistency",
+        "isolation",
+        "durability",
+        "multi-object-transaction"
+      ],
       "key_takeaways": []
     },
     {
@@ -48,7 +56,15 @@
         "Read Committed",
         "Snapshot Isolation and Repeatable Read"
       ],
-      "terms": [],
+      "terms": [
+        "read-committed",
+        "dirty-read",
+        "dirty-write",
+        "read-skew",
+        "snapshot-isolation",
+        "mvcc",
+        "repeatable-read"
+      ],
       "key_takeaways": []
     },
     {
@@ -64,7 +80,13 @@
         "Preventing Lost Updates",
         "Write Skew and Phantoms"
       ],
-      "terms": [],
+      "terms": [
+        "lost-update",
+        "compare-and-set",
+        "write-skew",
+        "phantom",
+        "materializing-conflicts"
+      ],
       "key_takeaways": []
     },
     {

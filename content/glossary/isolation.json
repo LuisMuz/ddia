@@ -1,0 +1,13 @@
+{
+  "slug": "isolation",
+  "term": "Isolation",
+  "aliases": [
+    "Transaction isolation"
+  ],
+  "definition": "Concurrently running transactions not interfering with each other. Formally serializability (as if run one at a time), but databases usually offer weaker isolation levels.",
+  "related": [
+    "read-committed",
+    "snapshot-isolation"
+  ],
+  "first_section": "ch07.s01"
+}

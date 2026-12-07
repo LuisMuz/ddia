@@ -1,0 +1,15 @@
+{
+  "slug": "acid",
+  "term": "ACID",
+  "aliases": [
+    "BASE"
+  ],
+  "definition": "Atomicity, consistency, isolation and durability: the safety guarantees of transactions (Härder and Reuter, 1983). Implementations differ so much that \"ACID compliant\" means little; BASE effectively means \"not ACID\".",
+  "related": [
+    "atomicity",
+    "acid-consistency",
+    "isolation",
+    "durability"
+  ],
+  "first_section": "ch07.s01"
+}

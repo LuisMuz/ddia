@@ -1,0 +1,11 @@
+{
+  "slug": "materializing-conflicts",
+  "term": "Materializing conflicts",
+  "aliases": [],
+  "definition": "Creating rows that exist only as lock targets (such as room and time-slot rows) so a phantom becomes a lock conflict on concrete rows. Error-prone; a last resort.",
+  "related": [
+    "phantom",
+    "write-skew"
+  ],
+  "first_section": "ch07.s03"
+}

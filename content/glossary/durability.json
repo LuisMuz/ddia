@@ -1,0 +1,11 @@
+{
+  "slug": "durability",
+  "term": "Durability",
+  "aliases": [],
+  "definition": "Once a transaction commits, its data is not lost despite crashes, usually by writing to nonvolatile storage with a write-ahead log and/or replicating to other nodes. Perfect durability does not exist.",
+  "related": [
+    "write-ahead-log",
+    "acid"
+  ],
+  "first_section": "ch07.s01"
+}

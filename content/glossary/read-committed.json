@@ -1,0 +1,12 @@
+{
+  "slug": "read-committed",
+  "term": "Read committed",
+  "aliases": [],
+  "definition": "An isolation level that prevents dirty reads and dirty writes: you only see and overwrite committed data. Read skew, lost updates and write skew remain possible.",
+  "related": [
+    "dirty-read",
+    "dirty-write",
+    "snapshot-isolation"
+  ],
+  "first_section": "ch07.s02"
+}

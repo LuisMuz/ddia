@@ -1,0 +1,11 @@
+{
+  "slug": "dirty-read",
+  "term": "Dirty read",
+  "aliases": [],
+  "definition": "Seeing data written by a transaction that has not yet committed, which may be partially applied or later rolled back.",
+  "related": [
+    "read-committed",
+    "dirty-write"
+  ],
+  "first_section": "ch07.s02"
+}

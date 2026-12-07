@@ -1,0 +1,13 @@
+{
+  "slug": "acid-consistency",
+  "term": "Consistency (ACID)",
+  "aliases": [
+    "Invariants"
+  ],
+  "definition": "The application's invariants (such as balanced accounts) remaining true, provided every transaction is written to preserve them. A property of the application, not something the database can guarantee.",
+  "related": [
+    "acid",
+    "foreign-key"
+  ],
+  "first_section": "ch07.s01"
+}

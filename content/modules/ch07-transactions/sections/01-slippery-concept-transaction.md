@@ -154,8 +154,8 @@ sequenceDiagram
   or repeatable read), so "ACID" alone tells you little.
 - MongoDB added multi-document transactions in version 4.0 after years of single-document atomicity, a sign that
   denormalized data and secondary indexes do need multi-object guarantees.
-- DynamoDB and Cassandra call conditional single-item writes "transactions" or "lightweight transactions"; check
-  whether they span several items.
+- Cassandra calls its single-partition compare-and-set "lightweight transactions"; when a database says
+  "transactions", check whether they span several objects.
 
 ## Pitfalls and misconceptions
 

@@ -1,0 +1,10 @@
+{
+  "slug": "repeatable-read",
+  "term": "Repeatable read",
+  "aliases": [],
+  "definition": "An SQL-standard isolation level with an ambiguous definition. PostgreSQL and MySQL use the name for snapshot isolation, while IBM DB2 uses it for serializability.",
+  "related": [
+    "snapshot-isolation"
+  ],
+  "first_section": "ch07.s02"
+}

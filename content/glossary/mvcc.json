@@ -1,0 +1,12 @@
+{
+  "slug": "mvcc",
+  "term": "Multi-version concurrency control (MVCC)",
+  "aliases": [
+    "MVCC"
+  ],
+  "definition": "Keeping several committed versions of each object, tagged with transaction IDs, and using visibility rules so each transaction sees a consistent snapshot. Old versions are garbage-collected later.",
+  "related": [
+    "snapshot-isolation"
+  ],
+  "first_section": "ch07.s02"
+}

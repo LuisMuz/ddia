@@ -1,0 +1,11 @@
+{
+  "slug": "dirty-write",
+  "term": "Dirty write",
+  "aliases": [],
+  "definition": "Overwriting a value written by a transaction that has not yet committed. Prevented with row-level locks held until commit or abort.",
+  "related": [
+    "read-committed",
+    "dirty-read"
+  ],
+  "first_section": "ch07.s02"
+}

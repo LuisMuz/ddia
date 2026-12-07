@@ -1,0 +1,13 @@
+{
+  "slug": "lost-update",
+  "term": "Lost update",
+  "aliases": [
+    "Clobbering"
+  ],
+  "definition": "Two concurrent read-modify-write cycles on the same object, where the later write overwrites the earlier change. Prevented by atomic operations, locks, automatic detection or compare-and-set.",
+  "related": [
+    "compare-and-set",
+    "write-skew"
+  ],
+  "first_section": "ch07.s03"
+}
