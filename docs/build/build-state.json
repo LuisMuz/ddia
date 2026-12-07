@@ -720,7 +720,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "module-meta",
@@ -735,7 +735,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (3). Next: resources.",
+      "resume_note": "resources done (6). Next: module-meta.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
