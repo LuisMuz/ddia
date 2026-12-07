@@ -242,7 +242,7 @@
       "id": "P1.3",
       "phase": 1,
       "title": "Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md)",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "P1.2"
       ],
@@ -293,8 +293,8 @@
           "status": "pending"
         }
       ],
-      "resume_note": "Not started. Read docs/DESIGN.md + CLAUDE.md design block, load frontend-design skill. Scaffold frontend/ with bun (Vite React TS strict, Tailwind, React Router, TanStack Query, react-markdown + remark-gfm, mermaid). Typed client over src/api/schema.d.ts (openapi-fetch). Vite proxy /api -> 127.0.0.1:8000; make dev runs make api + bun run dev. Note: backend app factory = uvicorn app.main:create_app --factory.",
-      "started": null,
+      "resume_note": "Started. Sub-step setup-tokens in progress.",
+      "started": "2026-12-06",
       "completed": null,
       "verified": null
     },
