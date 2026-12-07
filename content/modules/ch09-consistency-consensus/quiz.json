@@ -189,5 +189,188 @@
       "memory-barrier"
     ],
     "difficulty": 3
+  },
+  {
+    "id": "ch09.q13",
+    "type": "single",
+    "prompt": "Why is causality a partial order?",
+    "options": [
+      "Because clocks are unreliable",
+      "Because concurrent operations cannot be ordered relative to each other",
+      "Because it only applies to single objects",
+      "Because it requires a leader"
+    ],
+    "answer": 1,
+    "explanation": "Concurrent operations are incomparable: neither happened before the other.",
+    "section_ref": "ch09.s04",
+    "concepts": [
+      "partial-order",
+      "causal-consistency"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q14",
+    "type": "true_false",
+    "prompt": "Every linearizable system is also causally consistent.",
+    "answer": true,
+    "explanation": "Linearizability implies causality; causal consistency is strictly weaker.",
+    "section_ref": "ch09.s04",
+    "concepts": [
+      "linearizability",
+      "causal-consistency"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q15",
+    "type": "single",
+    "prompt": "Node 1's counter is 2. It receives a request carrying max counter 9. With Lamport timestamps, what counter does node 1's next operation get?",
+    "options": [
+      "3",
+      "9",
+      "10",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "The node jumps its counter to the maximum seen (9) and then increments for its operation.",
+    "section_ref": "ch09.s04",
+    "concepts": [
+      "lamport-timestamp"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q16",
+    "type": "multi",
+    "prompt": "Which sequence number generators are NOT consistent with causality?",
+    "options": [
+      "Odd/even numbers per node",
+      "High-resolution time-of-day timestamps",
+      "Preallocated blocks of numbers per node",
+      "A single leader's counter in the replication log"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Odd/even counters drift apart, physical clocks skew and preallocated blocks can hand a later operation a lower number. A single-leader counter is causal.",
+    "section_ref": "ch09.s04",
+    "concepts": [
+      "lamport-timestamp",
+      "logical-clock"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q17",
+    "type": "scenario",
+    "prompt": "A product team wants 'strong consistency' for a geo-distributed comments feature so that replies never appear before the comment they answer, and asks for linearizable storage across continents. Advise them.",
+    "answer": "The requirement is causal: a reply depends on the comment it answers. Causal consistency is enough and is the strongest model that stays available and avoids cross-continent latency on every operation. Track dependencies (for example, carry the IDs or version vectors of what the client has seen with each write, and delay showing a reply until its parent is visible) or use a database with causally consistent sessions. Linearizability would add latency to every operation and make regions unavailable during partitions.",
+    "explanation": "Many apparent linearizability needs are really causal.",
+    "section_ref": "ch09.s04",
+    "concepts": [
+      "causal-consistency",
+      "linearizability"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch09.q18",
+    "type": "scenario",
+    "prompt": "An engineer proposes enforcing unique usernames in a multi-leader system: each node stamps claims with Lamport timestamps and the lowest timestamp wins. What is wrong?",
+    "answer": "Lamport timestamps give a total order only after all operations are collected. When a node receives a claim it must answer now, but another node may concurrently be claiming the same name with a lower timestamp it has not seen. To be sure it would have to contact every node, which halts if any node is unreachable. You need to know when the order is final: total order broadcast or a linearizable compare-and-set (that is, consensus).",
+    "explanation": "Timestamp ordering cannot make immediate uniqueness decisions.",
+    "section_ref": "ch09.s04",
+    "concepts": [
+      "lamport-timestamp",
+      "total-order-broadcast"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q19",
+    "type": "multi",
+    "prompt": "Which properties must total order broadcast always guarantee?",
+    "options": [
+      "If a message is delivered to one node, it is delivered to all",
+      "All nodes deliver messages in the same order",
+      "Messages are delivered within a bounded time",
+      "Messages are delivered in physical timestamp order"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Reliable delivery and totally ordered delivery are its two safety properties; it promises nothing about delivery time.",
+    "section_ref": "ch09.s05",
+    "concepts": [
+      "total-order-broadcast"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q20",
+    "type": "single",
+    "prompt": "A node has delivered message 4 of a total order broadcast whose sequence numbers come from a linearizable increment-and-get register, and message 6 arrives. What should it do?",
+    "options": [
+      "Wait for message 5, then deliver 5 and 6",
+      "Deliver 6 immediately",
+      "Discard 6 as a duplicate",
+      "Assign 6 a new Lamport timestamp"
+    ],
+    "answer": 0,
+    "explanation": "The sequence has no gaps, so 5 must exist; the node waits for it before delivering 6.",
+    "section_ref": "ch09.s05",
+    "concepts": [
+      "total-order-broadcast"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q21",
+    "type": "true_false",
+    "prompt": "Building a username service on total order broadcast, with reads served from local replicas fed by the log, gives linearizable reads.",
+    "answer": false,
+    "explanation": "Writes are linearizable, but local reads may lag: that is sequential consistency. Reads must be sequenced through the log, use sync(), or go to a synchronously updated replica.",
+    "section_ref": "ch09.s05",
+    "concepts": [
+      "sequential-consistency",
+      "total-order-broadcast"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q22",
+    "type": "scenario",
+    "prompt": "You must build a lock service that issues fencing tokens and survives node failures. A colleague suggests 'just keep a counter on one server'. Explain the problem and how total order broadcast solves it.",
+    "answer": "A counter on one server is a single point of failure: if it crashes or is partitioned, no tokens can be issued, and failing over risks reissuing numbers unless the new server knows the exact last value, which itself needs agreement. Instead append each lock request to a total order broadcast log (replicated via consensus, as in ZooKeeper or etcd); its position is a gapless, monotonically increasing sequence number (ZooKeeper's zxid) that serves as the fencing token, and the log survives node failures.",
+    "explanation": "A fault-tolerant sequence generator is equivalent to consensus.",
+    "section_ref": "ch09.s05",
+    "concepts": [
+      "total-order-broadcast",
+      "fencing-token"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch09.q23",
+    "type": "single",
+    "prompt": "Which statement about total order broadcast, linearizable compare-and-set and consensus is true?",
+    "options": [
+      "Total order broadcast is weaker than Lamport timestamps",
+      "Linearizable compare-and-set can be built from quorums without consensus",
+      "Consensus is strictly stronger than both",
+      "They are equivalent: solving one solves the others"
+    ],
+    "answer": 3,
+    "explanation": "They are equivalent: a solution to any one can be turned into a solution to the others.",
+    "section_ref": "ch09.s05",
+    "concepts": [
+      "total-order-broadcast",
+      "linearizability"
+    ],
+    "difficulty": 2
   }
 ]
