@@ -660,7 +660,7 @@
         },
         {
           "name": "module-meta",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -671,7 +671,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "resources done (8). Next: module-meta (summary, objectives, takeaways, status complete).",
+      "resume_note": "module-meta done; ch03 complete. Next: validate (make validate, content-sync, test, diagram render).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
