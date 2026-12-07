@@ -1,0 +1,63 @@
+{
+  "resources": [
+    {
+      "title": "PostgreSQL: Log-Shipping Standby Servers",
+      "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+      "kind": "docs",
+      "why": "Streaming replication, replication slots and synchronous standbys in a real database (exercise 1).",
+      "section_refs": [
+        "ch05.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "MySQL: Replication Formats",
+      "url": "https://dev.mysql.com/doc/refman/8.0/en/replication-formats.html",
+      "kind": "docs",
+      "why": "Statement-based, row-based and mixed binary logging, and why row-based is the default.",
+      "section_refs": [
+        "ch05.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "GitHub availability this week (2012)",
+      "url": "https://blog.github.com/news-insights/the-library/github-availability-this-week/",
+      "kind": "article",
+      "why": "The postmortem behind the book's failover story: automated MySQL failover, a partitioned cluster, and the decision to fail over manually.",
+      "section_refs": [
+        "ch05.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Eventually Consistent - Revisited (Werner Vogels, 2008)",
+      "url": "https://www.allthingsdistributed.com/2008/12/eventually_consistent.html",
+      "kind": "article",
+      "why": "The essay that popularised eventual consistency, with client-side guarantees such as read-your-writes and monotonic reads.",
+      "section_refs": [
+        "ch05.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "CRDT.tech",
+      "url": "https://crdt.tech/",
+      "kind": "docs",
+      "why": "A hub of CRDT papers, implementations and explanations, maintained by researchers in the field.",
+      "section_refs": [
+        "ch05.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "Local-first software",
+      "kind": "article",
+      "author": "Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, Mark McGranaghan",
+      "why": "Why apps that sync like multi-leader replicas, built on CRDTs, give users ownership and offline work.",
+      "note": "The Ink & Switch essay page returned an empty body to the fetcher on 2026-12-07; verify before adding."
+    }
+  ]
+}
