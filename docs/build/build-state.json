@@ -282,7 +282,7 @@
         },
         {
           "name": "dashboard",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "tests",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "notes done (features/reader/NoteEditor in MarginNotes). Next: dashboard (features/survey/SurveyPage: weak concepts, continue reading, coverage by part, quiz results, activity, export/import).",
+      "resume_note": "dashboard done (features/survey: SurveyPage, CoverageRows, YourData; lib/time). Next: tests (component tests: reader + quiz player, plus markdown/terms, map, survey import).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
