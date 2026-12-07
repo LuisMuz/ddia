@@ -1,0 +1,121 @@
+[
+  {
+    "id": "ch09.f01",
+    "front": "What is a consistency model, and what is the trade-off between weak and strong ones?",
+    "back": "A contract describing which values reads may return given the writes made, for example eventual consistency or linearizability. Stronger models are easier to program against but cost performance and availability.",
+    "concepts": [
+      "consistency-model"
+    ],
+    "section_ref": "ch09.s01"
+  },
+  {
+    "id": "ch09.f02",
+    "front": "What does eventual consistency guarantee, and why is it hard to program against?",
+    "back": "Convergence once writes stop, with no time bound. Unlike a variable, a read may return old values or fail, and bugs appear only under faults or high concurrency.",
+    "concepts": [
+      "eventual-consistency"
+    ],
+    "section_ref": "ch09.s01"
+  },
+  {
+    "id": "ch09.f03",
+    "front": "What is linearizability, in one sentence plus its key rule?",
+    "back": "Making a replicated system behave as if there were one copy of the data with atomic operations: once any read returns a new value, every later read must too. A recency guarantee on single objects.",
+    "concepts": [
+      "linearizability"
+    ],
+    "section_ref": "ch09.s02"
+  },
+  {
+    "id": "ch09.f04",
+    "front": "What is a 'register' in distributed systems theory?",
+    "back": "In distributed systems theory, a single object that can be read and written, such as one key, row or document. Linearizability is defined in terms of registers.",
+    "concepts": [
+      "register"
+    ],
+    "section_ref": "ch09.s02"
+  },
+  {
+    "id": "ch09.f05",
+    "front": "Why must a leader-election lock be linearizable?",
+    "back": "All nodes must agree which node holds the lock; otherwise two nodes may both act as leader (split brain). Coordination services such as ZooKeeper and etcd provide linearizable locks via consensus.",
+    "concepts": [
+      "leader-election"
+    ],
+    "section_ref": "ch09.s02"
+  },
+  {
+    "id": "ch09.f06",
+    "front": "What is strict serializability?",
+    "back": "Providing both serializability (transactions behave as if run serially) and linearizability (that order respects real time). Two-phase locking and actual serial execution typically provide it.",
+    "concepts": [
+      "strict-serializability"
+    ],
+    "section_ref": "ch09.s02"
+  },
+  {
+    "id": "ch09.f07",
+    "front": "Linearizability vs serializability?",
+    "back": "Linearizability: recency guarantee on single objects, respects real time. Serializability: transactions behave as if serial, in any order. Both together: strict serializability. SSI is not linearizable.",
+    "concepts": [
+      "linearizability",
+      "serializability"
+    ],
+    "section_ref": "ch09.s02"
+  },
+  {
+    "id": "ch09.f08",
+    "front": "Three situations that need linearizability?",
+    "back": "Locks and leader election; hard uniqueness constraints (usernames, seats, stock); races between two channels (storage and a message queue).",
+    "concepts": [
+      "linearizability"
+    ],
+    "section_ref": "ch09.s02"
+  },
+  {
+    "id": "ch09.f09",
+    "front": "State the CAP theorem accurately, and name one flaw of 'pick two'.",
+    "back": "During a network partition you must choose between linearizability and total availability. Flaw: partitions are not optional, and the formal theorem covers only one consistency model and one fault.",
+    "concepts": [
+      "cap-theorem"
+    ],
+    "section_ref": "ch09.s03"
+  },
+  {
+    "id": "ch09.f10",
+    "front": "Why is RAM on a multi-core CPU not linearizable, and what restores ordering?",
+    "back": "Each core has its own cache and store buffer, and writes reach main memory asynchronously, so another core may read an old value. A memory barrier (fence) forces ordering; dropping linearizability here is for performance.",
+    "concepts": [
+      "memory-barrier"
+    ],
+    "section_ref": "ch09.s03"
+  },
+  {
+    "id": "ch09.f11",
+    "front": "Which replication methods can be linearizable?",
+    "back": "Single-leader: potentially. Consensus: yes. Multi-leader: no. Leaderless: probably not (LWW clocks, sloppy quorums, delay races).",
+    "concepts": [
+      "linearizability"
+    ],
+    "section_ref": "ch09.s03"
+  },
+  {
+    "id": "ch09.f12",
+    "front": "How can a strict quorum (w + r > n) still be non-linearizable?",
+    "back": "Delayed writes: reader A sees the new value on one replica, then reader B, starting later, queries two replicas that have not received it yet and returns the old value.",
+    "concepts": [
+      "quorum",
+      "linearizability"
+    ],
+    "section_ref": "ch09.s03"
+  },
+  {
+    "id": "ch09.f13",
+    "front": "Why is linearizability slow even without faults?",
+    "back": "Attiya and Welch: its response time is at least proportional to the uncertainty of network delays. Most systems drop it for performance, not fault tolerance.",
+    "concepts": [
+      "linearizability"
+    ],
+    "section_ref": "ch09.s03"
+  }
+]
