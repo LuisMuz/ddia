@@ -1,0 +1,14 @@
+{
+  "slug": "service-level-agreement",
+  "term": "Service level agreement",
+  "aliases": [
+    "SLA",
+    "SLO",
+    "Service level objective"
+  ],
+  "definition": "A contract (SLA) or target (SLO) defining a service's expected performance and availability, often as percentiles: for example, median under 200 ms, p99 under 1 s, up 99.9% of the time.",
+  "related": [
+    "percentile"
+  ],
+  "first_section": "ch01.s03"
+}

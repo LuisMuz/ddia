@@ -1,0 +1,12 @@
+{
+  "slug": "fan-out",
+  "term": "Fan-out",
+  "aliases": [],
+  "definition": "The number of follow-on requests or writes one incoming request causes. In the Twitter example, one tweet fans out to every follower's timeline, so the follower distribution drives the load.",
+  "related": [
+    "load-parameters",
+    "tail-latency-amplification"
+  ],
+  "first_section": "ch01.s03",
+  "long_explanation_md": "The term comes from electronics, where it counts how many gate inputs one output drives. In data systems it counts how many downstream requests or writes one incoming request causes.\n\nTwitter's home timelines show the trade-off: fan-out **on read** (merge followed users' tweets when a timeline is opened) or **on write** (push each tweet into every follower's timeline cache). With reads far outnumbering writes, fan-out on write wins, except for accounts with huge followings."
+}

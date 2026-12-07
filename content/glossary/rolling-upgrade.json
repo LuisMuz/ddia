@@ -1,0 +1,11 @@
+{
+  "slug": "rolling-upgrade",
+  "term": "Rolling upgrade",
+  "aliases": [],
+  "definition": "Updating a multi-node system one node at a time, so the system as a whole stays available while each machine is patched or restarted.",
+  "related": [
+    "fault-tolerance",
+    "operability"
+  ],
+  "first_section": "ch01.s02"
+}

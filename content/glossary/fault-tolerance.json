@@ -1,0 +1,15 @@
+{
+  "slug": "fault-tolerance",
+  "term": "Fault tolerance",
+  "aliases": [
+    "Resilience",
+    "Fault-tolerant"
+  ],
+  "definition": "The ability to anticipate certain kinds of faults and keep serving users despite them. Always relative to a stated set of faults; no system tolerates every possible one.",
+  "related": [
+    "fault",
+    "failure",
+    "fault-injection"
+  ],
+  "first_section": "ch01.s02"
+}

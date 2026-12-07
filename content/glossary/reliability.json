@@ -1,0 +1,13 @@
+{
+  "slug": "reliability",
+  "term": "Reliability",
+  "aliases": [],
+  "definition": "A system's ability to keep working correctly, with acceptable performance, even when hardware, software or people cause faults.",
+  "related": [
+    "fault-tolerance",
+    "fault",
+    "scalability",
+    "maintainability"
+  ],
+  "first_section": "ch01.s02"
+}

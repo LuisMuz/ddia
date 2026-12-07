@@ -1,0 +1,12 @@
+{
+  "slug": "mean-time-to-failure",
+  "term": "Mean time to failure",
+  "aliases": [
+    "MTTF"
+  ],
+  "definition": "The average time a component runs before it fails. Hard disks are reported at roughly 10 to 50 years, so a cluster of 10,000 disks loses about one disk per day.",
+  "related": [
+    "fault"
+  ],
+  "first_section": "ch01.s02"
+}

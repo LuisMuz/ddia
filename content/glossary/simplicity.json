@@ -1,0 +1,12 @@
+{
+  "slug": "simplicity",
+  "term": "Simplicity",
+  "aliases": [],
+  "definition": "As a design goal: making a system easy for new engineers to understand by removing as much complexity as possible from its internals. It is not about a simple user interface.",
+  "related": [
+    "accidental-complexity",
+    "abstraction",
+    "maintainability"
+  ],
+  "first_section": "ch01.s04"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "tail-latency",
+  "term": "Tail latency",
+  "aliases": [
+    "High-percentile latency"
+  ],
+  "definition": "The response times at high percentiles (p99, p999): the slowest requests. They shape users' experience, often hit the most valuable users, and are hard to reduce.",
+  "related": [
+    "percentile",
+    "tail-latency-amplification",
+    "head-of-line-blocking"
+  ],
+  "first_section": "ch01.s03"
+}

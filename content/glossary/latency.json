@@ -1,0 +1,11 @@
+{
+  "slug": "latency",
+  "term": "Latency",
+  "aliases": [],
+  "definition": "The time a request spends waiting to be handled (latent). Often used loosely as a synonym for response time, which also includes the processing itself and network delays.",
+  "related": [
+    "response-time",
+    "tail-latency"
+  ],
+  "first_section": "ch01.s03"
+}

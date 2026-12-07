@@ -1,0 +1,11 @@
+{
+  "slug": "head-of-line-blocking",
+  "term": "Head-of-line blocking",
+  "aliases": [],
+  "definition": "A few slow requests occupying a server's limited capacity so that requests queued behind them are delayed, even though those later requests are quick to process.",
+  "related": [
+    "tail-latency",
+    "response-time"
+  ],
+  "first_section": "ch01.s03"
+}

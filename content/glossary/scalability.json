@@ -1,0 +1,13 @@
+{
+  "slug": "scalability",
+  "term": "Scalability",
+  "aliases": [],
+  "definition": "A system's ability to cope with increased load. Not a yes-or-no label: it means having reasonable options for a particular kind of growth.",
+  "related": [
+    "load-parameters",
+    "vertical-scaling",
+    "horizontal-scaling",
+    "reliability"
+  ],
+  "first_section": "ch01.s03"
+}

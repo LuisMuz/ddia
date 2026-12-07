@@ -1,0 +1,13 @@
+{
+  "slug": "vertical-scaling",
+  "term": "Vertical scaling",
+  "aliases": [
+    "Scaling up"
+  ],
+  "definition": "Handling more load by moving to a more powerful machine. Simple, but top-end hardware is expensive and there is a ceiling.",
+  "related": [
+    "horizontal-scaling",
+    "scalability"
+  ],
+  "first_section": "ch01.s03"
+}

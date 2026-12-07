@@ -29,7 +29,10 @@
       "covers": [
         "Thinking About Data Systems"
       ],
-      "terms": [],
+      "terms": [
+        "data-intensive-application",
+        "data-system"
+      ],
       "key_takeaways": []
     },
     {
@@ -48,7 +51,18 @@
         "Human Errors",
         "How Important Is Reliability?"
       ],
-      "terms": [],
+      "terms": [
+        "reliability",
+        "fault",
+        "failure",
+        "fault-tolerance",
+        "fault-injection",
+        "mean-time-to-failure",
+        "rolling-upgrade",
+        "systematic-fault",
+        "cascading-failure",
+        "telemetry"
+      ],
       "key_takeaways": []
     },
     {
@@ -66,7 +80,23 @@
         "Describing Performance",
         "Approaches for Coping with Load"
       ],
-      "terms": [],
+      "terms": [
+        "scalability",
+        "load-parameters",
+        "response-time",
+        "percentile",
+        "fan-out",
+        "throughput",
+        "latency",
+        "tail-latency",
+        "service-level-agreement",
+        "head-of-line-blocking",
+        "tail-latency-amplification",
+        "vertical-scaling",
+        "horizontal-scaling",
+        "shared-nothing-architecture",
+        "elasticity"
+      ],
       "key_takeaways": []
     },
     {
@@ -84,7 +114,16 @@
         "Simplicity: Managing Complexity",
         "Evolvability: Making Change Easy"
       ],
-      "terms": [],
+      "terms": [
+        "maintainability",
+        "operability",
+        "simplicity",
+        "evolvability",
+        "big-ball-of-mud",
+        "accidental-complexity",
+        "abstraction",
+        "nonfunctional-requirements"
+      ],
       "key_takeaways": []
     }
   ]

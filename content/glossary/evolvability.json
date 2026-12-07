@@ -1,0 +1,15 @@
+{
+  "slug": "evolvability",
+  "term": "Evolvability",
+  "aliases": [
+    "Extensibility",
+    "Modifiability",
+    "Plasticity"
+  ],
+  "definition": "How easily a data system can be changed for new or unanticipated requirements: agility at the level of a whole system rather than a few source files.",
+  "related": [
+    "simplicity",
+    "maintainability"
+  ],
+  "first_section": "ch01.s04"
+}

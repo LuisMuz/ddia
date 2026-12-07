@@ -1,0 +1,11 @@
+{
+  "slug": "data-system",
+  "term": "Data system",
+  "aliases": [],
+  "definition": "Any tool that stores or processes data (database, cache, queue, search index, batch or stream processor). Combining several behind one API creates a new, special-purpose data system whose guarantees you must provide.",
+  "related": [
+    "data-intensive-application",
+    "reliability"
+  ],
+  "first_section": "ch01.s01"
+}

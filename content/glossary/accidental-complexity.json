@@ -1,0 +1,12 @@
+{
+  "slug": "accidental-complexity",
+  "term": "Accidental complexity",
+  "aliases": [],
+  "definition": "Complexity that is not inherent in the problem users need solved but arises only from the implementation (Moseley and Marks). Removing it simplifies a system without losing features.",
+  "related": [
+    "abstraction",
+    "simplicity",
+    "big-ball-of-mud"
+  ],
+  "first_section": "ch01.s04"
+}

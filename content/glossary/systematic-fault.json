@@ -1,0 +1,14 @@
+{
+  "slug": "systematic-fault",
+  "term": "Systematic fault",
+  "aliases": [
+    "Systematic error",
+    "Correlated fault"
+  ],
+  "definition": "A fault that is correlated across nodes, typically a software bug or bad assumption present everywhere at once, so it fails many components together. Such faults cause far more outages than independent hardware faults.",
+  "related": [
+    "cascading-failure",
+    "fault"
+  ],
+  "first_section": "ch01.s02"
+}

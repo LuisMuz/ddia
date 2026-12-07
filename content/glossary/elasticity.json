@@ -1,0 +1,13 @@
+{
+  "slug": "elasticity",
+  "term": "Elasticity",
+  "aliases": [
+    "Elastic scaling"
+  ],
+  "definition": "Automatically adding or removing computing resources as load changes. Useful for unpredictable load, at the price of more operational surprises than manual scaling.",
+  "related": [
+    "horizontal-scaling",
+    "scalability"
+  ],
+  "first_section": "ch01.s03"
+}

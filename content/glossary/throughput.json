@@ -1,0 +1,10 @@
+{
+  "slug": "throughput",
+  "term": "Throughput",
+  "aliases": [],
+  "definition": "How much work a system completes per unit of time, such as records processed per second. The main performance measure for batch systems.",
+  "related": [
+    "response-time"
+  ],
+  "first_section": "ch01.s03"
+}

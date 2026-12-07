@@ -1,0 +1,13 @@
+{
+  "slug": "telemetry",
+  "term": "Telemetry",
+  "aliases": [
+    "Monitoring"
+  ],
+  "definition": "Continuous measurements of a running system, such as performance metrics and error rates, that give early warning of problems, show whether assumptions hold, and help diagnose failures.",
+  "related": [
+    "operability",
+    "percentile"
+  ],
+  "first_section": "ch01.s02"
+}

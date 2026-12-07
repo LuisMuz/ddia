@@ -1,0 +1,10 @@
+{
+  "slug": "data-intensive-application",
+  "term": "Data-intensive application",
+  "aliases": [],
+  "definition": "An application whose main challenge is its data: how much there is, how complex it is, or how fast it changes, rather than raw CPU work.",
+  "related": [
+    "data-system"
+  ],
+  "first_section": "ch01.s01"
+}

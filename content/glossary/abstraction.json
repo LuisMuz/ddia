@@ -1,0 +1,11 @@
+{
+  "slug": "abstraction",
+  "term": "Abstraction",
+  "aliases": [],
+  "definition": "A clean interface that hides implementation detail and can be reused widely. SQL, for example, hides storage structures, concurrency and crash recovery. The main tool against accidental complexity.",
+  "related": [
+    "accidental-complexity",
+    "simplicity"
+  ],
+  "first_section": "ch01.s04"
+}

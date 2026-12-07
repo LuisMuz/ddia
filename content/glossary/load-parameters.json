@@ -1,0 +1,11 @@
+{
+  "slug": "load-parameters",
+  "term": "Load parameters",
+  "aliases": [],
+  "definition": "The few numbers that best describe the load on a particular system, such as requests per second, read/write ratio, active users or cache hit rate. Scalability is discussed in terms of them.",
+  "related": [
+    "scalability",
+    "fan-out"
+  ],
+  "first_section": "ch01.s03"
+}

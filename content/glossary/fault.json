@@ -1,0 +1,11 @@
+{
+  "slug": "fault",
+  "term": "Fault",
+  "aliases": [],
+  "definition": "One component deviating from its specification, such as a dead disk, a crashed process or a timed-out request. Faults are unavoidable; the aim is to stop them causing failures.",
+  "related": [
+    "failure",
+    "fault-tolerance"
+  ],
+  "first_section": "ch01.s02"
+}

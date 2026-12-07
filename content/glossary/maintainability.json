@@ -1,0 +1,13 @@
+{
+  "slug": "maintainability",
+  "term": "Maintainability",
+  "aliases": [],
+  "definition": "How easily many people can keep a system running and adapt it over its lifetime. Built from operability, simplicity and evolvability.",
+  "related": [
+    "operability",
+    "simplicity",
+    "evolvability",
+    "reliability"
+  ],
+  "first_section": "ch01.s04"
+}

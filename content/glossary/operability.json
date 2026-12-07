@@ -1,0 +1,12 @@
+{
+  "slug": "operability",
+  "term": "Operability",
+  "aliases": [],
+  "definition": "How easy a system is for operations teams to keep running smoothly: good visibility, automation support, predictable behaviour and sensible, overridable defaults.",
+  "related": [
+    "maintainability",
+    "telemetry",
+    "rolling-upgrade"
+  ],
+  "first_section": "ch01.s04"
+}

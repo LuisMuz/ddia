@@ -1,0 +1,14 @@
+{
+  "slug": "horizontal-scaling",
+  "term": "Horizontal scaling",
+  "aliases": [
+    "Scaling out"
+  ],
+  "definition": "Handling more load by spreading it across more machines. It grows further than one machine but adds distributed-systems complexity, especially for stateful data.",
+  "related": [
+    "vertical-scaling",
+    "shared-nothing-architecture",
+    "scalability"
+  ],
+  "first_section": "ch01.s03"
+}

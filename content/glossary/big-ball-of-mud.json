@@ -1,0 +1,11 @@
+{
+  "slug": "big-ball-of-mud",
+  "term": "Big ball of mud",
+  "aliases": [],
+  "definition": "A software project so mired in complexity (coupling, tangled dependencies, special cases) that it is hard to understand and costly to change.",
+  "related": [
+    "accidental-complexity",
+    "simplicity"
+  ],
+  "first_section": "ch01.s04"
+}

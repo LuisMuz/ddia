@@ -1,0 +1,12 @@
+{
+  "slug": "nonfunctional-requirements",
+  "term": "Nonfunctional requirements",
+  "aliases": [],
+  "definition": "General properties a system must have beyond what it does, such as security, reliability, compliance, scalability, compatibility and maintainability. Functional requirements describe what it does.",
+  "related": [
+    "reliability",
+    "scalability",
+    "maintainability"
+  ],
+  "first_section": "ch01.s04"
+}

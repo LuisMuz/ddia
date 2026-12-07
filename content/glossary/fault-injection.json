@@ -1,0 +1,13 @@
+{
+  "slug": "fault-injection",
+  "term": "Fault injection",
+  "aliases": [
+    "Chaos testing"
+  ],
+  "definition": "Deliberately triggering faults, for example killing random processes as Netflix's Chaos Monkey does, so that rarely used error-handling and recovery paths are exercised and proven to work.",
+  "related": [
+    "fault-tolerance",
+    "fault"
+  ],
+  "first_section": "ch01.s02"
+}

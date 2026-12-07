@@ -1,0 +1,12 @@
+{
+  "slug": "response-time",
+  "term": "Response time",
+  "aliases": [],
+  "definition": "What the client experiences: the time from sending a request to receiving the response, including service time, network delays and queueing delays. Best described as a distribution.",
+  "related": [
+    "latency",
+    "percentile",
+    "throughput"
+  ],
+  "first_section": "ch01.s03"
+}
