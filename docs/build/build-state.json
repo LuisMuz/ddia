@@ -1211,7 +1211,7 @@
       "id": "C09a",
       "phase": 2,
       "title": "Ch 9 Consistency — guarantees, linearizability",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C08b"
       ],
@@ -1263,7 +1263,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
