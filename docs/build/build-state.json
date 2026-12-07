@@ -497,7 +497,7 @@
         },
         {
           "name": "exercises",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "resources",
@@ -516,7 +516,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (56 in ch02). Next: exercises (add one graph exercise; 3 of max 4).",
+      "resume_note": "exercises done (3). Next: resources (verify 1 graph resource; max 8 total), then finalise module meta.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
