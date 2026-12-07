@@ -752,7 +752,7 @@
       "sub_steps": [
         {
           "name": "cross-link",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -767,7 +767,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "cross-link done (37 links, 19 glossary entries). Next: validate across part I.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
