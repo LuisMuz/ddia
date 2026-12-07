@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C08a Chapter 8: faults, networks and clocks
+- **Done:** sections 8.1 (partial failure, HPC vs cloud, reliable from unreliable; pp. 273–277, now including the
+  chapter introduction), 8.2 (asynchronous networks, faults in practice, detection, timeouts and queueing, circuit vs
+  packet switching; pp. 277–287) and 8.3 (time-of-day vs monotonic clocks, NTP accuracy, LWW ordering, confidence
+  intervals, TrueTime; pp. 287–295). 13 terms, quiz 12 (4 scenarios), 20 cards, 2 exercises (netem with Phi Accrual,
+  clocks with LWW and TrueTime), 5 verified resources. Bailis and Kingsbury and Lamport (both 403) are in
+  `resources_todo`.
+- **Verified:** `validate` clean; `make test` 111 + 28 passed; diagrams checked visually.
+- **Next:** C08b (sections 8.4–8.5: process pauses; knowledge, truth and lies; module complete).
+- **Open questions:** none.
+
 ## 2026-12-07 · C07b Chapter 7: serializability (module complete)
 - **Done:** sections 7.4 (why serializability, actual serial execution, stored procedures, partitioning limits, 2PL,
   deadlocks, predicate and index-range locks; pp. 251–261) and 7.5 (pessimistic vs optimistic, SSI's two checks,

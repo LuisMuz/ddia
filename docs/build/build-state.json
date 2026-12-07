@@ -1088,7 +1088,7 @@
       "id": "C08a",
       "phase": 2,
       "title": "Ch 8 Distributed Trouble — partial failures, networks, clocks",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C07b"
       ],
@@ -1132,17 +1132,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (5 + 2 todo). Next: validate.",
+      "resume_note": "self-review: re-read pp. 273-295; covered sidebars (reliable from unreliable, TCP vs UDP, latency vs utilisation, network partition naming) and footnotes (ATM, BGP, CLOCK_REALTIME naming, Snowflake). Fixed a wrong 'Physical clock' alias on logical-clock.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 8.1-8.3 (pp. 273-295), 13 terms, quiz 12 (4 scenarios), 20 cards, 2 exercises, 5 verified resources + 2 todo. validate clean; make test 111 + 28 passed; 3 diagrams render (checked visually)."
     },
     {
       "id": "C08b",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C08a",
+  "next_unit": "C08b",
   "totals": {
     "units": 38,
-    "done": 19
+    "done": 20
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
