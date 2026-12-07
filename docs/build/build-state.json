@@ -836,7 +836,7 @@
       "id": "C05b",
       "phase": 2,
       "title": "Ch 5 Replication — leaderless, quorums, concurrent writes",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C05a"
       ],
@@ -891,7 +891,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
