@@ -12,10 +12,19 @@
     64,
     68
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "A data model decides what is easy to express and fast to run. This chapter compares the three general-purpose models in use today: relational tables with joins, self-contained JSON documents, and graphs where anything can link to anything. It also looks at how each is queried, from SQL, CSS, MapReduce and MongoDB's aggregation pipeline to Cypher, SPARQL and Datalog, and shows why declarative languages keep winning.",
+  "learning_objectives": [
+    "Choose between relational, document and graph models from the kinds of relationships in the data",
+    "Explain normalisation, the role of joins, and why many-to-many relationships pull documents back towards references",
+    "Relate today's debate to the hierarchical and network models, and explain what the query optimizer replaced",
+    "Contrast schema-on-read with schema-on-write, and judge when document locality helps or hurts",
+    "Explain why declarative query languages beat imperative access code, and where MapReduce sits between them",
+    "Write path queries over a graph in Cypher, SPARQL, Datalog rules and SQL recursive CTEs, and compare them"
+  ],
+  "prerequisites": [
+    "ch01"
+  ],
   "sections": [
     {
       "id": "ch02.s01",
@@ -47,7 +56,12 @@
         "join",
         "many-to-many-relationship"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "The data model shapes how you think about the problem, not just how data is stored.",
+        "Documents fit one-to-many trees loaded whole; shared entities need references and joins.",
+        "Normalisation stores each human-meaningful fact once; IDs never need to change.",
+        "Data tends to become more interconnected as features are added."
+      ]
     },
     {
       "id": "ch02.s02",
@@ -74,7 +88,12 @@
         "schema-on-read",
         "schema-on-write"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Document databases repeat IMS's strengths and its weakness with many-to-many.",
+        "The relational win: the query optimizer chooses access paths, not the programmer.",
+        "Schemaless really means schema-on-read; the structure lives in your code.",
+        "Locality helps only when you read most of a document; relational and document databases are converging."
+      ]
     },
     {
       "id": "ch02.s03",
@@ -97,7 +116,12 @@
         "pure-function",
         "aggregation-pipeline"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Declarative queries say what, not how, so the engine can optimise, reorganise and parallelise.",
+        "CSS versus DOM loops shows the same advantage outside databases.",
+        "MapReduce sits between declarative and imperative; map and reduce must be pure.",
+        "A NoSQL system may end up reinventing SQL, as MongoDB did with its aggregation pipeline."
+      ]
     },
     {
       "id": "ch02.s04",
@@ -123,7 +147,12 @@
         "graph-traversal",
         "recursive-common-table-expression"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Graphs suit data where many-to-many relationships are the norm.",
+        "Property graphs: any vertex links to any other, edges are labelled, traversal works both ways.",
+        "Cypher expresses variable-length paths in one clause; SQL needs WITH RECURSIVE.",
+        "Graphs evolve easily as new kinds of entities and relationships appear."
+      ]
     },
     {
       "id": "ch02.s05",
@@ -146,7 +175,13 @@
         "rdf",
         "datalog-rule"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Triples (subject, predicate, object) express both properties and edges.",
+        "RDF and SPARQL are useful internally even without the semantic web.",
+        "Graph databases are not CODASYL: no schema on links, direct access, unordered, declarative.",
+        "Datalog builds complex queries from small reusable rules.",
+        "Document for rare links, graph for everything-links-to-everything, relational in between."
+      ]
     }
   ]
 }
