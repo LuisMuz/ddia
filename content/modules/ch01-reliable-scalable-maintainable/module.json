@@ -12,9 +12,16 @@
     23,
     26
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
+  "content_status": "complete",
+  "summary": "Most applications are limited by their data, and are built by combining databases, caches, indexes and queues into a data system of their own. This chapter gives precise meanings to three goals for such systems: reliability (keep working when hardware, software or people fail), scalability (describe load and performance with numbers such as response-time percentiles, then plan for growth), and maintainability (make the system easy to operate, understand and change).",
+  "learning_objectives": [
+    "Explain why databases, caches and queues are treated as one family of data systems, and what composing them makes you responsible for",
+    "Distinguish faults from failures, and classify hardware, software and human faults with a mitigation for each",
+    "Describe a system's load with load parameters and choose between fan-out on read and on write",
+    "Report performance with response-time percentiles, measured correctly, and explain tail latency amplification",
+    "Compare scaling up, scaling out and elastic scaling for stateless and stateful components",
+    "Apply operability, simplicity and evolvability to judge how maintainable a design is"
+  ],
   "prerequisites": [],
   "sections": [
     {
@@ -25,7 +32,7 @@
         6
       ],
       "file": "sections/01-thinking-about-data-systems.md",
-      "estimated_minutes": 10,
+      "estimated_minutes": 12,
       "covers": [
         "Thinking About Data Systems"
       ],
@@ -33,7 +40,11 @@
         "data-intensive-application",
         "data-system"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Data-intensive apps are limited by data volume, complexity and rate of change, not CPU.",
+        "Tools blur categories (Redis as a queue, Kafka with durability), so think in terms of data systems.",
+        "Composing tools behind an API makes you a data system designer: keeping them consistent is your job."
+      ]
     },
     {
       "id": "ch01.s02",
@@ -43,7 +54,7 @@
         10
       ],
       "file": "sections/02-reliability.md",
-      "estimated_minutes": 15,
+      "estimated_minutes": 20,
       "covers": [
         "Reliability",
         "Hardware Faults",
@@ -63,7 +74,12 @@
         "cascading-failure",
         "telemetry"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Reliability means continuing to work correctly despite faults; design so faults do not become failures.",
+        "Hardware faults are mostly independent; software faults are systematic and hit every node at once.",
+        "Operator configuration errors were the leading cause of outages in the cited study; design for fast recovery.",
+        "Inject faults deliberately to keep recovery paths tested."
+      ]
     },
     {
       "id": "ch01.s03",
@@ -73,7 +89,7 @@
         18
       ],
       "file": "sections/03-scalability.md",
-      "estimated_minutes": 27,
+      "estimated_minutes": 35,
       "covers": [
         "Scalability",
         "Describing Load",
@@ -97,7 +113,13 @@
         "shared-nothing-architecture",
         "elasticity"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Scalability is always relative to a load parameter: say what grows and by how much.",
+        "Do work at write time when reads dominate, but watch the tail of the fan-out distribution.",
+        "Report response time as percentiles measured at the client; never average percentiles.",
+        "High percentiles dominate when one request calls many backends (tail latency amplification).",
+        "There is no generic scalable architecture; it rests on assumptions about the load."
+      ]
     },
     {
       "id": "ch01.s04",
@@ -107,7 +129,7 @@
         22
       ],
       "file": "sections/04-maintainability.md",
-      "estimated_minutes": 15,
+      "estimated_minutes": 18,
       "covers": [
         "Maintainability",
         "Operability: Making Life Easy for Operations",
@@ -124,7 +146,12 @@
         "abstraction",
         "nonfunctional-requirements"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Most software cost is maintenance after launch.",
+        "Operability: visibility, automation, no single-machine dependency, predictable behaviour, overridable defaults.",
+        "Simplicity removes accidental complexity, mainly through good abstractions.",
+        "Evolvability is system-level agility, and follows from simplicity."
+      ]
     }
   ]
 }
