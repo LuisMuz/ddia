@@ -154,7 +154,7 @@
         },
         {
           "name": "alembic",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "schemas",
@@ -177,7 +177,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "models done (app/models: content_* and learner_* tables, no FKs from learner to content). Next: alembic init + initial migration.",
+      "resume_note": "alembic done (backend/alembic, revision 0001; upgrade/check/downgrade verified). Next: content schemas in app/content/schemas.py.",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
