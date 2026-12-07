@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 16 / 38
-- **Next unit:** C06
+- **Units done:** 17 / 38
+- **Next unit:** C07a
 
 ## Checkpoints
 
@@ -36,7 +36,7 @@
 | [x] | B | 2 | Checkpoint B: cross-link terms within Part I, validator clean across the part, tag v0.2-part1 |  | done | C04 |
 | [x] | C05a | 2 | Ch 5 Replication — leaders/followers, replication lag, multi-leader | 152–177 | done | B |
 | [x] | C05b | 2 | Ch 5 Replication — leaderless, quorums, concurrent writes | 177–192 | done | C05a |
-| [ ] | C06 | 2 | Ch 6 Partitioning | 199–217 | pending | C05b |
+| [x] | C06 | 2 | Ch 6 Partitioning | 199–217 | done | C05b |
 | [ ] | C07a | 2 | Ch 7 Transactions — ACID, weak isolation levels | 222–251 | pending | C06 |
 | [ ] | C07b | 2 | Ch 7 Transactions — serializability: serial, 2PL, SSI | 251–267 | pending | C07a |
 | [ ] | C08a | 2 | Ch 8 Distributed Trouble — partial failures, networks, clocks | 274–295 | pending | C07b |

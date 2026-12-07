@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C06 Chapter 6: Partitioning (module complete)
+- **Done:** five sections (pp. 199–217): partitioning with replication; key-range, hash and compound-key
+  partitioning and hot keys; local vs global secondary indexes; rebalancing (mod N, fixed, dynamic, per-node,
+  automatic vs manual); request routing, MPP and the chapter summary. 17 terms, quiz 17 (7 scenarios), 26 cards,
+  2 exercises, 4 verified resources (Karger paper checked from its PDF). HBase docs (legacy) and ZooKeeper overview
+  (404) are in `resources_todo`.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; diagrams render without errors or overflow
+  (6.2 redrawn after a visual check).
+- **Next:** C07a (Chapter 7, Transactions, first half).
+- **Open questions:** none.
+
 ## 2026-12-07 · C05b Chapter 5: leaderless replication and concurrent writes (module complete)
 - **Done:** sections 5.4 (Dynamo-style replication, read repair, anti-entropy, quorums and their limits, sloppy quorums,
   hinted handoff, multi-datacenter; pp. 177–184) and 5.5 (LWW, happens-before, the version-number algorithm, siblings

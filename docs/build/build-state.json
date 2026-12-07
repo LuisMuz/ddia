@@ -899,7 +899,7 @@
       "id": "C06",
       "phase": 2,
       "title": "Ch 6 Partitioning",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C05b"
       ],
@@ -949,17 +949,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch06 complete. Next: validate (tests, sync, diagrams).",
+      "resume_note": "self-review: re-read pp. 199-217; every subsection and sidebar covered (terminology, consistent hashing, hand-built index footnote). 6.2 diagram simplified after visual check.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 6.1-6.5 (pp. 199-217), 17 terms, quiz 17 (7 scenarios), 26 cards, 2 exercises, 4 verified resources + 2 todo; ch06 complete. validate --strict clean; make test 111 + 28 passed; all 5 diagrams render without errors or overflow."
     },
     {
       "id": "C07a",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C06",
+  "next_unit": "C07a",
   "totals": {
     "units": 38,
-    "done": 16
+    "done": 17
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
