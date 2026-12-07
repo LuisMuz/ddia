@@ -83,3 +83,19 @@ def count_details(text: str) -> int:
 def exercises(text: str) -> list[tuple[str, str]]:
     """Exercises in exercises.md: every level-2 heading that starts with "Exercise"."""
     return [(h, body) for h, body in h2_sections(text) if h.lower().startswith("exercise")]
+
+
+_MERMAID_BLOCK_RE = re.compile(r"^\s*```mermaid\s*$.*?^\s*```\s*$", re.MULTILINE | re.DOTALL)
+_TAG_RE = re.compile(r"<[^>]+>")
+_MD_PUNCT_RE = re.compile(r"[#*_`>|~]+")
+
+
+def plain_text(text: str) -> str:
+    """Markdown -> plain text for the search index: drops diagrams, tags and markup; keeps link text."""
+    text = _MERMAID_BLOCK_RE.sub(" ", text)
+    text = TERM_LINK_RE.sub(lambda m: m.group(2) or m.group(1).replace("-", " "), text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)  # [text](url) -> text
+    text = _TAG_RE.sub(" ", text)
+    text = re.sub(r"^\s*:?-{3,}.*$", " ", text, flags=re.MULTILINE)  # table separator rows
+    text = _MD_PUNCT_RE.sub(" ", text)
+    return re.sub(r"\s+", " ", text).strip()

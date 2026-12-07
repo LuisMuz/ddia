@@ -52,6 +52,12 @@ class ContentBundle:
         except ValueError:
             return str(path)
 
+    def section_module(self, section_id: str) -> str | None:
+        for lm in self.modules.values():
+            if any(s.id == section_id for s in lm.module.sections):
+                return lm.module.id
+        return None
+
     def section_ids(self) -> set[str]:
         return {s.id for lm in self.modules.values() for s in lm.module.sections}
 

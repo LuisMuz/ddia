@@ -2,7 +2,11 @@
 
 from app.models.base import Base, UTCDateTime, utcnow
 from app.models.content import (
+    FTS_CONTENT,
+    FTS_NOTES,
+    FTS_PREFIX,
     ContentFlashcard,
+    ContentMeta,
     ContentModule,
     ContentPart,
     ContentQuestion,
@@ -21,6 +25,7 @@ from app.models.learner import (
 )
 
 CONTENT_TABLES = [
+    ContentMeta,
     ContentPart,
     ContentModule,
     ContentSection,
@@ -35,10 +40,14 @@ LEARNER_TABLES = [LearnerSectionProgress, LearnerQuizAttempt, LearnerQuizAnswer,
 __all__ = [
     "CONTENT_TABLES",
     "DEFAULT_USER_ID",
+    "FTS_CONTENT",
+    "FTS_NOTES",
+    "FTS_PREFIX",
     "LEARNER_ID_COLUMNS",
     "LEARNER_TABLES",
     "Base",
     "ContentFlashcard",
+    "ContentMeta",
     "ContentModule",
     "ContentPart",
     "ContentQuestion",

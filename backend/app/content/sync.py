@@ -13,7 +13,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any, cast
 
-from sqlalchemy import CursorResult, Table, select, tuple_, update
+from sqlalchemy import CursorResult, Table, select, text, tuple_, update
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
@@ -22,9 +22,11 @@ from app.content.issues import Report
 from app.content.loader import ContentBundle
 from app.errors import ContentValidationError
 from app.models import (
+    FTS_CONTENT,
     LEARNER_ID_COLUMNS,
     Base,
     ContentFlashcard,
+    ContentMeta,
     ContentModule,
     ContentPart,
     ContentQuestion,
@@ -49,9 +51,11 @@ class SyncResult:
     tables: dict[str, TableResult] = field(default_factory=dict)
     learner_ids_renamed: int = 0
     learner_ids_skipped: int = 0
+    search_documents: int = 0
 
     def summary(self) -> str:
         parts = [f"{name}: +{r.inserted} ~{r.updated} -{r.deleted}" for name, r in self.tables.items()]
+        parts.append(f"search docs: {self.search_documents}")
         parts.append(f"learner ids renamed: {self.learner_ids_renamed} (skipped {self.learner_ids_skipped})")
         return "; ".join(parts)
 
@@ -191,8 +195,22 @@ def _rows(bundle: ContentBundle) -> dict[type[Base], list[dict[str, Any]]]:
         }
         for t in bundle.terms.values()
     ]
+    course = bundle.course
+    meta = [
+        {
+            "key": "course",
+            "value": {
+                "id": course.id,
+                "title": course.title,
+                "author": course.author,
+                "edition": course.edition,
+                "page_numbers": course.page_numbers,
+            },
+        }
+    ]
     # Parents before children: upserts run in this order, so foreign keys always resolve.
     return {
+        ContentMeta: meta,
         ContentPart: parts,
         ContentModule: modules,
         ContentSection: sections,
@@ -221,6 +239,63 @@ def _apply_id_migrations(session: Session, bundle: ContentBundle, result: SyncRe
                 )
 
 
+def _search_docs(bundle: ContentBundle) -> list[dict[str, Any]]:
+    docs: list[dict[str, Any]] = []
+    for lm in bundle.modules.values():
+        mid = lm.module.id
+        for s in lm.module.sections:
+            body = lm.section_bodies.get(s.id)
+            extra = " ".join([*s.covers, *s.key_takeaways])
+            docs.append(
+                {
+                    "kind": "section",
+                    "ref_id": s.id,
+                    "module_id": mid,
+                    "section_id": s.id,
+                    "title": s.title,
+                    "body": f"{md.plain_text(body or '')} {extra}".strip(),
+                }
+            )
+        for q in lm.quiz or []:
+            docs.append(
+                {
+                    "kind": "question",
+                    "ref_id": q.id,
+                    "module_id": mid,
+                    "section_id": q.section_ref,
+                    "title": md.plain_text(q.prompt),
+                    "body": md.plain_text(" ".join([*(q.options or []), q.explanation])),
+                }
+            )
+    for t in bundle.terms.values():
+        docs.append(
+            {
+                "kind": "term",
+                "ref_id": t.slug,
+                "module_id": bundle.section_module(t.first_section),
+                "section_id": t.first_section,
+                "title": " ".join([t.term, *t.aliases]),
+                "body": md.plain_text(f"{t.definition} {t.long_explanation_md or ''}"),
+            }
+        )
+    return docs
+
+
+def _rebuild_search_index(session: Session, bundle: ContentBundle) -> int:
+    """fts_content is derived from content only, so a full rebuild is cheap and always consistent."""
+    session.execute(text(f"DELETE FROM {FTS_CONTENT}"))
+    docs = _search_docs(bundle)
+    if docs:
+        session.execute(
+            text(
+                f"INSERT INTO {FTS_CONTENT} (kind, ref_id, module_id, section_id, title, body) "
+                "VALUES (:kind, :ref_id, :module_id, :section_id, :title, :body)"
+            ),
+            docs,
+        )
+    return len(docs)
+
+
 def sync_content(session: Session, bundle: ContentBundle, report: Report) -> SyncResult:
     """Write validated content into the content tables. The caller owns the transaction (commit/rollback)."""
     if report.errors:
@@ -234,5 +309,6 @@ def sync_content(session: Session, bundle: ContentBundle, report: Report) -> Syn
     # by their own table's pass, and ON DELETE CASCADE covers children of deleted parents.
     for model, model_rows in rows.items():
         result.tables[model.__tablename__] = _upsert(session, model, model_rows)
+    result.search_documents = _rebuild_search_index(session, bundle)
     _apply_id_migrations(session, bundle, result)
     return result

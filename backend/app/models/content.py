@@ -15,6 +15,15 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.models.base import Base
 
 
+class ContentMeta(Base):
+    """Key/value content metadata (e.g. "course": title, author, edition from course.json)."""
+
+    __tablename__ = "content_meta"
+
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[Any] = mapped_column(JSON)
+
+
 class ContentPart(Base):
     __tablename__ = "content_parts"
 
@@ -139,3 +148,10 @@ class ContentResource(Base):
     why: Mapped[str] = mapped_column(Text)
     section_refs: Mapped[list[str]] = mapped_column(JSON, default=list)
     verified_on: Mapped[date] = mapped_column(Date)
+
+
+# Full-text search: SQLite FTS5 virtual tables, created by migration 0002 (Alembic cannot autogenerate them).
+# Names start with "fts_" so Alembic autogenerate and drift checks ignore them and their shadow tables.
+FTS_PREFIX = "fts_"
+FTS_CONTENT = "fts_content"  # sections, terms, questions; rebuilt by content sync
+FTS_NOTES = "fts_notes"  # learner notes; maintained by the notes service and import
