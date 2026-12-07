@@ -40,3 +40,7 @@ python_version = "3.12"
 strict = true
 packages = ["app"]
 plugins = ["pydantic.mypy"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["alembic"]
