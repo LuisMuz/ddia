@@ -1,0 +1,59 @@
+{
+  "resources": [
+    {
+      "title": "A Critique of ANSI SQL Isolation Levels (Berenson et al., 1995)",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-95-51.pdf",
+      "kind": "paper",
+      "why": "The paper that defined snapshot isolation and showed why the SQL standard's isolation levels are ambiguous.",
+      "section_refs": [
+        "ch07.s02",
+        "ch07.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Hermitage: Testing transaction isolation levels",
+      "url": "https://github.com/ept/hermitage",
+      "kind": "article",
+      "why": "Kleppmann's test suite showing which anomalies each database's isolation levels really prevent, the evidence behind this chapter's tables.",
+      "section_refs": [
+        "ch07.s02",
+        "ch07.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "PostgreSQL: Transaction Isolation",
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "kind": "docs",
+      "why": "Read committed, repeatable read and serializable in one engine, with a table of the anomalies each allows.",
+      "section_refs": [
+        "ch07.s02",
+        "ch07.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "PostgreSQL: Concurrency Control, Introduction (MVCC)",
+      "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+      "kind": "docs",
+      "why": "Short official explanation of how MVCC lets readers and writers avoid blocking each other.",
+      "section_refs": [
+        "ch07.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "MySQL 8.0: InnoDB Transaction Isolation Levels",
+      "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-transaction-isolation-levels.html",
+      "kind": "docs",
+      "why": "Contrast with PostgreSQL: InnoDB defaults to repeatable read and relies on locking reads for writes.",
+      "section_refs": [
+        "ch07.s02",
+        "ch07.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": []
+}
