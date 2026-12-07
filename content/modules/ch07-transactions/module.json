@@ -12,10 +12,19 @@
     268,
     272
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "Transactions let an application treat a group of reads and writes as one unit that either commits or aborts, so crashes, partial failures and concurrent clients become a simple retry. This chapter explains what ACID really promises and which race conditions each weak isolation level still allows. Those races include dirty reads and writes, read skew, lost updates, write skew and phantoms. It closes with the three ways databases achieve full serializability: serial execution, two-phase locking and serializable snapshot isolation.",
+  "learning_objectives": [
+    "Define atomicity, consistency, isolation and durability precisely, and explain why consistency is the application's responsibility",
+    "Explain when multi-object transactions are needed and how to retry aborted transactions safely",
+    "Describe read committed and snapshot isolation, including how MVCC visibility rules provide a consistent snapshot",
+    "Recognise dirty reads, dirty writes, read skew, lost updates, write skew and phantoms, and choose a fix for each",
+    "Compare actual serial execution, two-phase locking and serializable snapshot isolation by throughput, latency and failure modes",
+    "Explain the difference between pessimistic and optimistic concurrency control and when each performs well"
+  ],
+  "prerequisites": [
+    "ch06"
+  ],
   "sections": [
     {
       "id": "ch07.s01",
@@ -40,7 +49,12 @@
         "durability",
         "multi-object-transaction"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A transaction commits or aborts as a whole, so applications can retry instead of handling partial failure.",
+        "ACID atomicity means abortability; consistency is the application's invariants; durability is never absolute.",
+        "Multi-object transactions keep foreign keys, denormalized data and secondary indexes in sync.",
+        "Retries need deduplication, backoff and care with side effects."
+      ]
     },
     {
       "id": "ch07.s02",
@@ -65,7 +79,12 @@
         "mvcc",
         "repeatable-read"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Most databases default to weak isolation, so 'ACID' does not mean race-free.",
+        "Read committed prevents dirty reads and dirty writes but allows read skew.",
+        "Snapshot isolation gives each transaction a consistent snapshot via MVCC; readers and writers never block each other.",
+        "Isolation level names are inconsistent: test what 'repeatable read' really means."
+      ]
     },
     {
       "id": "ch07.s03",
@@ -87,7 +106,12 @@
         "phantom",
         "materializing-conflicts"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Lost updates come from concurrent read-modify-write cycles; use atomic operations, locks, detection or compare-and-set.",
+        "Write skew: transactions decide on a shared read and write different rows, breaking an invariant.",
+        "Phantoms happen when the check is for rows that do not exist yet, so there is nothing to lock.",
+        "Materializing conflicts is a last resort; serializable isolation is better."
+      ]
     },
     {
       "id": "ch07.s04",
@@ -112,7 +136,12 @@
         "index-range-lock",
         "deadlock"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Serializable isolation prevents every race by matching some serial order.",
+        "Serial execution works with in-memory data, short stored procedures and single-partition transactions.",
+        "Two-phase locking blocks readers and writers against each other and is prone to deadlocks and unstable latency.",
+        "Predicate and index-range locks let 2PL prevent phantoms."
+      ]
     },
     {
       "id": "ch07.s05",
@@ -131,7 +160,12 @@
         "pessimistic-concurrency-control",
         "optimistic-concurrency-control"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "SSI is optimistic: transactions run on snapshots and are checked at commit.",
+        "It detects stale MVCC reads and writes that affect earlier reads, aborting transactions whose premise changed.",
+        "No blocking means predictable latency; the cost is aborts under contention.",
+        "Use serializable isolation where invariants matter, keep read-write transactions short, and retry failures."
+      ]
     }
   ]
 }
