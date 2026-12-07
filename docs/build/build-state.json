@@ -166,18 +166,18 @@
         },
         {
           "name": "sync-cli",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "errors",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "tests",
           "status": "pending"
         }
       ],
-      "resume_note": "validator done (app/content/{issues,markdown,loader,validator}.py; real content: 0 errors/0 warnings). Next: sync (app/content/sync.py + cli.py) and Makefile targets validate/content-sync.",
+      "resume_note": "sync-cli + errors done (app/content/sync.py, cli.py, app/migrations.py; make validate/content-sync/migrate/lint/test targets). Next: tests (backend/tests: schemas, validator fixtures, sync idempotency + learner data preserved, id migrations, alembic drift, errors handler).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
