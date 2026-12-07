@@ -60,3 +60,36 @@ the tags it has seen, so a concurrent add with a new tag survives.
 - Delete-vs-edit is the hardest case: decide explicitly whether an edit resurrects a deleted event.
 
 </details>
+
+## Exercise 3: A leaderless store with quorums and version vectors
+
+**Goal:** build a small [[leaderless-replication|Dynamo-style]] store and see where [[quorum|quorums]] help and where
+they do not.
+
+**Steps:**
+
+1. Simulate *n* = 3 replicas as Python objects with a `down` flag and a random delay. `put(key, value)` sends to all
+   replicas and succeeds after *w* acks; `get(key)` waits for *r* replies and returns the value with the highest
+   version.
+2. Run 10,000 random reads and writes with *w* = *r* = 2 while replicas go up and down. Count stale reads. Repeat with
+   *w* = *r* = 1 and with *w* = 3, *r* = 1, and record both staleness and failed operations.
+3. Add [[read-repair|read repair]] to `get`, then a background [[anti-entropy|anti-entropy]] task. Compare how long a
+   rarely read key stays stale with each.
+4. Add a [[sloppy-quorum|sloppy quorum]] with two extra "neighbour" nodes and [[hinted-handoff|hinted handoff]]. Show a
+   read that misses a successful write during a partition.
+5. Replace the single version with [[version-vector|version vectors]] (a dict replica → counter). Let two clients
+   write the same key through different replicas and keep [[siblings]]; merge them with a union plus tombstones.
+
+**Hints:** use `random.seed` so runs are reproducible. Comparing version vectors: A ≤ B if every counter in A is ≤ the
+one in B; if neither ≤ the other, they are concurrent.
+
+<details><summary>Solution outline</summary>
+
+- *w* = *r* = 2 rarely reads stale data but fails when two replicas are down; *w* = *r* = 1 is always available but
+  often stale; *w* = 3 makes every write fail while any replica is down.
+- Read repair fixes hot keys quickly but leaves cold keys stale until anti-entropy runs.
+- With a sloppy quorum, writes succeed during partitions, but reads from home nodes miss them until handoff.
+- Version vectors detect the concurrent writes, so nothing is lost; without tombstones, union merges resurrect removed
+  items.
+
+</details>
