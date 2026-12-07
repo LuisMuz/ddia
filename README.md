@@ -24,6 +24,8 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 | `make validate` | Validate `content/` (strict: definition-of-done warnings fail) |
 | `make content-sync` | Validate, migrate `data/ddia.db`, upsert content. Never touches learner data |
 | `make migrate` | Apply Alembic migrations |
+| `make api` | Run the API at http://127.0.0.1:8000 (interactive docs at `/docs`) |
+| `make types` | Regenerate `frontend/src/api/openapi.json` and `schema.d.ts` after API changes |
 | `make test` / `make lint` | pytest; ruff + mypy |
 | `make state` | Regenerate `docs/build/STATE.md` from the ledger |
 | `make extract` | Phase 0 PDF extraction |

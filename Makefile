@@ -6,7 +6,7 @@ BUN ?= bun
 # Backend runs in backend/.venv, managed by uv.
 UV_RUN := cd backend && uv run
 
-.PHONY: help setup dev test test-backend lint validate content-sync migrate state extract check-tools
+.PHONY: help setup dev test test-backend lint validate content-sync migrate types api state extract check-tools
 
 help:
 	@echo "make setup         install backend deps (uv sync)"
@@ -16,6 +16,8 @@ help:
 	@echo "make validate      validate content/ (strict: warnings fail)"
 	@echo "make content-sync  validate, migrate the DB, upsert content (never touches learner data)"
 	@echo "make migrate       apply Alembic migrations to data/ddia.db"
+	@echo "make api           run the API on http://127.0.0.1:8000 (docs at /docs)"
+	@echo "make types         regenerate frontend/src/api/{openapi.json,schema.d.ts} from the API"
 	@echo "make state         regenerate docs/build/STATE.md from build-state.json"
 	@echo "make extract       re-run Phase 0 PDF extraction into source/ (needs poppler-utils)"
 	@echo "make check-tools   show versions of python, uv, bun and pdftotext"
@@ -41,6 +43,14 @@ content-sync:
 
 migrate:
 	$(UV_RUN) alembic upgrade head
+
+api:
+	$(UV_RUN) uvicorn app.main:create_app --factory --reload --host 127.0.0.1 --port 8000
+
+# API contract -> TypeScript. Run after changing app/api/schemas.py or any router; commit both files.
+types:
+	$(UV_RUN) python -m app.openapi_dump ../frontend/src/api/openapi.json
+	cd frontend && bunx openapi-typescript@7 src/api/openapi.json -o src/api/schema.d.ts
 
 state:
 	$(PY) scripts/render_state.py

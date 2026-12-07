@@ -2,6 +2,34 @@
 
 Short records, newest first. Format: date, decision, why, alternatives.
 
+## D-011 · 2026-12-06 · API design choices (P1.2)
+- **Decision:**
+  - **Quiz:** `GET /api/quiz/{module}` returns answers and explanations. Hiding them until the learner
+    commits is a UI rule (retrieval before reveal); the server still grades every submitted attempt. Self-graded
+    questions need `self_grade`, worth 1, `partial_credit` (0.5) or 0. Multi-select scores only when the set is
+    exact. A missing response scores 0. An attempt may cover a subset of questions.
+  - **Visits:** `POST /api/progress/sections/{id}/visit` records a visit for "continue where you left off".
+    A first visit moves `not_started` to `reading`, and a visit never changes `done`.
+  - **Mastery** (`services/mastery.py`): the latest answer per question counts. A section's covering questions
+    are those with its `section_ref`, plus those whose concepts include a term the section lists.
+  - **Search:** FTS5 tables `fts_content` (rebuilt by content sync) and `fts_notes` (maintained by the notes
+    service and import), using the porter + unicode61 tokenizer. User input is reduced to quoted words with a
+    prefix match on the last word, so FTS operators never reach SQLite. Snippets are HTML-escaped, with `<mark>`
+    added after escaping.
+  - **Import** replaces all learner state in one transaction. It refuses with 409 `progress_conflict` if the
+    database has changes newer than the export's `exported_at`, unless `?force=true`. Export datetimes must be
+    timezone-aware.
+  - **Course metadata** lives in a `content_meta` table, written by sync.
+  - **App and types:** start the app with `uvicorn app.main:create_app --factory`, which migrates at startup.
+    Every route has an explicit camelCase `operationId`. TypeScript types come from `openapi-typescript@7`
+    via `bunx` (`make types`), and a test fails if the committed `openapi.json` drifts from the API.
+- **Why:** The simplest design that meets spec §3 and §5. The safety-critical paths (import, search input)
+  fail loudly instead of losing data or erroring.
+- **Alternatives:**
+  - A per-question "check" endpoint that hides answers (more round trips, no real security gain for a
+    single-user local app).
+  - LIKE-based search (no ranking, no snippets).
+
 ## D-010 · 2026-12-06 · Validator severities and section template format
 - **Decision:** Validation issues have three levels:
   - error: schema problems, broken references, template headings missing or out of order. Always fails, and sync refuses to run.

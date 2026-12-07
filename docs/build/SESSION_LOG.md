@@ -2,6 +2,31 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-06 · P1.2 Backend API
+- **Done:**
+  - Migration `0002`: the `content_meta` table plus FTS5 tables `fts_content` and `fts_notes`. Content sync now
+    writes the course metadata and rebuilds the search index.
+  - `app/api/schemas.py`, with API models separate from content schemas.
+  - Repositories: content and learner.
+  - Services: course, progress, mastery, glossary, search, quiz, notes, dashboard, backup.
+  - Seven routers covering every Phase 1 endpoint, plus `POST /progress/sections/{id}/visit`. Review/SRS stays in X2.
+  - `create_app(settings)` factory. `make api` and `make types`. The generated
+    `frontend/src/api/{openapi.json,schema.d.ts}` is committed.
+- **Verified:**
+  - `make test`: 109 passed.
+  - API tests cover every router: navigation across modules, persistence across app instances, the mastery
+    thresholds, search safety with FTS operator input, HTML escaping, notes indexing, and dashboard states.
+  - An export → fresh DB → import round trip restores identical course, attempts and search results.
+  - Import conflict returns 409, and `force=true` overrides it.
+  - An OpenAPI drift test passes. `make lint` is clean.
+  - `make api` served `/api/health` and `/api/dashboard` from `data/ddia.db`.
+- **Next:** P1.3, the frontend.
+  - Read `docs/DESIGN.md` and load the frontend-design skill first.
+  - Vite + React + TS strict + Tailwind, set up with bun. `openapi-typescript` and `openapi-fetch` (or a thin
+    typed client) on top of `src/api/schema.d.ts`.
+  - Vite proxy `/api` → `:8000`. `make dev` runs the API and Vite together.
+- **Open questions:** none.
+
 ## 2026-12-06 · P1.1 Backend core
 - **Done:**
   - `backend/` set up with uv: FastAPI, Pydantic v2, SQLAlchemy 2.1, Alembic, pytest, ruff, mypy (strict).

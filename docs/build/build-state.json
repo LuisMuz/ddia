@@ -186,7 +186,7 @@
       "id": "P1.2",
       "phase": 1,
       "title": "Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "P1.1"
       ],
@@ -230,13 +230,13 @@
         },
         {
           "name": "openapi-types",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "tests done (106 passing). Next: openapi-types (app/openapi_dump.py, make types -> frontend/src/api/openapi.json + schema.d.ts via bunx openapi-typescript, drift test).",
       "started": "2026-12-06",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-06",
+      "verified": "make test: 109 passed (API tests per router incl. mastery thresholds, search operator safety + escaping, notes FTS, dashboard states, export->fresh DB->import identical, import 409/force, OpenAPI drift); make lint clean; make api served /api/health + /api/dashboard on data/ddia.db; make types generated frontend/src/api/schema.d.ts"
     },
     {
       "id": "P1.3",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "Not started. Read docs/DESIGN.md + CLAUDE.md design block, load frontend-design skill. Scaffold frontend/ with bun (Vite React TS strict, Tailwind, React Router, TanStack Query, react-markdown + remark-gfm, mermaid). Typed client over src/api/schema.d.ts (openapi-fetch). Vite proxy /api -> 127.0.0.1:8000; make dev runs make api + bun run dev. Note: backend app factory = uvicorn app.main:create_app --factory.",
       "started": null,
       "completed": null,
       "verified": null
@@ -1982,10 +1982,10 @@
       "verified": null
     }
   ],
-  "next_unit": "P1.2",
+  "next_unit": "P1.3",
   "totals": {
     "units": 37,
-    "done": 3
+    "done": 4
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
