@@ -1,0 +1,422 @@
+[
+  {
+    "id": "ch01.f01",
+    "front": "What makes an application data-intensive rather than compute-intensive?",
+    "back": "An application whose main challenge is its data: how much there is, how complex it is, or how fast it changes, rather than raw CPU work.",
+    "concepts": [
+      "data-intensive-application"
+    ],
+    "section_ref": "ch01.s01"
+  },
+  {
+    "id": "ch01.f02",
+    "front": "When you put a cache and a search index behind your API, what have you built, and what follows?",
+    "back": "A new, special-purpose data system. Its guarantees (e.g. cache invalidated on writes) are now yours to provide, usually in application code.",
+    "concepts": [
+      "data-system"
+    ],
+    "section_ref": "ch01.s01"
+  },
+  {
+    "id": "ch01.f03",
+    "front": "Define reliability in one sentence.",
+    "back": "A system's ability to keep working correctly, with acceptable performance, even when hardware, software or people cause faults.",
+    "concepts": [
+      "reliability"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f04",
+    "front": "What is a fault?",
+    "back": "One component deviating from its specification, such as a dead disk, a crashed process or a timed-out request. Faults are unavoidable; the aim is to stop them causing failures.",
+    "concepts": [
+      "fault"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f05",
+    "front": "What is a failure (as opposed to a fault)?",
+    "back": "The system as a whole stops providing the service users need. Fault-tolerant design keeps individual faults from becoming failures.",
+    "concepts": [
+      "failure"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f06",
+    "front": "What does it mean for a system to be fault-tolerant, and what is the catch in the word?",
+    "back": "The ability to anticipate certain kinds of faults and keep serving users despite them. Always relative to a stated set of faults; no system tolerates every possible one.",
+    "concepts": [
+      "fault-tolerance"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f07",
+    "front": "Why inject faults deliberately, as Chaos Monkey does?",
+    "back": "Deliberately triggering faults, for example killing random processes as Netflix's Chaos Monkey does, so that rarely used error-handling and recovery paths are exercised and proven to work.",
+    "concepts": [
+      "fault-injection"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f08",
+    "front": "What is MTTF, and what does it imply for 10,000 disks?",
+    "back": "Mean time to failure: average time before a component fails. Disks: ~10–50 years, so 10,000 disks lose about one per day.",
+    "concepts": [
+      "mean-time-to-failure"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f09",
+    "front": "What is a rolling upgrade, and what does it require?",
+    "back": "Updating a multi-node system one node at a time, so the system as a whole stays available while each machine is patched or restarted.",
+    "concepts": [
+      "rolling-upgrade"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f10",
+    "front": "What is a systematic fault, and why is it worse than a hardware fault?",
+    "back": "A fault that is correlated across nodes, typically a software bug or bad assumption present everywhere at once, so it fails many components together. Such faults cause far more outages than independent hardware faults.",
+    "concepts": [
+      "systematic-fault"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f11",
+    "front": "What is a cascading failure?",
+    "back": "A small fault in one component triggers faults in others, which trigger further faults, until a large part of the system is down.",
+    "concepts": [
+      "cascading-failure"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f12",
+    "front": "What is telemetry (monitoring) for, according to Chapter 1?",
+    "back": "Continuous measurements of a running system, such as performance metrics and error rates, that give early warning of problems, show whether assumptions hold, and help diagnose failures.",
+    "concepts": [
+      "telemetry"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f13",
+    "front": "Why is \"X is scalable\" a meaningless statement on its own?",
+    "back": "A system's ability to cope with increased load. Not a yes-or-no label: it means having reasonable options for a particular kind of growth.",
+    "concepts": [
+      "scalability"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f14",
+    "front": "What are load parameters? Give three examples.",
+    "back": "The few numbers that best describe the load on a particular system, such as requests per second, read/write ratio, active users or cache hit rate. Scalability is discussed in terms of them.",
+    "concepts": [
+      "load-parameters"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f15",
+    "front": "What does response time include?",
+    "back": "What the client experiences: the time from sending a request to receiving the response, including service time, network delays and queueing delays. Best described as a distribution.",
+    "concepts": [
+      "response-time"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f16",
+    "front": "What does \"p99 = 1 s\" mean? What is p50 called?",
+    "back": "99% of requests finish in under 1 s; 1% take 1 s or more. p50 is the median.",
+    "concepts": [
+      "percentile"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f17",
+    "front": "What is fan-out, and what was the key load parameter for Twitter's timelines?",
+    "back": "The number of downstream requests or writes one request causes. For Twitter: the distribution of followers per user (perhaps weighted by tweet rate).",
+    "concepts": [
+      "fan-out"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f18",
+    "front": "What does throughput measure, and which kind of system cares most?",
+    "back": "How much work a system completes per unit of time, such as records processed per second. The main performance measure for batch systems.",
+    "concepts": [
+      "throughput"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f19",
+    "front": "Strictly, what is latency, and how does it differ from response time?",
+    "back": "The time a request spends waiting to be handled (latent). Often used loosely as a synonym for response time, which also includes the processing itself and network delays.",
+    "concepts": [
+      "latency"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f20",
+    "front": "What is tail latency, and why does Amazon care about p999?",
+    "back": "Response times at high percentiles. Amazon targets p999 because its slowest requests often come from customers with the most data, who tend to be the most valuable.",
+    "concepts": [
+      "tail-latency"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f21",
+    "front": "What is an SLA or SLO? Give the chapter's example.",
+    "back": "A contract (SLA) or target (SLO) defining a service's expected performance and availability, often as percentiles: for example, median under 200 ms, p99 under 1 s, up 99.9% of the time.",
+    "concepts": [
+      "service-level-agreement"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f22",
+    "front": "What is head-of-line blocking, and what does it imply for measurement?",
+    "back": "A few slow requests hold up the requests queued behind them. Measure response times on the client side, where the queueing shows.",
+    "concepts": [
+      "head-of-line-blocking"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f23",
+    "front": "What is tail latency amplification?",
+    "back": "When one user request needs several backend calls, it is as slow as the slowest call, so a small share of slow backend calls makes a much larger share of user requests slow.",
+    "concepts": [
+      "tail-latency-amplification"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f24",
+    "front": "What is vertical scaling (scaling up)? One pro, one con.",
+    "back": "Moving to a more powerful machine. Pro: simple. Con: top-end machines are expensive and there is a ceiling.",
+    "concepts": [
+      "vertical-scaling"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f25",
+    "front": "What is horizontal scaling (scaling out)? One pro, one con.",
+    "back": "Spreading load across more machines. Pro: grows beyond one machine. Con: much more complexity, especially for stateful data.",
+    "concepts": [
+      "horizontal-scaling"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f26",
+    "front": "What is a shared-nothing architecture?",
+    "back": "An architecture in which each node has its own CPU, memory and disk and nodes coordinate only over the network. Another name for distributing load across multiple machines.",
+    "concepts": [
+      "shared-nothing-architecture"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f27",
+    "front": "What is an elastic system, and when is manual scaling preferable?",
+    "back": "It adds resources automatically when load rises. Manual scaling is simpler and has fewer operational surprises; elastic helps when load is unpredictable.",
+    "concepts": [
+      "elasticity"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f28",
+    "front": "What are the three design principles behind maintainability?",
+    "back": "How easily many people can keep a system running and adapt it over its lifetime. Built from operability, simplicity and evolvability.",
+    "concepts": [
+      "maintainability"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f29",
+    "front": "What does good operability mean for a data system?",
+    "back": "How easy a system is for operations teams to keep running smoothly: good visibility, automation support, predictable behaviour and sensible, overridable defaults.",
+    "concepts": [
+      "operability"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f30",
+    "front": "What does simplicity mean as a design goal (and what does it not mean)?",
+    "back": "As a design goal: making a system easy for new engineers to understand by removing as much complexity as possible from its internals. It is not about a simple user interface.",
+    "concepts": [
+      "simplicity"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f31",
+    "front": "What is evolvability?",
+    "back": "How easily a data system can be changed for new or unanticipated requirements: agility at the level of a whole system rather than a few source files.",
+    "concepts": [
+      "evolvability"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f32",
+    "front": "What is a \"big ball of mud\"? Name three symptoms.",
+    "back": "A project mired in complexity. Symptoms: exploding state space, tight coupling, tangled dependencies, inconsistent naming, performance hacks, special cases.",
+    "concepts": [
+      "big-ball-of-mud"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f33",
+    "front": "What is accidental complexity?",
+    "back": "Complexity that is not inherent in the problem users need solved but arises only from the implementation (Moseley and Marks). Removing it simplifies a system without losing features.",
+    "concepts": [
+      "accidental-complexity"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f34",
+    "front": "Why is abstraction the main tool against accidental complexity? Give an example.",
+    "back": "A clean interface that hides implementation detail and can be reused widely. SQL, for example, hides storage structures, concurrency and crash recovery. The main tool against accidental complexity.",
+    "concepts": [
+      "abstraction"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f35",
+    "front": "Functional vs nonfunctional requirements: what is the difference?",
+    "back": "Functional: what the system does (store, retrieve, search, process). Nonfunctional: general properties such as security, reliability, compliance, scalability, compatibility, maintainability.",
+    "concepts": [
+      "nonfunctional-requirements"
+    ],
+    "section_ref": "ch01.s04"
+  },
+  {
+    "id": "ch01.f36",
+    "front": "Twitter, Nov 2012: post-tweet and home-timeline request rates?",
+    "back": "Posts: 4.6k/s average, over 12k/s at peak. Home timeline reads: 300k/s.",
+    "concepts": [
+      "load-parameters",
+      "fan-out"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f37",
+    "front": "Fan-out on write at Twitter: how many timeline writes per second, and the worst case for one tweet?",
+    "back": "~75 followers on average turn 4.6k tweets/s into 345k timeline writes/s; an account with 30M+ followers turns one tweet into 30M+ writes (target: delivered within 5 s).",
+    "concepts": [
+      "fan-out"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f38",
+    "front": "What hybrid did Twitter adopt for home timelines?",
+    "back": "Fan out on write for most users; tweets from accounts with huge followings are fetched at read time and merged in.",
+    "concepts": [
+      "fan-out"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f39",
+    "front": "Amazon's observed cost of 100 ms extra response time?",
+    "back": "About 1% fewer sales (others report a 1 s slowdown cut a satisfaction metric by 16%).",
+    "concepts": [
+      "tail-latency"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f40",
+    "front": "Why not optimise p9999 (1 in 10,000)? ",
+    "back": "Amazon judged it too expensive for the benefit: the extreme tail is dominated by random events outside your control, with diminishing returns.",
+    "concepts": [
+      "tail-latency",
+      "percentile"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f41",
+    "front": "How do you combine percentiles from many machines or time windows?",
+    "back": "Never average them. Add the response-time histograms, then read percentiles from the sum.",
+    "concepts": [
+      "percentile"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f42",
+    "front": "Name three algorithms for cheaply approximating percentiles.",
+    "back": "Forward decay, t-digest, HdrHistogram.",
+    "concepts": [
+      "percentile",
+      "telemetry"
+    ],
+    "section_ref": "ch01.s03"
+  },
+  {
+    "id": "ch01.f43",
+    "front": "Leading cause of outages in the study of large internet services cited in Chapter 1?",
+    "back": "Operator configuration errors. Hardware (servers or network) played a role in only 10–25% of outages.",
+    "concepts": [
+      "systematic-fault",
+      "reliability"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f44",
+    "front": "Which 2012 event is the chapter's example of a systematic software fault?",
+    "back": "The leap second of 30 June 2012, which made many applications hang at once due to a Linux kernel bug.",
+    "concepts": [
+      "systematic-fault"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f45",
+    "front": "Five ways to make systems reliable despite human error.",
+    "back": "Interfaces that make the right thing easy; sandboxes with real data; thorough testing; fast recovery (rollback, gradual rollout, recompute tools); clear monitoring. Plus good management and training.",
+    "concepts": [
+      "reliability",
+      "telemetry"
+    ],
+    "section_ref": "ch01.s02"
+  },
+  {
+    "id": "ch01.f46",
+    "front": "Same throughput, different systems: the chapter's example?",
+    "back": "100,000 requests/s of 1 kB each versus 3 requests/min of 2 GB each: same data throughput, completely different architectures.",
+    "concepts": [
+      "throughput",
+      "scalability"
+    ],
+    "section_ref": "ch01.s03"
+  }
+]
