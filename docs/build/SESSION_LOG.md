@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C02a Chapter 2: models and query languages
+- **Done:** sections 2.1–2.3 (pp. 27–49: relational vs document, the IMS/CODASYL history, schema-on-read, locality,
+  convergence, declarative queries, CSS, MapReduce, aggregation pipeline). 28 glossary terms, 15 quiz questions
+  (6 scenarios), 37 flashcards, 2 exercises, and 7 resources opened on 2026-12-07, which also confirm two
+  post-2017 notes (MongoDB `$lookup`, map-reduce deprecated in 5.0). The module stays `stub` until C02b.
+- **Verified:** `validate --strict` clean; `make test` 111 + 27 passed; all three diagrams render in the reader.
+  Self-review found three small gaps (normal-form rule of thumb, insert-time vs query-time joins, the analytics
+  example), all filled.
+- **Next:** C02b, sections 2.4–2.5 (graph models, pp. 49–63), then finalise the module.
+- **Open questions:** none.
+
 ## 2026-12-07 · Checkpoint A
 - **Done:** `docs/ARCHITECTURE.md` (content, app code and learner state kept apart; content model and validation;
   backend layers and endpoints; frontend routes; how to add a chapter). README brought up to date. Tag

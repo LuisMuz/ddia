@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 7 / 37
-- **Next unit:** C02a
+- **Units done:** 8 / 37
+- **Next unit:** C02b
 
 ## Checkpoints
 
@@ -27,7 +27,7 @@
 | [x] | P1.3 | 1 | Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md) |  | done | P1.2 |
 | [x] | P1.4 | 1 | Vertical slice: author Chapter 1 to full definition of done, verify end to end | 3–22 | done | P1.3 |
 | [x] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | done | P1.4 |
-| [ ] | C02a | 2 | Ch 2 Data Models — relational vs document, query languages | 28–49 | pending | A |
+| [x] | C02a | 2 | Ch 2 Data Models — relational vs document, query languages | 28–49 | done | A |
 | [ ] | C02b | 2 | Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog | 49–63 | pending | C02a |
 | [ ] | C03a | 2 | Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees | 70–90 | pending | C02b |
 | [ ] | C03b | 2 | Ch 3 Storage — OLTP vs OLAP, column-oriented storage | 90–103 | pending | C03a |

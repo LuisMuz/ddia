@@ -402,7 +402,7 @@
       "id": "C02a",
       "phase": 2,
       "title": "Ch 2 Data Models — relational vs document, query languages",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "A"
       ],
@@ -455,8 +455,8 @@
       ],
       "resume_note": "self-review done (3 small gaps filled). Unit complete; finish next.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 2.1-2.3 (pp. 27-49), 28 terms, 15 questions, 37 flashcards, 2 exercises, 7 verified resources. validate --strict clean; make test 111 + 27 passed; module stays stub until C02b."
     },
     {
       "id": "C02b",
@@ -1982,10 +1982,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C02a",
+  "next_unit": "C02b",
   "totals": {
     "units": 37,
-    "done": 7
+    "done": 8
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
