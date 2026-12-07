@@ -242,5 +242,160 @@
       "lost-update"
     ],
     "difficulty": 3
+  },
+  {
+    "id": "ch07.q16",
+    "type": "single",
+    "prompt": "What two developments made single-threaded serial execution of transactions viable around 2007?",
+    "options": [
+      "Faster disks and distributed consensus",
+      "Multi-core CPUs and SSDs",
+      "Cheap RAM for in-memory data, and short OLTP transactions",
+      "Cloud hosting and containers"
+    ],
+    "answer": 2,
+    "explanation": "Cheap RAM keeps the active dataset in memory, and OLTP transactions are short, with analytics run on snapshots outside the loop.",
+    "section_ref": "ch07.s04",
+    "concepts": [
+      "serial-execution"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q17",
+    "type": "true_false",
+    "prompt": "In two-phase locking, a transaction may release its locks as soon as it has finished using each object.",
+    "answer": false,
+    "explanation": "Locks are held until commit or abort: phase one only acquires, phase two releases everything at the end.",
+    "section_ref": "ch07.s04",
+    "concepts": [
+      "two-phase-locking"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q18",
+    "type": "multi",
+    "prompt": "Which statements about two-phase locking are true?",
+    "options": [
+      "A writer must wait for transactions that have read the object",
+      "It is another name for two-phase commit",
+      "Deadlocks are detected and one transaction is aborted",
+      "Phantoms are prevented with predicate or index-range locks"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Under 2PL readers and writers block each other; deadlocks are frequent and resolved by aborting; index-range locks approximate predicate locks. It is unrelated to two-phase commit.",
+    "section_ref": "ch07.s04",
+    "concepts": [
+      "two-phase-locking",
+      "deadlock",
+      "index-range-lock"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q19",
+    "type": "scenario",
+    "prompt": "A team moves a payments workload to a single-threaded serial-execution database. Throughput is great until a new report query that scans 30 days of data is added as a transaction, and all payments stall. Explain and fix.",
+    "answer": "Serial execution processes one transaction at a time, so one slow transaction blocks all others. Long read-only analytics should run outside the serial loop on a consistent snapshot (or a replica or warehouse), keeping only short stored-procedure transactions in the serial path.",
+    "explanation": "Serial execution requires every transaction to be small and fast.",
+    "section_ref": "ch07.s04",
+    "concepts": [
+      "serial-execution"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q20",
+    "type": "scenario",
+    "prompt": "Your VoltDB-style system partitions accounts by account ID and serialises per partition. Transfers between accounts on different partitions are 100× slower and do not speed up when you add machines. Why, and what design options do you have?",
+    "answer": "Cross-partition transactions must run in lock-step across every partition they touch, which needs coordination and caps throughput (about 1,000 per second in VoltDB) regardless of cluster size. Options: choose a partition key so most transactions stay within one partition (for example, partition by customer so a customer's accounts are co-located); or redesign transfers as single-partition steps coordinated asynchronously (Chapter 12), accepting a different consistency model.",
+    "explanation": "Serial execution scales only for single-partition transactions.",
+    "section_ref": "ch07.s04",
+    "concepts": [
+      "serial-execution",
+      "partitioning"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch07.q21",
+    "type": "single",
+    "prompt": "Why do most 2PL databases use index-range locks rather than true predicate locks?",
+    "options": [
+      "Predicate locks cannot prevent phantoms",
+      "Predicate locks are slow to check when many are active",
+      "Index-range locks are more precise",
+      "Index-range locks need no index"
+    ],
+    "answer": 1,
+    "explanation": "Checking writes against many predicate locks is slow; locking a broader index range is a safe, cheap approximation.",
+    "section_ref": "ch07.s04",
+    "concepts": [
+      "index-range-lock",
+      "predicate-lock"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch07.q22",
+    "type": "single",
+    "prompt": "How does serializable snapshot isolation differ from two-phase locking?",
+    "options": [
+      "Transactions never block on each other's reads or writes and are checked at commit",
+      "It holds locks until commit, like 2PL, but releases them earlier",
+      "It runs transactions one at a time",
+      "It provides only snapshot isolation, not serializability"
+    ],
+    "answer": 0,
+    "explanation": "SSI is optimistic: no blocking, check at commit, abort if needed. 2PL is pessimistic: wait whenever a conflict is possible.",
+    "section_ref": "ch07.s05",
+    "concepts": [
+      "serializable-snapshot-isolation",
+      "optimistic-concurrency-control"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q23",
+    "type": "true_false",
+    "prompt": "Under SSI, a read-only transaction that read a value later overwritten by a committed transaction must always be aborted.",
+    "answer": false,
+    "explanation": "A read-only transaction cannot cause write skew, so SSI waits until commit and does not abort it.",
+    "section_ref": "ch07.s05",
+    "concepts": [
+      "serializable-snapshot-isolation"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q24",
+    "type": "scenario",
+    "prompt": "After moving to PostgreSQL SERIALIZABLE, the on-call app occasionally fails with \"could not serialize access due to read/write dependencies\". A developer wants to switch back to REPEATABLE READ to make the errors go away. Explain what the errors mean and what to do instead.",
+    "answer": "The errors are SSI aborting a transaction whose premise (the count of on-call doctors it read) was changed by a concurrent committed write: exactly the write skew that REPEATABLE READ would silently allow. Keep SERIALIZABLE, wrap transactions in a retry loop for SQLSTATE 40001, keep read-write transactions short to reduce conflicts, and mark pure reports READ ONLY (DEFERRABLE).",
+    "explanation": "Serialization failures are SSI working correctly; retry them.",
+    "section_ref": "ch07.s05",
+    "concepts": [
+      "serializable-snapshot-isolation",
+      "write-skew"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q25",
+    "type": "scenario",
+    "prompt": "An inventory service at peak load runs many short transactions that all update the same hot product rows under an optimistic scheme. Abort rates climb and throughput falls further. Explain, and suggest two mitigations.",
+    "answer": "Optimistic concurrency performs badly under high contention: many transactions conflict and abort, and the retries add load near maximum capacity, making it worse. Mitigations: reduce contention with commutative atomic operations (for example decrement stock with an atomic update that does not read the value in the same transaction, or split hot counters); use pessimistic locking (SELECT … FOR UPDATE) or queue updates for the hottest rows; add backoff to retries.",
+    "explanation": "Optimistic concurrency needs spare capacity and modest contention.",
+    "section_ref": "ch07.s05",
+    "concepts": [
+      "optimistic-concurrency-control",
+      "pessimistic-concurrency-control"
+    ],
+    "difficulty": 3
   }
 ]
