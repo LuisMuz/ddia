@@ -10,7 +10,7 @@ popular but imprecise.
 
 **Change is constant.** Applications evolve: features arrive, requirements become clearer, the business shifts
 ([[evolvability|evolvability]] from Chapter 1). Most feature changes also change the data stored: a new field, a new
-record type, a new way to present existing data. Data models cope differently. A relational database has exactly one
+record type, a new way to present existing data. [[data-model|Data models]] cope differently. A [[relational-model|relational database]] has exactly one
 schema in force at any time, changed through migrations (`ALTER TABLE`). A [[schema-on-read|schema-on-read]]
 database enforces none, so it can hold a mix of old and new formats written at different times.
 

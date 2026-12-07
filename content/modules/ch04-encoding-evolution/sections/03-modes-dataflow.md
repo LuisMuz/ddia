@@ -15,7 +15,7 @@ three common flows are databases, service calls, and asynchronous message passin
 **Dataflow through databases.** The process that writes encodes; the process that reads decodes. With one process,
 storing data is like sending a message to your future self, and backward compatibility is plainly required. Usually
 many processes share the database: different services, or several instances of one, some of them running new code
-during a rolling upgrade. So a value written by new code may be read by old code: forward compatibility is needed
+during a [[rolling-upgrade|rolling upgrade]]. So a value written by new code may be read by old code: forward compatibility is needed
 too.
 
 There is a subtle trap. New code adds a field and writes it. Old code reads the record, updates something, and
@@ -27,10 +27,10 @@ objects and re-encodes them may silently drop the field. It is not hard to fix, 
 ago. You can replace all application code within minutes, but old data stays in its original encoding unless you
 rewrite it. Migrating a large dataset is expensive, so databases avoid it. Most relational databases add a column
 with a null default without touching existing rows, filling in nulls when old rows are read (MySQL often rewrites the
-table anyway). LinkedIn's Espresso stores Avro and uses its evolution rules. Either way, the whole database *looks*
+table anyway). LinkedIn's Espresso stores [[avro|Avro]] and uses its evolution rules. Either way, the whole database *looks*
 as if it had one schema although it holds records from many schema versions.
 
-**Archival storage.** Snapshots for backup or for a warehouse are usually re-encoded with the latest schema, since
+**Archival storage.** Snapshots for backup or for a [[data-warehouse|warehouse]] are usually re-encoded with the latest schema, since
 the data is being copied anyway. A dump is written once and then immutable, so Avro object container files fit well,
 and it is a good moment to switch to a column-oriented format such as Parquet (section 3.4).
 
@@ -72,7 +72,7 @@ abstraction is fundamentally flawed, because a network request differs from a fu
   it happened (Chapter 8).
 - **Retries can duplicate actions.** If only responses were lost, retrying repeats the action, unless the protocol
   has deduplication, or [[idempotence|idempotence]] (Chapter 11).
-- **Variable latency.** Sub-millisecond on a good day, seconds when the network or server is overloaded.
+- **Variable [[latency|latency]].** Sub-millisecond on a good day, seconds when the network or server is overloaded.
 - **No pointers.** All parameters must be encoded as bytes, which gets awkward for large objects.
 - **Cross-language types.** Client and server may use different languages with different types (recall JavaScript
   and integers above 2⁵³).
@@ -80,7 +80,7 @@ abstraction is fundamentally flawed, because a network request differs from a fu
 So it is pointless to make a remote service look like a local object. Part of REST's appeal is that it does not hide
 the network.
 
-**Current RPC frameworks** are built on this chapter's encodings: Thrift and Avro include RPC, gRPC uses Protocol
+**Current RPC frameworks** are built on this chapter's encodings: [[thrift|Thrift]] and Avro include RPC, gRPC uses Protocol
 Buffers, Finagle uses Thrift, Rest.li uses JSON over HTTP. They are more honest about remoteness: Finagle and Rest.li
 return *futures* (promises) for asynchronous actions that may fail, which also simplifies calling several services
 in parallel, and gRPC supports *streams* of requests and responses. Some offer service discovery (finding a service's
@@ -130,7 +130,7 @@ network. Location transparency works better here than in RPC, because actors alr
 locally; there is less mismatch between local and remote. Such a framework combines a broker with the actor model, but
 rolling upgrades still need forward and backward compatibility, because new and old nodes exchange messages. In 2017:
 
-- **Akka** used Java's built-in serialization by default (no compatibility), replaceable with Protocol Buffers to allow
+- **Akka** used Java's built-in serialization by default (no compatibility), replaceable with [[protocol-buffers|Protocol Buffers]] to allow
   rolling upgrades.
 - **Orleans** used a custom format that did not support rolling upgrades: you started a new cluster, moved traffic and
   shut the old one down, unless you plugged in another serializer.
@@ -138,7 +138,7 @@ rolling upgrades still need forward and backward compatibility, because new and 
   JSON-like maps type added in 2014 promised to help.
 
 **Chapter summary.** Encodings affect efficiency, but above all your architecture and how you can deploy. Rolling
-upgrades release without downtime and catch bad releases early, which is great for evolvability, but they mean
+upgrades release without downtime and catch bad releases early, which is great for [[evolvability|evolvability]], but they mean
 different nodes run different versions, so all data must be backward and forward compatible. Language-specific
 formats usually fail at this; JSON, XML and CSV depend on how carefully you use them; Thrift, Protocol Buffers and
 Avro give compact encodings with well-defined evolution rules, at the price of needing decoding before a human can

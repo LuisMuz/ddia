@@ -6,7 +6,8 @@
   "related": [
     "join",
     "document-reference",
-    "normalization"
+    "normalization",
+    "fact-table"
   ],
   "first_section": "ch02.s02"
 }

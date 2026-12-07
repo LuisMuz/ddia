@@ -90,7 +90,7 @@ A database of schema versions is worth having anyway: it documents the data and 
 version can be an incrementing integer or a hash of the schema.
 
 **Dynamically generated schemas.** Because Avro has no tags, a schema can be generated automatically. To dump a
-relational database in a binary format, generate one record schema per table, one field per column, named after the
+[[relational-model|relational database]] in a binary format, generate one record schema per table, one field per column, named after the
 column. If columns are later added or removed, just generate a new schema at the next export; readers match fields by
 name, so the old reader's schema still works with the new writer's schema. With Thrift or Protocol Buffers, someone
 would have to assign tags by hand on every schema change, and an automatic generator would have to take care never to
@@ -116,7 +116,7 @@ offer:
 - compatibility checks of schema changes against a schema database *before* deploying;
 - generated code with compile-time type checks for statically typed languages.
 
-Schema evolution gives the same flexibility as schemaless JSON databases, with better guarantees and tooling.
+Schema evolution gives the same flexibility as [[schema-on-read|schemaless]] JSON databases, with better guarantees and tooling.
 
 ## Diagram
 

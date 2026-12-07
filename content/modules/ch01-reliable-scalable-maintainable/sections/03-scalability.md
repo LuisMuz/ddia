@@ -21,7 +21,7 @@ average, over 12k/s at peak) and reading the home timeline (300k requests/s). Ra
 part is [[fan-out|fan-out]]: each user follows many people and is followed by many. There are two designs:
 
 1. **Fan-out on read.** Store each tweet once in a global table. To show a timeline, look up everyone the user
-   follows, fetch their tweets and merge them by time (a join across users, follows and tweets). Writes are cheap;
+   follows, fetch their tweets and merge them by time (a [[join|join]] across users, follows and tweets). Writes are cheap;
    reads are expensive.
 2. **Fan-out on write.** Keep a per-user timeline cache, like a mailbox. When someone tweets, push the tweet into
    every follower's mailbox. Reads become a cheap lookup of precomputed results; writes do the heavy lifting.

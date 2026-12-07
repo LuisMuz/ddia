@@ -2,7 +2,7 @@
 
 A [[declarative-query-language|declarative query language]] says *what* result you want; an
 [[imperative-query|imperative]] program says *how* to compute it, step by step. Saying less gives the system freedom
-to reorder, index, move data around and parallelise without breaking your query. That is why SQL beat the cursor-based
+to reorder, [[index|index]], move data around and parallelise without breaking your query. That is why SQL beat the cursor-based
 APIs of IMS and CODASYL, why CSS beats styling by hand in JavaScript, and why MongoDB added a declarative pipeline next
 to [[mapreduce|MapReduce]].
 
@@ -106,7 +106,7 @@ flowchart LR
 
 "Why are declarative query languages preferred?" Give the three reasons: the optimizer chooses the plan, fewer
 guarantees leave room for the engine to optimise, and the work can run in parallel. Then show the trade-off with
-MapReduce: arbitrary code is flexible, but a query optimizer cannot see inside it. Bonus: explain why map and reduce
+MapReduce: arbitrary code is flexible, but a [[query-optimizer|query optimizer]] cannot see inside it. Bonus: explain why map and reduce
 must be pure (so they can be retried and run in any order).
 
 ## Check yourself

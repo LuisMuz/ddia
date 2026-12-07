@@ -1,14 +1,14 @@
 ## Big idea
 
 The [[b-tree|B-tree]] is the most widely used index: fixed-size pages arranged in a shallow tree and updated in
-place, protected by a [[write-ahead-log|write-ahead log]]. LSM-trees usually win on write throughput and disk space;
+place, protected by a [[write-ahead-log|write-ahead log]]. [[lsm-tree|LSM-trees]] usually win on write [[throughput|throughput]] and disk space;
 B-trees usually give faster, more predictable reads. Beyond the primary key you need [[secondary-index|secondary
 indexes]], choices about where rows live, multi-column and fuzzy indexes, and sometimes the whole database in memory.
 
 ## Explanation
 
 **B-trees.** Introduced in 1970 and called "ubiquitous" within a decade, B-trees are the standard index in almost
-every relational database and many others. Like SSTables they keep keys sorted, so lookups and range queries are
+every [[relational-model|relational database]] and many others. Like SSTables they keep keys sorted, so lookups and range queries are
 efficient, but the design is different. The database is split into fixed-size [[page|pages]] (traditionally 4 KB,
 like the disk's own blocks), each with an address so pages can point to each other on disk. The root page holds keys
 and references to child pages; each child covers a contiguous key range, and the keys between references mark the
@@ -69,7 +69,7 @@ B-trees are not going away; log-structured indexes are increasingly popular in n
 
 **Secondary indexes.** A primary key identifies one row, document or vertex. Secondary indexes (`CREATE INDEX`) are
 often essential for efficient joins (for example on `user_id` in every résumé table). Their keys are not unique, so
-either each value is a list of row IDs (like a postings list) or each key gets a row ID appended. B-trees and LSM-trees
+either each value is a list of row IDs (like a [[postings-list|postings list]]) or each key gets a row ID appended. B-trees and LSM-trees
 both work.
 
 **Where does the row live?** An index value is either the row itself or a reference to it in a
@@ -149,8 +149,8 @@ flowchart TB
 ## Interview angle
 
 "Why are writes faster in Cassandra than in a typical relational database?" Answer with the storage engine:
-sequential appends to a memtable and log versus in-place B-tree page writes plus a WAL. Then show balance: compaction
-costs, tail latency, read paths through several SSTables, and B-trees' single location per key for transactions.
+sequential appends to a [[memtable|memtable]] and log versus in-place B-tree page writes plus a WAL. Then show balance: compaction
+costs, [[tail-latency|tail latency]], read paths through several SSTables, and B-trees' single location per key for transactions.
 Knowing clustered vs heap storage and when a covering index answers a query alone is a common follow-up.
 
 ## Check yourself

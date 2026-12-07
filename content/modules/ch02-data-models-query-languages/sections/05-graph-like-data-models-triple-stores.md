@@ -35,7 +35,7 @@ the formats. Because RDF was designed for merging data across organisations, sub
 often URIs (`<http://my-company.com/namespace#within>`), so your `within` never collides with someone else's. The URI
 is just a namespace and need not resolve; you declare the prefix once.
 
-**SPARQL** (pronounced "sparkle") queries RDF triple-stores. It came before Cypher, and Cypher borrowed its pattern
+**SPARQL** (pronounced "sparkle") queries RDF triple-stores. It came before [[cypher|Cypher]], and Cypher borrowed its pattern
 matching from it. The emigration query is even shorter than in Cypher:
 
 ```
@@ -115,7 +115,7 @@ flowchart TB
 - RDF and SPARQL are used for public linked data; Wikidata, for example, offers a public SPARQL query service.
 - Datalog-style rules live on in Datomic and in other rule and logic engines, wherever queries are composed from
   named, reusable derivations.
-- Many teams keep triples or a property graph *inside* one product (a knowledge graph of entities) without
+- Many teams keep triples or a [[property-graph|property graph]] *inside* one product (a knowledge graph of entities) without
   publishing anything to the semantic web, which is exactly the chapter's point.
 
 ## Pitfalls and misconceptions
@@ -125,7 +125,7 @@ flowchart TB
 - **Treating URIs as links that must resolve.** In RDF they are namespaces to avoid name clashes, not pages.
 - **"Datalog is just odd syntax."** Its strength is composition: rules derive new predicates that other rules and
   queries reuse.
-- **"Schemaless graph or document store, so no schema."** The structure still lives in your code (schema-on-read).
+- **"Schemaless graph or document store, so no schema."** The structure still lives in your code ([[schema-on-read|schema-on-read]]).
 
 ## Interview angle
 

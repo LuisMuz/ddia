@@ -10,7 +10,9 @@
     "data-model",
     "document-model",
     "join",
-    "query-optimizer"
+    "query-optimizer",
+    "b-tree",
+    "star-schema"
   ],
   "first_section": "ch02.s01"
 }

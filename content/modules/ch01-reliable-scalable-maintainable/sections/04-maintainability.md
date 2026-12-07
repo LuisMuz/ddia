@@ -9,7 +9,7 @@ change).
 
 **Avoid writing tomorrow's legacy system.** People dislike maintaining legacy code: other people's mistakes,
 outdated platforms, systems bent to jobs they were never built for. Each legacy system is unpleasant in its own way,
-so general advice is hard, but you *can* design new systems to hurt less later. As with reliability and scalability,
+so general advice is hard, but you *can* design new systems to hurt less later. As with [[reliability|reliability]] and [[scalability|scalability]],
 there is no recipe, only principles to keep in mind.
 
 ### Operability: make life easy for operations
@@ -67,7 +67,7 @@ compatibility and maintainability). Chapter 1 covered three of the latter:
 - **Reliability:** work correctly when faults happen. Hardware faults are random and independent, software bugs are
   systematic, and humans will make mistakes. Fault tolerance hides some kinds of faults from users.
 - **Scalability:** have strategies to keep performance good as load grows. Describe load and performance with numbers
-  (load parameters, response-time percentiles), then add capacity to stay reliable under higher load.
+  ([[load-parameters|load parameters]], response-time percentiles), then add capacity to stay reliable under higher load.
 - **Maintainability:** make life better for the engineers and operators who work with the system. Good abstractions
   reduce complexity and ease change; good operability means visibility and effective control.
 

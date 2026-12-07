@@ -9,7 +9,10 @@
   "definition": "How easily a data system can be changed for new or unanticipated requirements: agility at the level of a whole system rather than a few source files.",
   "related": [
     "simplicity",
-    "maintainability"
+    "maintainability",
+    "schema-evolution",
+    "backward-compatibility",
+    "forward-compatibility"
   ],
   "first_section": "ch01.s04"
 }

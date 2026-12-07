@@ -5,7 +5,9 @@
   "definition": "Updating a multi-node system one node at a time, so the system as a whole stays available while each machine is patched or restarted.",
   "related": [
     "fault-tolerance",
-    "operability"
+    "operability",
+    "backward-compatibility",
+    "forward-compatibility"
   ],
   "first_section": "ch01.s02"
 }

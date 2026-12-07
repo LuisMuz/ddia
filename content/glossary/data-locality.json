@@ -7,7 +7,8 @@
   ],
   "definition": "Keeping data that is read together stored together, so one fetch retrieves it. Documents have it by default; relational systems can get it with interleaved tables or column families.",
   "related": [
-    "document-model"
+    "document-model",
+    "column-oriented-storage"
   ],
   "first_section": "ch02.s01"
 }

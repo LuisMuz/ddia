@@ -6,7 +6,8 @@
   "related": [
     "hash-index",
     "b-tree",
-    "secondary-index"
+    "secondary-index",
+    "lsm-tree"
   ],
   "first_section": "ch03.s01"
 }

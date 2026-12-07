@@ -744,7 +744,7 @@
       "id": "B",
       "phase": 2,
       "title": "Checkpoint B: cross-link terms within Part I, validator clean across the part, tag v0.2-part1",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C04"
       ],
@@ -768,7 +768,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

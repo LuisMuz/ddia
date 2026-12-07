@@ -82,7 +82,7 @@ Compaction strategies differ: [[size-tiered-compaction|size-tiered]] merges newe
 larger ones (HBase), while [[leveled-compaction|leveled]] splits the key range into small SSTables organised in levels,
 compacting more incrementally with less disk space (LevelDB, RocksDB). Cassandra supports both. The result keeps
 working when data is far larger than memory, supports range scans because data is sorted, and sustains very high
-write throughput because disk writes are sequential.
+write [[throughput|throughput]] because disk writes are sequential.
 
 ## Diagram
 
@@ -129,7 +129,7 @@ flowchart LR
 
 "Design a key-value store" questions often lead here. Build it up out loud: append-only log, then an in-memory hash
 index, then segments and compaction, then sorted segments with a memtable, a sparse index and Bloom filters. Name the
-trade-offs at each step (keys in RAM, range queries, write amplification, compaction falling behind), and mention a
+trade-offs at each step (keys in RAM, range queries, [[write-amplification|write amplification]], compaction falling behind), and mention a
 real system (Bitcask, LevelDB/RocksDB, Cassandra).
 
 ## Check yourself

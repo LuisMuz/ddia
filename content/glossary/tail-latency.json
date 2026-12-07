@@ -8,7 +8,8 @@
   "related": [
     "percentile",
     "tail-latency-amplification",
-    "head-of-line-blocking"
+    "head-of-line-blocking",
+    "compaction"
   ],
   "first_section": "ch01.s03"
 }

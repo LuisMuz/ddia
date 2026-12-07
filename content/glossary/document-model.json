@@ -10,7 +10,8 @@
     "relational-model",
     "data-locality",
     "schema-on-read",
-    "one-to-many-relationship"
+    "one-to-many-relationship",
+    "encoding"
   ],
   "first_section": "ch02.s01"
 }

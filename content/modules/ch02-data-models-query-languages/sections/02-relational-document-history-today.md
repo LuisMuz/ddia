@@ -23,7 +23,7 @@ a lot of hand-coded query code. Changing the data model was painful.
 
 **The relational answer.** A table is just a collection of rows. You can read any rows that match a condition, look
 rows up by key, and insert a row without following any links. The access path still exists, but the query
-optimizer chooses it: which indexes to use and in what order to run each part of the query. Add a new index and
+optimizer chooses it: which [[index|indexes]] to use and in what order to run each part of the query. Add a new index and
 existing queries use it without changes. Foreign key constraints are optional in the relational model, and
 even with them the join happens when you query; in CODASYL the link was effectively fixed when the record was
 inserted. Optimizers are hard to build, but one optimizer serves every application

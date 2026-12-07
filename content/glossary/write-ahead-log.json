@@ -8,7 +8,8 @@
   "definition": "An append-only file to which every change is written before it is applied to the main data structure, so a crash mid-update can be repaired by replaying the log.",
   "related": [
     "b-tree",
-    "append-only-log"
+    "append-only-log",
+    "memtable"
   ],
   "first_section": "ch03.s02"
 }

@@ -7,7 +7,8 @@
   "definition": "The part of a database that turns a declarative query into an execution plan, choosing indexes, join methods and order. Built once, it benefits every application on the database.",
   "related": [
     "access-path",
-    "declarative-query-language"
+    "declarative-query-language",
+    "index"
   ],
   "first_section": "ch02.s02"
 }

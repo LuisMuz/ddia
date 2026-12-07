@@ -14,7 +14,7 @@ transaction just means a group of reads and writes that belong together. It does
 (Chapter 7), and *transaction processing* only means clients get low-latency reads and writes, as opposed to batch
 jobs that run once a day (Chapter 10).
 
-**Two access patterns.** Most applications look up a small number of records by key through an index, and insert or
+**Two access patterns.** Most applications look up a small number of records by key through an [[index|index]], and insert or
 update records from user input. Because these applications are interactive, the pattern is called online transaction
 processing ([[oltp|OLTP]]). Analytics looks different: a query scans a huge number of records, reads only a few
 columns from each, and returns aggregates (count, sum, average) instead of raw rows. "What was each store's revenue in
@@ -35,7 +35,7 @@ The line is not always sharp, but the differences are large enough to matter for
 **Data warehousing.** At first one database served both, and SQL handles both kinds of query well. From the late
 1980s, companies started running analytics on a separate database instead. A large enterprise may run dozens of OLTP
 systems (the website, shop tills, stock tracking, delivery routing, suppliers, staff), each run by its own team. These
-systems must be highly available with low latency, so their administrators do not want analysts running expensive
+systems must be highly available with low [[latency|latency]], so their administrators do not want analysts running expensive
 ad hoc scans on them. A [[data-warehouse|data warehouse]] is a separate, read-only copy of data from all of them,
 which analysts can query freely without hurting operations.
 
@@ -118,7 +118,7 @@ flowchart LR
 
 - **"Transaction means ACID."** In "transaction processing" it only means low-latency reads and writes for clients.
 - **"A warehouse is just a bigger copy of the production database."** Its schema is reshaped for analysis (stars) and
-  its storage engine is built for scans.
+  its [[storage-engine|storage engine]] is built for scans.
 - **Running ad hoc analytics on production.** One large scan can hurt every user-facing request.
 - **"Every company needs a warehouse."** With a few systems and little data, a normal SQL database may be enough.
 - **Over-normalising for analysts.** A snowflake saves a little space but makes every query harder to write.

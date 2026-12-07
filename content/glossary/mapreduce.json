@@ -5,7 +5,8 @@
   "definition": "A programming model for bulk processing across many machines: a map function emits key-value pairs from each record, and a reduce function combines all values for each key. Some NoSQL stores offered it for queries.",
   "related": [
     "pure-function",
-    "aggregation-pipeline"
+    "aggregation-pipeline",
+    "olap"
   ],
   "first_section": "ch02.s03",
   "long_explanation_md": "Example from Chapter 2, counting shark sightings per month:\n\n1. `map` runs once per matching document and emits `(\"1995-12\", 3)`.\n2. Pairs are grouped by key: `\"1995-12\" → [3, 4]`.\n3. `reduce(\"1995-12\", [3, 4])` returns 7.\n\nBecause both functions are pure, the framework can run them anywhere, in any order, and retry them after failures. Chapter 10 covers MapReduce in depth."

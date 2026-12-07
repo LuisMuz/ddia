@@ -2,12 +2,12 @@
 
 Most applications today are limited by their data, not by CPU: how much of it there is, how tangled it is, and how fast
 it changes. Such [[data-intensive-application|data-intensive applications]] are assembled from standard parts:
-databases, caches, search indexes, stream and batch processors. Once you glue several of them together behind one
+databases, caches, search [[index|indexes]], stream and batch processors. Once you glue several of them together behind one
 API, you have built a new [[data-system|data system]] of your own, and its guarantees are now your problem.
 
 ## Explanation
 
-**Why one umbrella term.** A database and a message queue look different: one answers queries, the other hands
+**Why one umbrella term.** A database and a [[message-broker|message queue]] look different: one answers queries, the other hands
 messages from producers to consumers. But both hold data for a while, and modern tools no longer stay in their
 boxes. Redis is a datastore that people also use as a queue; Apache Kafka is a queue with the durability you would
 expect from a database. Calling them all *data systems* reflects how blurred the categories have become.

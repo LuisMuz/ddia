@@ -6,7 +6,9 @@
   "related": [
     "foreign-key",
     "many-to-many-relationship",
-    "relational-model"
+    "relational-model",
+    "secondary-index",
+    "star-schema"
   ],
   "first_section": "ch02.s01"
 }

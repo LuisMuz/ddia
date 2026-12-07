@@ -13,7 +13,7 @@ tables are usually far smaller (millions of rows), so storage design focuses on 
 4 or 5 of 100+ columns (`SELECT *` is rare). The book's example asks whether people buy more fresh fruit or candy on
 certain weekdays in 2013: it joins `fact_sales` to `dim_date` and `dim_product` and needs only three fact columns
 (`date_key`, `product_sk`, `quantity`). OLTP databases store data *row-oriented*: all values of a row sit together,
-just as a document database stores a whole document as one sequence of bytes. Even with indexes on `date_key` or
+just as a [[document-model|document database]] stores a whole document as one sequence of bytes. Even with indexes on `date_key` or
 `product_sk` pointing to the right rows, a row store must load every matching row with all its 100+ attributes,
 parse them and filter out most of the data. That takes a long time.
 
@@ -65,17 +65,17 @@ more jumbled and compress less well, and unsorted columns look random, but sorti
 **Several sort orders.** C-Store, and the commercial Vertica that adopted its ideas, stores the same data sorted in
 *different* ways. Data has to be replicated to several machines anyway to survive failures, so each replica can use
 the sort order that best serves some queries, and the engine picks the right one per query. This resembles several
-secondary indexes in a row store, with one difference: a row store keeps each row in one place (a heap file or
-clustered index) and its secondary indexes hold pointers, while a column store holds only columns of values, with no
+secondary indexes in a row store, with one difference: a row store keeps each row in one place (a [[heap-file|heap file]] or
+[[clustered-index|clustered index]]) and its secondary indexes hold pointers, while a column store holds only columns of values, with no
 pointers elsewhere.
 
 **Writing to a column store.** Columns, compression and sorting all make reads faster but writes harder. Updating in
-place like a B-tree is impossible with compressed columns, and inserting a row into the middle of a sorted table
+place like a [[b-tree|B-tree]] is impossible with compressed columns, and inserting a row into the middle of a sorted table
 would mean rewriting every column file, consistently, because rows are identified by position. The solution is the
-LSM-tree idea from section 3.1: writes go to an in-memory store, sorted and prepared there (row- or column-oriented,
+[[lsm-tree|LSM-tree]] idea from section 3.1: writes go to an in-memory store, sorted and prepared there (row- or column-oriented,
 it does not matter); when enough have accumulated, they are merged with the column files on disk and written out in
 bulk. Vertica works essentially this way. Queries combine the on-disk columns with the recent writes in memory, and
-the query optimizer hides the difference: analysts see inserts, updates and deletes immediately.
+the [[query-optimizer|query optimizer]] hides the difference: analysts see inserts, updates and deletes immediately.
 
 **Precomputed aggregates.** Not every warehouse is a column store, but columns can be much faster for ad hoc
 analytics, so they are spreading fast. A second idea is to cache aggregates (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`)

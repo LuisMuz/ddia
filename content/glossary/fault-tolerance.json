@@ -9,7 +9,8 @@
   "related": [
     "fault",
     "failure",
-    "fault-injection"
+    "fault-injection",
+    "idempotence"
   ],
   "first_section": "ch01.s02"
 }
