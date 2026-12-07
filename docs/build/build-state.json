@@ -286,14 +286,14 @@
         },
         {
           "name": "tests",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "visual-review",
           "status": "pending"
         }
       ],
-      "resume_note": "dashboard done (features/survey: SurveyPage, CoverageRows, YourData; lib/time). Next: tests (component tests: reader + quiz player, plus markdown/terms, map, survey import).",
+      "resume_note": "tests done (26 vitest: reader, quiz, map, shell, import, terms, grading). Next: visual-review (make dev, screenshots of every screen incl. narrow width, critique, remove one accessory).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
