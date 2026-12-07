@@ -1390,6 +1390,38 @@
       "verified": "Sections 9.6-9.7 (pp. 352-375), 8 terms (ch09 total 22), quiz 35 (11 scenarios), 40 cards, 3 exercises, 8 verified resources + 2 todo; module complete. validate --strict clean; make test 111 + 28 passed; all 7 ch09 diagrams checked visually."
     },
     {
+      "id": "F-diagram-zoom",
+      "phase": 3,
+      "title": "Framework: open a diagram in a zoomable modal from a button in its corner (user feedback: large diagrams render with tiny text)",
+      "status": "in_progress",
+      "depends_on": [
+        "C09c"
+      ],
+      "book_pages": null,
+      "sub_steps": [
+        {
+          "name": "design",
+          "status": "pending"
+        },
+        {
+          "name": "implement",
+          "status": "pending"
+        },
+        {
+          "name": "test",
+          "status": "pending"
+        },
+        {
+          "name": "verify",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "User feedback 2026-12-07: big diagrams end up with small fonts; wants a top-right button that opens the diagram in a modal with zoom in/out.",
+      "started": "2026-12-07",
+      "completed": null,
+      "verified": null
+    },
+    {
       "id": "C",
       "phase": 2,
       "title": "Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2",
@@ -2015,9 +2047,9 @@
       "verified": null
     }
   ],
-  "next_unit": "C",
+  "next_unit": "F-diagram-zoom",
   "totals": {
-    "units": 38,
+    "units": 39,
     "done": 24
   },
   "unit_conventions": {

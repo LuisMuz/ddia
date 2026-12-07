@@ -1,4 +1,6 @@
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+
+import { DiagramZoom } from "./DiagramZoom";
 
 type State = { kind: "loading" } | { kind: "ready"; svg: string } | { kind: "error"; message: string };
 
@@ -36,10 +38,24 @@ async function renderDiagram(id: string, source: string): Promise<string> {
   return svg;
 }
 
+/** The caption is the paragraph written just before the diagram ("## Diagram", caption, fence). */
+function captionBefore(el: HTMLElement | null): string {
+  const prev = el?.previousElementSibling;
+  const text = prev?.tagName === "P" ? prev.textContent.trim() : "";
+  return text || "Diagram";
+}
+
 /** A Mermaid diagram from a ```mermaid fence, rendered client-side on demand (the library loads lazily). */
 export function MermaidDiagram({ source }: { source: string }) {
   const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const [state, setState] = useState<State>({ kind: "loading" });
+  const [zoomTitle, setZoomTitle] = useState<string | null>(null);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const enlarge = useRef<HTMLButtonElement>(null);
+  const closeZoom = useCallback(() => {
+    setZoomTitle(null);
+    enlarge.current?.focus(); // the dialog is unmounted, so return focus by hand
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -70,16 +86,46 @@ export function MermaidDiagram({ source }: { source: string }) {
     );
   }
   return (
-    <figure
-      className="mermaid-figure overflow-x-auto rounded-md border border-water-deep bg-paper px-4 py-5"
-      aria-busy={state.kind === "loading"}
-    >
-      {state.kind === "ready" ? (
-        // Mermaid output with securityLevel "strict" is sanitised by Mermaid itself.
-        <div className="flex justify-center" dangerouslySetInnerHTML={{ __html: state.svg }} />
-      ) : (
-        <p className="font-ui text-sm text-ink-soft">Drawing diagram…</p>
+    <div ref={wrapper} className="relative">
+      {state.kind === "ready" && (
+        <button
+          ref={enlarge}
+          type="button"
+          onClick={() => {
+            setZoomTitle(captionBefore(wrapper.current));
+          }}
+          aria-haspopup="dialog"
+          className="absolute top-2 right-2 z-10 flex items-center gap-1.5 rounded-sm border border-water-deep bg-paper px-2 py-1 font-ui text-xs font-semibold text-ink-soft hover:border-ink hover:text-ink"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+          >
+            <circle cx="7" cy="7" r="4.5" strokeWidth="1.5" />
+            <path d="M10.5 10.5 14 14M5 7h4M7 5v4" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+          Enlarge
+        </button>
       )}
-    </figure>
+      <figure
+        className="mermaid-figure overflow-x-auto rounded-md border border-water-deep bg-paper px-4 pt-10 pb-5"
+        aria-busy={state.kind === "loading"}
+      >
+        {state.kind === "ready" ? (
+          // Mermaid output with securityLevel "strict" is sanitised by Mermaid itself.
+          <div className="flex justify-center" dangerouslySetInnerHTML={{ __html: state.svg }} />
+        ) : (
+          <p className="font-ui text-sm text-ink-soft">Drawing diagram…</p>
+        )}
+      </figure>
+      {state.kind === "ready" && zoomTitle !== null && (
+        // The copy gets its own ids so its internal references (markers, scoped styles) stay unique on the page.
+        <DiagramZoom svg={state.svg.split(id).join(`${id}-zoom`)} title={zoomTitle} onClose={closeZoom} />
+      )}
+    </div>
   );
 }
