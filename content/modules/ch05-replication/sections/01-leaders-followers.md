@@ -41,7 +41,8 @@ or master–slave):
 1. One replica is the [[leader]] (master, primary). All writes go to it, and it writes them to its local storage
    first.
 2. The others are [[follower|followers]] (read replicas, secondaries, hot standbys). The leader sends each change to
-   them as a *replication log* or change stream, and each follower applies the writes in the same order.
+   them as a *replication log* or change stream, and each follower applies the writes in the same order. (Naming
+   varies: in PostgreSQL a hot standby serves reads, while a warm standby only applies changes.)
 3. Reads can go to the leader or any follower, but followers are read-only for clients.
 
 It is built into PostgreSQL (since 9.0), MySQL, Oracle Data Guard and SQL Server AlwaysOn, used by MongoDB, RethinkDB
