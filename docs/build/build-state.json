@@ -258,7 +258,7 @@
         },
         {
           "name": "course-map",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "reader",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "shell-routing done (src/app/AppShell.tsx, routes.tsx, components/RouteGlyph, QueryState, feature stubs). Next: course-map (src/features/map).",
+      "resume_note": "course-map done (src/features/map: CourseMapPage, RegionChart, geometry, MapLegend; components/Waypoint; lib/sections, lib/inkIn). Demo data for screenshots: job tmp demo.py (not committed). Next: reader (src/features/reader).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
