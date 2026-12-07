@@ -557,7 +557,7 @@
       "id": "C03a",
       "phase": 2,
       "title": "Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C02b",
         "F-diagram-labels"
@@ -610,8 +610,8 @@
       ],
       "resume_note": "self-review done (3 small gaps). Next: finish C03a.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 3.1-3.2 (pp. 69-90), 31 terms, 10 questions, 38 cards, 2 exercises, 6 verified resources. validate --strict clean; make test 111 + 28 passed; both diagrams render with no overflowing labels. Module stays stub until C03b."
     },
     {
       "id": "C03b",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C03a",
+  "next_unit": "C03b",
   "totals": {
     "units": 38,
-    "done": 10
+    "done": 11
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

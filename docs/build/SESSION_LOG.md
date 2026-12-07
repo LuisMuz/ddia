@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C03a Chapter 3: indexes and storage engines
+- **Done:** sections 3.1–3.2 (pp. 69–90: logs, hash indexes, compaction, SSTables, memtables, LSM-trees, Bloom
+  filters, compaction strategies, B-trees, WAL, the LSM vs B-tree trade-offs, secondary/clustered/covering/
+  concatenated/multi-dimensional indexes, fuzzy search, in-memory databases). 31 terms, 10 questions (5 scenarios),
+  38 cards, 2 exercises (build a tiny LSM store; inspect B-tree indexes in SQLite/PostgreSQL), and 6 resources
+  opened on 2026-12-07 (both PDFs checked locally). Module stays `stub` until C03b.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; diagrams render with every label inside its
+  box. Self-review filled three small gaps.
+- **Next:** C03b, sections 3.3–3.4 (OLTP vs analytics, warehousing, column storage; pp. 90–103).
+- **Open questions:** none.
+
 ## 2026-12-07 · F-diagram-labels Clipped diagram labels
 - **Done:** found the cause. Mermaid measures label text in an element attached to `<body>` (Archivo at 87.5%
   stretch), but in the reader labels inherited `.prose-read`'s 100%, so wider text wrapped an extra line and was
