@@ -442,7 +442,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -453,7 +453,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (2 of max 4). Next: resources (verify URLs this session).",
+      "resume_note": "resources done (7 verified). Next: validate (content-sync, tests), then self-review against pp. 27-49.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
