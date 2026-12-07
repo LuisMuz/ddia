@@ -11,6 +11,10 @@ export default defineConfig({
     strictPort: true,
     proxy: { "/api": "http://127.0.0.1:8000" },
   },
+  build: {
+    // Mermaid's layout engines are large but load lazily, only on pages with a diagram. This is a local app.
+    chunkSizeWarningLimit: 1600,
+  },
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],

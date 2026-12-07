@@ -2,6 +2,29 @@
 
 Short records, newest first. Format: date, decision, why, alternatives.
 
+## D-013 · 2026-12-07 · Frontend structure and design choices (P1.3)
+- **Decision:**
+  - Stack as spec'd, with TypeScript pinned to ~6.0: typescript-eslint does not support TS 6.1+ yet.
+  - API types come only from `src/api/schema.d.ts` (generated). Aliases in `src/api/types.ts` wrap them in
+    openapi-fetch's `Readable<>`, which is what responses actually have (tuples become arrays).
+    Components read and write only through hooks in `src/hooks/api.ts`; ESLint forbids `fetch` elsewhere.
+  - Routes: `/` chart, `/survey`, `/modules/:id`, `/read/:sectionId`, `/quiz/:moduleId`, `/glossary`,
+    `/glossary/:slug`, `/search?q=&type=`. Routes are a plain array so tests mount them in a memory router.
+  - Course map: HTML text with per-chapter SVG route strips. Strips alternate direction down a region, so the
+    road between chapters runs in the side gutter and never crosses text. Waypoints are real links with full
+    aria labels; status is shape, never colour alone.
+  - The single motion (ink-in) is queued per surface (`lib/inkIn.ts`): the rail plays it when the section is
+    marked done, and the chart plays it the next time it draws that waypoint.
+  - Done green changed from `#6F9A6B` to `#4E8A5E`. The dataviz validator failed the old pair on the
+    normal-vision floor (ΔE 13.3 against ochre). The new pair gives ΔE 11.5 (protan) and 18.4 (normal).
+  - Visual review cut two accessories: topographic contour rings behind regions (they collided with chapter
+    labels and competed with the route) and an offset shadow on term cards.
+- **Why:** These keep the one bold element legible at every width, keep API shapes from drifting, and make
+  every screen testable without a server.
+- **Alternatives:** One full-chart SVG with text inside it (no text wrapping, poor at narrow widths). Measuring
+  every road from the DOM (fragile). A chart library for coverage (a miniature of the chart says more, in the
+  same visual language).
+
 ## D-012 · 2026-12-07 · Commit message convention
 - **Decision:** Every commit is `<type>(<unit>): <imperative summary>`, in the style of Conventional Commits.
   The unit ID is the scope; leave it out for work outside a unit. Types:
