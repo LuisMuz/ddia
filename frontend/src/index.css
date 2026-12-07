@@ -73,6 +73,12 @@
     line-height: 1.7;
     max-width: 66ch;
   }
+  /* Mermaid sizes each label box by measuring the text in an element attached to <body>, which uses the UI's
+     semi-condensed stretch. Render the labels with the same stretch, or wider text wraps past its box and the last
+     line is clipped. */
+  .prose-read .mermaid-figure {
+    font-stretch: 87.5%;
+  }
   .prose-read > * + * {
     margin-top: 1em;
   }

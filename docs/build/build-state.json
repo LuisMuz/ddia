@@ -525,7 +525,7 @@
       "id": "F-diagram-labels",
       "phase": 3,
       "title": "Framework: Mermaid node labels must fit their boxes (clipped when text wraps)",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C02b"
       ],
@@ -533,23 +533,23 @@
       "sub_steps": [
         {
           "name": "diagnose",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "fix",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "test",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "verify-all-diagrams",
           "status": "pending"
         }
       ],
-      "resume_note": "Found in C02b: in the reader, some Mermaid labels wrap to one more line than the box Mermaid measured (foreignObject 41px, content 61px), so the last line is clipped. Seen in ch01.s04 (3 labels) and ch02.s05 (SQL label). Likely a font mismatch between Mermaid's measurement and the CSS applied to .nodeLabel. Fix in frontend/src/components/markdown/MermaidDiagram.tsx or index.css; verify every diagram has no overflowing label.",
-      "started": null,
+      "resume_note": "diagnose/fix/test done: labels inherited font-stretch 100% from .prose-read but Mermaid measured them at the body's 87.5%; .prose-read .mermaid-figure now sets 87.5%. Next: verify-all-diagrams (visual).",
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
