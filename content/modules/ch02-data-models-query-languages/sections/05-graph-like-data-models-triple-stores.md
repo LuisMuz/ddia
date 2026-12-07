@@ -59,7 +59,7 @@ ways:
 | Children were ordered sets the database had to maintain | Vertices and edges are unordered; you sort query results |
 | Imperative queries, easily broken by schema changes | Declarative languages (Cypher, SPARQL), with imperative traversal optional |
 
-**Datalog.** Studied heavily in the 1980s, Datalog is used by Datomic and by Cascalog (for Hadoop), and it is the
+**Datalog.** Studied heavily in the 1980s and a subset of Prolog, Datalog is used by Datomic and by Cascalog (for Hadoop), and it is the
 foundation later languages build on. Facts are written `predicate(subject, object)`, for example
 `within(idaho, usa).` and `name(usa, 'United States').`. A query is built from [[datalog-rule|rules]], written
 `head :- body`. Capitalised words are variables, and a rule fires when every predicate in its body matches,

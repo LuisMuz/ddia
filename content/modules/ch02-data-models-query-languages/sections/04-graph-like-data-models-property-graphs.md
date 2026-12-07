@@ -14,6 +14,10 @@ need not all be the same kind of thing. Facebook keeps one graph whose vertices 
 check-ins and comments, and whose edges say who is friends with whom, who attended what, and which check-in happened
 where.
 
+There are several ways to structure and query graphs. This section covers property graphs and Cypher; section
+2.5 covers triple-stores, SPARQL and Datalog. Imperative options also exist, such as the Gremlin traversal language
+and graph processing frameworks like Pregel (Chapter 10).
+
 The running example: Lucy, born in Idaho, and Alain, born in Beaune, France, are married and live in London.
 
 **The property graph model** (Neo4j, Titan, InfiniteGraph). Each vertex has a unique ID, its outgoing and incoming
