@@ -1,0 +1,240 @@
+[
+  {
+    "id": "ch07.f01",
+    "front": "What is a transaction, and what does it spare the application?",
+    "back": "A group of reads and writes executed as one logical unit that either commits entirely or aborts entirely, so the application can retry instead of handling partial failure.",
+    "concepts": [
+      "transaction"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f02",
+    "front": "What does ACID stand for, and why is \"ACID compliant\" vague?",
+    "back": "Atomicity, consistency, isolation and durability: the safety guarantees of transactions (Härder and Reuter, 1983). Implementations differ so much that \"ACID compliant\" means little; BASE effectively means \"not ACID\".",
+    "concepts": [
+      "acid"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f03",
+    "front": "ACID atomicity: what does it mean, and what is it not about?",
+    "back": "In ACID, if a fault occurs partway through a transaction's writes, the transaction aborts and all its writes are discarded, so it can be retried safely. About faults, not concurrency.",
+    "concepts": [
+      "atomicity"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f04",
+    "front": "What does consistency mean in ACID, and whose responsibility is it?",
+    "back": "The application's invariants (such as balanced accounts) remaining true, provided every transaction is written to preserve them. A property of the application, not something the database can guarantee.",
+    "concepts": [
+      "acid-consistency"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f05",
+    "front": "What does isolation mean, and what is its formal ideal?",
+    "back": "Concurrently running transactions not interfering with each other. Formally serializability (as if run one at a time), but databases usually offer weaker isolation levels.",
+    "concepts": [
+      "isolation"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f06",
+    "front": "What is durability, and how is it implemented?",
+    "back": "Once a transaction commits, its data is not lost despite crashes, usually by writing to nonvolatile storage with a write-ahead log and/or replicating to other nodes. Perfect durability does not exist.",
+    "concepts": [
+      "durability"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f07",
+    "front": "Give three reasons applications need multi-object transactions.",
+    "back": "Foreign keys (or graph edges) between records inserted together; denormalized copies in documents that must be updated together; secondary indexes that must match the records.",
+    "concepts": [
+      "multi-object-transaction"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f08",
+    "front": "Why is perfect durability impossible? Name three failure modes.",
+    "back": "Correlated faults take out all replicas; async replication loses recent writes on failover; SSDs can violate fsync on power loss; silent corruption spreads to replicas and backups; unpowered SSDs lose data. Combine disk, replication and backups.",
+    "concepts": [
+      "durability"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f09",
+    "front": "When is retrying an aborted transaction safe and useful?",
+    "back": "After transient errors (deadlock, isolation violation, network blip, failover), with limited retries and backoff, deduplication for lost acknowledgements, and no external side effects inside the transaction.",
+    "concepts": [
+      "transaction"
+    ],
+    "section_ref": "ch07.s01"
+  },
+  {
+    "id": "ch07.f10",
+    "front": "What two guarantees does read committed make?",
+    "back": "An isolation level that prevents dirty reads and dirty writes: you only see and overwrite committed data. Read skew, lost updates and write skew remain possible.",
+    "concepts": [
+      "read-committed"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f11",
+    "front": "What is a dirty read, and why prevent it?",
+    "back": "Seeing data written by a transaction that has not yet committed, which may be partially applied or later rolled back.",
+    "concepts": [
+      "dirty-read"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f12",
+    "front": "What is a dirty write, and how is it prevented?",
+    "back": "Overwriting a value written by a transaction that has not yet committed. Prevented with row-level locks held until commit or abort.",
+    "concepts": [
+      "dirty-write"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f13",
+    "front": "What is read skew? Give the book's example.",
+    "back": "Seeing different parts of the database at different points in time. Alice has $500 in each of two accounts; mid-transfer she reads one at $500 and the other at $400, a total of $900.",
+    "concepts": [
+      "read-skew"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f14",
+    "front": "What is snapshot isolation, and what is it ideal for?",
+    "back": "Each transaction reads from a consistent snapshot of data committed when it started, so long reads see a frozen state. Implemented with MVCC; readers and writers never block each other. Write skew remains possible.",
+    "concepts": [
+      "snapshot-isolation"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f15",
+    "front": "How does MVCC implement snapshot isolation (PostgreSQL style)?",
+    "back": "Each transaction gets an increasing txid. Rows carry created_by and deleted_by; an update is a delete plus a create. A reader ignores writes by transactions in progress at its start, aborted ones and later txids.",
+    "concepts": [
+      "mvcc"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f16",
+    "front": "What does \"repeatable read\" mean across databases?",
+    "back": "Nothing precise. PostgreSQL and MySQL use it for snapshot isolation, Oracle calls snapshot isolation \"serializable\", and DB2 uses \"repeatable read\" for serializability. Test what your database does.",
+    "concepts": [
+      "repeatable-read"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f17",
+    "front": "How do most databases prevent dirty reads without read locks?",
+    "back": "They keep the old committed value alongside the uncommitted new one and return the old value to readers until the writer commits.",
+    "concepts": [
+      "read-committed",
+      "dirty-read"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f18",
+    "front": "Read committed vs snapshot isolation under MVCC: snapshot granularity?",
+    "back": "Read committed takes a new snapshot for each query; snapshot isolation uses one snapshot for the whole transaction.",
+    "concepts": [
+      "read-committed",
+      "snapshot-isolation"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f19",
+    "front": "How do append-only B-trees provide snapshots?",
+    "back": "Each write copies modified pages and their parents up to a new root; each root is a consistent snapshot, so no txid filtering is needed (CouchDB, Datomic, LMDB). Needs compaction and garbage collection.",
+    "concepts": [
+      "mvcc",
+      "b-tree"
+    ],
+    "section_ref": "ch07.s02"
+  },
+  {
+    "id": "ch07.f20",
+    "front": "What is a lost update? Give two everyday examples.",
+    "back": "Two concurrent read-modify-write cycles on the same object, where the later write overwrites the earlier change. Prevented by atomic operations, locks, automatic detection or compare-and-set.",
+    "concepts": [
+      "lost-update"
+    ],
+    "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f21",
+    "front": "What is compare-and-set, and what is its caveat?",
+    "back": "An update that applies only if the value is unchanged since it was last read; otherwise it has no effect and the read-modify-write cycle is retried. Unsafe if the condition reads an old snapshot.",
+    "concepts": [
+      "compare-and-set"
+    ],
+    "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f22",
+    "front": "What is write skew? Give the on-call example.",
+    "back": "Two transactions read the same data and update different objects, together breaking an invariant. Alice and Bob each see 2 doctors on call, each go off call, and nobody is left.",
+    "concepts": [
+      "write-skew"
+    ],
+    "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f23",
+    "front": "What is a phantom, and why can't SELECT FOR UPDATE stop it?",
+    "back": "A write in one transaction that changes the result of a search query in another, such as inserting a booking another transaction checked was absent. There is no existing row to lock.",
+    "concepts": [
+      "phantom"
+    ],
+    "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f24",
+    "front": "What is materializing conflicts, and when should you use it?",
+    "back": "Creating rows that exist only as lock targets (such as room and time-slot rows) so a phantom becomes a lock conflict on concrete rows. Error-prone; a last resort.",
+    "concepts": [
+      "materializing-conflicts"
+    ],
+    "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f25",
+    "front": "Four ways to prevent lost updates?",
+    "back": "Atomic write operations, explicit locks (SELECT … FOR UPDATE), automatic lost-update detection with abort and retry, and compare-and-set. With async replication: commutative operations or sibling merging.",
+    "concepts": [
+      "lost-update"
+    ],
+    "section_ref": "ch07.s03"
+  },
+  {
+    "id": "ch07.f26",
+    "front": "The three-step pattern behind write skew?",
+    "back": "1) A SELECT checks a condition over matching rows. 2) The application decides based on the result. 3) It writes and commits, changing the result step 1 would now give.",
+    "concepts": [
+      "write-skew",
+      "phantom"
+    ],
+    "section_ref": "ch07.s03"
+  }
+]
