@@ -724,7 +724,7 @@
         },
         {
           "name": "module-meta",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -735,7 +735,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "resources done (6). Next: module-meta.",
+      "resume_note": "module-meta done; ch04 complete. Next: validate (tests, sync, diagram render).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
