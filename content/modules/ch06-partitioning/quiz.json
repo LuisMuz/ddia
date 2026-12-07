@@ -1,0 +1,284 @@
+[
+  {
+    "id": "ch06.q01",
+    "type": "single",
+    "prompt": "What problem does partitioning solve that replication alone cannot?",
+    "options": [
+      "Surviving a node failure",
+      "Serving reads from a nearby datacenter",
+      "Data or write throughput too large for one node",
+      "Keeping copies consistent"
+    ],
+    "answer": 2,
+    "explanation": "Every replica holds all the data and applies every write; partitioning splits both data and writes across nodes.",
+    "section_ref": "ch06.s01",
+    "concepts": [
+      "partitioning"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch06.q02",
+    "type": "true_false",
+    "prompt": "In a partitioned, leader-based database, a node is either a leader for all its partitions or a follower for all of them.",
+    "answer": false,
+    "explanation": "A node typically leads some partitions and follows others, spreading leadership load across the cluster.",
+    "section_ref": "ch06.s01",
+    "concepts": [
+      "partitioning",
+      "leader-based-replication"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch06.q03",
+    "type": "scenario",
+    "prompt": "A team says: \"Our single PostgreSQL primary is at 100% disk I/O from inserts, so let's add three read replicas.\" Explain why that will not help and what would.",
+    "answer": "Read replicas apply every insert too, so each replica faces the same write load and the primary is still the single write bottleneck. Writes only spread if the data is partitioned (sharded) so different nodes own different rows; each partition can then be replicated for fault tolerance.",
+    "explanation": "Replication scales reads and availability; partitioning scales writes and data volume.",
+    "section_ref": "ch06.s01",
+    "concepts": [
+      "partitioning",
+      "replication"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q04",
+    "type": "single",
+    "prompt": "Which partitioning scheme supports efficient range scans over the primary key?",
+    "options": [
+      "Key-range partitioning",
+      "Hash partitioning",
+      "Random assignment",
+      "hash(key) mod N"
+    ],
+    "answer": 0,
+    "explanation": "Key-range partitioning keeps keys sorted within contiguous ranges; hashing scatters neighbouring keys.",
+    "section_ref": "ch06.s02",
+    "concepts": [
+      "key-range-partitioning"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch06.q05",
+    "type": "scenario",
+    "prompt": "An IoT store partitions readings by key range on the timestamp. One node is pegged while the rest idle. Why, and how would you redesign the key?",
+    "options": [
+      "Clock skew; synchronise clocks",
+      "Too many partitions; merge them",
+      "The hash function is weak; use MD5",
+      "Writes all land in the newest time range; lead the key with the sensor ID"
+    ],
+    "answer": 3,
+    "explanation": "All current writes fall in the newest time range, a hot spot. Prefixing the key with the sensor ID spreads writes across partitions; a time-range read then needs one scan per sensor.",
+    "section_ref": "ch06.s02",
+    "concepts": [
+      "hot-spot",
+      "key-range-partitioning"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q06",
+    "type": "multi",
+    "prompt": "Which statements about hash partitioning are true?",
+    "options": [
+      "It spreads keys evenly across partitions",
+      "It removes hot spots caused by a single popular key",
+      "Range queries on the key must go to all partitions (or are unsupported)",
+      "Java's Object.hashCode() is a safe choice across processes"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Hashing spreads keys evenly and need not be cryptographic, but range queries become expensive, and a single hot key still hits one partition.",
+    "section_ref": "ch06.s02",
+    "concepts": [
+      "hash-partitioning",
+      "hot-spot"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q07",
+    "type": "scenario",
+    "prompt": "A celebrity's posts get millions of comment writes per minute, all keyed by post ID, and one partition is overloaded even though you hash keys. Propose a fix and its costs.",
+    "answer": "Hashing cannot split one key. Append a random number (say 00–99) to the hot post's key so its writes spread over 100 keys and partitions. Reads of that post must then query all 100 keys and merge, and you need bookkeeping to know which keys are split, so apply it only to known hot keys.",
+    "explanation": "Hot-key splitting trades read cost and bookkeeping for write spread.",
+    "section_ref": "ch06.s02",
+    "concepts": [
+      "hot-spot",
+      "skew"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch06.q08",
+    "type": "single",
+    "prompt": "A query filters cars by color = red on a database with a document-partitioned secondary index. Where does it go?",
+    "options": [
+      "To the one partition holding color:red",
+      "To every partition, then the results are merged",
+      "Only to the partition with the lowest document IDs",
+      "To a central index node"
+    ],
+    "answer": 1,
+    "explanation": "Each partition indexes only its own documents, so matching cars may be anywhere: scatter/gather to all partitions.",
+    "section_ref": "ch06.s03",
+    "concepts": [
+      "local-index",
+      "scatter-gather"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch06.q09",
+    "type": "true_false",
+    "prompt": "With a term-partitioned (global) index, a read immediately after a write is guaranteed to see the write in the index.",
+    "answer": false,
+    "explanation": "Global index updates touch several partitions and are usually asynchronous, so the index can lag behind the data.",
+    "section_ref": "ch06.s03",
+    "concepts": [
+      "global-index"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q10",
+    "type": "scenario",
+    "prompt": "A marketplace with 64 partitions sees heavy, latency-sensitive search by category and modest write volume. Search p99 is poor because every query hits all partitions. Which index design would you consider, and what do you give up?",
+    "answer": "Switch to a term-partitioned (global) index on category: each search goes to the one index partition for that category, avoiding scatter/gather and tail latency amplification. The costs: each listing write must update index partitions on other nodes, usually asynchronously, so new or edited listings may briefly be missing from search; that is acceptable with modest writes.",
+    "explanation": "Global indexes move cost from reads to writes and add index lag.",
+    "section_ref": "ch06.s03",
+    "concepts": [
+      "global-index",
+      "scatter-gather",
+      "tail-latency-amplification"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch06.q11",
+    "type": "single",
+    "prompt": "Why is hash(key) mod N a poor way to place keys?",
+    "options": [
+      "Mod is too slow to compute",
+      "It creates hot spots on sequential keys",
+      "Most keys move whenever the number of nodes changes",
+      "It cannot be used with replication"
+    ],
+    "answer": 2,
+    "explanation": "Changing N changes the result for almost every key, so most data moves on every resize.",
+    "section_ref": "ch06.s04",
+    "concepts": [
+      "rebalancing"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch06.q12",
+    "type": "single",
+    "prompt": "In the \"fixed number of partitions\" strategy, what changes when a node is added?",
+    "options": [
+      "The number of partitions",
+      "Which partition each key belongs to",
+      "The hash function",
+      "Only the assignment of partitions to nodes"
+    ],
+    "answer": 3,
+    "explanation": "Whole partitions move; the number of partitions and the key-to-partition mapping stay fixed.",
+    "section_ref": "ch06.s04",
+    "concepts": [
+      "rebalancing"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q13",
+    "type": "scenario",
+    "prompt": "You create a brand-new HBase table and bulk-load data keyed by user ID. One region server is saturated and the others idle for the first hour. Explain, and give a fix.",
+    "options": [
+      "The hash function is skewed",
+      "Dynamic partitioning starts with one region; pre-split the table",
+      "Rebalancing is disabled; enable it",
+      "Too many regions were created up front"
+    ],
+    "answer": 1,
+    "explanation": "With dynamic partitioning, an empty table starts as one region until it grows past the split threshold, so one server takes all writes. Pre-splitting the table on expected key boundaries spreads the load from the start.",
+    "section_ref": "ch06.s04",
+    "concepts": [
+      "dynamic-partitioning",
+      "pre-splitting"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q14",
+    "type": "scenario",
+    "prompt": "Your cluster auto-rebalances whenever failure detection flags a node. During a traffic peak, one node slows down and the whole cluster then degrades. Explain the mechanism and a safer policy.",
+    "answer": "The slow but alive node was declared dead, and automatic rebalancing started moving its partitions, adding network and disk load to that node, the others and the network, making everyone slower: a cascading failure. Safer: have the system propose a new assignment but require an operator to commit it (as Couchbase, Riak and Voldemort do), or rate-limit and delay automatic moves.",
+    "explanation": "Expensive automated rebalancing triggered by failure detection can amplify overload.",
+    "section_ref": "ch06.s04",
+    "concepts": [
+      "rebalancing"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch06.q15",
+    "type": "single",
+    "prompt": "Which component holds the authoritative partition-to-node map in HBase, SolrCloud and (2017) Kafka?",
+    "options": [
+      "DNS",
+      "ZooKeeper",
+      "A gossip protocol",
+      "Each client's local config file"
+    ],
+    "answer": 1,
+    "explanation": "They used ZooKeeper, a coordination service that notifies routers when assignments change.",
+    "section_ref": "ch06.s05",
+    "concepts": [
+      "coordination-service"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch06.q16",
+    "type": "multi",
+    "prompt": "Which are valid places to make the routing decision for a partitioned database?",
+    "options": [
+      "Any node, which forwards if it lacks the partition",
+      "A dedicated routing tier",
+      "A partition-aware client",
+      "DNS records updated on every partition move"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Any node can forward, a routing tier can forward, or a partition-aware client can connect directly. DNS only finds addresses that rarely change.",
+    "section_ref": "ch06.s05",
+    "concepts": [
+      "request-routing"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch06.q17",
+    "type": "scenario",
+    "prompt": "A client library caches the partition map and, after a rebalance, keeps sending some writes to a node that no longer owns those keys. Describe two ways systems keep routing correct.",
+    "answer": "Subscribe the router or client to a coordination service such as ZooKeeper, which notifies it whenever the authoritative map changes; or have nodes check ownership and forward the request (or redirect the client, which refreshes its map), with cluster state spread by gossip as in Cassandra and Riak. Either way a node must never silently serve keys it does not own.",
+    "explanation": "Routing components must learn about assignment changes; nodes should reject or forward misrouted requests.",
+    "section_ref": "ch06.s05",
+    "concepts": [
+      "request-routing",
+      "gossip-protocol",
+      "coordination-service"
+    ],
+    "difficulty": 3
+  }
+]
