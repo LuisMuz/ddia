@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C07b Chapter 7: serializability (module complete)
+- **Done:** sections 7.4 (why serializability, actual serial execution, stored procedures, partitioning limits, 2PL,
+  deadlocks, predicate and index-range locks; pp. 251–261) and 7.5 (pessimistic vs optimistic, SSI's two checks,
+  performance, chapter summary; pp. 261–267). 10 terms (29 in chapter), quiz 25 (9 scenarios), 42 cards, exercise 3
+  (three serializable schemes compared), resources at the cap of 8. The H-Store paper link is dead, so it is in
+  `resources_todo`. ch07 is `complete`.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; diagrams render (2PL flow redrawn after a
+  visual check).
+- **Next:** C08a (Chapter 8, The Trouble with Distributed Systems, first half).
+- **Open questions:** none.
+
 ## 2026-12-07 · C07a Chapter 7: ACID and weak isolation
 - **Done:** sections 7.1 (why transactions, ACID letter by letter, durability caveats, single- vs multi-object
   operations, retries; pp. 221–233, now including the chapter introduction), 7.2 (read committed, read skew,

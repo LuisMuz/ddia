@@ -1025,7 +1025,7 @@
       "id": "C07b",
       "phase": 2,
       "title": "Ch 7 Transactions — serializability: serial, 2PL, SSI",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C07a"
       ],
@@ -1072,17 +1072,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch07 complete. Next: validate.",
+      "resume_note": "self-review: re-read pp. 251-267; covered 2PL-vs-2PC note, SS2PL footnote, anti-caching footnote, VoltDB determinism, SSI granularity, FoundationDB. 2PL diagram redrawn after visual check.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 7.4-7.5 (pp. 251-267), 10 terms (29 in chapter), quiz 25 (9 scenarios), 42 cards, 3 exercises, 8 verified resources + 1 todo; ch07 complete. validate --strict clean; make test 111 + 28 passed; diagrams render without errors or overflow."
     },
     {
       "id": "C08a",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C07b",
+  "next_unit": "C08a",
   "totals": {
     "units": 38,
-    "done": 18
+    "done": 19
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
