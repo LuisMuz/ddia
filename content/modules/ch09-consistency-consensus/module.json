@@ -12,10 +12,19 @@
     375,
     384
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "This chapter looks for strong abstractions that let applications ignore distributed-system faults. It defines linearizability (behaving like a single copy of the data), explains when you need it and what it costs, and contrasts it with causal consistency and ordering with Lamport timestamps. It then shows that total order broadcast, linearizable compare-and-set, atomic commit and consensus are equivalent, why two-phase commit blocks, and how consensus algorithms and coordination services such as ZooKeeper and etcd provide fault-tolerant agreement.",
+  "learning_objectives": [
+    "Define linearizability precisely, distinguish it from serializability, and identify problems that require it",
+    "Explain which replication methods can be linearizable, why strict quorums can still return stale reads, and what the CAP theorem does and does not say",
+    "Explain causality as a partial order, why causal consistency is cheaper than linearizability, and how Lamport timestamps work",
+    "Describe total order broadcast and how it relates to linearizable storage, state machine replication and consensus",
+    "Explain two-phase commit, why it blocks when the coordinator fails, and the operational problems of XA transactions",
+    "State the properties of consensus, explain how epochs and overlapping quorums enable leader election, and describe what coordination services provide"
+  ],
+  "prerequisites": [
+    "ch08"
+  ],
   "sections": [
     {
       "id": "ch09.s01",
@@ -32,7 +41,12 @@
       "terms": [
         "consistency-model"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Fault tolerance is easiest through general abstractions with guarantees, such as transactions and consensus",
+        "Eventual consistency promises convergence only after writes stop, with no time bound",
+        "Weak-consistency bugs are subtle and appear only under faults or high concurrency",
+        "Distributed consistency models are mostly independent of transaction isolation levels"
+      ]
     },
     {
       "id": "ch09.s02",
@@ -54,7 +68,12 @@
         "leader-election",
         "strict-serializability"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Linearizability makes replicated data behave like one copy with atomic operations: a recency guarantee",
+        "Once any read returns a new value, every later read must return it too",
+        "Linearizability is about single objects; serializability is about transactions; both together is strict serializability",
+        "You need it for locks and leader election, hard uniqueness constraints and races between two communication channels"
+      ]
     },
     {
       "id": "ch09.s03",
@@ -73,7 +92,12 @@
         "cap-theorem",
         "memory-barrier"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Consensus-based and carefully run single-leader systems can be linearizable; multi-leader and leaderless usually are not",
+        "Even strict quorums can return stale data after another reader saw the new value",
+        "During a network partition you must choose between linearizability and availability; 'pick two of three' is misleading",
+        "Linearizability is slow all the time, which is why most systems drop it for performance"
+      ]
     },
     {
       "id": "ch09.s04",
@@ -95,7 +119,12 @@
         "causal-consistency",
         "lamport-timestamp"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Causality is a partial order; linearizability imposes a total order and implies causality",
+        "Causal consistency is the strongest model that stays available and fast under network problems",
+        "Lamport timestamps give a total order consistent with causality by carrying the maximum counter seen",
+        "Timestamps cannot enforce immediate decisions like unique usernames, because the order is known only after collecting everything"
+      ]
     },
     {
       "id": "ch09.s05",
@@ -114,7 +143,12 @@
         "state-machine-replication",
         "sequential-consistency"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Total order broadcast delivers every message reliably to all nodes in the same order, fixed at delivery",
+        "It is a replicated log and the basis of state machine replication and fencing tokens",
+        "Linearizable compare-and-set can be built on it, and it on a linearizable increment-and-get register",
+        "Total order broadcast, linearizable compare-and-set and consensus are equivalent"
+      ]
     },
     {
       "id": "ch09.s06",
@@ -137,7 +171,12 @@
         "xa-transactions",
         "flp-result"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Atomic commit across nodes needs every node to agree; a commit can never be retracted",
+        "2PC works through promises: a yes vote and the coordinator's logged decision are points of no return",
+        "If the coordinator fails after votes, participants are in doubt and hold locks until it recovers",
+        "XA transactions are operationally painful: the coordinator is a database, often a single point of failure"
+      ]
     },
     {
       "id": "ch09.s07",
@@ -157,7 +196,12 @@
         "epoch-number",
         "membership-service"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Consensus requires agreement, integrity, validity and termination, and needs a majority to make progress",
+        "Raft, Paxos, Zab and VSR elect a leader per epoch and use overlapping majority quorums for every decision",
+        "Consensus costs synchronous replication, a strict majority, and sensitivity to timeouts and flaky links",
+        "Coordination services outsource consensus, fencing, failure detection and membership to a small ensemble"
+      ]
     }
   ]
 }
