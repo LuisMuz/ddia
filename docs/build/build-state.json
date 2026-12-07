@@ -1243,7 +1243,7 @@
         },
         {
           "name": "flashcards",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "exercises",
@@ -1262,7 +1262,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "quiz done (12). Next: flashcards.",
+      "resume_note": "flashcards done (13). Next: exercises.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
