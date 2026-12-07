@@ -1,0 +1,246 @@
+[
+  {
+    "id": "ch07.q01",
+    "type": "single",
+    "prompt": "In ACID, what does atomicity describe?",
+    "options": [
+      "Concurrent transactions cannot see each other's partial results",
+      "A transaction that hits a fault is aborted and all its writes are discarded",
+      "Committed data survives crashes",
+      "Invariants always hold"
+    ],
+    "answer": 1,
+    "explanation": "ACID atomicity is abortability: on a fault, the transaction's writes are all discarded. Concurrency is isolation.",
+    "section_ref": "ch07.s01",
+    "concepts": [
+      "atomicity"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q02",
+    "type": "true_false",
+    "prompt": "ACID consistency is something the database can guarantee on its own.",
+    "answer": false,
+    "explanation": "Consistency means application invariants hold; only correctly written transactions preserve them. The database checks only declared constraints.",
+    "section_ref": "ch07.s01",
+    "concepts": [
+      "acid-consistency"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q03",
+    "type": "multi",
+    "prompt": "Which are real problems with blindly retrying an aborted transaction?",
+    "options": [
+      "The transaction may have committed but the acknowledgement was lost, so it runs twice",
+      "Retries under overload make the overload worse",
+      "Retrying after a deadlock abort never succeeds",
+      "Retrying a constraint violation is pointless"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A lost commit acknowledgement leads to a duplicate, retries amplify overload, and permanent errors such as constraint violations will just fail again. Retrying after a deadlock is exactly the right case.",
+    "section_ref": "ch07.s01",
+    "concepts": [
+      "transaction",
+      "idempotence"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q04",
+    "type": "scenario",
+    "prompt": "An email app stores messages and a separate unread counter. A crash happens after the message insert but before the counter update, and users see 1 new email with 0 unread. Which ACID properties address this and similar anomalies, and how?",
+    "answer": "Atomicity: wrapping the insert and counter update in one transaction means the crash aborts it and the insert is rolled back, so both or neither apply. Isolation: concurrent readers then see either both changes or neither, never the new email without the updated counter (a dirty read). Together these keep the denormalized counter in sync.",
+    "explanation": "Multi-object transactions keep denormalized data in sync via atomicity and isolation.",
+    "section_ref": "ch07.s01",
+    "concepts": [
+      "atomicity",
+      "isolation",
+      "multi-object-transaction"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q05",
+    "type": "scenario",
+    "prompt": "A payment service retries any failed database commit up to 10 times immediately. During a database overload, customers get charged twice and the outage lasts longer. Explain both effects and propose better retry handling.",
+    "answer": "Double charges: some commits succeeded but their acknowledgements were lost or timed out, so retries ran them again. Use an idempotency key (unique payment ID with a unique constraint) so duplicates are rejected. Longer outage: immediate retries multiply load on an already overloaded database. Limit retries, back off exponentially with jitter, retry only transient errors, and treat overload errors differently.",
+    "explanation": "Retries need deduplication and backoff.",
+    "section_ref": "ch07.s01",
+    "concepts": [
+      "transaction",
+      "idempotence"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch07.q06",
+    "type": "single",
+    "prompt": "Which anomaly does read committed allow?",
+    "options": [
+      "Dirty reads",
+      "Dirty writes",
+      "Reading data later rolled back",
+      "Read skew (nonrepeatable reads)"
+    ],
+    "answer": 3,
+    "explanation": "Read committed prevents dirty reads and dirty writes, but two reads can see different committed states (read skew).",
+    "section_ref": "ch07.s02",
+    "concepts": [
+      "read-committed",
+      "read-skew"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q07",
+    "type": "true_false",
+    "prompt": "Under snapshot isolation implemented with MVCC, a long-running read query blocks writers until it finishes.",
+    "answer": false,
+    "explanation": "Readers take no locks; they read old versions. Readers never block writers and writers never block readers.",
+    "section_ref": "ch07.s02",
+    "concepts": [
+      "snapshot-isolation",
+      "mvcc"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q08",
+    "type": "single",
+    "prompt": "Under PostgreSQL-style MVCC, transaction 12 starts while transaction 13 is in progress. Transaction 13 updates account 2 from $500 to $400 and commits. What does 12 see for account 2?",
+    "options": [
+      "$500",
+      "$400",
+      "Both rows",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "Writes by transactions in progress at 12's start (and by later txids) are ignored, so both 13's deletion of the $500 row and its $400 row are invisible.",
+    "section_ref": "ch07.s02",
+    "concepts": [
+      "mvcc",
+      "snapshot-isolation"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q09",
+    "type": "scenario",
+    "prompt": "A nightly backup job copies a 2 TB database table by table under read committed while the shop keeps taking orders. After a restore, some orders reference customers that do not exist. Explain and fix.",
+    "answer": "Under read committed each table (and each query) sees whatever was committed at that moment, so later tables include orders whose customers were created after the customers table was copied: read skew across the backup. Run the backup in one snapshot-isolation (repeatable read) transaction, as pg_dump does, so the whole copy reflects a single point in time.",
+    "explanation": "Backups need a consistent snapshot.",
+    "section_ref": "ch07.s02",
+    "concepts": [
+      "read-skew",
+      "snapshot-isolation"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q10",
+    "type": "single",
+    "prompt": "What does PostgreSQL's \"repeatable read\" level actually provide?",
+    "options": [
+      "Serializability",
+      "Read committed",
+      "Snapshot isolation",
+      "Read uncommitted"
+    ],
+    "answer": 2,
+    "explanation": "PostgreSQL and MySQL name their snapshot isolation \"repeatable read\" to match the SQL standard; DB2 uses that name for serializability.",
+    "section_ref": "ch07.s02",
+    "concepts": [
+      "repeatable-read",
+      "snapshot-isolation"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch07.q11",
+    "type": "single",
+    "prompt": "Two transactions each run SELECT value, compute value + 1 in application code and write it back. One increment disappears. What is this?",
+    "options": [
+      "Lost update",
+      "Dirty read",
+      "Write skew",
+      "Phantom"
+    ],
+    "answer": 0,
+    "explanation": "Concurrent read-modify-write cycles on one object are the lost update problem.",
+    "section_ref": "ch07.s03",
+    "concepts": [
+      "lost-update"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch07.q12",
+    "type": "multi",
+    "prompt": "Which prevent the lost update in a counter increment?",
+    "options": [
+      "UPDATE counters SET value = value + 1",
+      "Locking the row with SELECT … FOR UPDATE before reading",
+      "Compare-and-set with a retry loop",
+      "Switching from read uncommitted to read committed"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "An atomic UPDATE, SELECT … FOR UPDATE around the cycle, or compare-and-set all work. Read committed alone does not, because the second write is not dirty.",
+    "section_ref": "ch07.s03",
+    "concepts": [
+      "lost-update",
+      "compare-and-set"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q13",
+    "type": "scenario",
+    "prompt": "Two on-call doctors each run: count doctors on call; if ≥ 2, set myself off call. Both commit under snapshot isolation and nobody is on call. Name the anomaly, explain why snapshot isolation did not catch it, and give two fixes.",
+    "answer": "Write skew: both read the same state (2 on call) and wrote different rows, so there is no write-write conflict for lost-update detection to catch. Fixes: run the transactions at serializable isolation; or lock the rows the decision depends on with SELECT … FOR UPDATE on the on-call doctors for that shift, so the second transaction waits and then sees 1.",
+    "explanation": "Write skew needs serializability or explicit locks on the rows read.",
+    "section_ref": "ch07.s03",
+    "concepts": [
+      "write-skew",
+      "snapshot-isolation"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch07.q14",
+    "type": "scenario",
+    "prompt": "A room-booking service checks for overlapping bookings, then inserts a booking, inside a transaction with SELECT … FOR UPDATE. Double bookings still occur. Why, and what are your options?",
+    "answer": "The check finds no overlapping rows, so FOR UPDATE locks nothing; a concurrent transaction inserts the conflicting booking: a phantom causing write skew. Options: serializable isolation; a declarative constraint (e.g. a PostgreSQL exclusion constraint on room and time range); or, as a last resort, materialize conflicts with pre-created room/time-slot rows that each booking locks first.",
+    "explanation": "You cannot lock rows that do not exist yet.",
+    "section_ref": "ch07.s03",
+    "concepts": [
+      "phantom",
+      "materializing-conflicts",
+      "write-skew"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch07.q15",
+    "type": "true_false",
+    "prompt": "In a leaderless or multi-leader replicated database, compare-and-set reliably prevents lost updates.",
+    "answer": false,
+    "explanation": "Compare-and-set and locks assume one up-to-date copy; with asynchronous multi-leader or leaderless replication, concurrent writes need sibling merging or commutative operations.",
+    "section_ref": "ch07.s03",
+    "concepts": [
+      "compare-and-set",
+      "lost-update"
+    ],
+    "difficulty": 3
+  }
+]
