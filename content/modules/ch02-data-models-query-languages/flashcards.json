@@ -336,5 +336,180 @@
       "declarative-query-language"
     ],
     "section_ref": "ch02.s03"
+  },
+  {
+    "id": "ch02.f38",
+    "front": "When is a graph the most natural data model?",
+    "back": "Data modelled as vertices (things) connected by edges (relationships). Most natural when many-to-many relationships are common and queries follow paths of varying length.",
+    "concepts": [
+      "graph-model"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f39",
+    "front": "What does a vertex hold in a property graph?",
+    "back": "One of the two kinds of object in a graph: a thing such as a person, a web page or a road junction. In a property graph it has a unique ID, edges in and out, and properties.",
+    "concepts": [
+      "vertex"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f40",
+    "front": "What does an edge hold in a property graph?",
+    "back": "A connection between two vertices. In a property graph it has a unique ID, a tail vertex (where it starts), a head vertex (where it ends), a label and properties.",
+    "concepts": [
+      "edge"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f41",
+    "front": "Three features that make property graphs flexible?",
+    "back": "Any vertex can link to any other (no schema on links); incoming and outgoing edges are both quick to find, so traversals go both ways; labels let many kinds of relationship share one graph.",
+    "concepts": [
+      "property-graph"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f42",
+    "front": "What is Cypher? Read this: (p)-[:BORN_IN]->()-[:WITHIN*0..]->(us)",
+    "back": "Neo4j's declarative graph query language. That pattern: a person with a BORN_IN edge to some place, from which zero or more WITHIN edges reach the vertex bound to us.",
+    "concepts": [
+      "cypher"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f43",
+    "front": "What is a graph traversal, and why is it hard for plain SQL?",
+    "back": "Following a chain of edges from vertex to vertex. The number of hops is often unknown in advance, so a SQL query with a fixed number of joins cannot express it.",
+    "concepts": [
+      "graph-traversal"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f44",
+    "front": "How can SQL follow a path of unknown length?",
+    "back": "A SQL feature (since SQL:1999) that defines a result set in terms of itself, so a query can follow a variable number of joins, as graph traversals need. Works, but is clumsy next to Cypher.",
+    "concepts": [
+      "recursive-common-table-expression"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f45",
+    "front": "What is a triple-store, and how does one triple express a property or an edge?",
+    "back": "Every fact is (subject, predicate, object). If the object is a value, it is a property of the subject (lucy, age, 33); if it is a vertex, the predicate is an edge (lucy, marriedTo, alain).",
+    "concepts": [
+      "triple-store"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f46",
+    "front": "What is SPARQL, and how does it relate to Cypher?",
+    "back": "The query language for RDF triple-stores (\"sparkle\"). It predates Cypher, whose pattern matching borrows from it; :bornIn / :within* is a path expression.",
+    "concepts": [
+      "sparql"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f47",
+    "front": "What is Datalog, and where is it used?",
+    "back": "A 1980s academic query language, the foundation of later ones. Facts are predicate(subject, object); queries are built from rules. Used by Datomic and Cascalog (on Hadoop).",
+    "concepts": [
+      "datalog"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f48",
+    "front": "What was the semantic web idea, and what happened to it?",
+    "back": "The idea that websites publish machine-readable data alongside human-readable pages, so data from different sites can be combined automatically. Overhyped in the early 2000s and not realised, but its tools remain useful.",
+    "concepts": [
+      "semantic-web"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f49",
+    "front": "What is RDF, and why are its predicates often URIs?",
+    "back": "The triple-based data model of the semantic web, written in formats such as Turtle or RDF/XML. Subjects, predicates and objects are often URIs used as namespaces, so data from different sources can merge without name clashes.",
+    "concepts": [
+      "rdf"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f50",
+    "front": "How does a Datalog rule work?",
+    "back": "A definition of the form head :- body. When every predicate in the body matches, the head is added as a derived fact. Rules can use other rules and themselves, so complex queries are built from small reusable pieces.",
+    "concepts": [
+      "datalog-rule"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f51",
+    "front": "How do you store a property graph in a relational database?",
+    "back": "Two tables: vertices(vertex_id, properties) and edges(edge_id, tail_vertex, head_vertex, label, properties), with indexes on both tail_vertex and head_vertex.",
+    "concepts": [
+      "property-graph",
+      "edge"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f52",
+    "front": "The emigration query: Cypher vs SQL length?",
+    "back": "About 4 lines in Cypher against 29 in SQL with recursive CTEs: different data models suit different use cases.",
+    "concepts": [
+      "cypher",
+      "recursive-common-table-expression"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f53",
+    "front": "Three things in the Lucy and Alain graph that a fixed relational schema struggles with?",
+    "back": "Different regional structures per country, a country within a country, and varying granularity (lives in a city, born in a state).",
+    "concepts": [
+      "graph-model"
+    ],
+    "section_ref": "ch02.s04"
+  },
+  {
+    "id": "ch02.f54",
+    "front": "Four ways graph databases differ from CODASYL?",
+    "back": "No schema on links; vertices reachable directly by ID or index; edges unordered; declarative query languages available.",
+    "concepts": [
+      "graph-model",
+      "network-model"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f55",
+    "front": "In which two directions did NoSQL diverge from the relational model?",
+    "back": "Document databases: self-contained documents, rare links. Graph databases: anything may be related to everything.",
+    "concepts": [
+      "document-model",
+      "graph-model"
+    ],
+    "section_ref": "ch02.s05"
+  },
+  {
+    "id": "ch02.f56",
+    "front": "Name three data models the chapter mentions but does not cover.",
+    "back": "Genome sequence-similarity search (e.g. GenBank), particle-physics analysis at hundreds of petabytes (LHC), and full-text search.",
+    "concepts": [
+      "data-model"
+    ],
+    "section_ref": "ch02.s05"
   }
 ]
