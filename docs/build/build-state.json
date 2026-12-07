@@ -8,8 +8,8 @@
   "current_phase": 1,
   "checkpoints": {
     "A": {
-      "status": "pending",
-      "date": null,
+      "status": "done",
+      "date": "2026-12-07",
       "git_tag": "v0.1-architecture",
       "depends_on": [
         "P1.4"
@@ -370,7 +370,7 @@
       "id": "A",
       "phase": 1,
       "title": "Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "P1.4"
       ],
@@ -386,17 +386,17 @@
         },
         {
           "name": "git-tag",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "user-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "state-files done (README current, STATE rendered). Next: tag v0.1-architecture, then review request in the report and continue with C02a.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "ARCHITECTURE.md written and checked against the code; README and STATE current; tag v0.1-architecture. User review requested 2026-12-07 (per the user rule, work continues; feedback is applied when it arrives)."
     },
     {
       "id": "C02a",
@@ -1982,10 +1982,10 @@
       "verified": null
     }
   ],
-  "next_unit": "A",
+  "next_unit": "C02a",
   "totals": {
     "units": 37,
-    "done": 6
+    "done": 7
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · Checkpoint A
+- **Done:** `docs/ARCHITECTURE.md` (content, app code and learner state kept apart; content model and validation;
+  backend layers and endpoints; frontend routes; how to add a chapter). README brought up to date. Tag
+  `v0.1-architecture`.
+- **Verified:** every factual claim in the architecture doc checked against the code (DB pragmas, startup migrations,
+  error classes, mastery rules, versions, the Vite proxy). Tests and validator as in P1.4.
+- **Review requested:** the Chapter 1 slice and the architecture. Per the user rule, work continues with C02a;
+  feedback will be applied when it arrives (app-code changes go into an `F-` unit).
+- **Next:** C02a.
+- **Open questions:** none.
+
 ## 2026-12-07 · P1.4 Vertical slice: Chapter 1
 - **Done:**
   - Chapter 1 to the full definition of done (`content_status: complete`): four sections in my own words (pp. 3–23),
