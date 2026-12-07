@@ -181,5 +181,150 @@
       "ntp"
     ],
     "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f21",
+    "front": "What is a lease, and how is it used for leadership?",
+    "back": "A lock with a timeout: the holder may act (for example as leader) until it expires and must renew it; if the holder fails, another node can take over after expiry.",
+    "concepts": [
+      "lease"
+    ],
+    "section_ref": "ch08.s04"
+  },
+  {
+    "id": "ch08.f22",
+    "front": "What is a process pause, and why is it dangerous?",
+    "back": "A thread halted at an arbitrary point for an unbounded time, by garbage collection, VM suspension, disk I/O, swapping or SIGSTOP, which resumes without noticing that time has passed.",
+    "concepts": [
+      "process-pause"
+    ],
+    "section_ref": "ch08.s04"
+  },
+  {
+    "id": "ch08.f23",
+    "front": "What does a hard real-time system require?",
+    "back": "A real-time OS with guaranteed CPU time, documented worst-case execution times, restricted dynamic allocation and extensive testing. Expensive; used in safety-critical embedded systems.",
+    "concepts": [
+      "hard-real-time"
+    ],
+    "section_ref": "ch08.s04"
+  },
+  {
+    "id": "ch08.f24",
+    "front": "Two flaws in 'if lease has 10 s left, process request'?",
+    "back": "It compares a remote expiry with the local clock (skew), and it assumes no pause between the check and the action.",
+    "concepts": [
+      "lease",
+      "process-pause"
+    ],
+    "section_ref": "ch08.s04"
+  },
+  {
+    "id": "ch08.f25",
+    "front": "Two ways to limit the impact of GC pauses?",
+    "back": "Treat GC as a planned outage (drain traffic, then collect); or collect only short-lived objects and restart processes periodically, rolling-upgrade style.",
+    "concepts": [
+      "process-pause"
+    ],
+    "section_ref": "ch08.s04"
+  },
+  {
+    "id": "ch08.f26",
+    "front": "How do fencing tokens protect a resource?",
+    "back": "A number, increasing on every lock or lease grant, sent with each request to the protected resource, which rejects any request carrying a token older than one it has already processed.",
+    "concepts": [
+      "fencing-token"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f27",
+    "front": "What is a Byzantine fault, and when must you tolerate it?",
+    "back": "A node that lies or behaves arbitrarily. Tolerate it in aerospace (radiation corrupts memory) and among mutually distrusting parties (blockchains); BFT needs more than two-thirds correct nodes.",
+    "concepts": [
+      "byzantine-fault"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f28",
+    "front": "Name the three timing models and three node-failure models.",
+    "back": "Timing: synchronous, partially synchronous, asynchronous. Nodes: crash-stop, crash-recovery, Byzantine. Partial synchrony plus crash-recovery is the realistic combination.",
+    "concepts": [
+      "system-model"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f29",
+    "front": "What defines a safety property?",
+    "back": "A correctness property meaning nothing bad happens; a violation occurs at a specific point in time and cannot be undone. Distributed algorithms must keep safety in every situation.",
+    "concepts": [
+      "safety-property"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f30",
+    "front": "What defines a liveness property?",
+    "back": "A correctness property meaning something good eventually happens; it may not hold now but can still be satisfied later. Often guaranteed only under caveats, such as a majority being up.",
+    "concepts": [
+      "liveness-property"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f31",
+    "front": "What is partial synchrony?",
+    "back": "A timing model in which delays, pauses and clock error are bounded most of the time but occasionally exceed the bounds arbitrarily; the realistic model for most systems.",
+    "concepts": [
+      "partial-synchrony"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f32",
+    "front": "Crash-stop vs crash-recovery: what is the difference?",
+    "back": "Crash-stop: a crashed node never returns. Crash-recovery: nodes may come back after an unknown time, with disk contents preserved and memory lost.",
+    "concepts": [
+      "crash-recovery"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f33",
+    "front": "Three ways a node can be wrongly declared dead?",
+    "back": "Asymmetric fault (it hears but cannot be heard); it notices but cannot stop the vote; a long GC pause after which it resumes unaware.",
+    "concepts": [
+      "quorum"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f34",
+    "front": "Why do majority quorums give safe decisions?",
+    "back": "Only one majority can exist at a time, so two groups cannot make conflicting decisions; 3 nodes tolerate 1 failure, 5 tolerate 2.",
+    "concepts": [
+      "quorum"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f35",
+    "front": "Three cheap protections against weak forms of lying?",
+    "back": "Application-level checksums; sanity-checking and size-limiting inputs; NTP with several servers and outlier rejection.",
+    "concepts": [
+      "byzantine-fault"
+    ],
+    "section_ref": "ch08.s05"
+  },
+  {
+    "id": "ch08.f36",
+    "front": "Why can't Byzantine fault tolerance stop attackers or bugs?",
+    "back": "Nodes run the same software: one bug or exploit affects them all. Authentication, access control, encryption and firewalls remain the defence.",
+    "concepts": [
+      "byzantine-fault"
+    ],
+    "section_ref": "ch08.s05"
   }
 ]
