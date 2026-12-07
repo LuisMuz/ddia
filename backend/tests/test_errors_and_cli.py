@@ -45,8 +45,8 @@ def test_domain_errors_map_to_http(exc: DomainError, status: int, code: str) -> 
     assert body["error"]["details"] == exc.details
 
 
-def test_health() -> None:
-    assert TestClient(create_app()).get("/api/health").json() == {"status": "ok"}
+def test_health(settings: Settings) -> None:
+    assert TestClient(create_app(settings)).get("/api/health").json() == {"status": "ok"}
 
 
 @pytest.fixture

@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 ProgressStatus = Literal["not_started", "reading", "done"]
 ContentStatus = Literal["stub", "draft", "complete"]
@@ -309,17 +309,17 @@ class Dashboard(ApiModel):
 class ExportProgress(ApiModel):
     section_id: str
     status: ProgressStatus
-    first_opened_at: datetime | None
-    completed_at: datetime | None
-    last_visited_at: datetime | None
-    updated_at: datetime
+    first_opened_at: AwareDatetime | None
+    completed_at: AwareDatetime | None
+    last_visited_at: AwareDatetime | None
+    updated_at: AwareDatetime
 
 
 class ExportNote(ApiModel):
     section_id: str
     body_md: str
-    created_at: datetime
-    updated_at: datetime
+    created_at: AwareDatetime
+    updated_at: AwareDatetime
 
 
 class ExportAnswer(ApiModel):
@@ -331,8 +331,8 @@ class ExportAnswer(ApiModel):
 
 class ExportAttempt(ApiModel):
     module_id: str
-    started_at: datetime | None
-    submitted_at: datetime
+    started_at: AwareDatetime | None
+    submitted_at: AwareDatetime
     score: float
     max_score: float
     answers: list[ExportAnswer]
@@ -341,7 +341,7 @@ class ExportAttempt(ApiModel):
 class ExportFile(ApiModel):
     format: Literal["ddia-study-export"] = "ddia-study-export"
     version: Literal[1] = 1
-    exported_at: datetime
+    exported_at: AwareDatetime
     user_id: int
     section_progress: list[ExportProgress]
     notes: list[ExportNote]
