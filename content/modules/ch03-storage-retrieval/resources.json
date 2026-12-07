@@ -60,6 +60,27 @@
         "ch03.s02"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Kimball Group: Star Schemas and OLAP Cubes",
+      "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/star-schema-olap-cube/",
+      "kind": "article",
+      "why": "A short note from the originators of dimensional modelling on how star schemas and OLAP cubes relate.",
+      "section_refs": [
+        "ch03.s03",
+        "ch03.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "C-Store: A Column-oriented DBMS (Stonebraker et al., 2005)",
+      "url": "https://www.cs.umd.edu/~abadi/papers/vldb.pdf",
+      "kind": "paper",
+      "why": "The research system behind Vertica: column storage, compression, several sort orders across replicas, and a write store merged into a read store.",
+      "section_refs": [
+        "ch03.s04"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": []
