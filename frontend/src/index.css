@@ -16,7 +16,7 @@
   --color-carmine: #b3264a;
   --color-carmine-deep: #8f1d3a;
   --color-ochre: #c99a2e;
-  --color-lowland: #6f9a6b;
+  --color-lowland: #4e8a5e; /* darkened from #6f9a6b: separates from ochre under CVD (D-013) */
 
   --font-read: "Literata Variable", "Iowan Old Style", Georgia, serif;
   --font-ui: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;

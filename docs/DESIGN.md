@@ -36,7 +36,7 @@ The chart is **original**. Do not imitate the book's illustrated chapter maps or
 | carmine | `#B3264A` | "You are here", the single primary action, focus ring. Nothing else |
 | ochre | `#C99A2E` | Mastered (summit) fills, always with an ink outline and ink label |
 
-Supporting: done fill `#6F9A6B` (lowland green, fill only), error uses carmine plus an icon and text.
+Supporting: done fill `#4E8A5E` (lowland green, fill only; darkened from #6F9A6B in P1.3 so done and mastered stay apart under colour-vision deficiency, ΔE 11.5 protan, 18.4 normal), error uses carmine plus an icon and text.
 Dark mode (X5) is a "night chart": paper `#142030`, ink `#DCE3E8`, same roles. Do not use near-black `#0B0B0B`/`#111`.
 Text contrast must meet WCAG AA; contour, ochre and green are fills or lines, never text on paper.
 

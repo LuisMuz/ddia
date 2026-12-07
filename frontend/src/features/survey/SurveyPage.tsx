@@ -1,7 +1,164 @@
+import { Link } from "react-router";
+
+import type { ActivityItem } from "../../api/types";
+import { ErrorMessage, Loading } from "../../components/QueryState";
+import { Pin } from "../../components/Waypoint";
+import { useCourse, useDashboard } from "../../hooks/api";
+import { percent, plural, sectionNumber } from "../../lib/sections";
+import { relativeTime } from "../../lib/time";
+import { CoverageRows } from "./CoverageRows";
+import { YourData } from "./YourData";
+
+const ACTIVITY_WORDS: Record<ActivityItem["kind"], string> = {
+  section_done: "Marked as done",
+  section_visited: "Read",
+  quiz_attempt: "Took the quiz",
+  note_saved: "Wrote a note on",
+};
+
+function activityLink(item: ActivityItem): string {
+  return item.kind === "quiz_attempt" ? `/quiz/${item.module_id ?? item.ref_id}` : `/read/${item.ref_id}`;
+}
+
+/** The survey report: what needs work first, then where to continue, then how much of the territory is charted. */
 export function SurveyPage() {
+  const dashboard = useDashboard();
+  const course = useCourse();
+
+  if (dashboard.isPending) return <Loading label="Preparing the survey report" />;
+  if (dashboard.isError)
+    return <ErrorMessage error={dashboard.error} onRetry={() => void dashboard.refetch()} />;
+  const d = dashboard.data;
+  const o = d.overall;
+
   return (
-    <div className="mx-auto max-w-7xl px-5 py-8">
-      <h1 className="text-2xl font-semibold">Survey</h1>
+    <div className="mx-auto max-w-3xl px-5 pt-8 pb-20">
+      <h1 className="font-read text-3xl font-semibold [font-stretch:100%]">Survey report</h1>
+      <p className="mt-2 max-w-[60ch] text-ink-soft">
+        {o.sections_done === 0
+          ? `Nothing charted yet. ${plural(o.sections_available, "section")} ${o.sections_available === 1 ? "is" : "are"} ready to read.`
+          : `You have done ${o.sections_done} of ${plural(o.sections_total, "section")} (${percent(o.percent_done)}) and mastered ${o.sections_mastered}. Mastered means done, with 80% or more on the section's quiz questions.`}
+      </p>
+
+      <section aria-labelledby="needs-work" className="mt-10">
+        <h2 id="needs-work" className="text-lg font-semibold">
+          Needs work
+        </h2>
+        {d.weak_concepts.length === 0 ? (
+          <p className="mt-1 text-ink-soft">
+            {d.quiz.length === 0
+              ? "No quiz taken yet. After you take one, concepts you scored under 60% on appear here."
+              : "No weak concepts. Every concept scored 60% or more in your latest attempts."}
+          </p>
+        ) : (
+          <>
+            <p className="mt-1 text-ink-soft">
+              {plural(d.weak_concepts.length, "concept")} scored under 60% in your latest quiz attempts.
+              Reread where each is taught, then retake the quiz.
+            </p>
+            <ul className="mt-3 divide-y divide-water-deep border-y border-water-deep">
+              {d.weak_concepts.map((c) => (
+                <li key={c.slug} className="flex items-baseline gap-3 py-2">
+                  <Link
+                    to={`/glossary/${c.slug}`}
+                    className="min-w-0 flex-1 font-medium hover:underline hover:underline-offset-4"
+                  >
+                    {c.term}
+                  </Link>
+                  <span className="shrink-0 text-sm text-ink-soft">
+                    {c.earned} of {c.possible} points ({percent(c.score)})
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      {d.continue_reading && (
+        <section aria-labelledby="continue" className="mt-10">
+          <h2 id="continue" className="text-lg font-semibold">
+            {d.continue_reading.reason === "last_visited" ? "Continue reading" : "Read next"}
+          </h2>
+          <div className="mt-3 flex flex-wrap items-center gap-4">
+            <Link
+              to={`/read/${d.continue_reading.id}`}
+              className="inline-flex items-center gap-2 rounded-md bg-carmine px-4 py-2.5 font-semibold text-paper hover:bg-carmine-deep"
+            >
+              <Pin size={12} className="[&_circle]:fill-carmine [&_path]:fill-paper" />
+              {sectionNumber(d.continue_reading.id)} {d.continue_reading.title}
+            </Link>
+            <span className="text-sm text-ink-soft">{d.continue_reading.module_title}</span>
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="coverage" className="mt-10">
+        <h2 id="coverage" className="text-lg font-semibold">
+          Coverage by part
+        </h2>
+        <div className="mt-3">
+          {course.data ? <CoverageRows parts={course.data.parts} /> : <Loading label="Loading the chart" />}
+        </div>
+      </section>
+
+      {d.quiz.length > 0 && (
+        <section aria-labelledby="quizzes" className="mt-10">
+          <h2 id="quizzes" className="text-lg font-semibold">
+            Quiz results
+          </h2>
+          <table className="mt-2 w-full text-sm">
+            <thead>
+              <tr className="border-b-2 border-ink text-left">
+                <th className="py-1.5 font-semibold">Chapter</th>
+                <th className="py-1.5 text-right font-semibold">Attempts</th>
+                <th className="py-1.5 text-right font-semibold">Latest</th>
+                <th className="py-1.5 text-right font-semibold">Best</th>
+              </tr>
+            </thead>
+            <tbody>
+              {d.quiz.map((q) => (
+                <tr key={q.module_id} className="border-b border-water-deep">
+                  <td className="py-1.5">
+                    <Link to={`/quiz/${q.module_id}`} className="hover:underline hover:underline-offset-4">
+                      {q.module_title}
+                    </Link>
+                  </td>
+                  <td className="py-1.5 text-right">{q.attempts}</td>
+                  <td className="py-1.5 text-right">{percent(q.latest_score)}</td>
+                  <td className="py-1.5 text-right">{percent(q.best_score)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {d.recent_activity.length > 0 && (
+        <section aria-labelledby="activity" className="mt-10">
+          <h2 id="activity" className="text-lg font-semibold">
+            Recent activity
+          </h2>
+          <ul className="mt-2 space-y-1.5 text-sm">
+            {d.recent_activity.map((a) => (
+              <li key={`${a.kind}:${a.ref_id}:${a.at}`} className="flex gap-3">
+                <span className="w-28 shrink-0 text-ink-soft">{relativeTime(a.at)}</span>
+                <span>
+                  {ACTIVITY_WORDS[a.kind]}{" "}
+                  <Link to={activityLink(a)} className="font-medium hover:underline hover:underline-offset-4">
+                    {a.title}
+                  </Link>
+                  {a.detail && <span className="text-ink-soft">, {a.detail}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="mt-12 border-t border-water-deep pt-8">
+        <YourData />
+      </div>
     </div>
   );
 }
