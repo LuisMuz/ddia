@@ -279,5 +279,143 @@
       "crdt"
     ],
     "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f32",
+    "front": "How does leaderless (Dynamo-style) replication handle a write when one replica is down?",
+    "back": "The client (or a coordinator) sends the write to all replicas; if w of them acknowledge, it succeeds. No failover. Reads also go to several replicas, and version numbers pick the newest answer.",
+    "concepts": [
+      "leaderless-replication"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f33",
+    "front": "State the quorum condition and the common choice of n, w and r.",
+    "back": "w + r > n, so the read and write sets overlap. Commonly n odd (3 or 5) and w = r = (n + 1) / 2 rounded up; n = 3, w = r = 2 tolerates one node down.",
+    "concepts": [
+      "quorum"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f34",
+    "front": "What is read repair, and what is its weakness?",
+    "back": "When a read from several replicas reveals a stale one, the client writes the newer value back to it. Only repairs values that are actually read.",
+    "concepts": [
+      "read-repair"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f35",
+    "front": "What is anti-entropy, and how does it differ from a replication log?",
+    "back": "A background process that compares replicas and copies missing data between them, in no particular order and sometimes with long delays. Repairs rarely read values too.",
+    "concepts": [
+      "anti-entropy"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f36",
+    "front": "What is a sloppy quorum, and what does it guarantee?",
+    "back": "Writes (and reads) count responses from reachable nodes outside the value's home nodes. It only guarantees the write is stored on w nodes somewhere (durability); reads may miss it until hinted handoff.",
+    "concepts": [
+      "sloppy-quorum"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f37",
+    "front": "What is hinted handoff? (Use the book's analogy.)",
+    "back": "Nodes that held writes for unreachable home nodes forward them once the network heals. Like a neighbour letting you sleep on their couch, then sending you home once you find your keys.",
+    "concepts": [
+      "hinted-handoff"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f38",
+    "front": "Six ways w + r > n can still return stale data?",
+    "back": "Sloppy quorums; concurrent writes resolved by timestamp; a write concurrent with a read; a failed write not rolled back; a restored node losing the new value; unlucky timing (linearizability).",
+    "concepts": [
+      "quorum"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f39",
+    "front": "How do Cassandra and Riak handle multiple datacenters with leaderless replication?",
+    "back": "Cassandra (and Voldemort): n spans all datacenters; writes go everywhere but wait for a local quorum. Riak: n is within one datacenter; clusters replicate to each other asynchronously, like multi-leader.",
+    "concepts": [
+      "leaderless-replication"
+    ],
+    "section_ref": "ch05.s04"
+  },
+  {
+    "id": "ch05.f40",
+    "front": "Define \"A happens before B\".",
+    "back": "Operation A happens before B if B knows about, depends on or builds upon A. Then B may overwrite A; if neither happens before the other, they are concurrent and conflict.",
+    "concepts": [
+      "happens-before"
+    ],
+    "section_ref": "ch05.s05"
+  },
+  {
+    "id": "ch05.f41",
+    "front": "When are two operations concurrent, and why is physical time irrelevant?",
+    "back": "When neither knew about the other (neither happens before the other). Two operations far apart in time are still concurrent if a network problem kept each unaware of the other.",
+    "concepts": [
+      "concurrency"
+    ],
+    "section_ref": "ch05.s05"
+  },
+  {
+    "id": "ch05.f42",
+    "front": "What is a version vector, and how is it used?",
+    "back": "A set of version numbers, one per replica, kept for each key and passed between clients and replicas so the database can tell overwrites from concurrent writes in leaderless replication.",
+    "concepts": [
+      "version-vector"
+    ],
+    "section_ref": "ch05.s05"
+  },
+  {
+    "id": "ch05.f43",
+    "front": "What are siblings, and how should they be merged?",
+    "back": "Concurrently written values kept for one key (Riak's term). Merge them in application code, e.g. union for a cart, with tombstones for removals, or use CRDTs. Picking one is LWW and loses data.",
+    "concepts": [
+      "siblings"
+    ],
+    "section_ref": "ch05.s05"
+  },
+  {
+    "id": "ch05.f44",
+    "front": "Version-number algorithm: the four rules?",
+    "back": "Server keeps a version per key and increments it per write; reads return all unoverwritten values plus the version; writes carry the prior version and merge what was read; the server overwrites values at or below that version and keeps higher ones.",
+    "concepts": [
+      "siblings",
+      "happens-before"
+    ],
+    "section_ref": "ch05.s05"
+  },
+  {
+    "id": "ch05.f45",
+    "front": "When is last write wins acceptable, and how can you use it safely?",
+    "back": "When losing writes is fine (caches). Otherwise only if each key is written once and never updated, e.g. a UUID per write as Cassandra recommends.",
+    "concepts": [
+      "last-write-wins"
+    ],
+    "section_ref": "ch05.s05"
+  },
+  {
+    "id": "ch05.f46",
+    "front": "Three replication approaches and their trade-off?",
+    "back": "Single-leader: simple, no conflicts, stale follower reads. Multi-leader and leaderless: more robust to faults, network problems and latency spikes, but harder to reason about, with weak consistency.",
+    "concepts": [
+      "leader-based-replication",
+      "multi-leader-replication",
+      "leaderless-replication"
+    ],
+    "section_ref": "ch05.s05"
   }
 ]
