@@ -816,7 +816,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -827,7 +827,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (2). Next: resources (leave room for C05b).",
+      "resume_note": "resources done (5 + 1 todo). Next: validate, self-review.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
