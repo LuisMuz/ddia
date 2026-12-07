@@ -605,10 +605,10 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (6). Next: validate (sync, tests), self-review.",
+      "resume_note": "self-review done (3 small gaps). Next: finish C03a.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
