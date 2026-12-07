@@ -1,0 +1,78 @@
+{
+  "resources": [
+    {
+      "title": "A Relational Model of Data for Large Shared Data Banks (Codd, 1970)",
+      "url": "https://www.engineering.upenn.edu/~zives/03f/cis550/codd.pdf",
+      "kind": "paper",
+      "why": "The paper that started the relational model, including the nested 'nonsimple domains' the chapter mentions.",
+      "section_refs": [
+        "ch02.s01",
+        "ch02.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "What Goes Around Comes Around... And Around... (Stonebraker and Pavlo, 2024)",
+      "url": "https://db.cs.cmu.edu/papers/2024/whatgoesaround-sigmodrec2024.pdf",
+      "kind": "paper",
+      "why": "Since publication: a survey of data models since 2005 arguing, like the chapter, that rivals keep converging back on relational ideas.",
+      "section_refs": [
+        "ch02.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Schemaless Data Structures (Martin Fowler)",
+      "url": "https://martinfowler.com/articles/schemaless/",
+      "kind": "article",
+      "why": "Why 'schemaless' still means an implicit schema: the chapter's schema-on-read argument at more length.",
+      "section_refs": [
+        "ch02.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "PostgreSQL: JSON Types",
+      "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+      "kind": "docs",
+      "why": "The relational side of convergence: json vs jsonb, containment queries and indexing inside documents (useful for exercise 1).",
+      "section_refs": [
+        "ch02.s01",
+        "ch02.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "MongoDB: Aggregation Pipeline",
+      "url": "https://www.mongodb.com/docs/manual/core/aggregation-pipeline/",
+      "kind": "docs",
+      "why": "The declarative pipeline the chapter introduces, with its current stages.",
+      "section_refs": [
+        "ch02.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "MongoDB: $lookup",
+      "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/",
+      "kind": "docs",
+      "why": "Since publication: MongoDB's left outer join, which updates the 2017 footnote that MongoDB had no joins.",
+      "section_refs": [
+        "ch02.s01",
+        "ch02.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "MongoDB: Map-Reduce",
+      "url": "https://www.mongodb.com/docs/manual/core/map-reduce/",
+      "kind": "docs",
+      "why": "The mapReduce command from the chapter's example, deprecated since MongoDB 5.0 in favour of the aggregation pipeline.",
+      "section_refs": [
+        "ch02.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": []
+}
