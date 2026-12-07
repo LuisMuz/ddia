@@ -345,14 +345,14 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "smoke-path",
           "status": "pending"
         }
       ],
-      "resume_note": "validate done: content-sync 0 errors/0 warnings (35 terms, 20 questions, 46 cards, 8 resources); make test 109 + 26 passed. Next: self-review, then smoke-path.",
+      "resume_note": "self-review done (1 gap fixed: hardware-redundancy history, p. 8). Next: smoke-path (make dev on the real DB; map -> section -> hover term -> mark done -> reload -> search -> quiz -> export/reset/import).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null,
