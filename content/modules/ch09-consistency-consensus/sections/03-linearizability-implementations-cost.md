@@ -93,25 +93,23 @@ older value.
 
 ```mermaid
 sequenceDiagram
-  participant Wr as Writer
+  participant A as Reader A
   participant R1 as Replica 1
   participant R2 as Replica 2
   participant R3 as Replica 3
-  participant A as Reader A
   participant B as Reader B
-  Wr->>R1: set x = 1 (arrives quickly)
+  Note over R1: writer's x = 1 arrives early
+  Note over R2,R3: x = 1 still in flight
   A->>R1: get x
   R1-->>A: 1
   A->>R2: get x
   R2-->>A: 0
-  Note over A: returns 1 (newest of its quorum)
+  Note over A: returns 1
   B->>R2: get x
   R2-->>B: 0
   B->>R3: get x
   R3-->>B: 0
-  Note over B: returns 0, older than what A saw
-  Wr->>R2: set x = 1 (delayed)
-  Wr->>R3: set x = 1 (delayed)
+  Note over B: starts later, returns 0
 ```
 
 ## Trade-offs
