@@ -18,7 +18,7 @@ from app.api.schemas import (
 )
 from app.config import Settings
 from app.errors import ContentNotFoundError
-from app.models import ContentFlashcard, ContentModule, ContentQuestion, ContentSection
+from app.models import ContentFlashcard, ContentModule, ContentQuestion, ContentSection, ContentTerm
 from app.repositories import content as content_repo
 from app.services.mastery import LearnerSnapshot, stats
 
@@ -112,6 +112,17 @@ def module_detail(session: Session, settings: Settings, module_id: str) -> Modul
     )
 
 
+def _in_reading_order(terms: list[tuple[ContentTerm, str]], body_md: str | None) -> list[tuple[ContentTerm, str]]:
+    """Terms in the order the section first links them; unlinked ones keep their alphabetical order at the end."""
+    body = body_md or ""
+
+    def first_use(item: tuple[ContentTerm, str]) -> int:
+        at = body.find(f"[[{item[0].slug}")
+        return at if at >= 0 else len(body) + 1
+
+    return sorted(terms, key=first_use)
+
+
 def section_detail(session: Session, settings: Settings, section_id: str) -> SectionDetail:
     ordered = content_repo.sections_in_course_order(session)
     index = next((i for i, s in enumerate(ordered) if s.id == section_id), None)
@@ -121,7 +132,7 @@ def section_detail(session: Session, settings: Settings, section_id: str) -> Sec
     snap = LearnerSnapshot.load(session, settings.default_user_id, settings.mastery)
     terms = [
         TermCard(slug=t.slug, term=t.term, aliases=list(t.aliases), definition=t.definition)
-        for t, _rel in content_repo.section_terms(session, section_id)
+        for t, _rel in _in_reading_order(content_repo.section_terms(session, section_id), section.body_md)
     ]
     return SectionDetail(
         id=section.id,

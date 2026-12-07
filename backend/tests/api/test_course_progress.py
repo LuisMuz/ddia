@@ -98,3 +98,13 @@ def test_section_and_module_mastery(client: TestClient) -> None:
 def test_done_without_quiz_is_not_mastered(client: TestClient) -> None:
     state = client.put("/api/progress/sections/ch01.s01", json={"status": "done"}).json()
     assert state["mastered"] is False and state["quiz_score"] is None
+
+
+def test_section_terms_follow_reading_order() -> None:
+    from app.models import ContentTerm
+    from app.services.course import _in_reading_order
+
+    terms = [(ContentTerm(slug=s, term=s.title()), "listed") for s in ("alpha", "beta", "gamma")]
+    body = "First [[gamma|g]], then [[alpha]]."
+    assert [t.slug for t, _ in _in_reading_order(terms, body)] == ["gamma", "alpha", "beta"]
+    assert [t.slug for t, _ in _in_reading_order(terms, None)] == ["alpha", "beta", "gamma"]
