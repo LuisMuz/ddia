@@ -218,5 +218,172 @@
       "multi-leader-replication"
     ],
     "difficulty": 3
+  },
+  {
+    "id": "ch05.q14",
+    "type": "single",
+    "prompt": "With n = 5 replicas, which w and r tolerate two unavailable nodes while keeping w + r > n?",
+    "options": [
+      "w = 2, r = 2",
+      "w = 3, r = 3",
+      "w = 5, r = 1",
+      "w = 1, r = 5"
+    ],
+    "answer": 1,
+    "explanation": "w = r = 3 gives 6 > 5 and leaves two nodes spare for both reads and writes.",
+    "section_ref": "ch05.s04",
+    "concepts": [
+      "quorum"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q15",
+    "type": "true_false",
+    "prompt": "In a leaderless database, a write reported as failed (fewer than w acknowledgements) is rolled back on the replicas where it succeeded.",
+    "answer": false,
+    "explanation": "It is not rolled back, so later reads may or may not return the value from a write the client was told had failed.",
+    "section_ref": "ch05.s04",
+    "concepts": [
+      "quorum",
+      "leaderless-replication"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q16",
+    "type": "multi",
+    "prompt": "Which can return stale values even when w + r > n?",
+    "options": [
+      "A sloppy quorum stored the write outside the home nodes",
+      "Two concurrent writes resolved by timestamp",
+      "A read running concurrently with a write",
+      "Read repair after a read"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Sloppy quorums break the overlap, concurrent writes have no clear order, and a write concurrent with a read may be on only some replicas. Read repair reduces staleness rather than causing it.",
+    "section_ref": "ch05.s04",
+    "concepts": [
+      "quorum",
+      "sloppy-quorum"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q17",
+    "type": "scenario",
+    "prompt": "A Dynamo-style store relies only on read repair. Rarely accessed user settings sometimes come back weeks out of date after a node was replaced. Why, and what fixes it?",
+    "options": [
+      "Clock skew; use last write wins",
+      "The quorum is too large; lower w",
+      "Hinted handoff is corrupting values",
+      "Read repair only fixes values that are read; enable anti-entropy"
+    ],
+    "answer": 3,
+    "explanation": "Read repair only fixes values that are read from several replicas. Rarely read values stay stale (and less durable). An anti-entropy process repairs all data in the background.",
+    "section_ref": "ch05.s04",
+    "concepts": [
+      "read-repair",
+      "anti-entropy"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q18",
+    "type": "scenario",
+    "prompt": "During a network partition, a client in a large Cassandra-like cluster can reach several nodes, but not the three home replicas for its key. Product asks that writes never fail. Explain the option, how data gets home, and what consistency you give up.",
+    "answer": "Use a sloppy quorum: accept the write on w reachable nodes outside the key's home set. When the partition heals, hinted handoff forwards those writes to the home replicas. Until then, even with w + r > n, a read from the home nodes may not see the write, so it is really a durability assurance (stored on w nodes somewhere), not a quorum that guarantees fresh reads.",
+    "explanation": "Sloppy quorums trade read freshness for write availability.",
+    "section_ref": "ch05.s04",
+    "concepts": [
+      "sloppy-quorum",
+      "hinted-handoff"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch05.q19",
+    "type": "single",
+    "prompt": "When are two operations concurrent?",
+    "options": [
+      "When they happen within the same millisecond",
+      "When they write to different keys",
+      "When neither happens before the other: neither knew about the other",
+      "When they arrive at the same replica"
+    ],
+    "answer": 2,
+    "explanation": "Concurrency is defined by knowledge, not clock time: neither operation knew about or built upon the other.",
+    "section_ref": "ch05.s05",
+    "concepts": [
+      "concurrency",
+      "happens-before"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q20",
+    "type": "true_false",
+    "prompt": "Last write wins can lose writes that were acknowledged to clients as successful.",
+    "answer": true,
+    "explanation": "Of several concurrent writes, all acknowledged, only the one with the biggest timestamp survives; clock skew can even drop non-concurrent writes.",
+    "section_ref": "ch05.s05",
+    "concepts": [
+      "last-write-wins"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch05.q21",
+    "type": "scenario",
+    "prompt": "In the version-number algorithm, a client sends [milk, flour] with version 1 while the server holds [milk] at version 1 and [eggs] at version 2. What does the server store?",
+    "options": [
+      "[milk, flour] as version 3, keeping [eggs] (version 2) as a sibling",
+      "Only [milk, flour], discarding [eggs]",
+      "Only [eggs], rejecting the stale write",
+      "[milk, flour, eggs] merged by the server"
+    ],
+    "answer": 0,
+    "explanation": "The write supersedes values at version 1 or below ([milk]) but is concurrent with version 2 ([eggs]), so it stores [milk, flour] as version 3 and keeps [eggs] as a sibling.",
+    "section_ref": "ch05.s05",
+    "concepts": [
+      "siblings",
+      "happens-before"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch05.q22",
+    "type": "scenario",
+    "prompt": "Your app merges shopping-cart siblings by taking the union. Users complain that removed items come back. Explain the cause and two remedies.",
+    "answer": "Union merging cannot tell \"never added\" from \"removed\": if one sibling removed an item and the other still has it, the union restores it. Remedies: instead of deleting, write a tombstone with a version so the merge knows the item was removed; or use a CRDT set type (such as Riak's data types) that merges adds and removes automatically and preserves deletions.",
+    "explanation": "Deletions must be recorded, not just omitted, when merging concurrent versions.",
+    "section_ref": "ch05.s05",
+    "concepts": [
+      "siblings",
+      "crdt"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch05.q23",
+    "type": "single",
+    "prompt": "Why do leaderless databases need version vectors rather than one version number per key?",
+    "options": [
+      "Version numbers overflow too quickly",
+      "Vectors are needed to encrypt values",
+      "Version vectors replace the need for merging siblings",
+      "Several replicas accept writes, so each needs its own version counter to tell overwrites from concurrent writes"
+    ],
+    "answer": 3,
+    "explanation": "With several replicas accepting writes concurrently, each needs its own counter; the vector of per-replica versions shows which writes each value has seen, distinguishing overwrites from concurrent writes.",
+    "section_ref": "ch05.s05",
+    "concepts": [
+      "version-vector"
+    ],
+    "difficulty": 3
   }
 ]
