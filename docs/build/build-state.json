@@ -162,7 +162,7 @@
         },
         {
           "name": "validator",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "sync-cli",
@@ -177,7 +177,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "schemas done (app/content/schemas.py; real course.json + 12 module stubs validate). Next: loader + validator (app/content/loader.py, markdown.py, validator.py).",
+      "resume_note": "validator done (app/content/{issues,markdown,loader,validator}.py; real content: 0 errors/0 warnings). Next: sync (app/content/sync.py + cli.py) and Makefile targets validate/content-sync.",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
