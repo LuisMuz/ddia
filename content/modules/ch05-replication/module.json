@@ -5,12 +5,12 @@
   "title": "Replication",
   "slug": "replication",
   "book_pages": [
-    145,
-    186
+    151,
+    192
   ],
   "references_pages": [
-    187,
-    190
+    193,
+    198
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,54 +21,54 @@
       "id": "ch05.s01",
       "title": "Leaders and Followers",
       "book_pages": [
-        146,
-        155
+        152,
+        161
       ],
       "file": "sections/01-leaders-followers.md",
       "estimated_minutes": 30,
       "covers": [
         "Leaders and Followers",
-        "Synchronous vs. asynchronous replication",
-        "Setting up new followers",
-        "Handling node outages",
-        "Implementation of replication logs"
+        "Synchronous Versus Asynchronous Replication",
+        "Setting Up New Followers",
+        "Handling Node Outages",
+        "Implementation of Replication Logs"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch05.s02",
-      "title": "Problems With Replication Lag",
+      "title": "Problems with Replication Lag",
       "book_pages": [
-        155,
-        161
+        161,
+        168
       ],
       "file": "sections/02-problems-replication-lag.md",
-      "estimated_minutes": 21,
+      "estimated_minutes": 24,
       "covers": [
-        "Problems With Replication Lag",
-        "Reading your own writes",
-        "Monotonic reads",
-        "Consistent prefix reads",
-        "Solutions for replication lag"
+        "Problems with Replication Lag",
+        "Reading Your Own Writes",
+        "Monotonic Reads",
+        "Consistent Prefix Reads",
+        "Solutions for Replication Lag"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch05.s03",
-      "title": "Multi-leader replication",
+      "title": "Multi-Leader Replication",
       "book_pages": [
-        161,
-        171
+        168,
+        177
       ],
       "file": "sections/03-multi-leader-replication.md",
-      "estimated_minutes": 33,
+      "estimated_minutes": 30,
       "covers": [
-        "Multi-leader replication",
-        "Use cases for multi-leader replication",
-        "Handling write conflicts",
-        "Multi-leader replication topologies"
+        "Multi-Leader Replication",
+        "Use Cases for Multi-Leader Replication",
+        "Handling Write Conflicts",
+        "Multi-Leader Replication Topologies"
       ],
       "terms": [],
       "key_takeaways": []
@@ -77,16 +77,16 @@
       "id": "ch05.s04",
       "title": "Leaderless Replication and Quorums",
       "book_pages": [
-        171,
-        178
+        177,
+        184
       ],
       "file": "sections/04-leaderless-replication-quorums.md",
       "estimated_minutes": 24,
       "covers": [
-        "Leaderless replication",
-        "Writing to the database when a node is down",
-        "Limitations of quorum consistency",
-        "Sloppy quorums and hinted handoff"
+        "Leaderless Replication",
+        "Writing to the Database When a Node Is Down",
+        "Limitations of Quorum Consistency",
+        "Sloppy Quorums and Hinted Handoff"
       ],
       "terms": [],
       "key_takeaways": []
@@ -95,13 +95,13 @@
       "id": "ch05.s05",
       "title": "Detecting Concurrent Writes",
       "book_pages": [
-        178,
-        186
+        184,
+        192
       ],
       "file": "sections/05-detecting-concurrent-writes.md",
       "estimated_minutes": 27,
       "covers": [
-        "Detecting concurrent writes"
+        "Detecting Concurrent Writes"
       ],
       "terms": [],
       "key_takeaways": []

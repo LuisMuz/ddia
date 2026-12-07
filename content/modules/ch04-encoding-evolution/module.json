@@ -5,12 +5,12 @@
   "title": "Encoding and Evolution",
   "slug": "encoding-evolution",
   "book_pages": [
-    107,
-    135
+    111,
+    139
   ],
   "references_pages": [
-    136,
-    140
+    140,
+    144
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,15 +21,15 @@
       "id": "ch04.s01",
       "title": "Formats for Encoding Data: Language-Specific Formats, JSON and XML",
       "book_pages": [
-        108,
-        113
+        112,
+        117
       ],
       "file": "sections/01-formats-encoding-data-language-specific-formats.md",
       "estimated_minutes": 18,
       "covers": [
         "Formats for Encoding Data",
-        "Language-specific formats",
-        "JSON, XML and binary variants"
+        "Language-Specific Formats",
+        "JSON, XML, and Binary Variants"
       ],
       "terms": [],
       "key_takeaways": []
@@ -38,33 +38,33 @@
       "id": "ch04.s02",
       "title": "Thrift, Protocol Buffers and Avro",
       "book_pages": [
-        113,
-        124
+        117,
+        128
       ],
       "file": "sections/02-thrift-protocol-buffers-avro.md",
       "estimated_minutes": 36,
       "covers": [
         "Thrift and Protocol Buffers",
         "Avro",
-        "The merits of schemas"
+        "The Merits of Schemas"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch04.s03",
-      "title": "Modes of Data Flow",
+      "title": "Modes of Dataflow",
       "book_pages": [
-        124,
-        135
+        128,
+        139
       ],
-      "file": "sections/03-modes-data-flow.md",
+      "file": "sections/03-modes-dataflow.md",
       "estimated_minutes": 36,
       "covers": [
-        "Modes of Data Flow",
-        "Data flow through databases",
-        "Data flow through services: REST and RPC",
-        "Message passing data flow"
+        "Modes of Dataflow",
+        "Dataflow Through Databases",
+        "Dataflow Through Services: REST and RPC",
+        "Message-Passing Dataflow"
       ],
       "terms": [],
       "key_takeaways": []

@@ -10,8 +10,8 @@ Every session:
 One unit per session. Never load the whole PDF. Never invent links. After checkpoint A, content units do not change app code.
 Full spec: AGENT_PROMPT.md
 
-Book copy: 1st ed., O'Reilly *Sixth Early Release* (2016-07-11), 11 chapters, no ch12. Book page = PDF page − 22.
-Page refs in content use this copy's printed page numbers (see DECISIONS.md D-002).
+Book: 1st edition, First Release (March 2017), 12 chapters. source/ddia.pdf → ddia-new.pdf. Book page = PDF page − 22.
+Frontend package manager: **bun** (bun install / bun run / bunx), never npm. Binary: ~/.bun/bin/bun (Makefile adds it to PATH).
 
 ## Design (user request — applies to every frontend unit: P1.3, P1.4, X3, X5)
 Full brief: docs/DESIGN.md. Read it before touching frontend/ UI.

@@ -5,12 +5,12 @@
   "title": "Data Models and Query Languages",
   "slug": "data-models-query-languages",
   "book_pages": [
-    25,
-    62
+    27,
+    63
   ],
   "references_pages": [
-    63,
-    66
+    64,
+    68
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,16 +21,16 @@
       "id": "ch02.s01",
       "title": "Relational vs. Document: Origins and the Object-Relational Mismatch",
       "book_pages": [
-        26,
-        35
+        28,
+        36
       ],
       "file": "sections/01-relational-document-origins-object-relational-mismatch.md",
-      "estimated_minutes": 30,
+      "estimated_minutes": 27,
       "covers": [
-        "Relational Model vs. Document Model",
-        "The birth of NoSQL",
-        "The object-relational mismatch",
-        "Many-to-one and many-to-many relationships"
+        "Relational Model Versus Document Model",
+        "The Birth of NoSQL",
+        "The Object-Relational Mismatch",
+        "Many-to-One and Many-to-Many Relationships"
       ],
       "terms": [],
       "key_takeaways": []
@@ -39,14 +39,14 @@
       "id": "ch02.s02",
       "title": "Relational vs. Document: History and Today",
       "book_pages": [
-        35,
+        36,
         42
       ],
       "file": "sections/02-relational-document-history-today.md",
-      "estimated_minutes": 24,
+      "estimated_minutes": 21,
       "covers": [
-        "Are document databases repeating history?",
-        "Relational vs. document databases today"
+        "Are Document Databases Repeating History?",
+        "Relational Versus Document Databases Today"
       ],
       "terms": [],
       "key_takeaways": []
@@ -56,48 +56,48 @@
       "title": "Query Languages for Data",
       "book_pages": [
         42,
-        48
+        49
       ],
       "file": "sections/03-query-languages-data.md",
-      "estimated_minutes": 21,
+      "estimated_minutes": 24,
       "covers": [
         "Query Languages for Data",
-        "Declarative queries on the web",
-        "MapReduce querying"
+        "Declarative Queries on the Web",
+        "MapReduce Querying"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch02.s04",
-      "title": "Graph-like Data Models: Property Graphs and Cypher",
+      "title": "Graph-Like Data Models: Property Graphs and Cypher",
       "book_pages": [
-        48,
+        49,
         55
       ],
       "file": "sections/04-graph-like-data-models-property-graphs.md",
-      "estimated_minutes": 24,
+      "estimated_minutes": 21,
       "covers": [
-        "Graph-like Data Models",
-        "Property graphs",
-        "The Cypher query language",
-        "Graph queries in SQL"
+        "Graph-Like Data Models",
+        "Property Graphs",
+        "The Cypher Query Language",
+        "Graph Queries in SQL"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch02.s05",
-      "title": "Graph-like Data Models: Triple-Stores, SPARQL and Datalog",
+      "title": "Graph-Like Data Models: Triple-Stores, SPARQL and Datalog",
       "book_pages": [
         55,
-        62
+        63
       ],
       "file": "sections/05-graph-like-data-models-triple-stores.md",
-      "estimated_minutes": 24,
+      "estimated_minutes": 27,
       "covers": [
-        "Triple-stores and SPARQL",
-        "The foundation: Datalog"
+        "Triple-Stores and SPARQL",
+        "The Foundation: Datalog"
       ],
       "terms": [],
       "key_takeaways": []

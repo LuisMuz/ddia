@@ -21,13 +21,15 @@ PDF = ROOT / "source" / "ddia.pdf"
 OUT_TOC = ROOT / "source" / "toc.json"
 OUT_DIR = ROOT / "source" / "extracted"
 
-TOC_PDF_PAGES = (7, 12)
-PAGE_OFFSET = 22  # printed page 1 is PDF page 23
+TOC_PDF_PAGES = (9, 14)
+PAGE_OFFSET = 22  # printed page 1 is PDF page 23 (checked at chapter openers, Glossary and Index)
+EDITION = "1st edition, First Release (O'Reilly, March 2017; revision 2017-03-01)"
 SOFT_HYPHEN = "‐"  # the typesetter's line-break hyphen
 
 PART_RE = re.compile(r"^\s*Part (I{1,3})\.\s+(.+?)\s*$")
 CHAPTER_RE = re.compile(r"^\s*(\d+)\.\s+(.+?)(?:\s*\.\s*){3,}\s*(\d+)\s*$")
 ENTRY_RE = re.compile(r"^(\s+)(\S.*?)\s{2,}(\d+)\s*$")
+BACKMATTER_RE = re.compile(r"^\s*(Glossary|Index)(?:\s*\.\s*){3,}\s*(\d+)\s*$")
 ROMAN = {"I": 1, "II": 2, "III": 3}
 
 
@@ -50,14 +52,20 @@ def book_to_pdf(page: int) -> int:
 # --------------------------------------------------------------------------- TOC
 
 
-def parse_toc() -> list[dict]:
+def parse_toc() -> tuple[list[dict], dict[str, int]]:
+    """Returns (parts, backmatter start pages such as {"Glossary": 553, "Index": 559})."""
     parts: list[dict] = []
+    backmatter: dict[str, int] = {}
     chapter: dict | None = None
     for pdf_page in range(TOC_PDF_PAGES[0], TOC_PDF_PAGES[1] + 1):
         lines = pdftotext(pdf_page, pdf_page, layout=True).splitlines()
         entries = []
         for line in lines:
             if "Table of Contents" in line or not line.strip():
+                continue
+            if m := BACKMATTER_RE.match(line):
+                backmatter[m.group(1)] = int(m.group(2))
+                chapter = None
                 continue
             if m := PART_RE.match(line):
                 parts.append({"part": ROMAN[m.group(1)], "title": m.group(2).strip(), "chapters": []})
@@ -74,7 +82,7 @@ def parse_toc() -> list[dict]:
         base = min(e[0] for e in entries)  # indentation differs per TOC page; level is relative
         for indent, title, page, ch in entries:
             ch["toc"].append({"level": 1 if indent <= base else 2, "title": title, "page": page})
-    return parts
+    return parts, backmatter
 
 
 # --------------------------------------------------------------------------- page classification
@@ -84,11 +92,11 @@ def first_lines(pdf_page: int, n: int = 3) -> list[str]:
     return [ln.strip() for ln in pdftotext(pdf_page, pdf_page).splitlines() if ln.strip()][:n]
 
 
-def find_reference_starts(chapters: list[dict], total_pdf_pages: int) -> None:
+def find_reference_starts(chapters: list[dict], last_page: int) -> None:
     """References follow each chapter's Summary; the first page with a '[1] ' entry starts them."""
     for i, ch in enumerate(chapters):
         summary = next((e["page"] for e in ch["toc"] if e["title"] == "Summary"), ch["start_page"])
-        nxt = chapters[i + 1]["start_page"] if i + 1 < len(chapters) else total_pdf_pages - PAGE_OFFSET + 1
+        nxt = chapters[i + 1]["start_page"] if i + 1 < len(chapters) else last_page + 1
         ch["references_start"] = None
         for page in range(summary, nxt):
             text = pdftotext(book_to_pdf(page), book_to_pdf(page))
@@ -149,7 +157,7 @@ def mark_headings(text: str, headings: dict[str, int]) -> str:
 # --------------------------------------------------------------------------- main
 
 
-def chapter_end(ch: dict, chapters: list[dict], parts: list[dict], total_pdf_pages: int) -> int:
+def chapter_end(ch: dict, chapters: list[dict], parts: list[dict], last_page: int) -> int:
     """Last printed page belonging to the chapter (including references)."""
     idx = chapters.index(ch)
     if idx + 1 < len(chapters):
@@ -159,7 +167,7 @@ def chapter_end(ch: dict, chapters: list[dict], parts: list[dict], total_pdf_pag
             if p["chapters"] and p["chapters"][0] is chapters[idx + 1] and p.get("intro_pages"):
                 nxt_start = p["intro_pages"][0]
         return nxt_start - 1
-    return total_pdf_pages - PAGE_OFFSET
+    return last_page
 
 
 def main() -> int:
@@ -167,8 +175,10 @@ def main() -> int:
         print(f"missing {PDF}", file=sys.stderr)
         return 1
     total = num_pages()
-    parts = parse_toc()
+    parts, backmatter = parse_toc()
     chapters = [c for p in parts for c in p["chapters"]]
+    # The last chapter ends where the back matter (Glossary) begins.
+    last_page = min(backmatter.values()) - 1 if backmatter else total - PAGE_OFFSET
 
     # Locate part openers ("PART I" title pages) between chapters.
     for pdf_page in range(1, total + 1):
@@ -179,11 +189,11 @@ def main() -> int:
             part["intro_pdf_pages"] = [pdf_page, first_ch - 1]
             part["intro_pages"] = [pdf_page - PAGE_OFFSET, first_ch - 1 - PAGE_OFFSET]
 
-    find_reference_starts(chapters, total)
+    find_reference_starts(chapters, last_page)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     for ch in chapters:
-        end = chapter_end(ch, chapters, parts, total)
+        end = chapter_end(ch, chapters, parts, last_page)
         body_end = (ch["references_start"] - 1) if ch["references_start"] else end
         ch["end_page"] = end
         ch["body_pages"] = [ch["start_page"], body_end]
@@ -220,18 +230,27 @@ def main() -> int:
                 out += [marker, clean_page(pdftotext(book_to_pdf(page), book_to_pdf(page), layout=True)), ""]
             (OUT_DIR / f"part{p['part']}.md").write_text("\n".join(out), encoding="utf-8")
 
+    # The book's own glossary: for checking term coverage only. App definitions are always written fresh.
+    if "Glossary" in backmatter:
+        g_start = backmatter["Glossary"]
+        g_end = backmatter.get("Index", g_start + 1) - 1
+        out = ["# Glossary (book back matter)", ""]
+        for page in range(g_start, g_end + 1):
+            out += [f"<!-- p.{page} -->", clean_page(pdftotext(book_to_pdf(page), book_to_pdf(page), layout=True)), ""]
+        (OUT_DIR / "glossary.md").write_text("\n".join(out), encoding="utf-8")
+
     toc_doc = {
         "source": "source/ddia.pdf",
-        "edition": "1st edition, O'Reilly Sixth Early Release (2016-07-11)",
+        "edition": EDITION,
         "page_offset": PAGE_OFFSET,
         "pdf_pages": total,
         "notes": [
             "Page numbers are this copy's printed page numbers; PDF page = book page + page_offset.",
-            "This early release has 11 chapters. Chapter 12 is not present, and Chapter 11's reference "
-            "list is cut off at the end of the file.",
+            "Back matter: Glossary and Index start pages are in `backmatter`; glossary text is in extracted/glossary.md.",
             "TOC level 1 = top-level heading inside a chapter; level 2 = its subsections.",
         ],
         "parts": parts,
+        "backmatter": backmatter,
     }
     OUT_TOC.write_text(json.dumps(toc_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for ch in chapters:

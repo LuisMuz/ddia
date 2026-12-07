@@ -5,12 +5,12 @@
   "title": "Consistency and Consensus",
   "slug": "consistency-consensus",
   "book_pages": [
-    311,
-    365
+    321,
+    374
   ],
   "references_pages": [
-    366,
-    374
+    375,
+    384
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,8 +21,8 @@
       "id": "ch09.s01",
       "title": "Consistency Guarantees",
       "book_pages": [
-        312,
-        314
+        322,
+        324
       ],
       "file": "sections/01-consistency-guarantees.md",
       "estimated_minutes": 10,
@@ -36,15 +36,15 @@
       "id": "ch09.s02",
       "title": "Linearizability: What It Is and When You Need It",
       "book_pages": [
-        314,
-        323
+        324,
+        332
       ],
       "file": "sections/02-linearizability-what-is-when-you-need.md",
-      "estimated_minutes": 30,
+      "estimated_minutes": 27,
       "covers": [
         "Linearizability",
-        "What makes a system linearizable?",
-        "Relying on linearizability"
+        "What Makes a System Linearizable?",
+        "Relying on Linearizability"
       ],
       "terms": [],
       "key_takeaways": []
@@ -53,14 +53,14 @@
       "id": "ch09.s03",
       "title": "Linearizability: Implementations and Cost",
       "book_pages": [
-        323,
-        329
+        332,
+        339
       ],
       "file": "sections/03-linearizability-implementations-cost.md",
-      "estimated_minutes": 21,
+      "estimated_minutes": 24,
       "covers": [
-        "Implementing linearizable systems",
-        "The cost of linearizability"
+        "Implementing Linearizable Systems",
+        "The Cost of Linearizability"
       ],
       "terms": [],
       "key_takeaways": []
@@ -69,15 +69,15 @@
       "id": "ch09.s04",
       "title": "Ordering, Causality and Sequence Numbers",
       "book_pages": [
-        329,
-        338
+        339,
+        348
       ],
       "file": "sections/04-ordering-causality-sequence-numbers.md",
       "estimated_minutes": 30,
       "covers": [
         "Ordering Guarantees",
-        "Ordering and causality",
-        "Sequence number ordering"
+        "Ordering and Causality",
+        "Sequence Number Ordering"
       ],
       "terms": [],
       "key_takeaways": []
@@ -86,13 +86,13 @@
       "id": "ch09.s05",
       "title": "Total Order Broadcast",
       "book_pages": [
-        338,
-        343
+        348,
+        352
       ],
       "file": "sections/05-total-order-broadcast.md",
-      "estimated_minutes": 18,
+      "estimated_minutes": 15,
       "covers": [
-        "Total order broadcast"
+        "Total Order Broadcast"
       ],
       "terms": [],
       "key_takeaways": []
@@ -101,15 +101,15 @@
       "id": "ch09.s06",
       "title": "Atomic Commit and Two-Phase Commit",
       "book_pages": [
-        343,
-        355
+        352,
+        364
       ],
       "file": "sections/06-atomic-commit-two-phase-commit.md",
       "estimated_minutes": 39,
       "covers": [
         "Distributed Transactions and Consensus",
-        "Atomic commit and two-phase commit (2PC)",
-        "Distributed transactions in practice"
+        "Atomic Commit and Two-Phase Commit (2PC)",
+        "Distributed Transactions in Practice"
       ],
       "terms": [],
       "key_takeaways": []
@@ -118,14 +118,14 @@
       "id": "ch09.s07",
       "title": "Fault-Tolerant Consensus and Coordination Services",
       "book_pages": [
-        355,
-        363
+        364,
+        373
       ],
       "file": "sections/07-fault-tolerant-consensus-coordination-services.md",
-      "estimated_minutes": 27,
+      "estimated_minutes": 30,
       "covers": [
-        "Fault-tolerant consensus",
-        "Membership and coordination services"
+        "Fault-Tolerant Consensus",
+        "Membership and Coordination Services"
       ],
       "terms": [],
       "key_takeaways": []

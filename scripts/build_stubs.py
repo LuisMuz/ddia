@@ -5,7 +5,7 @@ Writes structure only (titles, page ranges, IDs); no book text. Refuses to overw
 content_status is not "stub", so it is safe to re-run.
 
 Section rule (see docs/build/DECISIONS.md D-003): one section per TOC level-1 heading, except "Summary"
-(folded into the module summary). Level-1 headings longer than ~13 pages are split at level-2 boundaries as
+(folded into the module summary). Level-1 headings of 14 or more pages are split at level-2 boundaries as
 listed in SPLITS. Section IDs (chNN.sMM) are permanent once written.
 """
 
@@ -24,81 +24,96 @@ MIN_PER_PAGE = 3  # reading-companion estimate: book pages + app section
 # (chapter, level-1 title) -> [(section title, [level-2 titles covered])]. The first group also covers the
 # level-1 heading's own introduction.
 SPLITS: dict[tuple[int, str], list[tuple[str, list[str]]]] = {
-    (2, "Relational Model vs. Document Model"): [
+    (2, "Relational Model Versus Document Model"): [
         ("Relational vs. Document: Origins and the Object-Relational Mismatch",
-         ["The birth of NoSQL", "The object-relational mismatch", "Many-to-one and many-to-many relationships"]),
+         ["The Birth of NoSQL", "The Object-Relational Mismatch", "Many-to-One and Many-to-Many Relationships"]),
         ("Relational vs. Document: History and Today",
-         ["Are document databases repeating history?", "Relational vs. document databases today"]),
+         ["Are Document Databases Repeating History?", "Relational Versus Document Databases Today"]),
     ],
-    (2, "Graph-like Data Models"): [
-        ("Graph-like Data Models: Property Graphs and Cypher",
-         ["Property graphs", "The Cypher query language", "Graph queries in SQL"]),
-        ("Graph-like Data Models: Triple-Stores, SPARQL and Datalog",
-         ["Triple-stores and SPARQL", "The foundation: Datalog"]),
+    (2, "Graph-Like Data Models"): [
+        ("Graph-Like Data Models: Property Graphs and Cypher",
+         ["Property Graphs", "The Cypher Query Language", "Graph Queries in SQL"]),
+        ("Graph-Like Data Models: Triple-Stores, SPARQL and Datalog",
+         ["Triple-Stores and SPARQL", "The Foundation: Datalog"]),
     ],
-    (3, "Data Structures that Power Your Database"): [
-        ("Hash Indexes, SSTables and LSM-Trees", ["Hash indexes", "SSTables and LSM-trees"]),
-        ("B-Trees and Other Indexing Structures",
-         ["B-trees", "Other indexing structures", "Keeping everything in memory"]),
+    (3, "Data Structures That Power Your Database"): [
+        ("Hash Indexes, SSTables and LSM-Trees", ["Hash Indexes", "SSTables and LSM-Trees"]),
+        ("B-Trees, LSM-Trees Compared, and Other Indexes",
+         ["B-Trees", "Comparing B-Trees and LSM-Trees", "Other Indexing Structures"]),
     ],
     (4, "Formats for Encoding Data"): [
         ("Formats for Encoding Data: Language-Specific Formats, JSON and XML",
-         ["Language-specific formats", "JSON, XML and binary variants"]),
-        ("Thrift, Protocol Buffers and Avro", ["Thrift and Protocol Buffers", "Avro", "The merits of schemas"]),
+         ["Language-Specific Formats", "JSON, XML, and Binary Variants"]),
+        ("Thrift, Protocol Buffers and Avro", ["Thrift and Protocol Buffers", "Avro", "The Merits of Schemas"]),
     ],
-    (5, "Leaderless replication"): [
+    (5, "Leaderless Replication"): [
         ("Leaderless Replication and Quorums",
-         ["Writing to the database when a node is down", "Limitations of quorum consistency",
-          "Sloppy quorums and hinted handoff"]),
-        ("Detecting Concurrent Writes", ["Detecting concurrent writes"]),
+         ["Writing to the Database When a Node Is Down", "Limitations of Quorum Consistency",
+          "Sloppy Quorums and Hinted Handoff"]),
+        ("Detecting Concurrent Writes", ["Detecting Concurrent Writes"]),
     ],
-    (7, "Weak isolation levels"): [
+    (7, "Weak Isolation Levels"): [
         ("Weak Isolation: Read Committed and Snapshot Isolation",
-         ["Read committed", "Snapshot isolation and repeatable read"]),
+         ["Read Committed", "Snapshot Isolation and Repeatable Read"]),
         ("Weak Isolation: Lost Updates, Write Skew and Phantoms",
-         ["Preventing lost updates", "Preventing write skew and phantoms"]),
+         ["Preventing Lost Updates", "Write Skew and Phantoms"]),
     ],
     (7, "Serializability"): [
         ("Serializability: Actual Serial Execution and Two-Phase Locking",
-         ["Actual serial execution", "Two-phase locking (2PL)"]),
-        ("Serializable Snapshot Isolation (SSI)", ["Serializable snapshot isolation (SSI)"]),
+         ["Actual Serial Execution", "Two-Phase Locking (2PL)"]),
+        ("Serializable Snapshot Isolation (SSI)", ["Serializable Snapshot Isolation (SSI)"]),
     ],
     (8, "Unreliable Clocks"): [
         ("Unreliable Clocks",
-         ["Monotonic vs. time-of-day clocks", "Clock synchronization and accuracy",
-          "Relying on synchronized clocks"]),
-        ("Process Pauses", ["Process pauses"]),
+         ["Monotonic Versus Time-of-Day Clocks", "Clock Synchronization and Accuracy",
+          "Relying on Synchronized Clocks"]),
+        ("Process Pauses", ["Process Pauses"]),
     ],
     (9, "Linearizability"): [
         ("Linearizability: What It Is and When You Need It",
-         ["What makes a system linearizable?", "Relying on linearizability"]),
+         ["What Makes a System Linearizable?", "Relying on Linearizability"]),
         ("Linearizability: Implementations and Cost",
-         ["Implementing linearizable systems", "The cost of linearizability"]),
+         ["Implementing Linearizable Systems", "The Cost of Linearizability"]),
     ],
     (9, "Ordering Guarantees"): [
-        ("Ordering, Causality and Sequence Numbers", ["Ordering and causality", "Sequence number ordering"]),
-        ("Total Order Broadcast", ["Total order broadcast"]),
+        ("Ordering, Causality and Sequence Numbers", ["Ordering and Causality", "Sequence Number Ordering"]),
+        ("Total Order Broadcast", ["Total Order Broadcast"]),
     ],
     (9, "Distributed Transactions and Consensus"): [
         ("Atomic Commit and Two-Phase Commit",
-         ["Atomic commit and two-phase commit (2PC)", "Distributed transactions in practice"]),
+         ["Atomic Commit and Two-Phase Commit (2PC)", "Distributed Transactions in Practice"]),
         ("Fault-Tolerant Consensus and Coordination Services",
-         ["Fault-tolerant consensus", "Membership and coordination services"]),
+         ["Fault-Tolerant Consensus", "Membership and Coordination Services"]),
     ],
     (10, "MapReduce and Distributed Filesystems"): [
         ("MapReduce: Job Execution and Joins",
-         ["MapReduce job execution", "Reduce-side joins and grouping", "Map-side joins"]),
+         ["MapReduce Job Execution", "Reduce-Side Joins and Grouping", "Map-Side Joins"]),
         ("MapReduce: Workflow Outputs and Comparison with Databases",
-         ["The output of batch workflows", "Comparing MapReduce to distributed databases"]),
+         ["The Output of Batch Workflows", "Comparing Hadoop to Distributed Databases"]),
+    ],
+    (11, "Databases and Streams"): [
+        ("Keeping Systems in Sync and Change Data Capture", ["Keeping Systems in Sync", "Change Data Capture"]),
+        ("Event Sourcing, State and Immutability", ["Event Sourcing", "State, Streams, and Immutability"]),
     ],
     (11, "Processing Streams"): [
         ("Processing Streams: Uses and Reasoning About Time",
-         ["Uses of stream processing", "Reasoning about time"]),
-        ("Stream Joins and Fault Tolerance", ["Stream joins", "Fault tolerance"]),
+         ["Uses of Stream Processing", "Reasoning About Time"]),
+        ("Stream Joins and Fault Tolerance", ["Stream Joins", "Fault Tolerance"]),
+    ],
+    (12, "Unbundling Databases"): [
+        ("Unbundling Databases: Composing Storage and Designing Around Dataflow",
+         ["Composing Data Storage Technologies", "Designing Applications Around Dataflow"]),
+        ("Observing Derived State", ["Observing Derived State"]),
+    ],
+    (12, "Aiming for Correctness"): [
+        ("Aiming for Correctness: End-to-End Arguments and Constraints",
+         ["The End-to-End Argument for Databases", "Enforcing Constraints"]),
+        ("Timeliness, Integrity, and Auditing", ["Timeliness and Integrity", "Trust, but Verify"]),
     ],
 }
 
-SLUG_OVERRIDES = {1: "reliable-scalable-maintainable", 8: "trouble-with-distributed-systems"}
+SLUG_OVERRIDES = {1: "reliable-scalable-maintainable", 8: "trouble-with-distributed-systems",
+                  12: "future-of-data-systems"}
 
 
 def slugify(text: str, max_words: int = 6) -> str:
@@ -193,13 +208,8 @@ def main() -> int:
         "title": "Designing Data-Intensive Applications",
         "author": "Martin Kleppmann",
         "edition": toc["edition"],
-        "page_numbers": "Printed page numbers of the learner's copy (Sixth Early Release, 2016). "
-                        "The final 2017 print edition paginates differently.",
+        "page_numbers": "Printed page numbers of the 1st edition, First Release (March 2017).",
         "parts": course_parts,
-        "missing_from_source": [
-            {"chapter": 12, "title": "The Future of Data Systems",
-             "reason": "Not present in this early-release PDF; see unit C12 in the build ledger."}
-        ],
     }
     (CONTENT / "course.json").write_text(json.dumps(course, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("wrote content/course.json")

@@ -65,7 +65,7 @@ Text contrast must meet WCAG AA; contour, ochre and green are fills or lines, ne
 Course map (home)                        Reader
 ┌──────────────────────────────────────┐  ┌──────┬──────────────────────┬──────────┐
 │ 12 cards due, 3 concepts need work    │  │route │ Section title        │ margin   │
-│ (surfaced first, one line)            │  │ o    │ Read: pp. 146–155    │ term     │
+│ (surfaced first, one line)            │  │ o    │ Read: pp. 152–161    │ term     │
 │                                       │  │ ●    │ Big idea             │ notes    │
 │  Foundations ── Distributed ── Derived│  │ ◐ ◀  │ Explanation …        │ (side-   │
 │   ch1 ●●●◐   ch5 ○○○      ch10 ○○     │  │ ○    │ [diagram]            │  notes)  │

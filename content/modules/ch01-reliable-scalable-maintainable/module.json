@@ -2,15 +2,15 @@
   "id": "ch01",
   "part": 1,
   "order": 1,
-  "title": "Reliable, Scalable and Maintainable Applications",
+  "title": "Reliable, Scalable, and Maintainable Applications",
   "slug": "reliable-scalable-maintainable",
   "book_pages": [
-    1,
-    20
+    3,
+    22
   ],
   "references_pages": [
-    21,
-    24
+    23,
+    26
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,8 +21,8 @@
       "id": "ch01.s01",
       "title": "Thinking About Data Systems",
       "book_pages": [
-        2,
-        4
+        4,
+        6
       ],
       "file": "sections/01-thinking-about-data-systems.md",
       "estimated_minutes": 10,
@@ -36,17 +36,17 @@
       "id": "ch01.s02",
       "title": "Reliability",
       "book_pages": [
-        4,
-        8
+        6,
+        10
       ],
       "file": "sections/02-reliability.md",
       "estimated_minutes": 15,
       "covers": [
         "Reliability",
-        "Hardware faults",
-        "Software errors",
-        "Human errors",
-        "How important is reliability?"
+        "Hardware Faults",
+        "Software Errors",
+        "Human Errors",
+        "How Important Is Reliability?"
       ],
       "terms": [],
       "key_takeaways": []
@@ -55,16 +55,16 @@
       "id": "ch01.s03",
       "title": "Scalability",
       "book_pages": [
-        8,
-        16
+        10,
+        18
       ],
       "file": "sections/03-scalability.md",
       "estimated_minutes": 27,
       "covers": [
         "Scalability",
-        "Describing load",
-        "Describing performance",
-        "Approaches for coping with load"
+        "Describing Load",
+        "Describing Performance",
+        "Approaches for Coping with Load"
       ],
       "terms": [],
       "key_takeaways": []
@@ -73,16 +73,16 @@
       "id": "ch01.s04",
       "title": "Maintainability",
       "book_pages": [
-        16,
-        20
+        18,
+        22
       ],
       "file": "sections/04-maintainability.md",
       "estimated_minutes": 15,
       "covers": [
         "Maintainability",
-        "Operability: making life easy for operations",
-        "Simplicity: managing complexity",
-        "Evolvability: making change easy"
+        "Operability: Making Life Easy for Operations",
+        "Simplicity: Managing Complexity",
+        "Evolvability: Making Change Easy"
       ],
       "terms": [],
       "key_takeaways": []

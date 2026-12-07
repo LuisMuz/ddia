@@ -2,13 +2,36 @@
 
 Short records, newest first. Format: date, decision, why, alternatives.
 
+## D-008 · 2026-12-06 · Frontend package manager: bun
+- **Decision:** Use bun for the frontend (`bun install`, `bun run`, `bunx`), not npm. The stack is otherwise as in
+  spec §3. Bun is installed at `~/.bun/bin/bun`. The Makefile adds that directory to PATH, so make targets work
+  before the shell profile is reloaded.
+- **Why:** User request after reviewing P0.2.
+- **Alternatives:** npm (spec default).
+
+## D-007 · 2026-12-06 · Switch to the final 1st edition (12 chapters)
+- **Decision:** The user supplied `source/ddia-new.pdf`, the 1st edition First Release (O'Reilly, March 2017,
+  613 PDF pages, 12 chapters, with a Glossary on p.553 and an Index on p.559), and asked to drop the early release.
+  `source/ddia.pdf` now links to it, and the old PDF was deleted. Page numbers are this edition's printed pages
+  (PDF page = printed page + 22). Extraction, stubs and units were all regenerated.
+- **Effects:**
+  - D-002's page numbers and D-004 (C12 blocked) no longer apply.
+  - The D-003 rule is kept: split level-1 headings of 14 or more pages. This gives 58 sections in 12 modules.
+  - The D-005 unit splits were recomputed: C02a/b, C03a/b, C04, C05a/b, C06, C07a/b, C08a/b, C09a/b/c,
+    C10a/b, C11a (s01–s03) / C11b (s04–s05), and C12a (s01–s03) / C12b (s04–s06).
+  - Checkpoint D covers C10a–C12b.
+  - Section IDs were renumbered once. This was safe: no learner data or content existed yet, and the stubs were
+    regenerated from scratch. From here on, IDs are frozen.
+- **Why:** The final text is what the learner reads, and it includes Ch 12.
+- **Alternatives:** Keep the early release (missing Ch 12; different pagination from the print book).
+
 ## D-006 · 2026-12-06 · Checkpoints are also units in the ledger
 - **Decision:** Units A, B, C and D sit in `units` in build order, mirroring the `checkpoints` object, so
   `next_unit` reaches them naturally. A stops for user review; B, C and D cross-link terms within a part and add a tag.
 - **Why:** If checkpoints exist only in a side object, nothing ever schedules them.
 - **Alternatives:** Leave checkpoints outside `units` and rely on the agent to remember them (fragile).
 
-## D-005 · 2026-12-06 · Phase 2 unit splits (~30 book pages per unit)
+## D-005 · 2026-12-06 · Phase 2 unit splits (~30 book pages per unit) — superseded by D-007
 - **Decision:** 20 content units plus C12, built from the stub sections:
   C02a (s01–s03) / C02b (s04–s05), C03a (s01–s02) / C03b (s03–s04), C04, C05a (s01–s03) / C05b (s04–s05), C06,
   C07a (s01–s03) / C07b (s04–s05), C08a (s01–s03) / C08b (s04–s05), C09a (s01–s03) / C09b (s04–s05) /
@@ -19,14 +42,14 @@ Short records, newest first. Format: date, decision, why, alternatives.
 - **Why:** Spec §8 budget: about 30 pages of extract per session. Units split at section boundaries.
 - **Alternatives:** One unit per chapter (Ch 9 is 55 pages; too big for one session).
 
-## D-004 · 2026-12-06 · Chapter 12 is missing: unit C12 is blocked
+## D-004 · 2026-12-06 · Chapter 12 is missing: unit C12 is blocked — superseded by D-007
 - **Decision:** The supplied PDF is the 1st edition's *Sixth Early Release* (2016-07-11). Its TOC lists 11 chapters,
   the file stops partway through Ch 11's reference list, and there is no glossary or index. The course has
   11 modules. C12 ("The Future of Data Systems") is in the ledger as `blocked`, and Checkpoint D does not depend on it.
 - **Why:** Spec §2: the PDF's TOC is the only source of truth; we do not write Ch 12 from memory.
 - **Alternatives:** Write Ch 12 from memory (violates the accuracy rules). Unblock if the user provides a copy containing it.
 
-## D-003 · 2026-12-06 · Module sections = TOC level-1 headings, long ones split
+## D-003 · 2026-12-06 · Module sections = TOC level-1 headings, long ones split (rule kept; numbers updated in D-007)
 - **Decision:** One section per TOC level-1 heading inside a chapter. "Summary" is not a section; it feeds the
   module summary and key takeaways. Level-1 headings over ~13 pages are split at level-2 boundaries
   (table `SPLITS` in `scripts/build_stubs.py`). Each section lists the TOC headings it `covers`. The result is
@@ -37,7 +60,7 @@ Short records, newest first. Format: date, decision, why, alternatives.
   so splits had to be fixed now, before content exists.
 - **Alternatives:** Splitting later (would renumber section IDs, which the ID contract forbids).
 
-## D-002 · 2026-12-06 · Page numbers follow the learner's copy
+## D-002 · 2026-12-06 · Page numbers follow the learner's copy — page numbers superseded by D-007
 - **Decision:** All `book_pages` are this PDF's printed page numbers (PDF page = printed page + 22).
   This early release paginates differently from the final 2017 print (e.g. Ch 5 starts at p.145 here, p.151 in print).
   The PDF is `source/ddial.pdf`; `source/ddia.pdf` is a symlink to it, so the spec's path works.

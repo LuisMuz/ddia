@@ -5,12 +5,12 @@
   "title": "Storage and Retrieval",
   "slug": "storage-retrieval",
   "book_pages": [
-    67,
-    100
+    69,
+    103
   ],
   "references_pages": [
-    101,
-    106
+    104,
+    110
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,32 +21,32 @@
       "id": "ch03.s01",
       "title": "Hash Indexes, SSTables and LSM-Trees",
       "book_pages": [
-        68,
-        77
+        70,
+        79
       ],
       "file": "sections/01-hash-indexes-sstables-lsm-trees.md",
       "estimated_minutes": 30,
       "covers": [
-        "Data Structures that Power Your Database",
-        "Hash indexes",
-        "SSTables and LSM-trees"
+        "Data Structures That Power Your Database",
+        "Hash Indexes",
+        "SSTables and LSM-Trees"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch03.s02",
-      "title": "B-Trees and Other Indexing Structures",
+      "title": "B-Trees, LSM-Trees Compared, and Other Indexes",
       "book_pages": [
-        77,
-        87
+        79,
+        90
       ],
-      "file": "sections/02-b-trees-other-indexing-structures.md",
-      "estimated_minutes": 33,
+      "file": "sections/02-b-trees-lsm-trees-compared-other.md",
+      "estimated_minutes": 36,
       "covers": [
-        "B-trees",
-        "Other indexing structures",
-        "Keeping everything in memory"
+        "B-Trees",
+        "Comparing B-Trees and LSM-Trees",
+        "Other Indexing Structures"
       ],
       "terms": [],
       "key_takeaways": []
@@ -55,34 +55,34 @@
       "id": "ch03.s03",
       "title": "Transaction Processing or Analytics?",
       "book_pages": [
-        87,
-        93
+        90,
+        95
       ],
       "file": "sections/03-transaction-processing-or-analytics.md",
-      "estimated_minutes": 21,
+      "estimated_minutes": 18,
       "covers": [
         "Transaction Processing or Analytics?",
-        "Data warehousing",
-        "Stars and snowflakes: schemas for analytics"
+        "Data Warehousing",
+        "Stars and Snowflakes: Schemas for Analytics"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch03.s04",
-      "title": "Column-oriented storage",
+      "title": "Column-Oriented Storage",
       "book_pages": [
-        93,
-        100
+        95,
+        103
       ],
       "file": "sections/04-column-oriented-storage.md",
-      "estimated_minutes": 24,
+      "estimated_minutes": 27,
       "covers": [
-        "Column-oriented storage",
-        "Column compression",
-        "Sort order in column storage",
-        "Writing to column-oriented storage",
-        "Aggregation: Data cubes and materialized views"
+        "Column-Oriented Storage",
+        "Column Compression",
+        "Sort Order in Column Storage",
+        "Writing to Column-Oriented Storage",
+        "Aggregation: Data Cubes and Materialized Views"
       ],
       "terms": [],
       "key_takeaways": []

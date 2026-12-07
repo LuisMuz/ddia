@@ -1,0 +1,120 @@
+{
+  "id": "ch12",
+  "part": 3,
+  "order": 12,
+  "title": "The Future of Data Systems",
+  "slug": "future-of-data-systems",
+  "book_pages": [
+    489,
+    544
+  ],
+  "references_pages": [
+    545,
+    552
+  ],
+  "content_status": "stub",
+  "summary": "",
+  "learning_objectives": [],
+  "prerequisites": [],
+  "sections": [
+    {
+      "id": "ch12.s01",
+      "title": "Data Integration",
+      "book_pages": [
+        490,
+        499
+      ],
+      "file": "sections/01-data-integration.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Data Integration",
+        "Combining Specialized Tools by Deriving Data",
+        "Batch and Stream Processing"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch12.s02",
+      "title": "Unbundling Databases: Composing Storage and Designing Around Dataflow",
+      "book_pages": [
+        499,
+        509
+      ],
+      "file": "sections/02-unbundling-databases-composing-storage-designing-around.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "Unbundling Databases",
+        "Composing Data Storage Technologies",
+        "Designing Applications Around Dataflow"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch12.s03",
+      "title": "Observing Derived State",
+      "book_pages": [
+        509,
+        515
+      ],
+      "file": "sections/03-observing-derived-state.md",
+      "estimated_minutes": 21,
+      "covers": [
+        "Observing Derived State"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch12.s04",
+      "title": "Aiming for Correctness: End-to-End Arguments and Constraints",
+      "book_pages": [
+        515,
+        524
+      ],
+      "file": "sections/04-aiming-correctness-end-end-arguments-constraints.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Aiming for Correctness",
+        "The End-to-End Argument for Databases",
+        "Enforcing Constraints"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch12.s05",
+      "title": "Timeliness, Integrity, and Auditing",
+      "book_pages": [
+        524,
+        533
+      ],
+      "file": "sections/05-timeliness-integrity-auditing.md",
+      "estimated_minutes": 30,
+      "covers": [
+        "Timeliness and Integrity",
+        "Trust, but Verify"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch12.s06",
+      "title": "Doing the Right Thing",
+      "book_pages": [
+        533,
+        543
+      ],
+      "file": "sections/06-doing-right-thing.md",
+      "estimated_minutes": 33,
+      "covers": [
+        "Doing the Right Thing",
+        "Predictive Analytics",
+        "Privacy and Tracking"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    }
+  ]
+}

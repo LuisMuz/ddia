@@ -5,12 +5,12 @@
   "title": "The Trouble with Distributed Systems",
   "slug": "trouble-with-distributed-systems",
   "book_pages": [
-    265,
-    302
+    273,
+    311
   ],
   "references_pages": [
-    303,
-    310
+    312,
+    320
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,14 +21,14 @@
       "id": "ch08.s01",
       "title": "Faults and Partial Failures",
       "book_pages": [
-        266,
-        269
+        274,
+        277
       ],
       "file": "sections/01-faults-partial-failures.md",
       "estimated_minutes": 12,
       "covers": [
         "Faults and Partial Failures",
-        "Cloud computing and supercomputing"
+        "Cloud Computing and Supercomputing"
       ],
       "terms": [],
       "key_takeaways": []
@@ -37,17 +37,17 @@
       "id": "ch08.s02",
       "title": "Unreliable Networks",
       "book_pages": [
-        269,
-        278
+        277,
+        287
       ],
       "file": "sections/02-unreliable-networks.md",
-      "estimated_minutes": 30,
+      "estimated_minutes": 33,
       "covers": [
         "Unreliable Networks",
-        "Network faults in practice",
-        "Detecting faults",
-        "Timeouts and unbounded delays",
-        "Synchronous vs. asynchronous networks"
+        "Network Faults in Practice",
+        "Detecting Faults",
+        "Timeouts and Unbounded Delays",
+        "Synchronous Versus Asynchronous Networks"
       ],
       "terms": [],
       "key_takeaways": []
@@ -56,16 +56,16 @@
       "id": "ch08.s03",
       "title": "Unreliable Clocks",
       "book_pages": [
-        278,
-        287
+        287,
+        295
       ],
       "file": "sections/03-unreliable-clocks.md",
-      "estimated_minutes": 30,
+      "estimated_minutes": 27,
       "covers": [
         "Unreliable Clocks",
-        "Monotonic vs. time-of-day clocks",
-        "Clock synchronization and accuracy",
-        "Relying on synchronized clocks"
+        "Monotonic Versus Time-of-Day Clocks",
+        "Clock Synchronization and Accuracy",
+        "Relying on Synchronized Clocks"
       ],
       "terms": [],
       "key_takeaways": []
@@ -74,31 +74,31 @@
       "id": "ch08.s04",
       "title": "Process Pauses",
       "book_pages": [
-        287,
-        291
+        295,
+        300
       ],
       "file": "sections/04-process-pauses.md",
-      "estimated_minutes": 15,
+      "estimated_minutes": 18,
       "covers": [
-        "Process pauses"
+        "Process Pauses"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch08.s05",
-      "title": "Knowledge, Truth and Lies",
+      "title": "Knowledge, Truth, and Lies",
       "book_pages": [
-        291,
-        302
+        300,
+        310
       ],
       "file": "sections/05-knowledge-truth-lies.md",
-      "estimated_minutes": 36,
+      "estimated_minutes": 33,
       "covers": [
-        "Knowledge, Truth and Lies",
-        "The truth is defined by the majority",
-        "Byzantine faults",
-        "System model and reality"
+        "Knowledge, Truth, and Lies",
+        "The Truth Is Defined by the Majority",
+        "Byzantine Faults",
+        "System Model and Reality"
       ],
       "terms": [],
       "key_takeaways": []

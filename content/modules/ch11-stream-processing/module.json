@@ -5,12 +5,12 @@
   "title": "Stream Processing",
   "slug": "stream-processing",
   "book_pages": [
-    425,
-    463
+    439,
+    480
   ],
   "references_pages": [
-    464,
-    469
+    481,
+    488
   ],
   "content_status": "stub",
   "summary": "",
@@ -21,67 +21,81 @@
       "id": "ch11.s01",
       "title": "Transmitting Event Streams",
       "book_pages": [
-        426,
-        436
+        440,
+        451
       ],
       "file": "sections/01-transmitting-event-streams.md",
-      "estimated_minutes": 33,
+      "estimated_minutes": 36,
       "covers": [
         "Transmitting Event Streams",
-        "Messaging systems",
-        "Partitioned logs"
+        "Messaging Systems",
+        "Partitioned Logs"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch11.s02",
-      "title": "Databases and streams",
+      "title": "Keeping Systems in Sync and Change Data Capture",
       "book_pages": [
-        436,
-        448
+        451,
+        457
       ],
-      "file": "sections/02-databases-streams.md",
-      "estimated_minutes": 39,
+      "file": "sections/02-keeping-systems-in-sync-change-data.md",
+      "estimated_minutes": 21,
       "covers": [
-        "Databases and streams",
-        "Keeping systems in sync",
-        "Change data capture",
-        "Event sourcing",
-        "State, streams, and immutability"
+        "Databases and Streams",
+        "Keeping Systems in Sync",
+        "Change Data Capture"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch11.s03",
-      "title": "Processing Streams: Uses and Reasoning About Time",
+      "title": "Event Sourcing, State and Immutability",
       "book_pages": [
-        448,
-        457
+        457,
+        464
       ],
-      "file": "sections/03-processing-streams-uses-reasoning-about-time.md",
-      "estimated_minutes": 30,
+      "file": "sections/03-event-sourcing-state-immutability.md",
+      "estimated_minutes": 24,
       "covers": [
-        "Processing Streams",
-        "Uses of stream processing",
-        "Reasoning about time"
+        "Event Sourcing",
+        "State, Streams, and Immutability"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch11.s04",
+      "title": "Processing Streams: Uses and Reasoning About Time",
+      "book_pages": [
+        464,
+        472
+      ],
+      "file": "sections/04-processing-streams-uses-reasoning-about-time.md",
+      "estimated_minutes": 27,
+      "covers": [
+        "Processing Streams",
+        "Uses of Stream Processing",
+        "Reasoning About Time"
+      ],
+      "terms": [],
+      "key_takeaways": []
+    },
+    {
+      "id": "ch11.s05",
       "title": "Stream Joins and Fault Tolerance",
       "book_pages": [
-        457,
-        462
+        472,
+        479
       ],
-      "file": "sections/04-stream-joins-fault-tolerance.md",
-      "estimated_minutes": 18,
+      "file": "sections/05-stream-joins-fault-tolerance.md",
+      "estimated_minutes": 24,
       "covers": [
-        "Stream joins",
-        "Fault tolerance"
+        "Stream Joins",
+        "Fault Tolerance"
       ],
       "terms": [],
       "key_takeaways": []

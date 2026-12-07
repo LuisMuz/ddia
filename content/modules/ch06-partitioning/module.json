@@ -5,12 +5,12 @@
   "title": "Partitioning",
   "slug": "partitioning",
   "book_pages": [
-    191,
-    208
+    199,
+    217
   ],
   "references_pages": [
-    209,
-    212
+    218,
+    220
   ],
   "content_status": "stub",
   "summary": "",
@@ -19,83 +19,83 @@
   "sections": [
     {
       "id": "ch06.s01",
-      "title": "Partitioning and replication",
+      "title": "Partitioning and Replication",
       "book_pages": [
-        192,
-        193
+        200,
+        201
       ],
       "file": "sections/01-partitioning-replication.md",
       "estimated_minutes": 10,
       "covers": [
-        "Partitioning and replication"
+        "Partitioning and Replication"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch06.s02",
-      "title": "Partitioning of key-value data",
+      "title": "Partitioning of Key-Value Data",
       "book_pages": [
-        193,
-        197
+        201,
+        206
       ],
       "file": "sections/02-partitioning-key-value-data.md",
-      "estimated_minutes": 15,
+      "estimated_minutes": 18,
       "covers": [
-        "Partitioning of key-value data",
-        "Partitioning by key range",
-        "Partitioning by hash of key",
-        "Skewed workloads and relieving hot spots"
+        "Partitioning of Key-Value Data",
+        "Partitioning by Key Range",
+        "Partitioning by Hash of Key",
+        "Skewed Workloads and Relieving Hot Spots"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch06.s03",
-      "title": "Partitioning and secondary indexes",
+      "title": "Partitioning and Secondary Indexes",
       "book_pages": [
-        197,
-        201
+        206,
+        209
       ],
       "file": "sections/03-partitioning-secondary-indexes.md",
-      "estimated_minutes": 15,
+      "estimated_minutes": 12,
       "covers": [
-        "Partitioning and secondary indexes",
-        "Partitioning secondary indexes by document",
-        "Partitioning secondary indexes by term"
+        "Partitioning and Secondary Indexes",
+        "Partitioning Secondary Indexes by Document",
+        "Partitioning Secondary Indexes by Term"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch06.s04",
-      "title": "Rebalancing partitions",
+      "title": "Rebalancing Partitions",
       "book_pages": [
-        201,
-        205
+        209,
+        214
       ],
       "file": "sections/04-rebalancing-partitions.md",
-      "estimated_minutes": 15,
+      "estimated_minutes": 18,
       "covers": [
-        "Rebalancing partitions",
-        "Strategies for rebalancing",
-        "Operations: automatic or manual rebalancing"
+        "Rebalancing Partitions",
+        "Strategies for Rebalancing",
+        "Operations: Automatic or Manual Rebalancing"
       ],
       "terms": [],
       "key_takeaways": []
     },
     {
       "id": "ch06.s05",
-      "title": "Request routing",
+      "title": "Request Routing",
       "book_pages": [
-        205,
-        208
+        214,
+        216
       ],
       "file": "sections/05-request-routing.md",
-      "estimated_minutes": 12,
+      "estimated_minutes": 10,
       "covers": [
-        "Request routing",
-        "Parallel query execution"
+        "Request Routing",
+        "Parallel Query Execution"
       ],
       "terms": [],
       "key_takeaways": []

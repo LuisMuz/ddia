@@ -5,12 +5,12 @@
   "title": "Transactions",
   "slug": "transactions",
   "book_pages": [
-    213,
-    258
+    221,
+    267
   ],
   "references_pages": [
-    259,
-    264
+    268,
+    272
   ],
   "content_status": "stub",
   "summary": "",
@@ -19,17 +19,17 @@
   "sections": [
     {
       "id": "ch07.s01",
-      "title": "The slippery concept of a transaction",
+      "title": "The Slippery Concept of a Transaction",
       "book_pages": [
-        214,
-        224
+        222,
+        233
       ],
       "file": "sections/01-slippery-concept-transaction.md",
-      "estimated_minutes": 33,
+      "estimated_minutes": 36,
       "covers": [
-        "The slippery concept of a transaction",
-        "The meaning of ACID",
-        "Single-object and multi-object operations"
+        "The Slippery Concept of a Transaction",
+        "The Meaning of ACID",
+        "Single-Object and Multi-Object Operations"
       ],
       "terms": [],
       "key_takeaways": []
@@ -38,15 +38,15 @@
       "id": "ch07.s02",
       "title": "Weak Isolation: Read Committed and Snapshot Isolation",
       "book_pages": [
-        224,
-        233
+        233,
+        242
       ],
       "file": "sections/02-weak-isolation-read-committed-snapshot-isolation.md",
       "estimated_minutes": 30,
       "covers": [
-        "Weak isolation levels",
-        "Read committed",
-        "Snapshot isolation and repeatable read"
+        "Weak Isolation Levels",
+        "Read Committed",
+        "Snapshot Isolation and Repeatable Read"
       ],
       "terms": [],
       "key_takeaways": []
@@ -55,14 +55,14 @@
       "id": "ch07.s03",
       "title": "Weak Isolation: Lost Updates, Write Skew and Phantoms",
       "book_pages": [
-        233,
-        242
+        242,
+        251
       ],
       "file": "sections/03-weak-isolation-lost-updates-write-skew.md",
       "estimated_minutes": 30,
       "covers": [
-        "Preventing lost updates",
-        "Preventing write skew and phantoms"
+        "Preventing Lost Updates",
+        "Write Skew and Phantoms"
       ],
       "terms": [],
       "key_takeaways": []
@@ -71,15 +71,15 @@
       "id": "ch07.s04",
       "title": "Serializability: Actual Serial Execution and Two-Phase Locking",
       "book_pages": [
-        242,
-        252
+        251,
+        261
       ],
       "file": "sections/04-serializability-actual-serial-execution-two-phase.md",
       "estimated_minutes": 33,
       "covers": [
         "Serializability",
-        "Actual serial execution",
-        "Two-phase locking (2PL)"
+        "Actual Serial Execution",
+        "Two-Phase Locking (2PL)"
       ],
       "terms": [],
       "key_takeaways": []
@@ -88,13 +88,13 @@
       "id": "ch07.s05",
       "title": "Serializable Snapshot Isolation (SSI)",
       "book_pages": [
-        252,
-        257
+        261,
+        266
       ],
       "file": "sections/05-serializable-snapshot-isolation-ssi.md",
       "estimated_minutes": 18,
       "covers": [
-        "Serializable snapshot isolation (SSI)"
+        "Serializable Snapshot Isolation (SSI)"
       ],
       "terms": [],
       "key_takeaways": []

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "book": {
-    "edition": "1st edition — O'Reilly Sixth Early Release (2016-07-11), pre-print; Ch 12 absent",
-    "chapters": 11,
+    "edition": "1st edition, First Release (O'Reilly, March 2017)",
+    "chapters": 12,
     "pdf": "source/ddia.pdf"
   },
-  "current_phase": 0,
+  "current_phase": 1,
   "checkpoints": {
     "A": {
       "status": "pending",
@@ -53,7 +53,9 @@
         "C10a",
         "C10b",
         "C11a",
-        "C11b"
+        "C11b",
+        "C12a",
+        "C12b"
       ]
     }
   },
@@ -96,7 +98,7 @@
       "id": "P0.2",
       "phase": 0,
       "title": "Extract PDF: edition, toc.json, chapter extracts, course.json, stub modules, Phase 2 units",
-      "status": "needs_review",
+      "status": "done",
       "depends_on": [
         "P0.1"
       ],
@@ -129,8 +131,8 @@
       ],
       "resume_note": "All sub-steps done; awaiting user confirmation (spec §11.4) of edition (Sixth Early Release, 11 ch, no ch12), section splits D-003, unit splits D-005, stack. On confirmation: run scripts/ledger.py finish P0.2 '<verification>' then start P1.1. Apply any requested changes first (re-run scripts/build_stubs.py; it only overwrites stub modules).",
       "started": "2026-12-06",
-      "completed": null,
-      "verified": "extracts: all pages present for 11 chapters; 165/165 TOC headings found in extracts; footers stripped; make state clean"
+      "completed": "2026-12-06",
+      "verified": "Final 1st edition (2017-03) extracted: 12 chapters, all page markers present, 181/181 TOC headings found, footers stripped; 12 stub modules / 58 sections; user reviewed and confirmed (edition, splits, stack + bun) on 2026-12-06"
     },
     {
       "id": "P1.1",
@@ -175,7 +177,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "Not started. Begin with project-setup: backend/ pyproject (FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, pytest, ruff, mypy) in a .venv.",
       "started": null,
       "completed": null,
       "verified": null
@@ -305,8 +307,8 @@
         "P1.3"
       ],
       "book_pages": [
-        1,
-        20
+        3,
+        22
       ],
       "sub_steps": [
         {
@@ -405,8 +407,8 @@
         "A"
       ],
       "book_pages": [
-        26,
-        48
+        28,
+        49
       ],
       "scope": {
         "module": "ch02",
@@ -465,8 +467,8 @@
         "C02a"
       ],
       "book_pages": [
-        48,
-        62
+        49,
+        63
       ],
       "scope": {
         "module": "ch02",
@@ -528,8 +530,8 @@
         "C02b"
       ],
       "book_pages": [
-        68,
-        87
+        70,
+        90
       ],
       "scope": {
         "module": "ch03",
@@ -587,8 +589,8 @@
         "C03a"
       ],
       "book_pages": [
-        87,
-        100
+        90,
+        103
       ],
       "scope": {
         "module": "ch03",
@@ -650,8 +652,8 @@
         "C03b"
       ],
       "book_pages": [
-        107,
-        135
+        111,
+        139
       ],
       "scope": {
         "module": "ch04",
@@ -746,8 +748,8 @@
         "B"
       ],
       "book_pages": [
-        146,
-        171
+        152,
+        177
       ],
       "scope": {
         "module": "ch05",
@@ -806,8 +808,8 @@
         "C05a"
       ],
       "book_pages": [
-        171,
-        186
+        177,
+        192
       ],
       "scope": {
         "module": "ch05",
@@ -869,8 +871,8 @@
         "C05b"
       ],
       "book_pages": [
-        191,
-        208
+        199,
+        217
       ],
       "scope": {
         "module": "ch06",
@@ -935,8 +937,8 @@
         "C06"
       ],
       "book_pages": [
-        214,
-        242
+        222,
+        251
       ],
       "scope": {
         "module": "ch07",
@@ -995,8 +997,8 @@
         "C07a"
       ],
       "book_pages": [
-        242,
-        258
+        251,
+        267
       ],
       "scope": {
         "module": "ch07",
@@ -1058,8 +1060,8 @@
         "C07b"
       ],
       "book_pages": [
-        266,
-        287
+        274,
+        295
       ],
       "scope": {
         "module": "ch08",
@@ -1118,8 +1120,8 @@
         "C08a"
       ],
       "book_pages": [
-        287,
-        302
+        295,
+        311
       ],
       "scope": {
         "module": "ch08",
@@ -1181,8 +1183,8 @@
         "C08b"
       ],
       "book_pages": [
-        312,
-        329
+        322,
+        339
       ],
       "scope": {
         "module": "ch09",
@@ -1241,8 +1243,8 @@
         "C09a"
       ],
       "book_pages": [
-        329,
-        343
+        339,
+        352
       ],
       "scope": {
         "module": "ch09",
@@ -1300,8 +1302,8 @@
         "C09b"
       ],
       "book_pages": [
-        343,
-        365
+        352,
+        374
       ],
       "scope": {
         "module": "ch09",
@@ -1395,8 +1397,8 @@
         "C"
       ],
       "book_pages": [
-        379,
-        406
+        391,
+        419
       ],
       "scope": {
         "module": "ch10",
@@ -1455,8 +1457,8 @@
         "C10a"
       ],
       "book_pages": [
-        406,
-        417
+        419,
+        430
       ],
       "scope": {
         "module": "ch10",
@@ -1511,20 +1513,21 @@
     {
       "id": "C11a",
       "phase": 2,
-      "title": "Ch 11 Streams — transmitting event streams, databases and streams",
+      "title": "Ch 11 Streams — event streams, CDC, event sourcing",
       "status": "pending",
       "depends_on": [
         "C10b"
       ],
       "book_pages": [
-        426,
-        448
+        440,
+        464
       ],
       "scope": {
         "module": "ch11",
         "sections": [
           "ch11.s01",
-          "ch11.s02"
+          "ch11.s02",
+          "ch11.s03"
         ],
         "finalizes_module": false
       },
@@ -1576,14 +1579,138 @@
         "C11a"
       ],
       "book_pages": [
-        448,
-        463
+        464,
+        480
       ],
       "scope": {
         "module": "ch11",
         "sections": [
-          "ch11.s03",
-          "ch11.s04"
+          "ch11.s04",
+          "ch11.s05"
+        ],
+        "finalizes_module": true
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "module-meta",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C12a",
+      "phase": 2,
+      "title": "Ch 12 Future — data integration, unbundling databases",
+      "status": "pending",
+      "depends_on": [
+        "C11b"
+      ],
+      "book_pages": [
+        490,
+        515
+      ],
+      "scope": {
+        "module": "ch12",
+        "sections": [
+          "ch12.s01",
+          "ch12.s02",
+          "ch12.s03"
+        ],
+        "finalizes_module": false
+      },
+      "sub_steps": [
+        {
+          "name": "sections",
+          "status": "pending"
+        },
+        {
+          "name": "terms",
+          "status": "pending"
+        },
+        {
+          "name": "quiz",
+          "status": "pending"
+        },
+        {
+          "name": "flashcards",
+          "status": "pending"
+        },
+        {
+          "name": "exercises",
+          "status": "pending"
+        },
+        {
+          "name": "resources",
+          "status": "pending"
+        },
+        {
+          "name": "validate",
+          "status": "pending"
+        },
+        {
+          "name": "self-review",
+          "status": "pending"
+        }
+      ],
+      "resume_note": "",
+      "started": null,
+      "completed": null,
+      "verified": null
+    },
+    {
+      "id": "C12b",
+      "phase": 2,
+      "title": "Ch 12 Future — correctness, integrity, doing the right thing",
+      "status": "pending",
+      "depends_on": [
+        "C12a"
+      ],
+      "book_pages": [
+        515,
+        544
+      ],
+      "scope": {
+        "module": "ch12",
+        "sections": [
+          "ch12.s04",
+          "ch12.s05",
+          "ch12.s06"
         ],
         "finalizes_module": true
       },
@@ -1636,7 +1763,7 @@
       "title": "Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3",
       "status": "pending",
       "depends_on": [
-        "C11b"
+        "C12b"
       ],
       "book_pages": null,
       "sub_steps": [
@@ -1658,52 +1785,6 @@
         }
       ],
       "resume_note": "",
-      "started": null,
-      "completed": null,
-      "verified": null
-    },
-    {
-      "id": "C12",
-      "phase": 2,
-      "title": "Ch 12 The Future of Data Systems — NOT in this PDF (early release); needs a copy that contains Ch 12",
-      "status": "blocked",
-      "depends_on": [],
-      "book_pages": null,
-      "sub_steps": [
-        {
-          "name": "sections",
-          "status": "pending"
-        },
-        {
-          "name": "terms",
-          "status": "pending"
-        },
-        {
-          "name": "quiz",
-          "status": "pending"
-        },
-        {
-          "name": "flashcards",
-          "status": "pending"
-        },
-        {
-          "name": "exercises",
-          "status": "pending"
-        },
-        {
-          "name": "resources",
-          "status": "pending"
-        },
-        {
-          "name": "validate",
-          "status": "pending"
-        },
-        {
-          "name": "self-review",
-          "status": "pending"
-        }
-      ],
-      "resume_note": "Blocked: source/ddia.pdf is the Sixth Early Release (2016-07-11) with 11 chapters. To unblock, the user supplies a PDF containing Ch 12; then re-run P0.2 extraction for it and add a ch12 stub. Checkpoint D does not depend on C12.",
       "started": null,
       "completed": null,
       "verified": null
@@ -1901,14 +1982,15 @@
       "verified": null
     }
   ],
-  "next_unit": null,
+  "next_unit": "P1.1",
   "totals": {
-    "units": 36,
-    "done": 1
+    "units": 37,
+    "done": 2
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
     "split_chapters": "In a/b/c units each unit writes its own sections, terms, quiz questions, flashcards, at least one exercise and resources for its sections, appending to the module's files. The unit with scope.finalizes_module=true also does module-meta: summary, learning_objectives, prerequisites, key takeaways from the book's Summary, content_status=complete (earlier units set content_status=draft).",
-    "page_refs": "book_pages use this copy's printed page numbers; PDF page = book page + 22."
+    "page_refs": "book_pages use the printed page numbers of the 1st edition (March 2017); PDF page = book page + 22. source/ddia.pdf links to source/ddia-new.pdf.",
+    "frontend_package_manager": "bun (not npm/yarn/pnpm): bun install, bun run <script>, bunx <tool>. Binary at ~/.bun/bin/bun; the Makefile adds it to PATH."
   }
 }
