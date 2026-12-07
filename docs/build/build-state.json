@@ -899,7 +899,7 @@
       "id": "C06",
       "phase": 2,
       "title": "Ch 6 Partitioning",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C05b"
       ],
@@ -957,7 +957,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
