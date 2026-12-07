@@ -40,7 +40,35 @@
         "ch09.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System (Leslie Lamport, 1978)",
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+      "kind": "paper",
+      "why": "Introduces happens-before and Lamport timestamps, the basis of section 9.4.",
+      "section_refs": [
+        "ch09.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Implementing Fault-Tolerant Services Using the State Machine Approach: A Tutorial (Fred B. Schneider, 1990)",
+      "url": "https://www.cs.cornell.edu/fbs/publications/SMSurvey.pdf",
+      "kind": "paper",
+      "why": "The classic tutorial on state machine replication: deterministic replicas applying the same ordered requests.",
+      "section_refs": [
+        "ch09.s05"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
-  "resources_todo": []
+  "resources_todo": [
+    {
+      "title": "The Log: What every software engineer should know about real-time data's unifying abstraction",
+      "kind": "article",
+      "author": "Jay Kreps (LinkedIn Engineering, 2013)",
+      "why": "Logs as the unifying abstraction behind replication, total order broadcast and stream processing.",
+      "note": "The LinkedIn engineering URL returned 404; find the current location."
+    }
+  ]
 }
