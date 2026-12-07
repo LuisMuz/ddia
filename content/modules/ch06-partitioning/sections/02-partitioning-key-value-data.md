@@ -66,20 +66,11 @@ Key range keeps neighbours together; hashing scatters them evenly.
 
 ```mermaid
 flowchart LR
-  subgraph KR["Key range"]
-    K1["P1: keys a–f"]
-    K2["P2: keys g–p"]
-    K3["P3: keys q–z"]
-  end
-  subgraph HP["Hash of key"]
-    H1["P1: hashes 0–33%"]
-    H2["P2: hashes 33–66%"]
-    H3["P3: hashes 66–100%"]
-  end
-  T["2026-12-07 sensor writes"] -->|"all land in one range"| K2
-  T -->|"spread by hash"| H1
-  T -->|"spread by hash"| H2
-  T -->|"spread by hash"| H3
+  T1["Key range: today's writes"] -->|"all of them"| K3["P3: newest dates (hot)"]
+  T1 -.-x|"none"| K1["P1, P2: older dates (idle)"]
+  T2["Hash of key: today's writes"] --> H1["P1"]
+  T2 --> H2["P2"]
+  T2 --> H3["P3"]
 ```
 
 ## Trade-offs
