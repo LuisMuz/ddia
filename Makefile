@@ -6,13 +6,13 @@ BUN ?= bun
 # Backend runs in backend/.venv, managed by uv.
 UV_RUN := cd backend && uv run
 
-.PHONY: help setup dev test test-backend lint validate content-sync migrate types api state extract check-tools
+.PHONY: help setup dev web test test-backend test-frontend lint lint-backend lint-frontend validate content-sync migrate types api state extract check-tools
 
 help:
-	@echo "make setup         install backend deps (uv sync)"
-	@echo "make dev           run backend + frontend (P1.3)"
-	@echo "make test          backend tests (+ frontend from P1.3)"
-	@echo "make lint          ruff + mypy for the backend"
+	@echo "make setup         install backend (uv) and frontend (bun) dependencies"
+	@echo "make dev           sync content, then run the API (:8000) and the web app (http://localhost:5173)"
+	@echo "make test          backend (pytest) and frontend (vitest + typecheck) tests"
+	@echo "make lint          ruff + mypy, eslint + prettier"
 	@echo "make validate      validate content/ (strict: warnings fail)"
 	@echo "make content-sync  validate, migrate the DB, upsert content (never touches learner data)"
 	@echo "make migrate       apply Alembic migrations to data/ddia.db"
@@ -24,16 +24,25 @@ help:
 
 setup:
 	cd backend && uv sync
+	cd frontend && $(BUN) install
 
-test: test-backend
+test: test-backend test-frontend
 
 test-backend:
 	$(UV_RUN) pytest
 
-lint:
+test-frontend:
+	cd frontend && $(BUN) run typecheck && $(BUN) run test
+
+lint: lint-backend lint-frontend
+
+lint-backend:
 	$(UV_RUN) ruff check app tests alembic/env.py
 	$(UV_RUN) ruff format --check app tests
 	$(UV_RUN) mypy
+
+lint-frontend:
+	cd frontend && $(BUN) run lint
 
 validate:
 	$(UV_RUN) python -m app.content.cli validate --strict
@@ -50,7 +59,7 @@ api:
 # API contract -> TypeScript. Run after changing app/api/schemas.py or any router; commit both files.
 types:
 	$(UV_RUN) python -m app.openapi_dump ../frontend/src/api/openapi.json
-	cd frontend && bunx openapi-typescript@7 src/api/openapi.json -o src/api/schema.d.ts
+	cd frontend && $(BUN) run types
 
 state:
 	$(PY) scripts/render_state.py
@@ -64,5 +73,9 @@ check-tools:
 	@echo "bun $$($(BUN) --version)"
 	@pdftotext -v 2>&1 | head -1
 
-dev:
-	@echo "'make $@' is not implemented yet (P1.3, see docs/build/STATE.md)"; exit 1
+# Runs both servers; Ctrl-C stops both.
+dev: content-sync
+	$(MAKE) -j2 api web
+
+web:
+	cd frontend && $(BUN) run dev

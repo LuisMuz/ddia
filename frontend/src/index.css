@@ -1,0 +1,162 @@
+/* DDIA Study — "survey chart" tokens (docs/DESIGN.md). */
+@import "tailwindcss";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+@theme {
+  /* Palette: roles, not decoration. Carmine is reserved for "you are here" and the one primary action. */
+  --color-paper: #eef1ec;
+  --color-paper-deep: #e3e8e1;
+  --color-ink: #1d2b3a;
+  --color-ink-soft: #46566a;
+  --color-contour: #8fa89a;
+  --color-water: #c9d6de;
+  --color-water-deep: #a9bcc8;
+  --color-carmine: #b3264a;
+  --color-carmine-deep: #8f1d3a;
+  --color-ochre: #c99a2e;
+  --color-lowland: #6f9a6b;
+
+  --font-read: "Literata Variable", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Modular scale, ratio 1.25, base 1rem = 16px. Reading text sits at --text-read. */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-read: 1.15rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-stretch: 87.5%; /* Archivo semi-condensed for all UI text */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-water);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-carmine);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Long-form reading: Literata, ~66ch measure, generous leading (serif needs a little more). */
+  .prose-read {
+    font-family: var(--font-read);
+    font-stretch: 100%;
+    font-size: var(--text-read);
+    line-height: 1.7;
+    max-width: 66ch;
+  }
+  .prose-read > * + * {
+    margin-top: 1em;
+  }
+  .prose-read h2 {
+    font-family: var(--font-ui);
+    font-stretch: 87.5%;
+    font-weight: 650;
+    font-size: var(--text-xl);
+    line-height: 1.25;
+    margin-top: 2.2em;
+    letter-spacing: -0.005em;
+  }
+  .prose-read h3 {
+    font-weight: 600;
+    font-size: var(--text-lg);
+    margin-top: 1.6em;
+  }
+  .prose-read a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-contour);
+    text-underline-offset: 0.18em;
+  }
+  .prose-read ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-read ol {
+    list-style: decimal;
+    padding-left: 1.3em;
+  }
+  .prose-read li + li {
+    margin-top: 0.35em;
+  }
+  .prose-read code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--color-paper-deep);
+    padding: 0.08em 0.3em;
+    border-radius: var(--radius-sm);
+  }
+  .prose-read pre {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+  .prose-read pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+  .prose-read table {
+    font-family: var(--font-ui);
+    font-stretch: 87.5%;
+    font-size: var(--text-sm);
+    border-collapse: collapse;
+    width: 100%;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-read th {
+    text-align: left;
+    font-weight: 650;
+    border-bottom: 2px solid var(--color-ink);
+    padding: 0.45rem 0.75rem 0.45rem 0;
+  }
+  .prose-read td {
+    border-bottom: 1px solid var(--color-water-deep);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    vertical-align: top;
+  }
+  .prose-read blockquote {
+    border-left: 3px solid var(--color-contour);
+    padding-left: 1rem;
+    color: var(--color-ink-soft);
+  }
+  mark {
+    background: color-mix(in srgb, var(--color-ochre) 35%, transparent);
+    color: inherit;
+    padding: 0 0.1em;
+    border-radius: 2px;
+  }
+}

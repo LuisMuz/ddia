@@ -1,0 +1,154 @@
+/** Data hooks: the only way components read or change server state. */
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+
+import { api, unwrap } from "../api/client";
+import type { AnswerIn, ExportFile, ProgressStatus, SearchKind } from "../api/types";
+import { learnerStateKeys, queryKeys } from "./queryKeys";
+
+function invalidateLearnerState(client: QueryClient): Promise<unknown> {
+  return Promise.all(learnerStateKeys.map((queryKey) => client.invalidateQueries({ queryKey })));
+}
+
+export function useCourse() {
+  return useQuery({ queryKey: queryKeys.course, queryFn: () => unwrap(api.GET("/api/course")) });
+}
+
+export function useModule(moduleId: string) {
+  return useQuery({
+    queryKey: queryKeys.module(moduleId),
+    queryFn: () => unwrap(api.GET("/api/modules/{module_id}", { params: { path: { module_id: moduleId } } })),
+  });
+}
+
+export function useSection(sectionId: string) {
+  return useQuery({
+    queryKey: queryKeys.section(sectionId),
+    queryFn: () => unwrap(api.GET("/api/sections/{section_id}", { params: { path: { section_id: sectionId } } })),
+  });
+}
+
+export function useSetSectionStatus(sectionId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (status: ProgressStatus) =>
+      unwrap(
+        api.PUT("/api/progress/sections/{section_id}", {
+          params: { path: { section_id: sectionId } },
+          body: { status },
+        }),
+      ),
+    onSuccess: () => invalidateLearnerState(client),
+  });
+}
+
+export function useRecordVisit() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (sectionId: string) =>
+      unwrap(
+        api.POST("/api/progress/sections/{section_id}/visit", { params: { path: { section_id: sectionId } } }),
+      ),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: queryKeys.course }),
+        client.invalidateQueries({ queryKey: queryKeys.dashboard }),
+      ]),
+  });
+}
+
+export function useGlossary(module: string | null, q: string) {
+  return useQuery({
+    queryKey: queryKeys.glossary(module, q),
+    queryFn: () =>
+      unwrap(api.GET("/api/glossary", { params: { query: { module: module ?? undefined, q: q || undefined } } })),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useTerm(slug: string) {
+  return useQuery({
+    queryKey: queryKeys.term(slug),
+    queryFn: () => unwrap(api.GET("/api/terms/{slug}", { params: { path: { slug } } })),
+  });
+}
+
+export function useSearch(q: string, kind: SearchKind | null) {
+  const trimmed = q.trim();
+  return useQuery({
+    queryKey: queryKeys.search(trimmed, kind),
+    queryFn: () =>
+      unwrap(api.GET("/api/search", { params: { query: { q: trimmed, type: kind ?? undefined } } })),
+    enabled: trimmed.length > 0,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useQuiz(moduleId: string) {
+  return useQuery({
+    queryKey: queryKeys.quiz(moduleId),
+    queryFn: () => unwrap(api.GET("/api/quiz/{module_id}", { params: { path: { module_id: moduleId } } })),
+  });
+}
+
+export function useAttempts(moduleId: string) {
+  return useQuery({
+    queryKey: queryKeys.attempts(moduleId),
+    queryFn: () =>
+      unwrap(api.GET("/api/quiz/{module_id}/attempts", { params: { path: { module_id: moduleId } } })),
+  });
+}
+
+export function useSubmitAttempt(moduleId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { answers: AnswerIn[]; started_at: string | null }) =>
+      unwrap(api.POST("/api/quiz/{module_id}/attempts", { params: { path: { module_id: moduleId } }, body })),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: queryKeys.attempts(moduleId) }),
+        invalidateLearnerState(client),
+      ]),
+  });
+}
+
+export function useNote(sectionId: string) {
+  return useQuery({
+    queryKey: queryKeys.note(sectionId),
+    queryFn: () => unwrap(api.GET("/api/notes/{section_id}", { params: { path: { section_id: sectionId } } })),
+  });
+}
+
+export function useSaveNote(sectionId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body_md: string) =>
+      unwrap(
+        api.PUT("/api/notes/{section_id}", { params: { path: { section_id: sectionId } }, body: { body_md } }),
+      ),
+    onSuccess: (note) => {
+      client.setQueryData(queryKeys.note(sectionId), note);
+      return Promise.all([
+        client.invalidateQueries({ queryKey: queryKeys.section(sectionId) }),
+        client.invalidateQueries({ queryKey: ["search"] }),
+        client.invalidateQueries({ queryKey: queryKeys.dashboard }),
+      ]);
+    },
+  });
+}
+
+export function useDashboard() {
+  return useQuery({ queryKey: queryKeys.dashboard, queryFn: () => unwrap(api.GET("/api/dashboard")) });
+}
+
+export function useExport() {
+  return useMutation({ mutationFn: () => unwrap(api.GET("/api/export")) });
+}
+
+export function useImport() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ file, force }: { file: ExportFile; force: boolean }) =>
+      unwrap(api.POST("/api/import", { params: { query: { force } }, body: file })),
+    onSuccess: () => client.invalidateQueries(),
+  });
+}
