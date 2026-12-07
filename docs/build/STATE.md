@@ -4,8 +4,8 @@
 
 - **Book:** 1st (2017) — O'Reilly Sixth Early Release, 2016-07-11; 11 chapters present (no ch12), 11 chapters (`source/ddia.pdf`)
 - **Current phase:** 0
-- **Units done:** 0 / 12
-- **Next unit:** P0.1
+- **Units done:** 1 / 12
+- **Next unit:** P0.2
 
 ## Checkpoints
 
@@ -20,8 +20,8 @@
 
 | | Unit | Phase | Title | Pages | Status | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
-| [~] | P0.1 | 0 | Repo scaffold, .gitignore, CLAUDE.md, ledger + state files |  | in_progress |  |
-| [ ] | P0.2 | 0 | Extract PDF: edition, toc.json, chapter extracts, course.json, stub modules, Phase 2 units |  | pending | P0.1 |
+| [x] | P0.1 | 0 | Repo scaffold, .gitignore, CLAUDE.md, ledger + state files |  | done |  |
+| [~] | P0.2 | 0 | Extract PDF: edition, toc.json, chapter extracts, course.json, stub modules, Phase 2 units |  | in_progress | P0.1 |
 | [ ] | P1.1 | 1 | Backend core: ORM models, Alembic, content schemas, validator, content-sync CLI, typed errors, tests |  | pending | P0.2 |
 | [ ] | P1.2 | 1 | Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types |  | pending | P1.1 |
 | [ ] | P1.3 | 1 | Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md) |  | pending | P1.2 |
@@ -35,8 +35,8 @@
 
 ## Active, blocked or awaiting review
 
-### P0.1 — in_progress
+### P0.2 — in_progress
 
-scaffold [ ], claude-md [ ], design-brief [ ], ledger [ ], commit [ ]
+detect-edition [x], toc [ ], extracts [ ], course-json [ ], stub-modules [ ], phase2-units [ ]
 
-Resume note: Creating scaffold and ledger.
+Resume note: Edition detected (Sixth Early Release). Next: write scripts/extract_pdf.py → source/toc.json + source/extracted/chNN.md.

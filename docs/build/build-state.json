@@ -39,41 +39,41 @@
       "id": "P0.1",
       "phase": 0,
       "title": "Repo scaffold, .gitignore, CLAUDE.md, ledger + state files",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "book_pages": null,
       "sub_steps": [
         {
           "name": "scaffold",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "claude-md",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "design-brief",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "ledger",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "commit",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "Creating scaffold and ledger.",
       "started": "2026-12-06",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-06",
+      "verified": "Files created: .gitignore, CLAUDE.md (<40 lines), docs/DESIGN.md, ledger, STATE.md, SESSION_LOG.md, DECISIONS.md, Makefile, README; make state ran clean; committed c4ca3e5"
     },
     {
       "id": "P0.2",
       "phase": 0,
       "title": "Extract PDF: edition, toc.json, chapter extracts, course.json, stub modules, Phase 2 units",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "P0.1"
       ],
@@ -81,7 +81,7 @@
       "sub_steps": [
         {
           "name": "detect-edition",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "toc",
@@ -104,8 +104,8 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
-      "started": null,
+      "resume_note": "Edition detected (Sixth Early Release). Next: write scripts/extract_pdf.py → source/toc.json + source/extracted/chNN.md.",
+      "started": "2026-12-06",
       "completed": null,
       "verified": null
     },
@@ -521,9 +521,9 @@
       "verified": null
     }
   ],
-  "next_unit": "P0.1",
+  "next_unit": "P0.2",
   "totals": {
     "units": 12,
-    "done": 0
+    "done": 1
   }
 }
