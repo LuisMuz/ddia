@@ -73,12 +73,14 @@ function SearchBox() {
         autoComplete="off"
         className="w-full rounded-sm border border-water-deep bg-paper px-3 py-1.5 pr-8 text-sm placeholder:text-ink-soft focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-carmine"
       />
-      <kbd
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-sm border border-water-deep px-1.5 text-xs text-ink-soft"
-      >
-        /
-      </kbd>
+      {!value && (
+        <kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-sm border border-water-deep px-1.5 text-xs text-ink-soft"
+        >
+          /
+        </kbd>
+      )}
     </form>
   );
 }
