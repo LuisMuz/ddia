@@ -402,7 +402,7 @@
       "id": "C02a",
       "phase": 2,
       "title": "Ch 2 Data Models — relational vs document, query languages",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "A"
       ],
@@ -454,7 +454,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
