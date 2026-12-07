@@ -169,12 +169,11 @@ Two votes with overlapping majorities (5 nodes): the election quorum and the pro
 so a newer epoch cannot go unnoticed.
 
 ```mermaid
-flowchart TB
-  E["Election for epoch 7: nodes 1, 2, 3 vote for node 1"] --> L["Node 1 leads epoch 7"]
-  L --> P["Proposal: nodes 3, 4, 5 accept"]
-  P --> O{"Node 3 is in both quorums: has it seen an epoch above 7?"}
-  O -->|"no"| D["Value decided; node 1 is still leader"]
-  O -->|"yes"| S["Node 1 steps down: a newer leader exists"]
+flowchart LR
+  E["Epoch 7 election: nodes 1, 2, 3"] --> P["Proposal accepted: nodes 3, 4, 5"]
+  P --> O{"Node 3 saw epoch > 7?"}
+  O -->|no| D["Decided; node 1 still leads"]
+  O -->|yes| S["Node 1 steps down"]
 ```
 
 ## Trade-offs
