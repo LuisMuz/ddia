@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · F-diagram-zoom Zoomable diagram modal (user feedback)
+- **Done:** user feedback said large diagrams render with tiny text. Every diagram now has an "Enlarge" button in its
+  top-right corner (the figure gained top padding so the button does not cover it). It opens `DiagramZoom`, a native
+  `<dialog>` portalled to `<body>` and titled with the diagram's caption. It starts fitted to the screen (up to 3×);
+  zoom with the buttons, the + / − / 0 keys or Ctrl+scroll (25–400%, keeping the centre in place); pan by dragging or
+  scrolling. Escape or Close returns focus to the button. The enlarged copy rewrites the SVG ids so markers and scoped
+  styles stay unique.
+- **Verified:** 4 new tests (frontend 32 passed), typecheck, lint and build pass; checked in Chrome on ch05.s04.
+- **Next:** Checkpoint C (still paused at the user's request; see its resume note).
+- **Open questions:** none.
+
 ## 2026-12-07 · C09c Chapter 9: two-phase commit and consensus (paused here)
 - **Done:** sections 9.6 (atomic commit, 2PC as a system of promises, coordinator failure, 3PC, XA and in-doubt locks;
   pp. 352–364) and 9.7 (consensus properties, epochs and overlapping quorums, limits of consensus, coordination and

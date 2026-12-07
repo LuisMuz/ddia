@@ -4,7 +4,7 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 24 / 38
+- **Units done:** 25 / 39
 - **Next unit:** C
 
 ## Checkpoints
@@ -44,6 +44,7 @@
 | [x] | C09a | 2 | Ch 9 Consistency — guarantees, linearizability | 322–339 | done | C08b |
 | [x] | C09b | 2 | Ch 9 Consistency — ordering, causality, total order broadcast | 339–352 | done | C09a |
 | [x] | C09c | 2 | Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination | 352–374 | done | C09b |
+| [x] | F-diagram-zoom | 3 | Framework: open a diagram in a zoomable modal from a button in its corner (user feedback: large diagrams render with tiny text) |  | done | C09c |
 | [ ] | C | 2 | Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2 |  | pending | C09c |
 | [ ] | C10a | 2 | Ch 10 Batch — Unix tools, MapReduce | 391–419 | pending | C |
 | [ ] | C10b | 2 | Ch 10 Batch — beyond MapReduce | 419–430 | pending | C10a |

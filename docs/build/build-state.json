@@ -1393,7 +1393,7 @@
       "id": "F-diagram-zoom",
       "phase": 3,
       "title": "Framework: open a diagram in a zoomable modal from a button in its corner (user feedback: large diagrams render with tiny text)",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C09c"
       ],
@@ -1413,13 +1413,13 @@
         },
         {
           "name": "verify",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "design/implement/test done: DiagramZoom.tsx (native dialog portalled to body, fit/zoom/pan/keys), Enlarge button in MermaidDiagram; 4 new tests. Next: verify in the browser.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Enlarge button on every diagram opens a native modal: fits to screen, zoom via buttons, +/-/0 keys and Ctrl+scroll, drag or scroll to pan, Escape closes and focus returns. Browser check on ch05.s04: fit 87%, keyboard zoom to 136% keeps the centre, drag pans, Escape closes, focus back on Enlarge, no leftover ids. Frontend 32 tests, typecheck, lint, build pass."
     },
     {
       "id": "C",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "F-diagram-zoom",
+  "next_unit": "C",
   "totals": {
     "units": 39,
-    "done": 24
+    "done": 25
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
