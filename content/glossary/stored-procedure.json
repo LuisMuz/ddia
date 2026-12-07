@@ -1,0 +1,10 @@
+{
+  "slug": "stored-procedure",
+  "term": "Stored procedure",
+  "aliases": [],
+  "definition": "Transaction code submitted to and run inside the database in one go, with no network round trips between statements. Required by serial-execution databases; modern ones use general-purpose languages.",
+  "related": [
+    "serial-execution"
+  ],
+  "first_section": "ch07.s04"
+}

@@ -7,7 +7,8 @@
     "mvcc",
     "read-skew",
     "repeatable-read",
-    "write-skew"
+    "write-skew",
+    "serializable-snapshot-isolation"
   ],
   "first_section": "ch07.s02"
 }

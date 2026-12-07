@@ -5,7 +5,8 @@
   "definition": "A write in one transaction that changes the result of a search query in another, such as inserting a booking another transaction checked was absent. There is no existing row to lock.",
   "related": [
     "write-skew",
-    "materializing-conflicts"
+    "materializing-conflicts",
+    "predicate-lock"
   ],
   "first_section": "ch07.s03"
 }

@@ -6,7 +6,8 @@
   "related": [
     "phantom",
     "lost-update",
-    "snapshot-isolation"
+    "snapshot-isolation",
+    "serializability"
   ],
   "first_section": "ch07.s03"
 }

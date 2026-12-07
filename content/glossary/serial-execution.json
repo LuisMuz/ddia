@@ -1,0 +1,13 @@
+{
+  "slug": "serial-execution",
+  "term": "Actual serial execution",
+  "aliases": [
+    "Single-threaded transaction processing"
+  ],
+  "definition": "Running transactions one at a time on a single thread, which is serializable by definition. Viable when data fits in memory and transactions are short stored procedures, as in VoltDB, Redis and Datomic.",
+  "related": [
+    "stored-procedure",
+    "serializability"
+  ],
+  "first_section": "ch07.s04"
+}

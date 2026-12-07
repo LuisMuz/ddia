@@ -103,7 +103,15 @@
         "Actual Serial Execution",
         "Two-Phase Locking (2PL)"
       ],
-      "terms": [],
+      "terms": [
+        "serializability",
+        "serial-execution",
+        "stored-procedure",
+        "two-phase-locking",
+        "predicate-lock",
+        "index-range-lock",
+        "deadlock"
+      ],
       "key_takeaways": []
     },
     {
@@ -118,7 +126,11 @@
       "covers": [
         "Serializable Snapshot Isolation (SSI)"
       ],
-      "terms": [],
+      "terms": [
+        "serializable-snapshot-isolation",
+        "pessimistic-concurrency-control",
+        "optimistic-concurrency-control"
+      ],
       "key_takeaways": []
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "slug": "pessimistic-concurrency-control",
+  "term": "Pessimistic concurrency control",
+  "aliases": [],
+  "definition": "Blocking whenever something might go wrong, waiting until it is safe to proceed, as in two-phase locking (or, at the extreme, serial execution).",
+  "related": [
+    "optimistic-concurrency-control",
+    "two-phase-locking"
+  ],
+  "first_section": "ch07.s05"
+}

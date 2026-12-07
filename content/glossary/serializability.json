@@ -1,0 +1,14 @@
+{
+  "slug": "serializability",
+  "term": "Serializability",
+  "aliases": [
+    "Serializable isolation"
+  ],
+  "definition": "The strongest isolation level: concurrent transactions produce the same result as if they had run one at a time in some order, preventing all race conditions. Implemented by serial execution, two-phase locking or SSI.",
+  "related": [
+    "serial-execution",
+    "two-phase-locking",
+    "serializable-snapshot-isolation"
+  ],
+  "first_section": "ch07.s04"
+}

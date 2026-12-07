@@ -1,0 +1,13 @@
+{
+  "slug": "index-range-lock",
+  "term": "Index-range lock",
+  "aliases": [
+    "Next-key locking"
+  ],
+  "definition": "An approximation of a predicate lock that locks a broader range of an index (such as all bookings for one room), safely covering phantoms at much lower cost. Falls back to a table lock without a suitable index.",
+  "related": [
+    "predicate-lock",
+    "two-phase-locking"
+  ],
+  "first_section": "ch07.s04"
+}

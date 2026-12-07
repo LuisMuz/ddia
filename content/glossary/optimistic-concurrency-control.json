@@ -1,0 +1,11 @@
+{
+  "slug": "optimistic-concurrency-control",
+  "term": "Optimistic concurrency control",
+  "aliases": [],
+  "definition": "Letting transactions proceed without blocking and checking at commit whether isolation was violated, aborting and retrying if so. Efficient at low contention, wasteful at high contention.",
+  "related": [
+    "pessimistic-concurrency-control",
+    "serializable-snapshot-isolation"
+  ],
+  "first_section": "ch07.s05"
+}

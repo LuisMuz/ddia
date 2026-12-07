@@ -1,0 +1,10 @@
+{
+  "slug": "deadlock",
+  "term": "Deadlock",
+  "aliases": [],
+  "definition": "Two or more transactions each waiting for a lock the other holds. The database detects it and aborts one transaction, which the application must retry. Frequent under two-phase locking.",
+  "related": [
+    "two-phase-locking"
+  ],
+  "first_section": "ch07.s04"
+}

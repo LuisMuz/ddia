@@ -1,0 +1,14 @@
+{
+  "slug": "serializable-snapshot-isolation",
+  "term": "Serializable snapshot isolation (SSI)",
+  "aliases": [
+    "SSI"
+  ],
+  "definition": "An optimistic algorithm that adds conflict detection to snapshot isolation: it tracks stale reads and writes that affect earlier reads, and aborts transactions whose premise changed. Used by PostgreSQL's serializable level.",
+  "related": [
+    "snapshot-isolation",
+    "optimistic-concurrency-control",
+    "serializability"
+  ],
+  "first_section": "ch07.s05"
+}

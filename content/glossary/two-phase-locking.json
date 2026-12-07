@@ -1,0 +1,16 @@
+{
+  "slug": "two-phase-locking",
+  "term": "Two-phase locking (2PL)",
+  "aliases": [
+    "2PL",
+    "Strong strict two-phase locking"
+  ],
+  "definition": "Serializability by locks: reads take shared locks, writes exclusive ones, all held until commit or abort, so readers and writers block each other. Not to be confused with two-phase commit.",
+  "related": [
+    "deadlock",
+    "predicate-lock",
+    "index-range-lock",
+    "pessimistic-concurrency-control"
+  ],
+  "first_section": "ch07.s04"
+}
