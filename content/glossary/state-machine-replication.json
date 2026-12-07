@@ -1,0 +1,10 @@
+{
+  "slug": "state-machine-replication",
+  "term": "State machine replication",
+  "aliases": [],
+  "definition": "Keeping replicas consistent by having each one apply the same deterministic operations in the same order, usually delivered by total order broadcast.",
+  "related": [
+    "total-order-broadcast"
+  ],
+  "first_section": "ch09.s05"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "total-order",
+  "term": "Total order",
+  "aliases": [],
+  "definition": "An ordering in which any two elements can be compared, like numbers. Linearizability totally orders all operations along a single timeline.",
+  "related": [
+    "partial-order",
+    "linearizability"
+  ],
+  "first_section": "ch09.s04"
+}

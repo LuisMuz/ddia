@@ -8,7 +8,8 @@
   "definition": "Operation A happens before B if B knows about, depends on or builds upon A. Then B may overwrite A; if neither happens before the other, they are concurrent and conflict.",
   "related": [
     "concurrency",
-    "version-vector"
+    "version-vector",
+    "causal-consistency"
   ],
   "first_section": "ch05.s05"
 }

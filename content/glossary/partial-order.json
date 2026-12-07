@@ -1,0 +1,11 @@
+{
+  "slug": "partial-order",
+  "term": "Partial order",
+  "aliases": [],
+  "definition": "An ordering in which some pairs of elements are incomparable, like sets where neither contains the other. Causality is a partial order: concurrent operations are not ordered.",
+  "related": [
+    "total-order",
+    "causal-consistency"
+  ],
+  "first_section": "ch09.s04"
+}

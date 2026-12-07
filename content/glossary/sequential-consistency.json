@@ -1,0 +1,13 @@
+{
+  "slug": "sequential-consistency",
+  "term": "Sequential consistency",
+  "aliases": [
+    "Timeline consistency"
+  ],
+  "definition": "A model in which all nodes see operations in one agreed order consistent with each client's order, but reads may lag behind the latest writes. Slightly weaker than linearizability.",
+  "related": [
+    "linearizability",
+    "total-order-broadcast"
+  ],
+  "first_section": "ch09.s05"
+}

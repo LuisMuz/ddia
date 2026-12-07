@@ -1,0 +1,12 @@
+{
+  "slug": "causal-consistency",
+  "term": "Causal consistency",
+  "aliases": [],
+  "definition": "A consistency model in which everyone sees causally related operations in causal order (if you see an effect you also see its cause), while concurrent operations may appear in any order. The strongest model that stays available during network partitions.",
+  "related": [
+    "linearizability",
+    "happens-before",
+    "lamport-timestamp"
+  ],
+  "first_section": "ch09.s04"
+}

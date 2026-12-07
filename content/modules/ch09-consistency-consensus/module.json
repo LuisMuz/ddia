@@ -89,7 +89,12 @@
         "Ordering and Causality",
         "Sequence Number Ordering"
       ],
-      "terms": [],
+      "terms": [
+        "partial-order",
+        "total-order",
+        "causal-consistency",
+        "lamport-timestamp"
+      ],
       "key_takeaways": []
     },
     {
@@ -104,7 +109,11 @@
       "covers": [
         "Total Order Broadcast"
       ],
-      "terms": [],
+      "terms": [
+        "total-order-broadcast",
+        "state-machine-replication",
+        "sequential-consistency"
+      ],
       "key_takeaways": []
     },
     {
