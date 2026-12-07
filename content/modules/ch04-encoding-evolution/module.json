@@ -12,10 +12,20 @@
     140,
     144
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "Applications change, but old and new code and old and new data must keep working together, often side by side during a rolling upgrade. This chapter looks at how data is encoded into bytes, from language-specific formats and JSON to Thrift, Protocol Buffers and Avro, and how each one handles schema changes. It then follows encoded data through databases, REST and RPC services, and message brokers and actors, showing what compatibility each path needs.",
+  "learning_objectives": [
+    "Define backward and forward compatibility and explain why rolling upgrades need both",
+    "Explain the problems of language-specific encodings and the subtle flaws of JSON, XML and CSV",
+    "Describe how Thrift and Protocol Buffers use field tags, and state their rules for adding, removing and changing fields",
+    "Explain Avro's writer's and reader's schemas, its resolution rules, and how a reader finds the writer's schema",
+    "List the merits of schema-based binary encodings, including dynamically generated schemas and code generation trade-offs",
+    "Analyse compatibility needs for dataflow through databases, services and message brokers, including preserving unknown fields",
+    "Explain why RPC cannot be a local function call, and how idempotence and API versioning address its problems"
+  ],
+  "prerequisites": [
+    "ch03"
+  ],
   "sections": [
     {
       "id": "ch04.s01",
@@ -37,7 +47,12 @@
         "encoding",
         "messagepack"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Old and new code and data coexist, so formats need backward (new reads old) and forward (old reads new) compatibility.",
+        "Language-specific serialization locks you into one language, invites remote code execution and neglects versioning.",
+        "JSON, XML and CSV are fine for interchange but vague about numbers and binary data.",
+        "Binary JSON variants save little because every record still carries its field names."
+      ]
     },
     {
       "id": "ch04.s02",
@@ -65,7 +80,12 @@
         "variable-length-integer",
         "object-container-file"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Thrift and Protocol Buffers replace field names with numeric tags that must never change or be reused.",
+        "Fields added later must be optional or have defaults; only optional fields can be removed.",
+        "Avro has no tags: the reader resolves the writer's schema against its own by field name, using defaults.",
+        "A schema is compact, always-current documentation and lets you check compatibility before deploying."
+      ]
     },
     {
       "id": "ch04.s03",
@@ -93,7 +113,12 @@
         "location-transparency",
         "idempotence"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "In a database, data outlives code: records from many schema versions coexist, and old code must not drop unknown fields.",
+        "RPC cannot be a local call: requests time out ambiguously, retries need idempotence, and latency varies.",
+        "With servers upgraded first, services need backward-compatible requests and forward-compatible responses.",
+        "Message brokers and actors send one-way asynchronous messages; any compatible encoding lets both sides deploy in any order."
+      ]
     }
   ]
 }
