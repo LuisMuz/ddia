@@ -808,7 +808,7 @@
         },
         {
           "name": "flashcards",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "exercises",
@@ -827,7 +827,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "quiz done (13). Next: flashcards.",
+      "resume_note": "flashcards done (31). Next: exercises (2).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
