@@ -12,10 +12,20 @@
     193,
     198
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "Replication keeps copies of the same data on several machines, for availability, lower latency and read scaling. The hard part is handling changes. This chapter opens Part II on distributed data and compares the three approaches databases use: a single leader that streams changes to followers, several leaders that accept writes and must resolve conflicts, and leaderless designs built on quorums. It also covers what replication lag does to readers and how to detect concurrent writes.",
+  "learning_objectives": [
+    "Explain why data is distributed (scalability, fault tolerance, latency) and contrast shared-memory, shared-disk and shared-nothing architectures",
+    "Describe leader-based replication, compare synchronous, semi-synchronous and asynchronous followers, and set up a follower without downtime",
+    "Walk through failover and its failure modes, and compare statement-based, WAL-shipping, logical and trigger-based replication logs",
+    "Identify read-your-writes, monotonic-read and consistent-prefix anomalies under replication lag, and implement guarantees against them",
+    "Judge when multi-leader replication fits and choose conflict avoidance or resolution strategies, including CRDTs",
+    "Reason about quorums in leaderless replication: choose n, w and r, explain read repair, anti-entropy, sloppy quorums and their limits",
+    "Define happens-before and concurrency, and use version numbers and version vectors to keep and merge siblings without losing writes"
+  ],
+  "prerequisites": [
+    "ch04"
+  ],
   "sections": [
     {
       "id": "ch05.s01",
@@ -50,7 +60,12 @@
         "change-data-capture",
         "trigger-based-replication"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Distribute data for scalability, fault tolerance and latency; Part II focuses on shared-nothing systems.",
+        "A leader takes all writes and streams them to followers; synchronous followers trade write availability for durability.",
+        "Failover is risky: lost writes, split brain and badly chosen timeouts.",
+        "Logical (row-based) logs decouple replication from storage and enable change data capture."
+      ]
     },
     {
       "id": "ch05.s02",
@@ -75,7 +90,12 @@
         "consistent-prefix-reads",
         "replication-lag"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Asynchronous followers make reads scalable but eventually consistent, with no bound on lag.",
+        "Read-after-write consistency: users always see their own updates.",
+        "Monotonic reads: a user never sees older data after newer data.",
+        "Consistent prefix reads: writes are seen in the order they happened."
+      ]
     },
     {
       "id": "ch05.s03",
@@ -101,7 +121,12 @@
         "crdt",
         "operational-transformation"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Multi-leader replication fits several datacenters, offline clients and collaborative editing.",
+        "Concurrent writes on different leaders conflict and are detected late.",
+        "Resolution must converge: avoid conflicts, last write wins (lossy), merge, or keep versions; CRDTs automate merging.",
+        "Topologies trade fault tolerance against ordering problems."
+      ]
     },
     {
       "id": "ch05.s04",
@@ -126,7 +151,12 @@
         "sloppy-quorum",
         "hinted-handoff"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Leaderless replication writes to and reads from several replicas in parallel; there is no failover.",
+        "With w + r > n, read and write sets overlap, so reads usually see the latest write.",
+        "Read repair and anti-entropy bring stale replicas up to date.",
+        "Sloppy quorums and edge cases mean quorums tune staleness rather than guarantee freshness."
+      ]
     },
     {
       "id": "ch05.s05",
@@ -146,7 +176,12 @@
         "version-vector",
         "siblings"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Operations are concurrent when neither knew about the other, regardless of clock time.",
+        "Last write wins converges by silently discarding acknowledged writes.",
+        "Version numbers per key, or version vectors per replica, separate overwrites from concurrent writes.",
+        "Siblings must be merged by the application or a CRDT, with tombstones for deletions."
+      ]
     }
   ]
 }
