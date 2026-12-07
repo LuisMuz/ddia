@@ -680,7 +680,7 @@
       "id": "C04",
       "phase": 2,
       "title": "Ch 4 Encoding and Evolution",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C03b"
       ],
@@ -737,8 +737,8 @@
       ],
       "resume_note": "self-review done. Next: finish C04, then Checkpoint B.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 4.1-4.3 (pp. 111-140), 23 terms, 16 questions (6 scenarios), 30 cards, 3 exercises, 6 verified resources; ch04 complete. validate --strict clean; make test 111 + 28 passed; all three diagrams render with every label inside its box."
     },
     {
       "id": "B",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C04",
+  "next_unit": "B",
   "totals": {
     "units": 38,
-    "done": 12
+    "done": 13
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

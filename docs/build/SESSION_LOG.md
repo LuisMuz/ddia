@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C04 Chapter 4: encoding and evolution (module complete)
+- **Done:** sections 4.1 (compatibility, language-specific formats, JSON/XML/CSV, binary JSON; pp. 111–117),
+  4.2 (Thrift, Protocol Buffers, Avro, merits of schemas; pp. 117–128) and 4.3 (dataflow through databases,
+  REST/RPC and message passing, plus the summary; pp. 128–140). 23 terms, 16 questions (6 scenarios), 30 cards,
+  3 exercises (bytes of five encodings; compatibility drills with a CI check; dataflow failure drill) and 6 resources
+  opened on 2026-12-07. Module metadata written; ch04 is `complete`.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; diagrams render with every label inside its box.
+  The proto3 note now says only what the official guide shows: there is no `required` label.
+- **Next:** Checkpoint B (cross-link Part I terms, tag `v0.2-part1`).
+- **Open questions:** none.
+
 ## 2026-12-07 · C03b Chapter 3: analytics and column storage (module complete)
 - **Done:** sections 3.3 (OLTP vs OLAP, data warehouses, ETL, star and snowflake schemas; pp. 90–95) and 3.4
   (column storage, bitmap and run-length encoding, vectorized processing, sort orders, column-store writes,

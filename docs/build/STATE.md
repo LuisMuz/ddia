@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 12 / 38
-- **Next unit:** C04
+- **Units done:** 13 / 38
+- **Next unit:** B
 
 ## Checkpoints
 
@@ -32,7 +32,7 @@
 | [x] | F-diagram-labels | 3 | Framework: Mermaid node labels must fit their boxes (clipped when text wraps) |  | done | C02b |
 | [x] | C03a | 2 | Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees | 70–90 | done | C02b, F-diagram-labels |
 | [x] | C03b | 2 | Ch 3 Storage — OLTP vs OLAP, column-oriented storage | 90–103 | done | C03a |
-| [ ] | C04 | 2 | Ch 4 Encoding and Evolution | 111–139 | pending | C03b |
+| [x] | C04 | 2 | Ch 4 Encoding and Evolution | 111–139 | done | C03b |
 | [ ] | B | 2 | Checkpoint B: cross-link terms within Part I, validator clean across the part, tag v0.2-part1 |  | pending | C04 |
 | [ ] | C05a | 2 | Ch 5 Replication — leaders/followers, replication lag, multi-leader | 152–177 | pending | B |
 | [ ] | C05b | 2 | Ch 5 Replication — leaderless, quorums, concurrent writes | 177–192 | pending | C05a |
