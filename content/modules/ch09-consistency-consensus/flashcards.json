@@ -227,5 +227,142 @@
       "lamport-timestamp"
     ],
     "section_ref": "ch09.s05"
+  },
+  {
+    "id": "ch09.f26",
+    "front": "What is the atomic commit problem?",
+    "back": "Getting every node in a distributed transaction to agree on the same outcome: all commit or all abort. A form of consensus, usually solved with two-phase commit.",
+    "concepts": [
+      "atomic-commit"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f27",
+    "front": "How does two-phase commit work, in two sentences?",
+    "back": "Phase 1: the coordinator asks every participant to prepare; a yes vote is a promise to be able to commit. Phase 2: the coordinator writes its decision (commit only if all said yes) to its log, then sends it and retries until every participant applies it.",
+    "concepts": [
+      "two-phase-commit"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f28",
+    "front": "What is an in-doubt transaction, and why is it harmful?",
+    "back": "A participant that voted yes but has not heard the decision. It cannot commit or abort alone, so it holds its locks, even across restarts, until the coordinator recovers or an administrator intervenes.",
+    "concepts": [
+      "in-doubt-transaction"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f29",
+    "front": "What is XA, and where does its coordinator usually live?",
+    "back": "A 1991 standard C API for two-phase commit across heterogeneous systems such as different databases and message brokers; used through Java's JTA. The coordinator is often a library in the application process.",
+    "concepts": [
+      "xa-transactions"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f30",
+    "front": "What does the FLP result say, and why doesn't it stop real systems?",
+    "back": "Fischer, Lynch and Paterson's proof that no deterministic algorithm can always reach consensus if a node may crash, in the asynchronous model without clocks or timeouts. Timeouts or randomness make consensus solvable in practice.",
+    "concepts": [
+      "flp-result"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f31",
+    "front": "Three ways a naive 'send commit to all nodes' breaks atomicity?",
+    "back": "A node hits a constraint violation and aborts; a commit request is lost and that node times out; a node crashes before writing its commit record.",
+    "concepts": [
+      "atomic-commit"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f32",
+    "front": "Why doesn't three-phase commit fix 2PC's blocking in practice?",
+    "back": "It assumes bounded delays and response times; nonblocking atomic commit needs a perfect failure detector, and timeouts are not one.",
+    "concepts": [
+      "two-phase-commit"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f33",
+    "front": "Database-internal vs heterogeneous distributed transactions?",
+    "back": "Internal: same software on every node, so any protocol and optimisations; often works well. Heterogeneous (XA): different systems, lowest common denominator; operationally painful.",
+    "concepts": [
+      "xa-transactions"
+    ],
+    "section_ref": "ch09.s06"
+  },
+  {
+    "id": "ch09.f34",
+    "front": "State the four properties of consensus.",
+    "back": "Uniform agreement (no two nodes decide differently), integrity (no node decides twice), validity (the decided value was proposed), termination (every non-crashed node eventually decides). The first three are safety; termination is liveness and needs a majority.",
+    "concepts": [
+      "consensus"
+    ],
+    "section_ref": "ch09.s07"
+  },
+  {
+    "id": "ch09.f35",
+    "front": "What is an epoch number in consensus, and what are its names in Raft, Paxos and VSR?",
+    "back": "A monotonically increasing leadership period: the leader is unique within an epoch and higher epochs win. Raft: term; Paxos: ballot number; Viewstamped Replication: view number.",
+    "concepts": [
+      "epoch-number"
+    ],
+    "section_ref": "ch09.s07"
+  },
+  {
+    "id": "ch09.f36",
+    "front": "What does a membership service provide?",
+    "back": "A service, often built on consensus, that decides which nodes are currently live members of a cluster, so that all nodes agree on membership even though failure detection is unreliable.",
+    "concepts": [
+      "membership-service"
+    ],
+    "section_ref": "ch09.s07"
+  },
+  {
+    "id": "ch09.f37",
+    "front": "Three key differences between consensus and 2PC?",
+    "back": "Consensus elects its leader (2PC's coordinator is fixed), needs only a majority (2PC needs every yes), and defines recovery after a new leader, so it terminates if a majority is up.",
+    "concepts": [
+      "consensus",
+      "two-phase-commit"
+    ],
+    "section_ref": "ch09.s07"
+  },
+  {
+    "id": "ch09.f38",
+    "front": "Four things ZooKeeper or etcd provide?",
+    "back": "Linearizable atomic operations (locks and leases); total ordering (zxid fencing tokens); failure detection via sessions and ephemeral nodes; change notifications (watches).",
+    "concepts": [
+      "coordination-service"
+    ],
+    "section_ref": "ch09.s07"
+  },
+  {
+    "id": "ch09.f39",
+    "front": "Six problems equivalent to consensus?",
+    "back": "Linearizable compare-and-set; atomic transaction commit; total order broadcast; locks and leases; membership and coordination; uniqueness constraints.",
+    "concepts": [
+      "consensus"
+    ],
+    "section_ref": "ch09.s07"
+  },
+  {
+    "id": "ch09.f40",
+    "front": "Three options when a single leader fails?",
+    "back": "Wait for it to recover (blocks, no termination); manual failover by humans; automatic election via a proven consensus algorithm.",
+    "concepts": [
+      "consensus",
+      "leader-election"
+    ],
+    "section_ref": "ch09.s07"
   }
 ]
