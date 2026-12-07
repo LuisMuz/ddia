@@ -12,10 +12,20 @@
     104,
     110
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "What does a database actually do with your data, and how does it find it again? This chapter opens up storage engines. For transactions, there are two schools: log-structured engines (hash indexes, SSTables, LSM-trees) that only append and merge in the background, and B-trees that update fixed-size pages in place. For analytics, data warehouses lay data out by column, compress it hard and sort it to answer huge scans quickly.",
+  "learning_objectives": [
+    "Explain how an index trades write cost for read speed, and build up a log-structured store from an append-only log to an LSM-tree",
+    "Describe SSTables, memtables, compaction strategies and Bloom filters, and what each one fixes",
+    "Explain how B-trees look up, insert and stay crash-safe with a write-ahead log",
+    "Compare LSM-trees and B-trees on write amplification, throughput, tail latency, disk space and transactions",
+    "Choose between heap files, clustered, covering, concatenated and multi-dimensional indexes for a query",
+    "Distinguish OLTP from OLAP and explain why analytics moves into a data warehouse modelled as a star schema",
+    "Explain why column-oriented storage, compression and sort order speed up analytic queries, and how column stores still accept writes"
+  ],
+  "prerequisites": [
+    "ch02"
+  ],
   "sections": [
     {
       "id": "ch03.s01",
@@ -48,7 +58,12 @@
         "size-tiered-compaction",
         "leveled-compaction"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Appending to a log is the cheapest write; an index makes reads fast but every index slows writes.",
+        "A hash index keeps every key in memory; segments, compaction and tombstones keep the log bounded.",
+        "SSTables sort each segment by key, enabling mergesort merges, a sparse index and compression.",
+        "An LSM-tree buffers writes in a memtable (backed by a log) and flushes sorted SSTables; Bloom filters skip missing keys."
+      ]
     },
     {
       "id": "ch03.s02",
@@ -82,7 +97,12 @@
         "in-memory-database",
         "anti-caching"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "B-trees split data into fixed-size pages in a shallow balanced tree and overwrite pages in place.",
+        "A write-ahead log makes in-place updates crash-safe; latches protect pages from concurrent threads.",
+        "LSM-trees usually win on write throughput and disk space; B-trees on read speed, predictability and transactions.",
+        "Clustered and covering indexes trade write cost and space for fewer hops; multi-dimensional indexes handle 2D ranges."
+      ]
     },
     {
       "id": "ch03.s03",
@@ -108,7 +128,12 @@
         "dimension-table",
         "snowflake-schema"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "OLTP fetches a few records by key for users; OLAP scans and aggregates many records for analysts.",
+        "A data warehouse is a separate, read-only copy of all OLTP data, loaded by ETL, that analysts can query freely.",
+        "Star schemas put events in a huge fact table with foreign keys to descriptive dimension tables.",
+        "Same SQL on the surface, very different storage engines underneath."
+      ]
     },
     {
       "id": "ch03.s04",
@@ -136,7 +161,12 @@
         "column-family",
         "vectorized-processing"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Column stores read only the columns a query needs; every column file keeps rows in the same order.",
+        "Repetitive columns compress well with bitmaps and run-length encoding, and filters become bitwise operations.",
+        "Whole rows are sorted by chosen keys, which speeds range filters and compresses the first key best.",
+        "Writes go to an in-memory store merged in bulk; materialized views and cubes precompute aggregates at the cost of flexibility."
+      ]
     }
   ]
 }
