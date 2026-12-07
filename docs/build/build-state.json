@@ -329,7 +329,7 @@
         },
         {
           "name": "exercises",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "resources",
@@ -352,7 +352,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (46). Next: exercises (2-4 hands-on with hints and folded solutions).",
+      "resume_note": "exercises done (3). Next: resources (3-8 verified URLs via web fetch; resources_todo for unverifiable ones).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null,
