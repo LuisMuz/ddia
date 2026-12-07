@@ -1401,22 +1401,22 @@
       "sub_steps": [
         {
           "name": "design",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "implement",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "test",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "verify",
           "status": "pending"
         }
       ],
-      "resume_note": "User feedback 2026-12-07: big diagrams end up with small fonts; wants a top-right button that opens the diagram in a modal with zoom in/out.",
+      "resume_note": "design/implement/test done: DiagramZoom.tsx (native dialog portalled to body, fit/zoom/pan/keys), Enlarge button in MermaidDiagram; 4 new tests. Next: verify in the browser.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
