@@ -67,3 +67,39 @@ the plan does.
   is why the chapter requires map and reduce to be pure.
 
 </details>
+
+## Exercise 3: Who emigrated? Four query languages, one graph
+
+**Goal:** write the chapter's emigration query in SQL with a [[recursive-common-table-expression|recursive CTE]],
+then in a [[datalog|Datalog]]-style rule engine, and compare.
+
+**Steps:**
+
+1. In SQLite or PostgreSQL, create the `vertices` and `edges` tables from section 2.4 (indexes on both
+   `tail_vertex` and `head_vertex`). Load a small world: continents, countries, states or regions, cities, and five
+   people with `born_in` and `lives_in` edges at different levels (one person born "in a state", another "in a
+   city").
+2. Write the `WITH RECURSIVE` query that returns the names of people born in the United States who live in Europe.
+   Check the answer by hand.
+3. Write the same logic in Python as rules over a set of facts: `within_recursive` (rules 1 and 2) and `migrated`
+   (rule 3). Apply rules repeatedly until no new facts appear (a *fixpoint*), then answer the query.
+4. Add a new fact, such as a city inside an existing region, and rerun both versions without changing the queries.
+5. Optional: load the same data into Neo4j (or any engine that speaks Cypher) and run the four-line `MATCH` query.
+
+**Hints:** in SQLite, `json_extract(properties, '$.name')` reads a property. For the rule engine, store facts as
+tuples in a Python `set` and loop while the set keeps growing. Print the derived `within_recursive` facts to watch the
+recursion unfold.
+
+<details><summary>Solution outline</summary>
+
+- The recursive CTE starts from the target location and repeatedly adds vertices with a `within` edge into the set,
+  then joins `born_in` and `lives_in` edges against the two sets. It works for any depth, but it is long.
+- The rule version derives `within_recursive(place, name)` for every place and every enclosing name, exactly as in the
+  chapter's Idaho example, then `migrated` matches people against it. Rules are reusable: `within_recursive` also
+  answers "everything in Europe".
+- Adding a new city needs no query changes in any version. That is the [[graph-model|graph model's]] evolvability,
+  and the declarative queries keep up.
+- Cypher's `-[:WITHIN*0..]->` expresses the whole recursion in one clause, which is why the chapter compares 4 lines
+  with 29.
+
+</details>
