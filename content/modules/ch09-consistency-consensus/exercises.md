@@ -68,3 +68,39 @@ build uniqueness on [[total-order-broadcast|total order broadcast]] instead.
 - Local reads lag the log; reading through the log makes them linearizable at the cost of a round trip.
 
 </details>
+
+## Exercise 3: Strand a two-phase commit, then let Raft elect a leader
+
+**Goal:** experience an [[in-doubt-transaction|in-doubt transaction]] holding locks under
+[[two-phase-commit|two-phase commit]], and compare it with a [[consensus|consensus]] system that keeps making
+progress.
+
+**Steps:**
+
+1. Start two PostgreSQL containers with `max_prepared_transactions = 10`. Write a tiny Python coordinator: begin a
+   transaction on each database (move 100 from an account on db1 to one on db2), run `PREPARE TRANSACTION 'tx42'` on
+   both, append "commit tx42" to a local log file, then run `COMMIT PREPARED 'tx42'` on each.
+2. Kill the coordinator right after it commits on db2 but before db1. On db1, inspect `pg_prepared_xacts` and try to
+   update the locked row from another session: it blocks. Restart db1 and show that the prepared transaction and its
+   locks survive.
+3. Write the recovery routine: read the coordinator log and finish `tx42` on db1 with `COMMIT PREPARED`. Then delete
+   the log and act as the administrator: decide the outcome by inspecting both databases.
+4. Start a three-node etcd cluster. Use `etcdctl elect` (or a small client using an election API) so that three
+   "workers" compete for leadership. Kill the leader's etcd node and the leader process and watch a new leader take over.
+   Watch the Raft term (`etcdctl endpoint status -w table`) increase with each election.
+5. Partition one etcd member (`docker network disconnect`) and show that the two-node majority keeps accepting writes
+   while the isolated member cannot. Reconnect it and confirm it catches up.
+
+**Hints:** use `psycopg` with autocommit off; `PREPARE TRANSACTION` ends the session's transaction, and any session
+can later run `COMMIT PREPARED`. etcd's term appears as `RAFT TERM` in `endpoint status`.
+
+<details><summary>Solution outline</summary>
+
+- After the coordinator crash, db1's prepared transaction keeps its row locks, even across a restart, until someone
+  commits or rolls it back: 2PC blocks.
+- With the log, recovery is mechanical. Without it, the administrator must infer the outcome from the other
+  participant (db2 committed, so commit db1).
+- etcd elects a new leader with a higher term within a few election timeouts; the majority side of a partition keeps
+  working, the minority cannot write, and safety is never violated.
+
+</details>
