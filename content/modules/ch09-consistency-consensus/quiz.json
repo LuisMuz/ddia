@@ -372,5 +372,209 @@
       "linearizability"
     ],
     "difficulty": 2
+  },
+  {
+    "id": "ch09.q24",
+    "type": "single",
+    "prompt": "In two-phase commit, what does a participant promise when it votes yes to prepare?",
+    "options": [
+      "That it has already committed",
+      "That it will commit if asked, whatever happens, giving up the right to abort",
+      "That the coordinator will commit",
+      "That it will abort if any other participant fails"
+    ],
+    "answer": 1,
+    "explanation": "It guarantees it can commit under all circumstances (data on disk, constraints checked), giving up the right to abort, without committing yet.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "two-phase-commit"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q25",
+    "type": "true_false",
+    "prompt": "Two-phase commit (2PC) and two-phase locking (2PL) solve the same problem.",
+    "answer": false,
+    "explanation": "2PC provides atomic commit across nodes; 2PL provides serializable isolation. The similar names are a coincidence.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "two-phase-commit",
+      "two-phase-locking"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q26",
+    "type": "single",
+    "prompt": "The coordinator crashed after both participants voted yes; database 2 received commit but database 1 did not. What should database 1 do?",
+    "options": [
+      "Abort after a timeout",
+      "Commit after a timeout",
+      "Ask the application user",
+      "Wait for the coordinator to recover and tell it the outcome"
+    ],
+    "answer": 3,
+    "explanation": "It is in doubt: aborting would diverge from database 2 and committing could diverge from another participant. It must wait for the coordinator.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "in-doubt-transaction"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q27",
+    "type": "multi",
+    "prompt": "Which are real limitations of XA distributed transactions?",
+    "options": [
+      "An unreplicated coordinator is a single point of failure",
+      "Application servers holding the coordinator log stop being stateless",
+      "No cross-system deadlock detection or SSI",
+      "Any unavailable participant makes the transaction fail"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "All four: the coordinator can be a single point of failure, its log makes app servers stateful, XA cannot detect cross-system deadlocks or support SSI, and 2PC needs every participant, amplifying failures.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "xa-transactions",
+      "two-phase-commit"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q28",
+    "type": "scenario",
+    "prompt": "After a deployment, an application server running an XA transaction coordinator was replaced and its local disk discarded. Now several PostgreSQL rows stay locked and queries on them hang, even after restarting the database. Explain and resolve.",
+    "answer": "The coordinator's transaction log, which held the commit/abort decisions, was on the discarded disk, so prepared participants are orphaned in-doubt transactions. Correct 2PC keeps their locks across restarts, so they block other transactions. An administrator must inspect each prepared transaction (pg_prepared_xacts), find out whether any participant already committed, and apply the same outcome to the rest with COMMIT PREPARED or ROLLBACK PREPARED (a manual decision). Prevent it by keeping coordinator logs on durable, replicated storage, or by using a highly available coordinator. Heuristic decisions are a last resort that risks atomicity.",
+    "explanation": "The coordinator log is as important as the databases.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "in-doubt-transaction",
+      "xa-transactions"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch09.q29",
+    "type": "scenario",
+    "prompt": "A message consumer must update a database and acknowledge a broker message atomically, then send a confirmation email. The team proposes XA across the broker and database. Will this give exactly-once processing end to end?",
+    "answer": "XA can make the database write and the message acknowledgement atomic, so on failure both abort and redelivery is safe. But the email server does not take part in 2PC, so a retry after a failure can send the email twice. Exactly-once only covers systems in the atomic commit protocol; side effects outside it need idempotence (for example an outbox table written in the same transaction and a deduplicated sender) or must be accepted as at-least-once.",
+    "explanation": "Exactly-once needs every side effect inside the atomic commit or made idempotent.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "xa-transactions",
+      "atomic-commit"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q30",
+    "type": "single",
+    "prompt": "Why is the FLP impossibility result not a barrier to practical consensus?",
+    "options": [
+      "It assumes no timeouts or randomness, which real algorithms use",
+      "It only applies to Byzantine faults",
+      "It was later disproved",
+      "It only applies to two nodes"
+    ],
+    "answer": 0,
+    "explanation": "FLP assumes a deterministic algorithm in the asynchronous model with no clocks or timeouts; timeouts or randomness avoid it.",
+    "section_ref": "ch09.s06",
+    "concepts": [
+      "flp-result"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q31",
+    "type": "multi",
+    "prompt": "Which consensus properties are safety properties?",
+    "options": [
+      "Uniform agreement",
+      "Integrity",
+      "Validity",
+      "Termination"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Uniform agreement, integrity and validity are safety properties; termination is a liveness property.",
+    "section_ref": "ch09.s07",
+    "concepts": [
+      "consensus",
+      "safety-property"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q32",
+    "type": "single",
+    "prompt": "How many nodes does a majority-based consensus cluster need to tolerate two failures?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "A strict majority must remain: 3 of 5.",
+    "section_ref": "ch09.s07",
+    "concepts": [
+      "consensus"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch09.q33",
+    "type": "scenario",
+    "prompt": "Your three-node Raft cluster spans three regions. During periods of cross-region jitter, throughput collapses and the logs show frequent elections, though no node crashed. Explain and suggest mitigations.",
+    "answer": "Raft detects a failed leader by timeout; transient delays make followers think the leader is dead, so they start elections with higher terms and the cluster spends its time electing leaders instead of committing entries (safety is unaffected). Mitigations: raise election timeouts based on measured cross-region round-trip times; enable PreVote and CheckQuorum so partitioned or slow nodes do not disrupt a healthy leader; place a majority of voters in regions with good connectivity; or move latency-insensitive members to non-voting learner or read-only replicas.",
+    "explanation": "Timeout-based leader detection struggles with variable delays.",
+    "section_ref": "ch09.s07",
+    "concepts": [
+      "consensus",
+      "epoch-number",
+      "timeout"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch09.q34",
+    "type": "single",
+    "prompt": "Why must a consensus leader get a quorum to accept each proposal, rather than just deciding?",
+    "options": [
+      "To replicate data faster",
+      "Because the overlap with the election quorum reveals any newer leader with a higher epoch",
+      "Because 2PC requires it",
+      "To avoid using timeouts"
+    ],
+    "answer": 1,
+    "explanation": "The proposal quorum overlaps the latest election quorum, so if no node reports a higher epoch, the leader knows it has not been replaced.",
+    "section_ref": "ch09.s07",
+    "concepts": [
+      "epoch-number",
+      "quorum"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch09.q35",
+    "type": "scenario",
+    "prompt": "A team plans to store per-request session state (updated thousands of times per second) in ZooKeeper, since it is 'a strongly consistent key-value store'. Advise them.",
+    "answer": "ZooKeeper is designed for small, slowly changing coordination data held in memory and replicated by consensus on a small fixed ensemble: who leads which partition, configuration, membership. Every write goes through total order broadcast and majority voting, so high-churn runtime state would overload it and gain nothing. Keep session state in a database or cache built for that load (partitioned and replicated) and use ZooKeeper only for coordination (leader election, leases with fencing tokens, membership via ephemeral nodes and watches).",
+    "explanation": "Coordination services are for slowly changing coordination data.",
+    "section_ref": "ch09.s07",
+    "concepts": [
+      "coordination-service",
+      "membership-service"
+    ],
+    "difficulty": 2
   }
 ]
