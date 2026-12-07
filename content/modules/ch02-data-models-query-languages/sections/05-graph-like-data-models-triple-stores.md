@@ -90,15 +90,15 @@ sequence-similarity search (e.g. GenBank), particle-physics analysis at hundreds
 
 ## Diagram
 
-The three query styles side by side for the same question.
+Four ways to ask the same question, from most to least concise.
 
 ```mermaid
 flowchart TB
   Q["Who was born in the US and lives in Europe?"]
-  Q --> C["Cypher: MATCH (p)-[:BORN_IN]->()-[:WITHIN*0..]->(us), (p)-[:LIVES_IN]->()-[:WITHIN*0..]->(eu)"]
-  Q --> S["SPARQL: ?p :bornIn / :within* / :name 'United States'"]
-  Q --> D["Datalog: rules within_recursive and migrated, then ?- migrated(Who, US, Europe)"]
-  Q --> R["SQL: WITH RECURSIVE in_usa, in_europe, ... then join"]
+  Q --> S["SPARQL: two path patterns"]
+  Q --> C["Cypher: two MATCH patterns"]
+  Q --> D["Datalog: three rules, one query"]
+  Q --> R["SQL: four CTEs and a join, 29 lines"]
 ```
 
 ## Trade-offs
