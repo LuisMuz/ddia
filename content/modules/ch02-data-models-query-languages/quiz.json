@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ch02.q01",
+    "type": "single",
+    "prompt": "Which situation does the term \"impedance mismatch\" describe?",
+    "options": [
+      "Two databases replicating at different speeds",
+      "A query optimizer choosing a poor plan",
+      "The gap between application objects and relational tables, rows and columns",
+      "Mixing JSON and XML in one document"
+    ],
+    "answer": 2,
+    "explanation": "It is the awkward translation between objects in application code and tables, rows and columns. ORMs reduce the boilerplate but cannot hide the difference.",
+    "section_ref": "ch02.s01",
+    "concepts": [
+      "impedance-mismatch",
+      "object-relational-mapping"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q02",
+    "type": "multi",
+    "prompt": "A profile stores `region_id` pointing at a shared regions list instead of the text \"Greater Seattle Area\". Which benefits does the chapter list?",
+    "options": [
+      "Renaming the region is a single update",
+      "The name can be shown in the viewer's language",
+      "Loading a profile needs fewer joins",
+      "Search can know that Seattle is in Washington"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Shared IDs give consistent spelling, no ambiguity, one place to rename, localisation and better search. Fewer joins is the opposite: references are what need joins.",
+    "section_ref": "ch02.s01",
+    "concepts": [
+      "normalization",
+      "many-to-one-relationship"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q03",
+    "type": "true_false",
+    "prompt": "NoSQL refers to a specific technology: databases that store JSON documents.",
+    "answer": false,
+    "explanation": "NoSQL began as a 2009 meetup hashtag and covers many unrelated non-relational systems (document, key-value, wide-column, graph). It names a movement, not a model.",
+    "section_ref": "ch02.s01",
+    "concepts": [
+      "nosql"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q04",
+    "type": "scenario",
+    "prompt": "Your team stores user profiles as JSON documents. Product now wants companies to have their own pages, and profiles should show each employer's current logo. What changes in the data model?",
+    "options": [
+      "Profiles must reference company entities by ID, so the app now needs joins it did not need before",
+      "Nothing: copy the logo into each profile when the profile is created",
+      "Switch to one table per profile",
+      "Store the logo as a separate field inside each position"
+    ],
+    "answer": 0,
+    "explanation": "Companies become shared entities. Profiles must reference them by ID, which is a many-to-one (and with many users, many-to-many) relationship that needs joins, either in the database or in application code.",
+    "section_ref": "ch02.s01",
+    "concepts": [
+      "many-to-many-relationship",
+      "join",
+      "document-model"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q05",
+    "type": "scenario",
+    "prompt": "A teammate argues: \"Our product catalogue will be in MongoDB, our payments in PostgreSQL and our search in Elasticsearch. That's a mess; we should pick one database.\" Give the chapter's counter-argument and one cost to watch.",
+    "answer": "This is polyglot persistence: different datastores for different needs, which the chapter expects to be normal because one technology rarely fits every use case. The cost is keeping several systems consistent and operated; the app (or a pipeline) must keep data in sync across them.",
+    "explanation": "Different applications, and different parts of one application, have different requirements. The trade-off is more systems to integrate and operate (Chapter 1's data-system idea).",
+    "section_ref": "ch02.s01",
+    "concepts": [
+      "polyglot-persistence",
+      "nosql"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch02.q06",
+    "type": "single",
+    "prompt": "In the CODASYL network model, how did an application reach a record?",
+    "options": [
+      "By writing a SQL query with a WHERE clause",
+      "By following a chain of links (an access path) from a root record",
+      "By looking up the record's key in a hash index",
+      "By scanning a JSON document"
+    ],
+    "answer": 1,
+    "explanation": "Records were linked by pointer-like references; code moved a cursor along an access path from a root record. Relational databases let the optimizer choose the path instead.",
+    "section_ref": "ch02.s02",
+    "concepts": [
+      "network-model",
+      "access-path"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q07",
+    "type": "true_false",
+    "prompt": "For many-to-one and many-to-many relationships, document and relational databases work in fundamentally different ways.",
+    "answer": false,
+    "explanation": "Both name the related item by an identifier (foreign key or document reference) and resolve it at read time with a join or follow-up queries.",
+    "section_ref": "ch02.s02",
+    "concepts": [
+      "foreign-key",
+      "document-reference"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q08",
+    "type": "scenario",
+    "prompt": "You need to split a `name` field into `first_name` and `last_name` for 500 million users in a relational table, without a long outage. What does the chapter suggest?",
+    "options": [
+      "Move everything to a document database first",
+      "Run one UPDATE over the whole table during peak hours",
+      "Never change schemas once data is loaded",
+      "Add the column (fast), leave it NULL, and derive the value at read time until rows are filled in"
+    ],
+    "answer": 3,
+    "explanation": "Adding a column is usually fast; rewriting every row is the slow part. Leave the new column NULL and fill it at read time (and gradually), as a document database would.",
+    "section_ref": "ch02.s02",
+    "concepts": [
+      "schema-on-write",
+      "schema-on-read"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q09",
+    "type": "scenario",
+    "prompt": "An event-ingestion service receives payloads from dozens of partner APIs whose formats change without notice. Which schema approach fits better, and why?",
+    "options": [
+      "Schema-on-write, so bad payloads are rejected and lost",
+      "Shred every payload into normalised tables",
+      "Schema-on-read, because the structure is set by systems you do not control and varies",
+      "It does not matter; both behave the same"
+    ],
+    "answer": 2,
+    "explanation": "Heterogeneous data whose structure is set by external systems is exactly where schema-on-read helps: store what arrives, interpret it when reading.",
+    "section_ref": "ch02.s02",
+    "concepts": [
+      "schema-on-read",
+      "schema-on-write"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q10",
+    "type": "scenario",
+    "prompt": "Your document store holds blog posts with all comments embedded. Popular posts now have 20,000 comments, and each new comment is slow to save. Explain why, using the chapter's points on locality, and suggest a change.",
+    "answer": "Documents are usually stored as one continuous string, so adding a comment rewrites (and grows) the whole document, and reading any part loads all of it. Locality helps only when you need most of the document at once. Keep documents small: move comments into their own documents or table, referenced by post ID, and load them in pages.",
+    "explanation": "The chapter advises keeping documents small and avoiding writes that grow them.",
+    "section_ref": "ch02.s02",
+    "concepts": [
+      "data-locality",
+      "document-model"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch02.q11",
+    "type": "single",
+    "prompt": "Why can a database reorganise its storage under a SQL query but not under imperative code that loops over records?",
+    "options": [
+      "SQL does not promise a row order, so the database can move records without breaking the query",
+      "SQL queries are compiled to machine code",
+      "Imperative code always runs on a single core",
+      "SQL queries cannot read records that were moved"
+    ],
+    "answer": 0,
+    "explanation": "SQL promises no order without ORDER BY, so moving records cannot break it. Imperative code might rely on the order it observed, and the database cannot tell.",
+    "section_ref": "ch02.s03",
+    "concepts": [
+      "declarative-query-language",
+      "imperative-query"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q12",
+    "type": "multi",
+    "prompt": "Which are required of map and reduce functions in MongoDB-style MapReduce?",
+    "options": [
+      "They must be written in SQL",
+      "They must not have side effects",
+      "They must not perform additional database queries",
+      "They must run on the same machine as the data"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "They must be pure: use only their input and have no side effects, and they cannot issue extra database queries. That lets them run anywhere, in any order, and be retried.",
+    "section_ref": "ch02.s03",
+    "concepts": [
+      "pure-function",
+      "mapreduce"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q13",
+    "type": "true_false",
+    "prompt": "The imperative JavaScript that sets a blue background on the selected item keeps working correctly when the user selects a different page.",
+    "answer": false,
+    "explanation": "The style stays until the page is reloaded. CSS removes the effect automatically when the rule stops matching.",
+    "section_ref": "ch02.s03",
+    "concepts": [
+      "declarative-query-language"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q14",
+    "type": "scenario",
+    "prompt": "Observations: (12 Dec 1995, Sharks, 4), (25 Dec 1995, Sharks, 3), (2 Jan 1996, Sharks, 5). A MapReduce job emits (year-month, count) and sums per key. What is the output?",
+    "options": [
+      "{\"1995\": 12}",
+      "{\"1995-12\": 7, \"1996-1\": 5}",
+      "{\"1995-12\": 3, \"1996-1\": 5}",
+      "{\"Sharks\": 12}"
+    ],
+    "answer": 1,
+    "explanation": "Map emits (\"1995-12\", 4), (\"1995-12\", 3), (\"1996-1\", 5); grouping by key gives [4, 3] and [5]; reduce sums each group.",
+    "section_ref": "ch02.s03",
+    "concepts": [
+      "mapreduce"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q15",
+    "type": "short_answer",
+    "prompt": "Give two reasons MongoDB added the aggregation pipeline even though MapReduce could already express the same queries.",
+    "answer": "Writing two carefully coordinated map and reduce functions is harder than writing one query, and a declarative pipeline gives the query optimizer far more room to improve performance than opaque code does.",
+    "explanation": "The chapter's moral: a NoSQL system may end up reinventing SQL in disguise.",
+    "section_ref": "ch02.s03",
+    "concepts": [
+      "aggregation-pipeline",
+      "mapreduce",
+      "query-optimizer"
+    ],
+    "difficulty": 2
+  }
+]
