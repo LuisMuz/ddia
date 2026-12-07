@@ -40,6 +40,7 @@ def test_search_sections_terms_questions(client: TestClient) -> None:
     assert "<mark>" in results[0]["snippet_html"]
     term_hits = client.get("/api/search", params={"q": "Term 2", "type": "term"}).json()["results"]
     assert [h["id"] for h in term_hits] == ["term-2"]
+    assert client.get("/api/search", params={"q": "T1"}).json()["results"][0]["title"] == "Term 1 (T1)"
     q_hits = client.get("/api/search", params={"q": "Question 5", "type": "question"}).json()["results"]
     assert q_hits[0]["id"] == "ch01.q05" and q_hits[0]["section_id"] == "ch01.s02"
     prefix = client.get("/api/search", params={"q": "defin"}).json()["results"]

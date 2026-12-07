@@ -274,7 +274,7 @@ def _search_docs(bundle: ContentBundle) -> list[dict[str, Any]]:
                 "ref_id": t.slug,
                 "module_id": bundle.section_module(t.first_section),
                 "section_id": t.first_section,
-                "title": " ".join([t.term, *t.aliases]),
+                "title": f"{t.term} ({', '.join(t.aliases)})" if t.aliases else t.term,
                 "body": md.plain_text(f"{t.definition} {t.long_explanation_md or ''}"),
             }
         )
