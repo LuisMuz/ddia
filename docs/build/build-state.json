@@ -146,7 +146,7 @@
       "sub_steps": [
         {
           "name": "project-setup",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "models",
@@ -177,7 +177,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "Started. Sub-step project-setup in progress.",
+      "resume_note": "project-setup done (uv venv in backend/.venv; config.py, db.py, errors.py, main.py written). Next: ORM models in app/models.",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
