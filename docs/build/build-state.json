@@ -313,7 +313,7 @@
       "sub_steps": [
         {
           "name": "sections",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "terms",
@@ -352,7 +352,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "sections done (4 files). Next: terms (35 glossary entries linked from the sections).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null,
