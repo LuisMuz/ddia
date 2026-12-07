@@ -593,7 +593,7 @@
         },
         {
           "name": "exercises",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "resources",
@@ -608,7 +608,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (38). Next: exercises (2 for s01-s02).",
+      "resume_note": "exercises done (2). Next: resources (verify URLs; leave room for C03b, max 8 total).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
