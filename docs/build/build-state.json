@@ -302,7 +302,7 @@
       "id": "P1.4",
       "phase": 1,
       "title": "Vertical slice: author Chapter 1 to full definition of done, verify end to end",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "P1.3"
       ],
@@ -353,7 +353,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null,
       "scope": {
