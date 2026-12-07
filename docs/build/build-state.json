@@ -150,7 +150,7 @@
         },
         {
           "name": "models",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "alembic",
@@ -177,7 +177,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "project-setup done (uv venv in backend/.venv; config.py, db.py, errors.py, main.py written). Next: ORM models in app/models.",
+      "resume_note": "models done (app/models: content_* and learner_* tables, no FKs from learner to content). Next: alembic init + initial migration.",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
