@@ -430,7 +430,7 @@
         },
         {
           "name": "quiz",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "flashcards",
@@ -453,7 +453,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "terms done (28; ch02 total so far). Next: quiz for s01-s03 (>=3 each, >=30% scenario, difficulties 1-3).",
+      "resume_note": "quiz done (15). Next: flashcards (one per term + key facts).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
