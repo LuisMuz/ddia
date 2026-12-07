@@ -68,7 +68,7 @@ the plan does.
 
 </details>
 
-## Exercise 3: Who emigrated? Four query languages, one graph
+## Exercise 3: Who emigrated? One graph, three query styles
 
 **Goal:** write the chapter's emigration query in SQL with a [[recursive-common-table-expression|recursive CTE]],
 then in a [[datalog|Datalog]]-style rule engine, and compare.

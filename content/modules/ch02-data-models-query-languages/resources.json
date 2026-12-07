@@ -72,6 +72,16 @@
         "ch02.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Neo4j Cypher Manual: Introduction",
+      "url": "https://neo4j.com/docs/cypher-manual/current/introduction/",
+      "kind": "docs",
+      "why": "The current reference for the declarative graph language in section 2.4; useful for the optional step of exercise 3.",
+      "section_refs": [
+        "ch02.s04"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": []

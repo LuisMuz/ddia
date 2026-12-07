@@ -96,8 +96,8 @@ flowchart LR
 
 - Social networks, fraud detection (rings of accounts sharing devices or cards), recommendations and access-control
   graphs are typical property-graph workloads, because the questions are about paths and neighbourhoods.
-- Since the book, graph query languages have been standardised: ISO published GQL in 2024, and SQL:2023 added
-  property graph queries (SQL/PGQ), both drawing on Cypher's pattern syntax.
+- Since the book, graph querying has been standardised: ISO published GQL (ISO/IEC 39075) in 2024, and the SQL
+  standard gained property graph queries (SQL/PGQ). Both use pattern syntax close to Cypher's.
 - Recursive CTEs remain the everyday way to walk hierarchies (org charts, category trees, bills of materials) in
   ordinary relational databases.
 
