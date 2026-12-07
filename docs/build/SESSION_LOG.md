@@ -2,6 +2,25 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · P1.4 Vertical slice: Chapter 1
+- **Done:**
+  - Chapter 1 to the full definition of done (`content_status: complete`): four sections in my own words (pp. 3–23),
+    35 glossary terms, a 20-question quiz (9 scenarios, every type, difficulties 1–3), 46 flashcards (one per term
+    plus key figures), three hands-on exercises with folded solutions, and 8 resources, each opened on 2026-12-07.
+    Kleppmann's lecture playlist could not be confirmed and waits in `resources_todo`.
+  - Self-review against the extract: one gap (why in-machine redundancy used to be enough, p. 8), now filled.
+  - Fixes found on the smoke path: the reader margin lists terms in reading order; term search results show
+    aliases in parentheses; "I don't know" on an open question is final and scores zero on both client and server.
+    Bare `[[slug]]` links now carry lower-case text; section 1.1 covers p. 3.
+- **Verified:**
+  - `validate --strict`: 0 errors, 0 warnings. `make test`: backend 111 passed, frontend 27 passed. Lint, mypy and
+    `tsc` clean.
+  - Smoke path in Chrome on real content (temporary DB): map, section, term card, mark done and reload, search,
+    quiz at 20 of 20 with 1.2 shown as mastered, then export, import into a fresh DB, and identical course and
+    attempt history.
+- **Next:** Checkpoint A: write `ARCHITECTURE.md`, tag `v0.1-architecture`, request a review, then carry on with C02a.
+- **Open questions:** none.
+
 ## 2026-12-07 · P1.3 Frontend
 - **Done:**
   - App shell: route-glyph wordmark, Chart/Survey/Glossary nav, header search focused by `/`, skip link,

@@ -302,7 +302,7 @@
       "id": "P1.4",
       "phase": 1,
       "title": "Vertical slice: author Chapter 1 to full definition of done, verify end to end",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "P1.3"
       ],
@@ -349,13 +349,13 @@
         },
         {
           "name": "smoke-path",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "self-review done (1 gap fixed: hardware-redundancy history, p. 8). Next: smoke-path (make dev on the real DB; map -> section -> hover term -> mark done -> reload -> search -> quiz -> export/reset/import).",
+      "resume_note": "smoke-path done on real content: map, reader, term card, mark done + reload, search, quiz (20/20, 1.2 mastered), export -> fresh DB -> import identical. Found and fixed 3 bugs: term order in margin, alias titles in search, skipped open questions credited.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null,
+      "completed": "2026-12-07",
+      "verified": "P1.4 done: chapter 1 complete (4 sections, 35 terms, 20 questions, 46 flashcards, 3 exercises, 8 verified resources + 1 todo); smoke path walked on real content. Next: Checkpoint A (ARCHITECTURE.md, tag v0.1-architecture, review request).",
       "scope": {
         "module": "ch01",
         "sections": [
@@ -1982,10 +1982,10 @@
       "verified": null
     }
   ],
-  "next_unit": "P1.4",
+  "next_unit": "A",
   "totals": {
     "units": 37,
-    "done": 5
+    "done": 6
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

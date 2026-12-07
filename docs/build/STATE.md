@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 5 / 37
-- **Next unit:** P1.4
+- **Units done:** 6 / 37
+- **Next unit:** A
 
 ## Checkpoints
 
@@ -25,7 +25,7 @@
 | [x] | P1.1 | 1 | Backend core: ORM models, Alembic, content schemas, validator, content-sync CLI, typed errors, tests |  | done | P0.2 |
 | [x] | P1.2 | 1 | Backend API: all Phase 1 endpoints, FTS5 index, export/import, tests, OpenAPI types |  | done | P1.1 |
 | [x] | P1.3 | 1 | Frontend: shell, routing, course map, reader, glossary, search, quiz player, notes, dashboard (follow docs/DESIGN.md) |  | done | P1.2 |
-| [ ] | P1.4 | 1 | Vertical slice: author Chapter 1 to full definition of done, verify end to end | 3–22 | pending | P1.3 |
+| [x] | P1.4 | 1 | Vertical slice: author Chapter 1 to full definition of done, verify end to end | 3–22 | done | P1.3 |
 | [ ] | A | 1 | Checkpoint A: docs/ARCHITECTURE.md, state files, tag v0.1-architecture, STOP for user review of Ch 1 slice |  | pending | P1.4 |
 | [ ] | C02a | 2 | Ch 2 Data Models — relational vs document, query languages | 28–49 | pending | A |
 | [ ] | C02b | 2 | Ch 2 Data Models — graph models, Cypher, SPARQL, Datalog | 49–63 | pending | C02a |
