@@ -1,0 +1,66 @@
+{
+  "resources": [
+    {
+      "title": "The Log-Structured Merge-Tree (O'Neil et al., 1996)",
+      "url": "https://www.cs.umb.edu/~poneil/lsmtree.pdf",
+      "kind": "paper",
+      "why": "The original LSM-tree paper behind LevelDB, RocksDB, Cassandra and HBase.",
+      "section_refs": [
+        "ch03.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Bitcask: A Log-Structured Hash Table for Fast Key/Value Data",
+      "url": "https://riak.com/assets/bitcask-intro.pdf",
+      "kind": "paper",
+      "why": "A short paper on the hash-indexed log engine that section 3.1 starts from: hint files, merging, checksums.",
+      "section_refs": [
+        "ch03.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "RocksDB wiki: Leveled Compaction",
+      "url": "https://github.com/facebook/rocksdb/wiki/Leveled-Compaction",
+      "kind": "docs",
+      "why": "How leveled compaction really runs in RocksDB: level sizes, picking files, and the knobs that control write amplification.",
+      "section_refs": [
+        "ch03.s01",
+        "ch03.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Bigtable: A Distributed Storage System for Structured Data (Chang et al., 2006)",
+      "url": "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/",
+      "kind": "paper",
+      "why": "The paper that named SSTables and memtables, and inspired Cassandra and HBase.",
+      "section_refs": [
+        "ch03.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "PostgreSQL: Index-Only Scans and Covering Indexes",
+      "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
+      "kind": "docs",
+      "why": "Covering indexes with INCLUDE in practice, and why the visibility map decides whether the heap is skipped (exercise 2).",
+      "section_refs": [
+        "ch03.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Use The Index, Luke! (Markus Winand)",
+      "url": "https://use-the-index-luke.com/",
+      "kind": "docs",
+      "why": "A free, vendor-neutral guide to B-tree indexes from a developer's view: concatenated indexes, clustering, index-only scans.",
+      "section_refs": [
+        "ch03.s02"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": []
+}
