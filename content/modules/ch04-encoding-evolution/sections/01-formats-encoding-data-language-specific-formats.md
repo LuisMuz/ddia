@@ -31,7 +31,8 @@ needed:
 
 **Two representations of data.** In memory, programs use objects, structs, lists, hash tables and trees, built with
 pointers for the CPU's convenience. To write to a file or send over a network, data must become a self-contained
-sequence of bytes, since a pointer means nothing to another process. Translating memory to bytes is
+sequence of bytes, since a pointer means nothing to another process (rare exceptions include some memory-mapped
+files and engines that work directly on compressed data). Translating memory to bytes is
 [[encoding|encoding]] (also called serialization or marshalling); the reverse is decoding (parsing,
 deserialization, unmarshalling). The book says "encoding" because "serialization" also means something entirely
 different in transactions (Chapter 7). Encoding has nothing to do with encryption.
