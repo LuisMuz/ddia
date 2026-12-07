@@ -617,7 +617,7 @@
       "id": "C03b",
       "phase": 2,
       "title": "Ch 3 Storage — OLTP vs OLAP, column-oriented storage",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C03a"
       ],
@@ -673,8 +673,8 @@
       ],
       "resume_note": "self-review done. Next: finish C03b, then C04.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 3.3-3.4 (pp. 90-104), 16 terms, quiz 20 (9 scenarios), 59 cards, 3 exercises, 8 verified resources; ch03 complete. validate --strict clean; make test 111 + 28 passed; all four ch03 diagrams render with every label inside its box."
     },
     {
       "id": "C04",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C03b",
+  "next_unit": "C04",
   "totals": {
     "units": 38,
-    "done": 11
+    "done": 12
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

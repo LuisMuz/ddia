@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C03b Chapter 3: analytics and column storage (module complete)
+- **Done:** sections 3.3 (OLTP vs OLAP, data warehouses, ETL, star and snowflake schemas; pp. 90–95) and 3.4
+  (column storage, bitmap and run-length encoding, vectorized processing, sort orders, column-store writes,
+  materialized views and data cubes, chapter summary; pp. 95–104). 16 terms (47 in the chapter), quiz 20 (9
+  scenarios), 59 cards, exercise 3 (row vs column store on a star schema with SQLite and DuckDB), and resources at the
+  cap of 8 (Kimball, C-Store added; Parquet, DuckDB and Dremel also verified but left out). Module metadata written;
+  ch03 is `complete`.
+- **Verified:** `validate --strict` clean; `make test` 111 + 28 passed; all ch03 diagrams render with every label
+  inside its box. The column-store diagram now groups the unread columns.
+- **Next:** C04 (Chapter 4, Encoding and Evolution).
+- **Open questions:** none.
+
 ## 2026-12-07 · C03a Chapter 3: indexes and storage engines
 - **Done:** sections 3.1–3.2 (pp. 69–90: logs, hash indexes, compaction, SSTables, memtables, LSM-trees, Bloom
   filters, compaction strategies, B-trees, WAL, the LSM vs B-tree trade-offs, secondary/clustered/covering/
