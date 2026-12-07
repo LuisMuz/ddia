@@ -53,7 +53,8 @@ Table, or [[sstable|SSTable]]. Three wins:
 1. **Merging is a mergesort.** Read the input files side by side and copy the lowest key each time, even when the files
    are bigger than memory. If a key is in several inputs, keep the value from the newest segment.
 2. **The index can be sparse.** To find `handiwork`, jump to the known offset of `handbag` (the key before it) and
-   scan to `handsome`. One index entry per few kilobytes is enough.
+   scan to `handsome`. One index entry per few kilobytes is enough. (With fixed-size records you could binary-search the file with no
+   index at all, but real keys and values vary in length.)
 3. **Compression.** Records between two index entries form a block that can be compressed, saving disk space and I/O
    bandwidth.
 

@@ -18,7 +18,7 @@ typically several hundred.
 
 - *Update:* find the leaf, change the value, write the page back. References to it stay valid.
 - *Insert:* add the key to the page covering its range. If the page is full, split it into two half-full pages and
-  update the parent.
+  update the parent. (Deleting while keeping the tree balanced is more involved.)
 
 Splitting keeps the tree balanced, with depth O(log n). Three or four levels hold most databases: four levels of 4 KB
 pages with a branching factor of 500 can hold up to 256 TB.
@@ -92,7 +92,8 @@ in HyperDex.
 **Fuzzy search.** Exact and range indexes cannot find similar keys. Full-text engines add synonyms, grammatical
 variants and proximity. Lucene can match words within an [[edit-distance|edit distance]] (1 means one letter added,
 removed or replaced). Its in-memory index over the sorted term dictionary is a finite-state automaton, similar to a
-trie, that can be turned into a Levenshtein automaton for that search.
+trie, that can be turned into a Levenshtein automaton for that search. Beyond that, fuzzy search shades into document
+classification and machine learning (information retrieval).
 
 **Everything in memory.** Disks are awkward but durable and cheap per gigabyte. With cheaper RAM, many datasets fit in
 memory, possibly across machines, hence [[in-memory-database|in-memory databases]]. Caches such as Memcached may lose
