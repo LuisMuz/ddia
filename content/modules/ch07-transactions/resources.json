@@ -53,7 +53,47 @@
         "ch07.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Serializable Snapshot Isolation in PostgreSQL (Ports and Grittner, VLDB 2012)",
+      "url": "https://arxiv.org/abs/1208.4179",
+      "kind": "paper",
+      "why": "How SSI was built into a production database, with its optimisations and performance against snapshot isolation and 2PL.",
+      "section_refs": [
+        "ch07.s05"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "PostgreSQL wiki: SSI",
+      "url": "https://wiki.postgresql.org/wiki/SSI",
+      "kind": "docs",
+      "why": "Worked examples of write skew and other anomalies that SSI catches but plain snapshot isolation misses.",
+      "section_refs": [
+        "ch07.s03",
+        "ch07.s05"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "A Read-Only Transaction Anomaly Under Snapshot Isolation (Fekete, O'Neil and O'Neil)",
+      "url": "https://www.cs.umb.edu/~poneil/ROAnom.pdf",
+      "kind": "paper",
+      "why": "A short paper showing that even a read-only transaction can observe a non-serializable state under snapshot isolation.",
+      "section_refs": [
+        "ch07.s02",
+        "ch07.s05"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
-  "resources_todo": []
+  "resources_todo": [
+    {
+      "title": "The End of an Architectural Era (It's Time for a Complete Rewrite)",
+      "kind": "paper",
+      "author": "Michael Stonebraker et al. (VLDB 2007)",
+      "why": "The H-Store argument for single-threaded, in-memory serial execution with stored procedures.",
+      "note": "The CMU course link redirects to a 404; find a stable copy."
+    }
+  ]
 }
