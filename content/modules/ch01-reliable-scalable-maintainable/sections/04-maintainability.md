@@ -2,7 +2,7 @@
 
 Most of a system's cost comes after launch: fixing bugs, running it, investigating failures, porting it, adapting it,
 paying down technical debt. [[maintainability|Maintainability]] is designing so that work stays bearable, through
-three principles: [[operability]] (easy to run), [[simplicity]] (easy to understand), and [[evolvability]] (easy to
+three principles: [[operability|operability]] (easy to run), [[simplicity|simplicity]] (easy to understand), and [[evolvability|evolvability]] (easy to
 change).
 
 ## Explanation
@@ -34,15 +34,15 @@ A data system makes routine work easy, freeing the team for high-value work, whe
 
 ### Simplicity: manage complexity
 
-Small projects can be simple and expressive; large ones drift towards a [[big-ball-of-mud]]. Symptoms include an
+Small projects can be simple and expressive; large ones drift towards a [[big-ball-of-mud|big ball of mud]]. Symptoms include an
 exploding state space, tight coupling, tangled dependencies, inconsistent naming, performance hacks and special cases
 working around problems elsewhere. Complexity overruns budgets and schedules, and makes every change riskier because
 hidden assumptions and unexpected interactions go unnoticed.
 
-Simpler does not mean fewer features. The target is [[accidental-complexity]]: complexity that comes from the
+Simpler does not mean fewer features. The target is [[accidental-complexity|accidental complexity]]: complexity that comes from the
 implementation rather than from the problem users need solved (a definition from Moseley and Marks).
 
-The best tool against it is [[abstraction]]: a clean façade over a lot of detail, reusable across many applications,
+The best tool against it is [[abstraction|abstraction]]: a clean façade over a lot of detail, reusable across many applications,
 so improvements to the shared component benefit everyone using it. High-level languages hide machine code, registers
 and syscalls. SQL hides on-disk and in-memory structures, concurrent clients and the mess left by crashes. The
 machine code is still there; you just do not have to think about it. Good abstractions are hard to find, especially
@@ -61,7 +61,7 @@ agility *evolvability*.
 ### The chapter in one breath
 
 Applications have **functional requirements** (what they do: store, retrieve, search, process data) and
-[[nonfunctional-requirements]] (general properties such as security, reliability, compliance, scalability,
+[[nonfunctional-requirements|nonfunctional requirements]] (general properties such as security, reliability, compliance, scalability,
 compatibility and maintainability). Chapter 1 covered three of the latter:
 
 - **Reliability:** work correctly when faults happen. Hardware faults are random and independent, software bugs are

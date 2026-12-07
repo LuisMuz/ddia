@@ -33,8 +33,8 @@ Keep timelines capped (say, 800 entries) as a real cache would.
 
 ## Exercise 2: Percentiles, honest load tests and tail amplification
 
-**Goal:** measure [[response-time]] the way Chapter 1 recommends and watch
-[[tail-latency-amplification]] happen.
+**Goal:** measure [[response-time|response time]] the way Chapter 1 recommends and watch
+[[tail-latency-amplification|tail latency amplification]] happen.
 
 **Steps:**
 
@@ -55,7 +55,7 @@ package lets you merge histograms. Expect queueing in the open-loop run once the
 <details><summary>Solution outline</summary>
 
 - The closed-loop test reports lower percentiles because it never lets a queue form; the open-loop test shows
-  [[head-of-line-blocking]] in p99 and p999.
+  [[head-of-line-blocking|head-of-line blocking]] in p99 and p999.
 - Averaging two p99s is not the p99 of the combined traffic; merging samples or histograms is.
 - With 20 parallel calls and 1% slow calls, about 1 − 0.99²⁰ ≈ 18% of frontend requests include a slow call, so the
   frontend's p95 already sits near 200 ms even though the backend's p95 is about 5 ms.
@@ -64,7 +64,7 @@ package lets you merge histograms. Expect queueing in the open-loop run once the
 
 ## Exercise 3: Break it on purpose
 
-**Goal:** practise [[fault-injection]] and self-checking invariants on a small pipeline.
+**Goal:** practise [[fault-injection|fault injection]] and self-checking invariants on a small pipeline.
 
 **Steps:**
 
@@ -86,7 +86,7 @@ is acceptable.
   that systems should check their own guarantees while running.
 - Acknowledging after processing and redelivering unacknowledged messages fixes loss but introduces duplicates
   (handled properly in Chapter 11).
-- The supervisor turns a process crash (a [[fault]]) into a short delay instead of a [[failure]]; the chaos thread
+- The supervisor turns a process crash (a [[fault|fault]]) into a short delay instead of a [[failure|failure]]; the chaos thread
   is what proves it.
 
 </details>

@@ -17,21 +17,21 @@ No system tolerates *every* fault (a planet-sized disaster beats any design), so
 faults it tolerates.
 
 **Break things on purpose.** Error-handling code runs rarely, so it is often the buggiest code in a system. Deliberate
-[[fault-injection]], such as randomly killing processes in production as Netflix's Chaos Monkey does, keeps that code
+[[fault-injection|fault injection]], such as randomly killing processes in production as Netflix's Chaos Monkey does, keeps that code
 exercised and gives you evidence that recovery works before a real fault tests it. The exception is security: a
 leaked secret cannot be un-leaked, so there prevention beats recovery.
 
 **Three sources of faults.**
 
 1. **Hardware faults.** Disks, RAM, power and network cables fail all the time at scale. With a disk
-   [[mean-time-to-failure]] of roughly 10–50 years, a cluster of 10,000 disks loses about one disk a day. The classic
+   [[mean-time-to-failure|mean time to failure]] of roughly 10–50 years, a cluster of 10,000 disks loses about one disk a day. The classic
    answer is redundancy inside a machine: RAID, dual power supplies, hot-swappable CPUs, batteries and diesel
    generators. For most applications that used to be enough: a whole machine rarely died, and if it did, restoring a
    backup onto a new machine meant tolerable downtime. Only the few applications that needed high availability ran
    redundant machines. Now data volumes push applications onto many machines, and cloud platforms such as AWS favour
    flexibility over the reliability of any one virtual machine, which can vanish without warning. So systems
    increasingly tolerate the loss of *whole machines* in software. A bonus: such a system can be patched one node at
-   a time, a [[rolling-upgrade]], with no planned downtime.
+   a time, a [[rolling-upgrade|rolling upgrade]], with no planned downtime.
 2. **Software errors.** Hardware faults are mostly independent; one disk failing says little about the next. Software
    faults are [[systematic-fault|systematic]]: the same bug sits on every node and fires everywhere at once. Examples
    from the chapter: the leap second of 30 June 2012, which made many applications hang at the same moment because
@@ -47,7 +47,7 @@ leaked secret cannot be un-leaked, so there prevention beats recovery.
    - sandboxes with real data where people can experiment without touching production;
    - thorough testing, from unit tests to whole-system and manual tests;
    - fast recovery: quick config rollback, gradual rollouts that limit the blast radius, tools to recompute data;
-   - clear monitoring of metrics and error rates ([[telemetry]]), which gives early warning and helps diagnosis;
+   - clear monitoring of metrics and error rates ([[telemetry|telemetry]]), which gives early warning and helps diagnosis;
    - good management and training.
 
 **Why bother outside "critical" software.** Bugs in business software cost money and can create legal risk; an

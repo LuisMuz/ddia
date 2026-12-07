@@ -3,7 +3,7 @@
 Most applications today are limited by their data, not by CPU: how much of it there is, how tangled it is, and how fast
 it changes. Such [[data-intensive-application|data-intensive applications]] are assembled from standard parts:
 databases, caches, search indexes, stream and batch processors. Once you glue several of them together behind one
-API, you have built a new [[data-system]] of your own, and its guarantees are now your problem.
+API, you have built a new [[data-system|data system]] of your own, and its guarantees are now your problem.
 
 ## Explanation
 

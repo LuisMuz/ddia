@@ -1,8 +1,8 @@
 ## Big idea
 
 [[scalability|Scalability]] is not a property a system has or lacks. It is a set of answers to "if load grows *this*
-way, what are our options?" To ask that well you need two vocabularies: [[load-parameters]] that describe the load,
-and performance measures such as [[response-time]] [[percentile|percentiles]] that describe how the system copes.
+way, what are our options?" To ask that well you need two vocabularies: [[load-parameters|load parameters]] that describe the load,
+and performance measures such as [[response-time|response time]] [[percentile|percentiles]] that describe how the system copes.
 
 ## Explanation
 
@@ -18,7 +18,7 @@ average matters; sometimes a few extreme cases dominate.
 
 **The Twitter example (data from November 2012).** Two operations dominate: posting a tweet (4.6k requests/s on
 average, over 12k/s at peak) and reading the home timeline (300k requests/s). Raw write volume is easy. The hard
-part is [[fan-out]]: each user follows many people and is followed by many. There are two designs:
+part is [[fan-out|fan-out]]: each user follows many people and is followed by many. There are two designs:
 
 1. **Fan-out on read.** Store each tweet once in a global table. To show a timeline, look up everyone the user
    follows, fetch their tweets and merge them by time (a join across users, follows and tweets). Writes are cheap;
@@ -39,7 +39,7 @@ followings are fetched at read time and merged in. Chapter 12 returns to this ex
 Two questions, once load is described: if load rises and resources stay fixed, how does performance change? And how
 much must resources grow to keep performance the same?
 
-- Batch systems such as Hadoop care about [[throughput]]: records per second, or total job time.
+- Batch systems such as Hadoop care about [[throughput|throughput]]: records per second, or total job time.
 - Online systems care about *response time*: from the client sending a request to receiving the answer.
 
 **Response time is not latency.** Response time is what the client experiences: the service time plus network and
@@ -53,7 +53,7 @@ lost packet and TCP retransmission, a garbage-collection pause, a page fault, ev
 outliers: if p95 is 1.5 s, 5 in 100 requests take 1.5 s or longer. A user who makes several requests (a page with
 many resources, a session) is much more likely than 50% to hit at least one request slower than the median.
 
-**Why the tail matters.** These high percentiles, the [[tail-latency]], are what your unhappiest users feel. Amazon
+**Why the tail matters.** These high percentiles, the [[tail-latency|tail latency]], are what your unhappiest users feel. Amazon
 sets internal targets at p999 because its slowest requests often come from customers with the most data, who are
 often its most valuable. Amazon also observed that 100 ms of extra response time cut sales by 1%, and others report a
 1-second slowdown cutting a satisfaction metric by 16%. But Amazon judged p9999 not worth optimising: the very top of
@@ -64,14 +64,14 @@ example, the service counts as up if the median is under 200 ms and p99 under 1 
 time. Clients can then plan around the numbers, and claim a refund if they are missed.
 
 **Queues create the tail.** A server handles only a few requests at once (limited by its CPU cores, for example), so a
-few slow requests delay everything behind them: [[head-of-line-blocking]]. The server sees fast requests; the client
+few slow requests delay everything behind them: [[head-of-line-blocking|head-of-line blocking]]. The server sees fast requests; the client
 sees slow ones. So **measure response time on the client side**, and when load-testing, keep sending requests at the
 target rate regardless of responses. A load generator that waits for each reply keeps queues artificially short and
 flatters the results.
 
 **Fan-out makes the tail worse.** If one user request calls several backends in parallel, it waits for the slowest.
 Even if few backend calls are slow, the more calls a request needs, the more likely one of them is slow. This is
-[[tail-latency-amplification]].
+[[tail-latency-amplification|tail latency amplification]].
 
 **Computing percentiles in practice.** Dashboards usually keep a rolling window (say, the last 10 minutes) and
 recompute percentiles every minute. Sorting every value works but is costly; approximation algorithms such as forward
@@ -83,7 +83,7 @@ mathematically meaningless. Add the histograms, then read percentiles from the s
 - **Expect to redesign.** An architecture suited to one load level rarely survives ten times that load; fast-growing
   services rethink at each order of magnitude, or sooner.
 - **Up or out.** [[vertical-scaling|Scaling up]] moves to a bigger machine; [[horizontal-scaling|scaling out]] spreads
-  load across many smaller ones, a [[shared-nothing-architecture]]. One machine is simpler; top-end machines get very
+  load across many smaller ones, a [[shared-nothing-architecture|shared-nothing architecture]]. One machine is simpler; top-end machines get very
   expensive; heavy workloads eventually must scale out. Real designs mix the two: a few powerful machines can be
   simpler and cheaper than a swarm of small VMs.
 - **Elastic or manual.** An [[elasticity|elastic]] system adds resources automatically when load rises, which helps
