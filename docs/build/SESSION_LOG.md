@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C09a Chapter 9: consistency guarantees and linearizability
+- **Done:** sections 9.1 (consensus as an abstraction, weakness of eventual consistency; pp. 321–324, now including
+  the chapter introduction), 9.2 (definition of linearizability, vs serializability, when you need it; pp. 324–332) and
+  9.3 (which replication methods are linearizable, the strict-quorum race, CAP and its flaws, the latency cost;
+  pp. 332–339). 7 terms, quiz 12 (4 scenarios), 13 cards, 1 exercise (linearizability checker plus an etcd
+  partition), 4 verified resources (Jepsen, Herlihy & Wing, Kleppmann on CP/AP, Brewer).
+- **Verified:** `validate` clean; `make test` 111 + 28 passed; diagrams checked visually (the quorum diagram was
+  redrawn with 5 lifelines).
+- **Next:** C09b (sections 9.4–9.5: ordering, causality, sequence numbers, total order broadcast).
+- **Open questions:** none.
+
 ## 2026-12-07 · C08b Chapter 8: pauses, knowledge and truth
 - **Done:** section 8.4 (leases, pause sources, hard real-time, GC mitigation; pp. 295–300) and 8.5 (majority
   decisions, fencing tokens, Byzantine faults, system models, safety and liveness, models vs reality, chapter summary;

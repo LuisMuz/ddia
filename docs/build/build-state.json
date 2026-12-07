@@ -1211,7 +1211,7 @@
       "id": "C09a",
       "phase": 2,
       "title": "Ch 9 Consistency — guarantees, linearizability",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C08b"
       ],
@@ -1255,17 +1255,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (4). Next: validate.",
+      "resume_note": "self-review: re-read pp. 321-339; covered sidebars (linearizability vs serializability, unhelpful CAP) and footnotes (global clock, regular register, ZooKeeper/etcd stale reads, partitioning, CP/AP). Corrected the S3 consistency history note; redrew the quorum diagram with 5 lifelines.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 9.1-9.3 (pp. 321-339), 7 terms, quiz 12 (4 scenarios), 13 cards, 1 exercise, 4 verified resources. validate clean; make test 111 + 28 passed; 3 diagrams checked visually."
     },
     {
       "id": "C09b",
@@ -2015,10 +2015,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C09a",
+  "next_unit": "C09b",
   "totals": {
     "units": 38,
-    "done": 21
+    "done": 22
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

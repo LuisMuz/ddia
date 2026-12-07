@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 21 / 38
-- **Next unit:** C09a
+- **Units done:** 22 / 38
+- **Next unit:** C09b
 
 ## Checkpoints
 
@@ -41,7 +41,7 @@
 | [x] | C07b | 2 | Ch 7 Transactions — serializability: serial, 2PL, SSI | 251–267 | done | C07a |
 | [x] | C08a | 2 | Ch 8 Distributed Trouble — partial failures, networks, clocks | 274–295 | done | C07b |
 | [x] | C08b | 2 | Ch 8 Distributed Trouble — process pauses, knowledge/truth/lies | 295–311 | done | C08a |
-| [ ] | C09a | 2 | Ch 9 Consistency — guarantees, linearizability | 322–339 | pending | C08b |
+| [x] | C09a | 2 | Ch 9 Consistency — guarantees, linearizability | 322–339 | done | C08b |
 | [ ] | C09b | 2 | Ch 9 Consistency — ordering, causality, total order broadcast | 339–352 | pending | C09a |
 | [ ] | C09c | 2 | Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination | 352–374 | pending | C09b |
 | [ ] | C | 2 | Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2 |  | pending | C09c |
