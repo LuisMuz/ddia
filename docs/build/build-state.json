@@ -130,7 +130,7 @@
       "resume_note": "All sub-steps done; awaiting user confirmation (spec §11.4) of edition (Sixth Early Release, 11 ch, no ch12), section splits D-003, unit splits D-005, stack. On confirmation: run scripts/ledger.py finish P0.2 '<verification>' then start P1.1. Apply any requested changes first (re-run scripts/build_stubs.py; it only overwrites stub modules).",
       "started": "2026-12-06",
       "completed": null,
-      "verified": "extracts: all pages present for 11 chapters; 166/166 TOC headings found in extracts; footers stripped; make state clean"
+      "verified": "extracts: all pages present for 11 chapters; 165/165 TOC headings found in extracts; footers stripped; make state clean"
     },
     {
       "id": "P1.1",

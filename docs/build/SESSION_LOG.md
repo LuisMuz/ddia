@@ -15,7 +15,7 @@ Newest first. Each entry: date, unit, what was done, how it was verified, what c
     - Ledger: 20 content units, C12 blocked, checkpoints A–D as units.
 - **Verified:**
   - Every chapter extract has a marker for every page in its range.
-  - Every TOC heading (166 entries) is found as a heading in its extract.
+  - Every TOC heading (165 entries) is found as a heading in its extract.
   - Running headers and footers are stripped (grep finds none). `make state` is clean.
 - **Next:** STOP for user review (spec §11.4). After confirmation: `scripts/ledger.py finish P0.2 "..."`, then P1.1.
 - **Open questions for the user:**
