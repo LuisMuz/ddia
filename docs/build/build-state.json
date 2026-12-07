@@ -450,10 +450,10 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (7 verified). Next: validate (content-sync, tests), then self-review against pp. 27-49.",
+      "resume_note": "self-review done (3 small gaps filled). Unit complete; finish next.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
