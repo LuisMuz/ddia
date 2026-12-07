@@ -123,20 +123,12 @@ performance.
 Two-phase locking: locks are only acquired while the transaction runs and are all released at the end.
 
 ```mermaid
-flowchart LR
-  B["BEGIN"] --> R["read x: shared lock on x"]
-  R --> W["write y: exclusive lock on y"]
-  W --> U["read then write x: upgrade to exclusive"]
+flowchart TB
+  B["BEGIN"] --> R["Phase 1: read x, take a shared lock on x"]
+  R --> W["Phase 1: write y, take an exclusive lock on y"]
+  W --> U["Phase 1: write x, upgrade x to exclusive"]
   U --> C["COMMIT or ABORT"]
-  C --> REL["release every lock at once"]
-  subgraph P1["Phase 1: growing (acquire only)"]
-    R
-    W
-    U
-  end
-  subgraph P2["Phase 2: shrinking (release all)"]
-    REL
-  end
+  C --> REL["Phase 2: release every lock at once"]
 ```
 
 ## Trade-offs
