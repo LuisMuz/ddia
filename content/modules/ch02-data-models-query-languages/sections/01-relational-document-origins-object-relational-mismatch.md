@@ -48,7 +48,8 @@ several queries or a multi-way join. That is [[data-locality|locality]].
 Seattle Area". Pointing at one shared entity gives consistent spelling, no ambiguity, one place to rename, translated
 display, and smarter search (the region list knows Seattle is in Washington). An ID means nothing to humans, so it
 never has to change; text that humans read gets duplicated and must be updated everywhere. Removing that duplication
-is [[normalization|normalization]].
+is [[normalization|normalization]]. Textbooks list several normal forms, but the practical test is simple: if you
+duplicate a value that could live in one place, the schema is not normalised.
 
 But normalising needs [[many-to-one-relationship|many-to-one relationships]] (many people, one region), and those
 need [[join|joins]]. Joins are natural in relational databases and often weak or missing in document databases

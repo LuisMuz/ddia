@@ -24,7 +24,9 @@ a lot of hand-coded query code. Changing the data model was painful.
 **The relational answer.** A table is just a collection of rows. You can read any rows that match a condition, look
 rows up by key, and insert a row without following any links. The access path still exists, but the query
 optimizer chooses it: which indexes to use and in what order to run each part of the query. Add a new index and
-existing queries use it without changes. Optimizers are hard to build, but one optimizer serves every application
+existing queries use it without changes. Foreign key constraints are optional in the relational model, and
+even with them the join happens when you query; in CODASYL the link was effectively fixed when the record was
+inserted. Optimizers are hard to build, but one optimizer serves every application
 that uses the database. Hand-coding the path is easier for a single query; the general solution wins in the long run.
 
 **Documents today.** Document databases went back to the hierarchical model in one respect: nested one-to-many
@@ -35,7 +37,9 @@ queries. They did not bring back CODASYL's access paths.
 
 **Which gives simpler code?** If the data is a tree loaded all at once, use documents. Splitting it into tables
 ([[shredding]]) makes schemas and code clumsy. Documents have their own limits. You cannot point straight at a nested
-item ("the second position of user 251" is an access path again), and weak joins push work into the application:
+item ("the second position of user 251" is an access path again), and weak joins may not matter (an analytics app
+recording which events happened when may never need many-to-many). When they do matter, they push work into the
+application:
 denormalise and keep the copies in sync, or emulate joins with extra queries, which is usually slower. For highly
 interconnected data, documents are awkward, relational is acceptable, and graphs are most natural.
 
