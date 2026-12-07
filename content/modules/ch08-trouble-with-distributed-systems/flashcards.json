@@ -1,0 +1,185 @@
+[
+  {
+    "id": "ch08.f01",
+    "front": "What is a partial failure, and why is it hard?",
+    "back": "Some parts of a distributed system broken in unpredictable ways while others work. Nondeterministic: an operation may sometimes succeed and sometimes fail, and you may not know which.",
+    "concepts": [
+      "partial-failure"
+    ],
+    "section_ref": "ch08.s01"
+  },
+  {
+    "id": "ch08.f02",
+    "front": "Supercomputers vs internet services: how do they handle a failed node?",
+    "back": "HPC checkpoints, stops the whole job and restarts after repair (partial becomes total failure). Internet services must stay online, so they tolerate partial failure and route around faults.",
+    "concepts": [
+      "partial-failure"
+    ],
+    "section_ref": "ch08.s01"
+  },
+  {
+    "id": "ch08.f03",
+    "front": "How can a system be more reliable than its parts? Two examples and the limit.",
+    "back": "Error-correcting codes over noisy channels; TCP over lossy IP. Limits: codes fail if noise swamps the signal; TCP cannot remove delay.",
+    "concepts": [
+      "fault-tolerance"
+    ],
+    "section_ref": "ch08.s01"
+  },
+  {
+    "id": "ch08.f04",
+    "front": "What does an asynchronous network (not) guarantee?",
+    "back": "A network, like the internet or datacentre Ethernet, that gives no guarantee when or whether a packet arrives. A missing response cannot be explained, only timed out.",
+    "concepts": [
+      "asynchronous-network"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f05",
+    "front": "What is the timeout trade-off?",
+    "back": "Giving up on a response after a set time and assuming failure. Short timeouts declare slow nodes dead; long ones delay recovery. A timed-out request may still have been processed.",
+    "concepts": [
+      "timeout"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f06",
+    "front": "Name four sources of queueing delay in networks.",
+    "back": "Switch queues when several senders share a link; OS queues when CPUs are busy; hypervisor buffering while a VM is paused; TCP flow control and retransmission timeouts at the sender.",
+    "concepts": [
+      "network-congestion"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f07",
+    "front": "What makes a telephone network synchronous, with bounded delay?",
+    "back": "A network that reserves fixed bandwidth along the whole route (a circuit), like the telephone network, so there is no queueing and delay is bounded. Inefficient for bursty traffic.",
+    "concepts": [
+      "synchronous-network"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f08",
+    "front": "What is a network partition, and how does the book name it?",
+    "back": "A fault that cuts part of the network off from the rest (a netsplit). The book says 'network fault' to avoid confusion with data partitions.",
+    "concepts": [
+      "network-partition"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f09",
+    "front": "What is a Phi Accrual failure detector?",
+    "back": "A failure detector that continuously measures response times and jitter and adapts its suspicion level instead of using a fixed timeout. Used in Akka and Cassandra.",
+    "concepts": [
+      "phi-accrual-failure-detector"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f10",
+    "front": "Six things that can happen to a request with no response?",
+    "back": "Request lost; request queued; remote node crashed; remote node paused; response lost; response delayed. All look identical to the sender.",
+    "concepts": [
+      "asynchronous-network"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f11",
+    "front": "Why do VoIP and video calls use UDP?",
+    "back": "Late data is worthless; UDP skips flow control and retransmission, reducing delay variability. The app fills gaps with silence and the human retries.",
+    "concepts": [
+      "network-congestion"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f12",
+    "front": "Why is variable network delay a cost choice, not a law of nature?",
+    "back": "Static partitioning (circuits, dedicated hardware) bounds delay but wastes capacity; dynamic sharing (packets, multi-tenancy) maximises utilisation and is cheaper, at the cost of queueing.",
+    "concepts": [
+      "synchronous-network",
+      "asynchronous-network"
+    ],
+    "section_ref": "ch08.s02"
+  },
+  {
+    "id": "ch08.f13",
+    "front": "What is a time-of-day clock, and why not use it for durations?",
+    "back": "A clock returning the current date and time (seconds since the epoch), usually synchronised with NTP. It can jump backwards when reset, so it is unsuitable for measuring durations.",
+    "concepts": [
+      "time-of-day-clock"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f14",
+    "front": "What is a monotonic clock good and bad for?",
+    "back": "A clock that only moves forward, for measuring durations such as timeouts on one machine. Its absolute value is meaningless and cannot be compared across machines.",
+    "concepts": [
+      "monotonic-clock"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f15",
+    "front": "What is NTP, and what limits its accuracy?",
+    "back": "The Network Time Protocol sets clocks from a group of time servers. Accuracy is limited by network delay (about 35 ms minimum error over the internet, spikes to about 1 s), misconfiguration and bad servers.",
+    "concepts": [
+      "ntp"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f16",
+    "front": "How large can clock drift be? (Google's figure)",
+    "back": "Google assumes 200 ppm: about 6 ms between syncs 30 seconds apart, or 17 seconds if synced once a day. Drift varies with temperature.",
+    "concepts": [
+      "clock-drift"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f17",
+    "front": "What is a logical clock, and why use it?",
+    "back": "A clock based on incrementing counters that captures only the relative order of events, not time of day. Safer than physical (quartz) clocks for ordering events across nodes.",
+    "concepts": [
+      "logical-clock"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f18",
+    "front": "What does TrueTime return, and how does Spanner use it?",
+    "back": "Google Spanner's clock API, which returns an interval [earliest, latest] guaranteed to contain the real time. Spanner waits out the interval before committing so timestamps reflect causality.",
+    "concepts": [
+      "truetime"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f19",
+    "front": "Three problems with last write wins on physical timestamps?",
+    "back": "A lagging clock's writes are silently dropped; it cannot tell sequential from concurrent writes; identical timestamps need tiebreakers that may violate causality.",
+    "concepts": [
+      "last-write-wins",
+      "clock-drift"
+    ],
+    "section_ref": "ch08.s03"
+  },
+  {
+    "id": "ch08.f20",
+    "front": "Why must clock offsets be monitored?",
+    "back": "Broken clocks fail silently: everything seems to work while LWW and other timestamp logic quietly lose data. Declare nodes that drift too far dead.",
+    "concepts": [
+      "clock-drift",
+      "ntp"
+    ],
+    "section_ref": "ch08.s03"
+  }
+]
