@@ -1251,7 +1251,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -1262,7 +1262,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (1; C09b/C09c add more). Next: resources.",
+      "resume_note": "resources done (4). Next: validate.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
