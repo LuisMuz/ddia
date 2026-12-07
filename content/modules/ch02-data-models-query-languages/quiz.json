@@ -253,5 +253,177 @@
       "query-optimizer"
     ],
     "difficulty": 2
+  },
+  {
+    "id": "ch02.q16",
+    "type": "single",
+    "prompt": "In a property graph, what does every edge record besides its ID and properties?",
+    "options": [
+      "Only the vertex it points to",
+      "A schema saying which vertex types it may connect",
+      "Its position in an ordered list of children",
+      "Its tail vertex, its head vertex and a label"
+    ],
+    "answer": 3,
+    "explanation": "An edge has a tail vertex (start), a head vertex (end) and a label naming the relationship, plus its own properties.",
+    "section_ref": "ch02.s04",
+    "concepts": [
+      "edge",
+      "property-graph"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q17",
+    "type": "true_false",
+    "prompt": "In Cypher, -[:WITHIN*0..]-> matches a path of exactly one WITHIN edge.",
+    "answer": false,
+    "explanation": "It means zero or more WITHIN edges, like * in a regular expression, so the matched place can be the location itself or nested several levels below it.",
+    "section_ref": "ch02.s04",
+    "concepts": [
+      "cypher",
+      "graph-traversal"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q18",
+    "type": "scenario",
+    "prompt": "You store a graph in PostgreSQL as vertices and edges tables and must find every category below \"Electronics\" in a category tree of unknown depth. What do you reach for?",
+    "options": [
+      "A join repeated ten times, which is surely deep enough",
+      "A recursive common table expression (WITH RECURSIVE)",
+      "A full-text index on the category names",
+      "A MapReduce job"
+    ],
+    "answer": 1,
+    "explanation": "The number of joins is not fixed, so plain SQL with a fixed set of joins cannot express it. WITH RECURSIVE builds the set iteratively, as the chapter's in_usa example does.",
+    "section_ref": "ch02.s04",
+    "concepts": [
+      "recursive-common-table-expression",
+      "graph-traversal"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q19",
+    "type": "scenario",
+    "prompt": "A team models a fraud-detection product: accounts, devices, cards, addresses, and links between any of them, with questions like \"which accounts are within three hops of this flagged card?\". Product keeps adding new entity types. Which data model fits best, and why?",
+    "options": [
+      "A property graph: mixed entity types, many-to-many links and variable-length path queries",
+      "A document model: embed each account's devices and cards",
+      "One relational table per entity, queried with fixed joins",
+      "A triple-store published on the semantic web"
+    ],
+    "answer": 0,
+    "explanation": "Heterogeneous entities linked many-to-many, path questions of variable length and a growing set of types are exactly what property graphs handle well: labels keep it clean and any vertex can link to any other.",
+    "section_ref": "ch02.s04",
+    "concepts": [
+      "property-graph",
+      "graph-model",
+      "many-to-many-relationship"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q20",
+    "type": "scenario",
+    "prompt": "Explain two different ways a graph database could execute the \"born in the US, lives in Europe\" Cypher query, and why you do not have to choose between them yourself.",
+    "answer": "Either scan every person and check where their BORN_IN and LIVES_IN edges lead, or start from the United States and Europe vertices (found through an index on name), collect all places inside them by following incoming WITHIN edges, then follow incoming BORN_IN and LIVES_IN edges to people. Cypher is declarative, so the query optimizer picks the strategy it predicts is cheapest.",
+    "explanation": "This is the declarative-query argument from section 2.3 applied to graphs.",
+    "section_ref": "ch02.s04",
+    "concepts": [
+      "cypher",
+      "query-optimizer",
+      "declarative-query-language"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch02.q21",
+    "type": "single",
+    "prompt": "In the triple (lucy, age, 33), what plays the role of a property?",
+    "options": [
+      "lucy is an edge from age to 33",
+      "33 is a vertex connected to lucy",
+      "age and 33 are a key and value on the vertex lucy",
+      "The whole triple is a separate vertex"
+    ],
+    "answer": 2,
+    "explanation": "When the object is a primitive value, the predicate and object are the key and value of a property on the subject vertex.",
+    "section_ref": "ch02.s05",
+    "concepts": [
+      "triple-store"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q22",
+    "type": "multi",
+    "prompt": "Which are real differences between graph databases and the CODASYL network model?",
+    "options": [
+      "Any vertex may link to any other vertex",
+      "Any vertex can be reached directly by its ID or through an index",
+      "Graph databases keep each vertex's edges in a fixed order the application must maintain",
+      "Graph databases support declarative query languages"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Graph databases put no schema on links, allow direct access by ID or index, and offer declarative languages. CODASYL, not graph databases, kept children as ordered sets.",
+    "section_ref": "ch02.s05",
+    "concepts": [
+      "graph-model",
+      "network-model",
+      "access-path"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q23",
+    "type": "true_false",
+    "prompt": "Using a triple-store means publishing your data on the semantic web.",
+    "answer": false,
+    "explanation": "The triple-store model is independent of the semantic web; Datomic, for instance, makes no such claim. Triples can be a purely internal data model.",
+    "section_ref": "ch02.s05",
+    "concepts": [
+      "triple-store",
+      "semantic-web"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch02.q24",
+    "type": "scenario",
+    "prompt": "Two companies merge their RDF datasets. Both use a predicate called \"within\", but one means geographic containment and the other means \"within budget\". Why does RDF avoid a clash?",
+    "options": [
+      "SPARQL rejects duplicate predicate names",
+      "Triples are stored in separate files per company",
+      "Predicates are URIs in each company's own namespace, so the two 'within's are different predicates",
+      "RDF converts the second predicate to 'within_2' automatically"
+    ],
+    "answer": 2,
+    "explanation": "Predicates are usually URIs in different namespaces (e.g. http://a.com/ns#within vs http://b.org/ns#within), so they are different predicates. The URIs need not resolve to anything.",
+    "section_ref": "ch02.s05",
+    "concepts": [
+      "rdf",
+      "semantic-web"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch02.q25",
+    "type": "scenario",
+    "prompt": "Using the Datalog rules from section 2.5, explain step by step how the system derives that Idaho is in North America, and say why this style helps with complex queries.",
+    "answer": "Rule 1 turns name(namerica, 'North America') into within_recursive(namerica, 'North America'). Rule 2 combines within(usa, namerica) with that to derive within_recursive(usa, 'North America'), and then within(idaho, usa) to derive within_recursive(idaho, 'North America'). Rules are named, derived predicates that other rules and queries can reuse (including recursively), so complex queries are built from small tested pieces.",
+    "explanation": "Datalog takes small steps rather than one big SELECT; it is less convenient for one-off queries but scales to complex logic.",
+    "section_ref": "ch02.s05",
+    "concepts": [
+      "datalog",
+      "datalog-rule"
+    ],
+    "difficulty": 3
   }
 ]
