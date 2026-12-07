@@ -1060,7 +1060,7 @@
         },
         {
           "name": "exercises",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "resources",
@@ -1079,7 +1079,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (42). Next: exercises.",
+      "resume_note": "exercises done (3 total). Next: resources (3 slots).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
