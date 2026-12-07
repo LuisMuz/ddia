@@ -1,0 +1,355 @@
+"""Request and response models for the HTTP API.
+
+These are the API contract: the frontend's TypeScript types are generated from the OpenAPI schema built from
+them (`make types`). Content-file schemas live separately in app.content.schemas.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+ProgressStatus = Literal["not_started", "reading", "done"]
+ContentStatus = Literal["stub", "draft", "complete"]
+QuestionType = Literal["single", "multi", "true_false", "short_answer", "scenario"]
+SelfGrade = Literal["correct", "partial", "wrong"]
+SearchKind = Literal["section", "term", "question", "note"]
+AnswerValue = bool | int | list[int] | str
+
+
+class ApiModel(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+# --------------------------------------------------------------------------- shared pieces
+
+
+class SectionRef(ApiModel):
+    id: str
+    title: str
+    module_id: str
+    module_title: str
+
+
+class SectionLearnerState(ApiModel):
+    status: ProgressStatus = "not_started"
+    mastered: bool = False
+    quiz_score: float | None = Field(None, description="Share of points (0-1) on quiz questions covering this section")
+    first_opened_at: datetime | None = None
+    last_visited_at: datetime | None = None
+    completed_at: datetime | None = None
+    has_note: bool = False
+
+
+class ProgressStats(ApiModel):
+    sections_total: int
+    sections_available: int = Field(description="Sections whose content has been written")
+    sections_done: int
+    sections_mastered: int
+    percent_done: float = Field(description="sections_done / sections_total, 0-1")
+
+
+# --------------------------------------------------------------------------- course map
+
+
+class SectionSummary(ApiModel):
+    id: str
+    order: int
+    title: str
+    book_pages: tuple[int, int]
+    estimated_minutes: int
+    available: bool
+    learner: SectionLearnerState
+
+
+class ModuleProgress(ProgressStats):
+    mastered: bool
+    latest_quiz_score: float | None
+
+
+class ModuleSummary(ApiModel):
+    id: str
+    part: int
+    order: int
+    title: str
+    slug: str
+    book_pages: tuple[int, int]
+    content_status: ContentStatus
+    summary: str
+    prerequisites: list[str]
+    sections: list[SectionSummary]
+    progress: ModuleProgress
+
+
+class PartSummary(ApiModel):
+    number: int
+    title: str
+    intro_pages: tuple[int, int] | None
+    modules: list[ModuleSummary]
+    progress: ProgressStats
+
+
+class CourseView(ApiModel):
+    title: str
+    author: str
+    edition: str
+    page_numbers: str
+    parts: list[PartSummary]
+    progress: ProgressStats
+
+
+# --------------------------------------------------------------------------- module and section detail
+
+
+class ResourceOut(ApiModel):
+    title: str
+    url: str
+    kind: str
+    why: str
+    section_refs: list[str]
+    verified_on: date
+
+
+class ModuleDetail(ModuleSummary):
+    learning_objectives: list[str]
+    exercises_md: str | None
+    resources: list[ResourceOut]
+    question_count: int
+    flashcard_count: int
+
+
+class TermCard(ApiModel):
+    """Enough to render a hover card."""
+
+    slug: str
+    term: str
+    aliases: list[str]
+    definition: str
+
+
+class SectionDetail(ApiModel):
+    id: str
+    module_id: str
+    module_title: str
+    order: int
+    title: str
+    book_pages: tuple[int, int]
+    estimated_minutes: int
+    covers: list[str]
+    key_takeaways: list[str]
+    body_md: str | None = Field(description="Markdown, or null while the section is still a stub")
+    terms: list[TermCard] = Field(description="Terms listed for the section or linked inline with [[slug]]")
+    prev: SectionRef | None
+    next: SectionRef | None
+    learner: SectionLearnerState
+
+
+class ProgressUpdate(ApiModel):
+    status: ProgressStatus
+
+
+# --------------------------------------------------------------------------- glossary
+
+
+class TermSummary(TermCard):
+    first_section: str
+    module_id: str | None
+
+
+class TermAppearance(SectionRef):
+    relation: Literal["listed", "linked"]
+
+
+class TermDetail(TermSummary):
+    long_explanation_md: str | None
+    related: list[TermCard]
+    appears_in: list[TermAppearance]
+    question_count: int
+
+
+# --------------------------------------------------------------------------- search
+
+
+class SearchHit(ApiModel):
+    kind: SearchKind
+    id: str = Field(description="Section id, term slug, question id, or the note's section id")
+    title: str
+    module_id: str | None
+    section_id: str | None
+    snippet_html: str = Field(description="HTML-escaped text; matches wrapped in <mark>")
+    score: float = Field(description="BM25 rank; lower is better")
+
+
+class SearchResults(ApiModel):
+    query: str
+    results: list[SearchHit]
+
+
+# --------------------------------------------------------------------------- quiz
+
+
+class QuestionOut(ApiModel):
+    id: str
+    type: QuestionType
+    prompt: str
+    options: list[str] | None
+    answer: AnswerValue = Field(description="Shown only after the learner commits an answer (UI rule)")
+    explanation: str
+    section_ref: str
+    concepts: list[str]
+    difficulty: int
+    self_graded: bool
+
+
+class QuizOut(ApiModel):
+    module_id: str
+    module_title: str
+    questions: list[QuestionOut]
+
+
+class AnswerIn(ApiModel):
+    question_id: str
+    response: AnswerValue | None = Field(None, description="Option index, indexes, boolean or free text")
+    self_grade: SelfGrade | None = Field(None, description="Required for self-graded questions")
+
+
+class AttemptIn(ApiModel):
+    started_at: datetime | None = None
+    answers: list[AnswerIn] = Field(min_length=1)
+
+
+class AnswerOut(ApiModel):
+    question_id: str
+    response: AnswerValue | None
+    self_grade: SelfGrade | None
+    points: float
+    correct: bool
+
+
+class ConceptScore(ApiModel):
+    slug: str
+    term: str
+    earned: float
+    possible: float
+    score: float = Field(description="earned / possible, 0-1")
+
+
+class AttemptOut(ApiModel):
+    id: int
+    module_id: str
+    started_at: datetime | None
+    submitted_at: datetime
+    score: float
+    max_score: float
+    percent: float
+    answers: list[AnswerOut]
+    concepts: list[ConceptScore]
+
+
+# --------------------------------------------------------------------------- notes
+
+
+class NoteIn(ApiModel):
+    body_md: str = Field(max_length=100_000)
+
+
+class NoteOut(ApiModel):
+    section_id: str
+    body_md: str
+    created_at: datetime | None
+    updated_at: datetime | None
+
+
+# --------------------------------------------------------------------------- dashboard
+
+
+class PartProgress(ApiModel):
+    number: int
+    title: str
+    progress: ProgressStats
+
+
+class ContinueReading(SectionRef):
+    status: ProgressStatus
+    reason: Literal["last_visited", "next_up"]
+
+
+class ModuleQuizStat(ApiModel):
+    module_id: str
+    module_title: str
+    attempts: int
+    latest_score: float
+    best_score: float
+    average_score: float
+
+
+class ActivityItem(ApiModel):
+    kind: Literal["section_done", "section_visited", "quiz_attempt", "note_saved"]
+    at: datetime
+    title: str
+    ref_id: str
+    module_id: str | None
+    detail: str | None = None
+
+
+class Dashboard(ApiModel):
+    overall: ProgressStats
+    parts: list[PartProgress]
+    continue_reading: ContinueReading | None
+    quiz: list[ModuleQuizStat]
+    weak_concepts: list[ConceptScore]
+    recent_activity: list[ActivityItem]
+
+
+# --------------------------------------------------------------------------- export / import
+
+
+class ExportProgress(ApiModel):
+    section_id: str
+    status: ProgressStatus
+    first_opened_at: datetime | None
+    completed_at: datetime | None
+    last_visited_at: datetime | None
+    updated_at: datetime
+
+
+class ExportNote(ApiModel):
+    section_id: str
+    body_md: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class ExportAnswer(ApiModel):
+    question_id: str
+    response: AnswerValue | None
+    self_grade: SelfGrade | None
+    points: float
+
+
+class ExportAttempt(ApiModel):
+    module_id: str
+    started_at: datetime | None
+    submitted_at: datetime
+    score: float
+    max_score: float
+    answers: list[ExportAnswer]
+
+
+class ExportFile(ApiModel):
+    format: Literal["ddia-study-export"] = "ddia-study-export"
+    version: Literal[1] = 1
+    exported_at: datetime
+    user_id: int
+    section_progress: list[ExportProgress]
+    notes: list[ExportNote]
+    quiz_attempts: list[ExportAttempt]
+
+
+class ImportResult(ApiModel):
+    section_progress: int
+    notes: int
+    quiz_attempts: int
+    replaced: bool = Field(description="Existing learner data was replaced")

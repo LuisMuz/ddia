@@ -23,6 +23,10 @@ class MasteryThresholds:
     module_quiz_score: float = 0.8
     # Self-graded short answers marked "partial" count for this much of a point.
     partial_credit: float = 0.5
+    # Dashboard "weak concepts": answered at least this many times and scoring below this share.
+    weak_concept_score: float = 0.6
+    weak_concept_min_answers: int = 1
+    weak_concept_limit: int = 8
 
 
 @dataclass(frozen=True)
@@ -42,12 +46,20 @@ class ContentRules:
 
 
 @dataclass(frozen=True)
+class ApiLimits:
+    search_default: int = 20
+    search_max: int = 100
+    recent_activity: int = 10
+
+
+@dataclass(frozen=True)
 class Settings:
     content_dir: Path
     db_path: Path
     default_user_id: int = 1
     mastery: MasteryThresholds = field(default_factory=MasteryThresholds)
     content_rules: ContentRules = field(default_factory=ContentRules)
+    limits: ApiLimits = field(default_factory=ApiLimits)
 
     @property
     def database_url(self) -> str:
