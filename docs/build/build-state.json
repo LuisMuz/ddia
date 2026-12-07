@@ -617,7 +617,7 @@
       "id": "C03b",
       "phase": 2,
       "title": "Ch 3 Storage — OLTP vs OLAP, column-oriented storage",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C03a"
       ],
@@ -672,7 +672,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
