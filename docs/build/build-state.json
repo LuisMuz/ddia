@@ -278,7 +278,7 @@
         },
         {
           "name": "notes",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "dashboard",
@@ -293,7 +293,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "quiz-player done (features/quiz: QuizPage, QuestionCard, grading). Next: notes (reader margin notes editor).",
+      "resume_note": "notes done (features/reader/NoteEditor in MarginNotes). Next: dashboard (features/survey/SurveyPage: weak concepts, continue reading, coverage by part, quiz results, activity, export/import).",
       "started": "2026-12-06",
       "completed": null,
       "verified": null
