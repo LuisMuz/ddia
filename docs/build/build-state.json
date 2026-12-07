@@ -493,7 +493,7 @@
         },
         {
           "name": "flashcards",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "exercises",
@@ -516,7 +516,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "quiz done (25 in ch02). Next: flashcards for s04-s05.",
+      "resume_note": "flashcards done (56 in ch02). Next: exercises (add one graph exercise; 3 of max 4).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
