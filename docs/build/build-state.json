@@ -333,7 +333,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "module-meta",
@@ -352,7 +352,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (3). Next: resources (3-8 verified URLs via web fetch; resources_todo for unverifiable ones).",
+      "resume_note": "resources done (8 verified, 1 todo). Next: module-meta (summary, objectives, key takeaways, prerequisites, content_status complete).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null,
