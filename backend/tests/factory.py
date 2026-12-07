@@ -205,3 +205,18 @@ def edit_json(path: Path, fn: Any) -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     result = fn(data)
     write_json(path, data if result is None else result)
+
+
+def add_stub_module(root: Path, module_id: str = "ch02", part: int = 2) -> None:
+    """Add a stub-only module in a new part (for course-map, navigation and per-part progress tests)."""
+    order = int(module_id[2:])
+    data = module_json("stub", 2)
+    data.update(id=module_id, part=part, order=order, title="Stub Chapter", slug="stub-chapter", book_pages=[30, 50])
+    for i, s in enumerate(data["sections"], start=1):
+        s["id"] = f"{module_id}.s{i:02d}"
+        s["book_pages"] = [30 + i, 34 + i]
+    write_json(root / "modules" / f"{module_id}-stub-chapter" / "module.json", data)
+    edit_json(
+        root / "course.json",
+        lambda c: c["parts"].append({"number": part, "title": "Part Two", "intro_pages": None, "modules": [module_id]}),
+    )
