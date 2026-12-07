@@ -160,3 +160,29 @@
     border-radius: 2px;
   }
 }
+
+/* The one orchestrated motion: a waypoint inks in after its section is marked done. */
+@keyframes ink-in {
+  from {
+    transform: scale(0);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.ink-in .wp-fill {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ink-in 650ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Course map: a waypoint's label appears on hover and keyboard focus. */
+.waypoint:hover .waypoint-tip,
+.waypoint:focus-within .waypoint-tip {
+  display: block;
+}

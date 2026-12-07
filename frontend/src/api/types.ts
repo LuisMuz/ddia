@@ -1,7 +1,10 @@
 /** Friendly names for generated API types. Never hand-write API shapes: regenerate with `make types`. */
+import type { Readable } from "openapi-typescript-helpers";
+
 import type { components } from "./schema";
 
-type S = components["schemas"];
+/** Response shapes as openapi-fetch returns them (Readable: read-only fields kept, tuples widened to arrays). */
+type S = { [K in keyof components["schemas"]]: Readable<components["schemas"][K]> };
 
 export type CourseView = S["CourseView"];
 export type PartSummary = S["PartSummary"];
