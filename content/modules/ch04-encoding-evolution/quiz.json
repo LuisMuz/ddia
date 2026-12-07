@@ -1,0 +1,280 @@
+[
+  {
+    "id": "ch04.q01",
+    "type": "single",
+    "prompt": "Old code reads a record written by new code that contains an extra field, and ignores it. Which property is this?",
+    "options": [
+      "Backward compatibility",
+      "Forward compatibility",
+      "Idempotence",
+      "Location transparency"
+    ],
+    "answer": 1,
+    "explanation": "Forward compatibility: older code reading data written by newer code. Backward compatibility is the reverse.",
+    "section_ref": "ch04.s01",
+    "concepts": [
+      "forward-compatibility",
+      "backward-compatibility"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch04.q02",
+    "type": "multi",
+    "prompt": "Which are real problems with language-specific formats such as Python's pickle or Java serialization?",
+    "options": [
+      "Data is hard to read from another language",
+      "Decoding untrusted bytes can lead to remote code execution",
+      "They are too human-readable to be compact",
+      "Forward and backward compatibility are often neglected"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "They tie data to one language, decoding can instantiate arbitrary classes (remote code execution), and versioning is an afterthought. They are not inherently human-readable.",
+    "section_ref": "ch04.s01",
+    "concepts": [
+      "encoding"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q03",
+    "type": "true_false",
+    "prompt": "JSON distinguishes integers from floating-point numbers.",
+    "answer": false,
+    "explanation": "JSON separates strings from numbers but not integers from floats, and specifies no precision, so integers above 2^53 lose accuracy in JavaScript.",
+    "section_ref": "ch04.s01",
+    "concepts": [
+      "encoding"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch04.q04",
+    "type": "scenario",
+    "prompt": "A JavaScript front end displays order IDs generated as 64-bit integers by the back end. Some IDs shown to users are off by a few units. What is going on, and how do you fix it?",
+    "options": [
+      "The database rounds IDs on insert",
+      "MessagePack truncates long numbers",
+      "JSON numbers are parsed as doubles, which cannot hold integers above 2^53 exactly; send IDs as strings",
+      "The browser caches old IDs"
+    ],
+    "answer": 2,
+    "explanation": "IDs above 2^53 cannot be represented exactly in IEEE 754 doubles, which JavaScript uses for JSON numbers. Sending them as strings (as Twitter's API did) avoids the loss.",
+    "section_ref": "ch04.s01",
+    "concepts": [
+      "encoding"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q05",
+    "type": "scenario",
+    "prompt": "Your team wants to cache session objects in Redis by pickling them in Python, and a new Go service will also need to read them. Argue for or against, and suggest an alternative.",
+    "answer": "Against: pickle ties the data to Python, so the Go service cannot read it; unpickling data that could be tampered with risks arbitrary code execution; and pickle offers no real versioning story, so changing the session class can break existing entries during a rolling upgrade. Use a language-neutral encoding instead: JSON if readability matters, or a schema-based format such as Protocol Buffers with optional fields for evolution.",
+    "explanation": "Language-specific formats are only for very short-lived, single-language purposes.",
+    "section_ref": "ch04.s01",
+    "concepts": [
+      "encoding",
+      "forward-compatibility"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch04.q06",
+    "type": "single",
+    "prompt": "In Protocol Buffers, which change to an existing field breaks all previously encoded data?",
+    "options": [
+      "Renaming the field",
+      "Adding a comment to it",
+      "Changing optional to repeated",
+      "Changing its tag number"
+    ],
+    "answer": 3,
+    "explanation": "Encoded data identifies fields only by tag number. Renaming is invisible to the data; changing a tag makes every record decode into the wrong field.",
+    "section_ref": "ch04.s02",
+    "concepts": [
+      "field-tag",
+      "protocol-buffers"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch04.q07",
+    "type": "true_false",
+    "prompt": "In Thrift and Protocol Buffers, marking a field required changes how it is encoded in the bytes.",
+    "answer": false,
+    "explanation": "Nothing in the binary data says whether a field was required; required only adds a runtime check that fails if the field is missing.",
+    "section_ref": "ch04.s02",
+    "concepts": [
+      "thrift",
+      "protocol-buffers"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q08",
+    "type": "multi",
+    "prompt": "Which schema changes keep both backward and forward compatibility in Avro?",
+    "options": [
+      "Adding a field that has a default value",
+      "Adding a field with no default value",
+      "Removing a field that has a default value",
+      "Removing a field with no default value"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Fields can be added or removed only if they have a default value. Adding or removing a field without a default breaks one direction.",
+    "section_ref": "ch04.s02",
+    "concepts": [
+      "avro",
+      "schema-evolution"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q09",
+    "type": "scenario",
+    "prompt": "A consumer reads Avro records from a database where records were written over three years with five schema versions. How can it decode each record correctly?",
+    "options": [
+      "Prefix each record with its schema version and look up the writer's schema in a schema database",
+      "Always decode with the newest schema; Avro resolves the rest",
+      "Embed the full schema in every record",
+      "Use field tags to find each field"
+    ],
+    "answer": 0,
+    "explanation": "Avro bytes carry no field names or types, so the reader needs the exact writer's schema. Storing a version number with each record and keeping all versions lets it fetch the right one (as Espresso does).",
+    "section_ref": "ch04.s02",
+    "concepts": [
+      "writers-schema",
+      "avro"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q10",
+    "type": "scenario",
+    "prompt": "Every night you export 200 tables from a relational database whose columns change often, for a data lake. Compare using Avro and Protocol Buffers for the export.",
+    "answer": "Avro fits better: a schema can be generated automatically from each table (one field per column, named after it) at every export, and readers match fields by name, so added or removed columns need no manual work. The file embeds the writer's schema, so it is self-describing. With Protocol Buffers someone would have to assign field tags and keep the column-to-tag mapping by hand, never reusing old tags, on every schema change.",
+    "explanation": "Avro's tagless design was meant for dynamically generated schemas.",
+    "section_ref": "ch04.s02",
+    "concepts": [
+      "avro",
+      "field-tag",
+      "object-container-file"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch04.q11",
+    "type": "single",
+    "prompt": "Why is changing a Protocol Buffers field from int32 to int64 not fully safe?",
+    "options": [
+      "New code cannot read old int32 data",
+      "Old code reading new data truncates values that do not fit in 32 bits",
+      "The field tag must change",
+      "Varints cannot hold 64-bit values"
+    ],
+    "answer": 1,
+    "explanation": "New code reads old data fine, but old code still holds the value in 32 bits, so new large values are truncated.",
+    "section_ref": "ch04.s02",
+    "concepts": [
+      "schema-evolution",
+      "protocol-buffers"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch04.q12",
+    "type": "single",
+    "prompt": "With services where servers are always upgraded before clients, what compatibility is needed?",
+    "options": [
+      "Forward on requests, backward on responses",
+      "Only backward compatibility",
+      "Backward on requests, forward on responses",
+      "None, because REST is stateless"
+    ],
+    "answer": 2,
+    "explanation": "New servers must accept old requests (backward compatibility); old clients must cope with new responses (forward compatibility).",
+    "section_ref": "ch04.s03",
+    "concepts": [
+      "backward-compatibility",
+      "forward-compatibility",
+      "remote-procedure-call"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q13",
+    "type": "true_false",
+    "prompt": "A message broker usually lets the sender wait for the recipient's reply on the same call, like RPC.",
+    "answer": false,
+    "explanation": "Message passing is usually one-way and asynchronous; a reply, if any, goes on a separate channel such as a reply queue.",
+    "section_ref": "ch04.s03",
+    "concepts": [
+      "message-broker"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch04.q14",
+    "type": "multi",
+    "prompt": "Which make a network request fundamentally different from a local function call?",
+    "options": [
+      "It can time out without telling you whether it took effect",
+      "Retrying can perform the action twice",
+      "Its latency is highly variable",
+      "It can pass pointers to objects in the caller's memory"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Requests can time out with an unknown outcome, retries can repeat the action, and latency varies wildly. Network calls cannot pass pointers, so parameters must be encoded rather than shared.",
+    "section_ref": "ch04.s03",
+    "concepts": [
+      "remote-procedure-call",
+      "location-transparency",
+      "idempotence"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch04.q15",
+    "type": "scenario",
+    "prompt": "A payments client calls a charge API, gets a timeout, and retries. The customer is charged twice. What principle was missing, and how do you add it?",
+    "options": [
+      "Location transparency: hide the network better",
+      "Use SOAP instead of REST",
+      "Disable retries entirely",
+      "Idempotence: send a unique request key so the server performs the charge only once"
+    ],
+    "answer": 3,
+    "explanation": "The first request succeeded but its response was lost. Making the operation idempotent (for example with a client-generated idempotency key the server deduplicates on) makes retries safe.",
+    "section_ref": "ch04.s03",
+    "concepts": [
+      "idempotence",
+      "remote-procedure-call"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch04.q16",
+    "type": "scenario",
+    "prompt": "Version 2 of your service adds a field `nickname` to user records. During the rolling upgrade, users report that nicknames set through new nodes disappear after they edit their profile on old nodes. Explain why and how to prevent it.",
+    "answer": "The old nodes read the record, decode it into their own model objects (which have no nickname), apply the edit and re-encode, writing the record back without the unknown field. Old code must preserve unknown fields: keep them when decoding and re-encode them (the encodings support this), or update only the changed fields. The same care applies to consumers that republish messages.",
+    "explanation": "Data written by new code must survive being updated by old code.",
+    "section_ref": "ch04.s03",
+    "concepts": [
+      "forward-compatibility",
+      "data-outlives-code"
+    ],
+    "difficulty": 3
+  }
+]
