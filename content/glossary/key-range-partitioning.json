@@ -1,0 +1,14 @@
+{
+  "slug": "key-range-partitioning",
+  "term": "Key-range partitioning",
+  "aliases": [
+    "Range partitioning"
+  ],
+  "definition": "Assigning each partition a continuous range of keys, kept sorted, like encyclopedia volumes. Range scans are efficient, but sequential keys such as timestamps can concentrate writes on one partition.",
+  "related": [
+    "hash-partitioning",
+    "dynamic-partitioning",
+    "hot-spot"
+  ],
+  "first_section": "ch06.s02"
+}

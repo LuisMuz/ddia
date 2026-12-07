@@ -1,0 +1,13 @@
+{
+  "slug": "global-index",
+  "term": "Global index",
+  "aliases": [
+    "Term-partitioned index"
+  ],
+  "definition": "A secondary index covering all data but partitioned by the indexed term. Reads go to one partition; a write may update several index partitions, so updates are often asynchronous.",
+  "related": [
+    "local-index",
+    "secondary-index"
+  ],
+  "first_section": "ch06.s03"
+}

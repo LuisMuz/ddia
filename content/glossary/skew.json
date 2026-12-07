@@ -1,0 +1,13 @@
+{
+  "slug": "skew",
+  "term": "Skew",
+  "aliases": [
+    "Skewed partitioning"
+  ],
+  "definition": "Uneven partitioning, where some partitions hold more data or receive more queries than others, so adding nodes no longer adds proportional capacity.",
+  "related": [
+    "hot-spot",
+    "partitioning"
+  ],
+  "first_section": "ch06.s02"
+}

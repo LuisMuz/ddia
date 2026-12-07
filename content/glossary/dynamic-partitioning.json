@@ -1,0 +1,14 @@
+{
+  "slug": "dynamic-partitioning",
+  "term": "Dynamic partitioning",
+  "aliases": [
+    "Partition splitting"
+  ],
+  "definition": "Splitting a partition when it grows past a size threshold and merging small neighbours, so the partition count follows the data volume. Used by HBase, RethinkDB and MongoDB.",
+  "related": [
+    "pre-splitting",
+    "key-range-partitioning",
+    "rebalancing"
+  ],
+  "first_section": "ch06.s04"
+}

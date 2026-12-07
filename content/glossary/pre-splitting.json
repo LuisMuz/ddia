@@ -1,0 +1,10 @@
+{
+  "slug": "pre-splitting",
+  "term": "Pre-splitting",
+  "aliases": [],
+  "definition": "Configuring an initial set of partitions on an empty database so writes do not all hit a single partition before the first dynamic split. For key ranges, it requires knowing the key distribution.",
+  "related": [
+    "dynamic-partitioning"
+  ],
+  "first_section": "ch06.s04"
+}

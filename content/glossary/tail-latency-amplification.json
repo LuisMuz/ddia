@@ -5,7 +5,8 @@
   "definition": "When one user request needs several backend calls, it is as slow as the slowest call, so a small share of slow backend calls makes a much larger share of user requests slow.",
   "related": [
     "tail-latency",
-    "fan-out"
+    "fan-out",
+    "scatter-gather"
   ],
   "first_section": "ch01.s03"
 }

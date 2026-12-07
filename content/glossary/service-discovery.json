@@ -1,0 +1,10 @@
+{
+  "slug": "service-discovery",
+  "term": "Service discovery",
+  "aliases": [],
+  "definition": "The general problem of finding which network address serves a given piece of software or data, especially when it runs redundantly on several machines and assignments change.",
+  "related": [
+    "request-routing"
+  ],
+  "first_section": "ch06.s05"
+}

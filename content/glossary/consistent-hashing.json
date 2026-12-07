@@ -1,0 +1,11 @@
+{
+  "slug": "consistent-hashing",
+  "term": "Consistent hashing",
+  "aliases": [],
+  "definition": "A technique (Karger et al.) for spreading load over internet-wide caches using randomly chosen boundaries, with no central control. Unrelated to replica or ACID consistency; database documentation often misuses the term for hash partitioning.",
+  "related": [
+    "hash-partitioning",
+    "rebalancing"
+  ],
+  "first_section": "ch06.s02"
+}

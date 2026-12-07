@@ -1,0 +1,12 @@
+{
+  "slug": "request-routing",
+  "term": "Request routing",
+  "aliases": [],
+  "definition": "Getting a request to the node that owns the relevant partition, decided by any node, a routing tier or a partition-aware client, all of which must track partition reassignments.",
+  "related": [
+    "service-discovery",
+    "coordination-service",
+    "gossip-protocol"
+  ],
+  "first_section": "ch06.s05"
+}

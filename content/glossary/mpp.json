@@ -1,0 +1,13 @@
+{
+  "slug": "mpp",
+  "term": "Massively parallel processing (MPP)",
+  "aliases": [
+    "MPP database"
+  ],
+  "definition": "Analytic databases whose optimiser breaks a complex query (joins, filters, grouping, aggregation) into stages and partitions executed in parallel across many nodes.",
+  "related": [
+    "data-warehouse",
+    "olap"
+  ],
+  "first_section": "ch06.s05"
+}

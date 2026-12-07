@@ -1,0 +1,11 @@
+{
+  "slug": "scatter-gather",
+  "term": "Scatter/gather",
+  "aliases": [],
+  "definition": "Sending a query to all partitions in parallel and combining the results. Needed for queries on local secondary indexes; expensive and prone to tail latency amplification.",
+  "related": [
+    "local-index",
+    "tail-latency-amplification"
+  ],
+  "first_section": "ch06.s03"
+}

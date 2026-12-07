@@ -1,0 +1,15 @@
+{
+  "slug": "partitioning",
+  "term": "Partitioning",
+  "aliases": [
+    "Sharding",
+    "Shard"
+  ],
+  "definition": "Splitting a large dataset into partitions so each record belongs to exactly one, and spreading partitions across nodes to scale data volume and query load. Called shards, regions, tablets or vnodes in different systems; usually combined with replication.",
+  "related": [
+    "key-range-partitioning",
+    "hash-partitioning",
+    "rebalancing"
+  ],
+  "first_section": "ch06.s01"
+}

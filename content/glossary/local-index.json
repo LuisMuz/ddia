@@ -1,0 +1,14 @@
+{
+  "slug": "local-index",
+  "term": "Local index",
+  "aliases": [
+    "Document-partitioned index"
+  ],
+  "definition": "A secondary index partitioned by document: each partition indexes only its own records. Writes touch one partition, but queries on the index must scatter/gather across all partitions.",
+  "related": [
+    "global-index",
+    "scatter-gather",
+    "secondary-index"
+  ],
+  "first_section": "ch06.s03"
+}

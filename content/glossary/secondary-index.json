@@ -6,7 +6,9 @@
   "related": [
     "index",
     "heap-file",
-    "clustered-index"
+    "clustered-index",
+    "local-index",
+    "global-index"
   ],
   "first_section": "ch03.s02"
 }

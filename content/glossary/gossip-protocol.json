@@ -1,0 +1,13 @@
+{
+  "slug": "gossip-protocol",
+  "term": "Gossip protocol",
+  "aliases": [
+    "Gossip"
+  ],
+  "definition": "Nodes spreading cluster-state changes by exchanging information with each other, so every node eventually learns the partition map without an external coordination service. Used by Cassandra and Riak.",
+  "related": [
+    "coordination-service",
+    "request-routing"
+  ],
+  "first_section": "ch06.s05"
+}

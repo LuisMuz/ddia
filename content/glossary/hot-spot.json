@@ -1,0 +1,13 @@
+{
+  "slug": "hot-spot",
+  "term": "Hot spot",
+  "aliases": [
+    "Hot key"
+  ],
+  "definition": "A partition (or key) receiving disproportionately high load, which becomes the bottleneck. Caused by sequential keys under key-range partitioning or by a single very popular key.",
+  "related": [
+    "skew",
+    "hash-partitioning"
+  ],
+  "first_section": "ch06.s02"
+}
