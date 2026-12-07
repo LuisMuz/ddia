@@ -824,10 +824,10 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (5 + 1 todo). Next: validate, self-review.",
+      "resume_note": "self-review done. Next: finish C05a, then C05b.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
