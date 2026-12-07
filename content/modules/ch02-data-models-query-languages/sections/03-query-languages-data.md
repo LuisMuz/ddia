@@ -71,7 +71,7 @@ flowchart LR
   M1 --> G["group by key: '1995-12' → [3, 4]"]
   M2 --> G
   G --> R["reduce: sum → 7"]
-  R --> OUT[(monthlySharkReport)]
+  R --> OUT[("report collection")]
 ```
 
 ## Trade-offs
