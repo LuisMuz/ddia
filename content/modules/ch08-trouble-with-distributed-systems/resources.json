@@ -49,6 +49,37 @@
         "ch08.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Time, Clocks, and the Ordering of Events in a Distributed System (Leslie Lamport, 1978)",
+      "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+      "kind": "paper",
+      "why": "The origin of happens-before and logical clocks, the safe alternative to ordering by physical timestamps.",
+      "section_refs": [
+        "ch08.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "How to do distributed locking (Martin Kleppmann, 2016)",
+      "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "kind": "article",
+      "why": "Applies process pauses and fencing tokens to a real lock design (Redlock) and shows why timing assumptions break it.",
+      "section_refs": [
+        "ch08.s04",
+        "ch08.s05"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "The Byzantine Generals Problem (Lamport, Shostak and Pease, 1982)",
+      "url": "https://lamport.azurewebsites.net/pubs/byz.pdf",
+      "kind": "paper",
+      "why": "The original formulation of agreement with traitorous nodes and the two-thirds bound.",
+      "section_refs": [
+        "ch08.s05"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": [
@@ -60,11 +91,11 @@
       "note": "queue.acm.org returned 403 to automated fetches; verify in a browser."
     },
     {
-      "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+      "title": "Practical Byzantine Fault Tolerance",
       "kind": "paper",
-      "author": "Leslie Lamport (1978)",
-      "why": "The origin of logical clocks and the happens-before relation.",
-      "note": "The CACM page returned 403; find an open copy (for example on lamport.azurewebsites.net)."
+      "author": "Miguel Castro and Barbara Liskov (OSDI 1999)",
+      "why": "The first practical BFT replication protocol, the basis of many permissioned blockchains.",
+      "note": "pmg.csail.mit.edu refused the connection; retry later or find another open copy."
     }
   ]
 }
