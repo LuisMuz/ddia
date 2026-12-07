@@ -505,7 +505,7 @@
         },
         {
           "name": "module-meta",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -516,7 +516,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "resources done (8 in ch02). Next: module-meta (summary, objectives, takeaways, content_status complete).",
+      "resume_note": "module-meta done; ch02 complete. Next: validate (content-sync, make test), self-review of s04-s05.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
