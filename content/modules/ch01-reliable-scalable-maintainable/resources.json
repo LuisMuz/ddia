@@ -1,0 +1,94 @@
+{
+  "resources": [
+    {
+      "title": "Timelines at Scale",
+      "url": "https://www.infoq.com/presentations/Twitter-Timeline-Scalability/",
+      "kind": "talk",
+      "why": "Raffi Krikorian's QCon 2012 talk behind the chapter's Twitter numbers: fan-out on write and the celebrity problem from the inside.",
+      "section_refs": [
+        "ch01.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "The Tail at Scale (Dean and Barroso, CACM 2013)",
+      "url": "https://research.google/pubs/the-tail-at-scale/",
+      "kind": "paper",
+      "why": "Why tail latency grows with fan-out at scale, and techniques such as hedged requests to tolerate it.",
+      "section_refs": [
+        "ch01.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "How NOT to Measure Latency (Gil Tene)",
+      "url": "https://www.infoq.com/presentations/latency-response-time/",
+      "kind": "talk",
+      "why": "The pitfalls behind the chapter's advice: closed-loop load tests, averaged percentiles and hidden queueing.",
+      "section_refs": [
+        "ch01.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "HdrHistogram",
+      "url": "https://hdrhistogram.github.io/HdrHistogram/",
+      "kind": "docs",
+      "why": "The histogram library the chapter names for cheap, mergeable percentile tracking; useful for exercise 2.",
+      "section_refs": [
+        "ch01.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Service Level Objectives (Google SRE book, chapter 4)",
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "kind": "docs",
+      "why": "How SLIs, SLOs and SLAs are chosen in practice, expanding the chapter's short SLA example.",
+      "section_refs": [
+        "ch01.s03",
+        "ch01.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Chaos Monkey (Netflix)",
+      "url": "https://netflix.github.io/chaosmonkey/",
+      "kind": "docs",
+      "why": "The tool the chapter cites for deliberate fault injection: randomly terminating production instances.",
+      "section_refs": [
+        "ch01.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Principles of Chaos Engineering",
+      "url": "https://principlesofchaos.org/",
+      "kind": "article",
+      "why": "Since publication: the practice the chapter sketches has its own short manifesto (steady state, real-world events, small blast radius).",
+      "section_refs": [
+        "ch01.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Out of the Tar Pit (Moseley and Marks, 2006)",
+      "url": "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
+      "kind": "paper",
+      "why": "The source of the chapter's definition of accidental complexity, and a long argument for removing it.",
+      "section_refs": [
+        "ch01.s04"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "Distributed Systems lecture series (University of Cambridge)",
+      "kind": "course",
+      "author": "Martin Kleppmann",
+      "why": "The author's own lectures; a gentle companion to Part II.",
+      "note": "A YouTube playlist URL loaded but its owner and contents could not be confirmed on 2026-12-07."
+    }
+  ]
+}
