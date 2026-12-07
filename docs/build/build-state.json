@@ -581,7 +581,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -608,7 +608,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "sections done (s01-s02). Next: terms (glossary for every linked slug).",
+      "resume_note": "terms done (31). Next: quiz for s01-s02 (ch03.q01-q10).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
