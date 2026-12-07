@@ -12,10 +12,19 @@
     312,
     320
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "Distributed systems fail partially and nondeterministically, and a node can only guess at the rest of the system from the messages it receives. This chapter explains why: asynchronous networks lose and delay packets without saying so, clocks drift and jump, and processes pause at arbitrary moments. It then shows how systems cope: timeouts and adaptive failure detectors, logical clocks, majority quorums, fencing tokens, and system models that separate safety from liveness.",
+  "learning_objectives": [
+    "Explain partial failure and why internet services must tolerate it rather than stop and restart like supercomputers",
+    "Explain why a missing response is ambiguous and choose timeouts by measuring delay, including adaptive detectors such as Phi Accrual",
+    "Explain where unbounded network delay comes from (queueing, packet switching) and why it is a cost trade-off",
+    "Distinguish time-of-day and monotonic clocks, explain the limits of NTP and why timestamps cannot safely order events",
+    "Explain how process pauses break lease-based leadership and locks, and fix them with majority decisions and fencing tokens",
+    "Describe the common system models (timing and node failures), Byzantine faults, and the difference between safety and liveness"
+  ],
+  "prerequisites": [
+    "ch07"
+  ],
   "sections": [
     {
       "id": "ch08.s01",
@@ -33,7 +42,12 @@
       "terms": [
         "partial-failure"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A single computer fails all-or-nothing by design; a distributed system suffers partial failures that are nondeterministic",
+        "You may not even know whether an operation across nodes succeeded",
+        "Supercomputers turn partial failures into total ones by restarting from checkpoints; online services must keep running instead",
+        "Reliable systems can be built from unreliable parts, within limits, so fault handling must be designed and tested"
+      ]
     },
     {
       "id": "ch08.s02",
@@ -59,7 +73,12 @@
         "network-partition",
         "phi-accrual-failure-detector"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "In an asynchronous network a lost request, a dead node and a lost response all look the same: no reply",
+        "Timeouts are the only general detector; short ones cause false positives and cascading failures, long ones slow recovery",
+        "Variable delay comes mostly from queueing in switches, operating systems, hypervisors and TCP",
+        "Packet switching trades bounded delay for utilisation, so timeouts must be measured or adapted, not assumed"
+      ]
     },
     {
       "id": "ch08.s03",
@@ -84,7 +103,12 @@
         "logical-clock",
         "truetime"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Use time-of-day clocks for dates and monotonic clocks for durations; never compare monotonic values across machines",
+        "NTP accuracy is limited by drift, network delay and misconfiguration, and broken clocks fail silently",
+        "Last write wins with physical timestamps silently drops writes when clocks are skewed; logical clocks order events safely",
+        "A clock reading is an uncertainty interval; Spanner's TrueTime exposes it and waits it out before committing"
+      ]
     },
     {
       "id": "ch08.s04",
@@ -103,7 +127,12 @@
         "process-pause",
         "hard-real-time"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A thread can be paused anywhere for unbounded time by GC, VM suspension, I/O, swapping or signals",
+        "Checking a lease and then acting is unsafe, because the lease can expire in between without the thread noticing",
+        "Hard real-time systems bound pauses, but at a cost in money, tooling and throughput that most servers cannot justify",
+        "GC impact can be reduced by draining traffic before collection or restarting processes before full GCs"
+      ]
     },
     {
       "id": "ch08.s05",
@@ -129,7 +158,12 @@
         "partial-synchrony",
         "crash-recovery"
       ],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A node cannot trust its own judgement; decisions such as declaring a node dead are made by a majority quorum",
+        "Fencing tokens let the resource reject writes from holders whose lock or lease has expired",
+        "Byzantine fault tolerance handles lying nodes, but is rarely worth its cost inside one organisation's datacentre",
+        "Algorithms are proved in a system model (usually partial synchrony with crash-recovery); safety must always hold, liveness may have caveats"
+      ]
     }
   ]
 }
