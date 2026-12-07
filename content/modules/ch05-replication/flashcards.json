@@ -1,0 +1,283 @@
+[
+  {
+    "id": "ch05.f01",
+    "front": "What is replication for, and where is the difficulty?",
+    "back": "Copies on several machines to reduce latency, survive failures and scale reads. Static data is easy to copy; all the difficulty is replicating changes.",
+    "concepts": [
+      "replication"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f02",
+    "front": "How does leader-based replication work?",
+    "back": "One replica, the leader, accepts all writes and streams changes to the followers, which apply them in the same order. Reads may go to any replica.",
+    "concepts": [
+      "leader-based-replication"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f03",
+    "front": "What does the leader do in leader-based replication?",
+    "back": "The replica that accepts writes in leader-based replication. It writes each change locally, then sends it to the followers through the replication log.",
+    "concepts": [
+      "leader"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f04",
+    "front": "What does a follower do, and how does it recover after a crash?",
+    "back": "A replica that receives the leader's stream of changes and applies them in order. Read-only for clients; after a crash it catches up by requesting the changes it missed.",
+    "concepts": [
+      "follower"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f05",
+    "front": "What are the steps of automatic failover?",
+    "back": "Detect the leader's failure (usually a timeout); choose a new leader (election or controller; most up-to-date replica); reconfigure clients and make the old leader step down.",
+    "concepts": [
+      "failover"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f06",
+    "front": "What is a shared-memory architecture, and what limits it?",
+    "back": "Scaling by buying one bigger machine whose CPUs share memory and disks. Cost grows faster than linearly, bottlenecks limit gains, and it stays in one location.",
+    "concepts": [
+      "shared-memory-architecture"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f07",
+    "front": "What is a shared-disk architecture, and what limits it?",
+    "back": "Several machines with their own CPUs and RAM sharing an array of disks over a fast network. Used for some data warehouses, but locking and contention limit scalability.",
+    "concepts": [
+      "shared-disk-architecture"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f08",
+    "front": "Synchronous replication: benefit, cost, and the usual compromise?",
+    "back": "Benefit: a follower is guaranteed up to date. Cost: if it is down, writes block. Compromise: semi-synchronous, with one synchronous follower and the rest asynchronous.",
+    "concepts": [
+      "synchronous-replication"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f09",
+    "front": "Asynchronous replication: benefit and cost?",
+    "back": "The leader sends changes to followers without waiting for them. Writes never block on followers, but followers lag, and confirmed writes can be lost if the leader fails.",
+    "concepts": [
+      "asynchronous-replication"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f10",
+    "front": "What is split brain, and what is the usual safety catch?",
+    "back": "Two nodes both believe they are leader and both accept writes, losing or corrupting data. Fencing (STONITH) shuts one down, but a bad design can shut down both.",
+    "concepts": [
+      "split-brain"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f11",
+    "front": "Why does statement-based replication break?",
+    "back": "Nondeterministic functions (NOW(), RAND()); statements depending on existing data or auto-increment must run in identical order; triggers and procedures can have different side effects.",
+    "concepts": [
+      "statement-based-replication"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f12",
+    "front": "What is WAL shipping, and what is its main drawback?",
+    "back": "Replicating by sending the storage engine's own write-ahead log to followers, which rebuild identical data structures. Exact, but tied to the storage format, which can block zero-downtime upgrades.",
+    "concepts": [
+      "wal-shipping"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f13",
+    "front": "What does a logical (row-based) log record, and why is it useful?",
+    "back": "A replication log that describes changes per row (new values for inserts, row identity for deletes and updates), independent of storage internals, so versions can differ and outside systems can parse it.",
+    "concepts": [
+      "logical-log"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f14",
+    "front": "What is change data capture?",
+    "back": "Reading a database's stream of changes (often its logical log) and sending them to other systems such as warehouses, caches or search indexes.",
+    "concepts": [
+      "change-data-capture"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f15",
+    "front": "When would you use trigger-based replication?",
+    "back": "Replication in the application layer: triggers log changes to a table that an external process copies elsewhere. Flexible (subsets, other databases, custom conflict logic) but slower and more fragile.",
+    "concepts": [
+      "trigger-based-replication"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f16",
+    "front": "Three reasons to distribute a database across machines (Part II)?",
+    "back": "Scalability (more data or load than one machine), fault tolerance and high availability, and lower latency for users around the world.",
+    "concepts": [
+      "shared-nothing-architecture"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f17",
+    "front": "Four steps to set up a new follower without downtime?",
+    "back": "Take a consistent snapshot (no global lock); copy it to the new node; request all changes since the snapshot's log position (LSN, binlog coordinates); apply the backlog until caught up.",
+    "concepts": [
+      "follower"
+    ],
+    "section_ref": "ch05.s01"
+  },
+  {
+    "id": "ch05.f18",
+    "front": "What does eventual consistency promise, and what does it not?",
+    "back": "The promise that if writes stop, replicas will eventually converge to the same data. It sets no bound on how long that takes, so reads in the meantime may be stale.",
+    "concepts": [
+      "eventual-consistency"
+    ],
+    "section_ref": "ch05.s02"
+  },
+  {
+    "id": "ch05.f19",
+    "front": "Name three ways to implement read-after-write consistency.",
+    "back": "Read data the user can edit (e.g. own profile) from the leader; read from the leader for a time window after the user's last write; track the user's last-write timestamp or log position and only read from replicas past it.",
+    "concepts": [
+      "read-after-write-consistency"
+    ],
+    "section_ref": "ch05.s02"
+  },
+  {
+    "id": "ch05.f20",
+    "front": "What are monotonic reads, and how are they usually implemented?",
+    "back": "A guarantee that once a user has seen newer data, later reads never return older data. Often implemented by routing each user's reads to the same replica.",
+    "concepts": [
+      "monotonic-reads"
+    ],
+    "section_ref": "ch05.s02"
+  },
+  {
+    "id": "ch05.f21",
+    "front": "What are consistent prefix reads? Give the book's example.",
+    "back": "Writes are seen in the order they happened. The book's example: an observer hears Mrs. Cake's answer before Mr. Poons's question, because they came through replicas with different lag.",
+    "concepts": [
+      "consistent-prefix-reads"
+    ],
+    "section_ref": "ch05.s02"
+  },
+  {
+    "id": "ch05.f22",
+    "front": "What is replication lag, and how large can it get?",
+    "back": "The delay between a write on the leader and its appearance on a follower. Usually under a second, but it can grow to minutes under load or network trouble.",
+    "concepts": [
+      "replication-lag"
+    ],
+    "section_ref": "ch05.s02"
+  },
+  {
+    "id": "ch05.f23",
+    "front": "Why does read scaling require asynchronous replication?",
+    "back": "With many synchronous followers, any one failure or slow node blocks all writes, and the more nodes there are, the likelier one is down.",
+    "concepts": [
+      "asynchronous-replication",
+      "replication-lag"
+    ],
+    "section_ref": "ch05.s02"
+  },
+  {
+    "id": "ch05.f24",
+    "front": "What are the three main use cases for multi-leader replication?",
+    "back": "Several datacenters (local writes, outage and network tolerance); clients that work offline (each device is a leader, e.g. calendars); real-time collaborative editing.",
+    "concepts": [
+      "multi-leader-replication"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f25",
+    "front": "Why are write conflicts detected late in multi-leader systems?",
+    "back": "Each write succeeds on its local leader; the conflict appears only when changes replicate asynchronously, possibly too late to ask the user. Synchronous detection would remove the benefit of multiple leaders.",
+    "concepts": [
+      "write-conflict"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f26",
+    "front": "Compare circular, star and all-to-all replication topologies.",
+    "back": "Circular and star: simple, but one failed node can block replication, and writes hop through nodes (tagged with node IDs to stop loops). All-to-all: fault tolerant, but writes can overtake each other.",
+    "concepts": [
+      "replication-topology"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f27",
+    "front": "What is last write wins, and what is wrong with it?",
+    "back": "Resolving conflicts by keeping the write with the highest timestamp or ID and discarding the others. Simple and convergent, but silently loses concurrent writes.",
+    "concepts": [
+      "last-write-wins"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f28",
+    "front": "Name four ways to resolve conflicts convergently, and two moments to run custom logic.",
+    "back": "Highest write ID wins (LWW); higher replica ID wins; merge values; record all versions for later. Custom code runs on write (background handler) or on read (application gets all versions).",
+    "concepts": [
+      "conflict-resolution"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f29",
+    "front": "What is a CRDT?",
+    "back": "A data structure such as a set, map, counter or ordered list that replicas can update concurrently and that merges conflicts automatically and sensibly.",
+    "concepts": [
+      "crdt"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f30",
+    "front": "What is operational transformation used for?",
+    "back": "The conflict resolution algorithm behind collaborative editors such as Google Docs and Etherpad, which transforms concurrent edits to an ordered list (the characters of a text) so they apply consistently.",
+    "concepts": [
+      "operational-transformation"
+    ],
+    "section_ref": "ch05.s03"
+  },
+  {
+    "id": "ch05.f31",
+    "front": "What made Amazon's shopping cart show deleted items again?",
+    "back": "A conflict handler that preserved items added on any replica but not removals, so removed items reappeared after merges.",
+    "concepts": [
+      "conflict-resolution",
+      "crdt"
+    ],
+    "section_ref": "ch05.s03"
+  }
+]
