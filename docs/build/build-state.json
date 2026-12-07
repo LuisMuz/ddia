@@ -732,10 +732,10 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "module-meta done; ch04 complete. Next: validate (tests, sync, diagram render).",
+      "resume_note": "self-review done. Next: finish C04, then Checkpoint B.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
