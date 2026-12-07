@@ -66,3 +66,37 @@ query was covered. Run each timing several times to warm the cache.
 - Each extra index lowers insert throughput: every index is updated on every write.
 
 </details>
+
+## Exercise 3: Row store vs column store on a star schema
+
+**Goal:** build a small [[star-schema|star schema]] and feel why [[column-oriented-storage|column storage]] wins for
+analytics.
+
+**Steps:**
+
+1. Generate a [[fact-table|fact table]] `fact_sales(date_key, product_sk, store_sk, customer_sk, quantity,
+   net_price, …)` with about 20 million rows and 30 filler columns, plus `dim_date` (with `weekday`, `year`,
+   `is_holiday`) and `dim_product` (with `category`, `brand`) as [[dimension-table|dimension tables]].
+2. Load it into SQLite (a row store) and into DuckDB (a column store). With DuckDB you can also write the fact table
+   to Parquet and query the file directly.
+3. Run the book's fruit-or-candy query in both: quantity sold per weekday and category for one year, for the
+   categories "Fresh fruit" and "Candy". Compare times and the bytes read (DuckDB's `EXPLAIN ANALYZE`; file sizes).
+4. Sort the fact table by `date_key, product_sk` before writing Parquet. Compare file size and the time of a
+   one-month query against an unsorted copy.
+5. Build a small [[data-cube|cube]]: a table of `SUM(net_price)` per `(date_key, store_sk)`. Time "sales per store
+   yesterday" from the cube vs the facts, then try "share of revenue from items over $100" with each.
+
+**Hints:** generate data with DuckDB's `range()` and `random()` and copy it to SQLite, to save time. Use low-cardinality
+values for most columns (a few hundred products, 50 stores), so compression has something to work with. Run each
+query twice and keep the second time.
+
+<details><summary>Solution outline</summary>
+
+- SQLite reads every row with all its columns; DuckDB reads only `date_key`, `product_sk` and `quantity` from the
+  fact table, compressed. Expect a difference of one or two orders of magnitude.
+- Sorting by `date_key` turns it into long runs that run-length encoding shrinks, and lets the engine skip row groups
+  outside the month (Parquet stores min/max per row group), so the one-month query reads far less.
+- The cube answers per-store-per-day totals instantly, but "items over $100" is impossible there, because price is
+  not a dimension. That needs the raw facts.
+
+</details>
