@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · Checkpoint B: Part I complete
+- **Done:** cross-linked Part I: 37 first plain mentions of terms from other sections now link to their glossary
+  entries (for example indexes and message queues in chapter 1, LSM-trees and B-trees in 3.4, Avro and rolling
+  upgrades in 4.3), and 19 glossary entries gained cross-chapter related terms. README status updated. Tagged
+  `v0.2-part1`.
+- **Verified:** `validate --strict` 0 errors, 0 warnings across all four modules; `make test` 111 + 28 passed; lint
+  clean; cross-chapter term cards open in the browser.
+- **Next:** C05a (Chapter 5, Replication).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · C04 Chapter 4: encoding and evolution (module complete)
 - **Done:** sections 4.1 (compatibility, language-specific formats, JSON/XML/CSV, binary JSON; pp. 111–117),
   4.2 (Thrift, Protocol Buffers, Avro, merits of schemas; pp. 117–128) and 4.3 (dataflow through databases,

@@ -4,15 +4,15 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 13 / 38
-- **Next unit:** B
+- **Units done:** 14 / 38
+- **Next unit:** C05a
 
 ## Checkpoints
 
 | Checkpoint | Status | Date | Git tag | After |
 | --- | --- | --- | --- | --- |
 | A | done | 2026-12-07 | v0.1-architecture | P1.4 |
-| B | pending |  | v0.2-part1 | P1.4, C02a, C02b, C03a, C03b, C04 |
+| B | done | 2026-12-07 | v0.2-part1 | P1.4, C02a, C02b, C03a, C03b, C04 |
 | C | pending |  | v0.3-part2 | C05a, C05b, C06, C07a, C07b, C08a, C08b, C09a, C09b, C09c |
 | D | pending |  | v0.4-part3 | C10a, C10b, C11a, C11b, C12a, C12b |
 
@@ -33,7 +33,7 @@
 | [x] | C03a | 2 | Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees | 70–90 | done | C02b, F-diagram-labels |
 | [x] | C03b | 2 | Ch 3 Storage — OLTP vs OLAP, column-oriented storage | 90–103 | done | C03a |
 | [x] | C04 | 2 | Ch 4 Encoding and Evolution | 111–139 | done | C03b |
-| [ ] | B | 2 | Checkpoint B: cross-link terms within Part I, validator clean across the part, tag v0.2-part1 |  | pending | C04 |
+| [x] | B | 2 | Checkpoint B: cross-link terms within Part I, validator clean across the part, tag v0.2-part1 |  | done | C04 |
 | [ ] | C05a | 2 | Ch 5 Replication — leaders/followers, replication lag, multi-leader | 152–177 | pending | B |
 | [ ] | C05b | 2 | Ch 5 Replication — leaderless, quorums, concurrent writes | 177–192 | pending | C05a |
 | [ ] | C06 | 2 | Ch 6 Partitioning | 199–217 | pending | C05b |
