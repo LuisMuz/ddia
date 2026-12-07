@@ -557,7 +557,7 @@
       "id": "C03a",
       "phase": 2,
       "title": "Ch 3 Storage — hash indexes, SSTables/LSM-trees, B-trees",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C02b",
         "F-diagram-labels"
@@ -609,7 +609,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

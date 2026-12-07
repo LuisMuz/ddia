@@ -21,7 +21,7 @@
       "id": "ch03.s01",
       "title": "Hash Indexes, SSTables and LSM-Trees",
       "book_pages": [
-        70,
+        69,
         79
       ],
       "file": "sections/01-hash-indexes-sstables-lsm-trees.md",
