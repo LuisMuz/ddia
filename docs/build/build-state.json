@@ -1497,7 +1497,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -1508,7 +1508,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "exercises done (2). Next: resources, verified this session.",
+      "resume_note": "resources done (4 verified, 1 todo). Next: validate and self-review, including a browser check of the diagrams.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
