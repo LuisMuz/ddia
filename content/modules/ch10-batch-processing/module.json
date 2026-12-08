@@ -21,18 +21,24 @@
       "id": "ch10.s01",
       "title": "Batch Processing with Unix Tools",
       "book_pages": [
-        391,
+        389,
         397
       ],
       "file": "sections/01-batch-processing-unix-tools.md",
       "estimated_minutes": 21,
       "covers": [
+        "Systems of Record and Derived Data",
         "Batch Processing with Unix Tools",
         "Simple Log Analysis",
         "The Unix Philosophy"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A system of record holds the authoritative data; derived data (caches, indexes, views) can always be recomputed from it",
+        "Services are measured by response time, batch jobs by throughput, and stream processors sit between the two",
+        "Sorting scales past memory by spilling sorted runs to disk and merging them; an in-memory hash table needs every distinct key in RAM",
+        "Unix tools compose through a uniform interface and by separating logic from wiring, and immutable inputs make experiments safe"
+      ]
     },
     {
       "id": "ch10.s02",
@@ -50,7 +56,13 @@
         "Map-Side Joins"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A MapReduce job maps records to key-value pairs, sorts and partitions them by key in the shuffle, and reduces all values for each key",
+        "Map tasks run near their input blocks; reducers are chosen by a hash of the key, and jobs chain into workflows through directories",
+        "A reduce-side sort-merge join brings both sides of a join key to one reducer, with no network lookups and little memory",
+        "Hot keys cause skew; spread them over several reducers or aggregate in two stages",
+        "Map-side joins (broadcast hash, partitioned hash, merge) skip the sort but rely on assumptions about input size, partitioning and order"
+      ]
     },
     {
       "id": "ch10.s03",
@@ -66,7 +78,13 @@
         "Comparing Hadoop to Distributed Databases"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Batch outputs are usually derived structures such as search indexes or read-only key-value stores, built as immutable files",
+        "Writing to a live database from a batch job is slow, overloads it and leaks partial results; build files and swap them in atomically",
+        "Immutable inputs and outputs that are replaced whole give human fault tolerance: fix the code and rerun",
+        "Hadoop accepts any data format and processing model, unlike MPP databases, which need up-front modelling and run SQL only",
+        "Task-level retries and eager disk writes exist because low-priority batch tasks are often preempted on shared clusters"
+      ]
     },
     {
       "id": "ch10.s04",

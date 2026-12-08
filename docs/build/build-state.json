@@ -1457,7 +1457,7 @@
       "id": "C10a",
       "phase": 2,
       "title": "Ch 10 Batch — Unix tools, MapReduce",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C"
       ],
@@ -1509,7 +1509,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
