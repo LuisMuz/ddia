@@ -238,5 +238,245 @@
       "read-after-write-consistency"
     ],
     "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f27",
+    "front": "What is complex event processing (CEP)?",
+    "back": "Searching event streams for patterns of events, using rules written in a declarative language. The engine stores the queries long-term, lets events flow past them, and emits a complex event when a pattern matches.",
+    "concepts": [
+      "complex-event-processing"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f28",
+    "front": "What is event time, and what makes it hard?",
+    "back": "The time at which an event actually happened, recorded in the event. Windowing by it is deterministic on replay, but events arrive late and out of order.",
+    "concepts": [
+      "event-time"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f29",
+    "front": "What is processing time, and when does windowing by it break?",
+    "back": "The time at which a stream processor handles an event, by its own clock. Windowing by it is simple but distorts results whenever processing is delayed, restarted or replayed.",
+    "concepts": [
+      "processing-time"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f30",
+    "front": "What is a window in stream processing?",
+    "back": "A time interval over which a stream processor aggregates events, such as requests per second over the last five minutes. Common kinds are tumbling, hopping, sliding and session windows.",
+    "concepts": [
+      "window"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f31",
+    "front": "What is HyperLogLog used for?",
+    "back": "A probabilistic algorithm that estimates how many distinct items a stream contains, using very little memory, at the cost of a small, bounded error.",
+    "concepts": [
+      "hyperloglog"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f32",
+    "front": "What is a straggler event, and how can you handle it?",
+    "back": "An event that arrives after the window it belongs to was declared complete. It can be dropped (and counted), or included by publishing a corrected result for the window.",
+    "concepts": [
+      "straggler-event"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f33",
+    "front": "What is a tumbling window?",
+    "back": "A fixed-length window in which every event belongs to exactly one window, such as one window per minute.",
+    "concepts": [
+      "tumbling-window"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f34",
+    "front": "What is a hopping window, and how can you implement it?",
+    "back": "A fixed-length window that advances by a smaller hop, so windows overlap (e.g., 5 minutes every 1 minute). Compute tumbling windows of the hop size and combine adjacent ones.",
+    "concepts": [
+      "hopping-window"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f35",
+    "front": "What is a sliding window?",
+    "back": "A window containing all events that occur within some interval of each other, without fixed boundaries, kept as a time-sorted buffer from which old events expire.",
+    "concepts": [
+      "sliding-window"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f36",
+    "front": "What is a session window?",
+    "back": "A window with no fixed length that groups one user's events occurring close together and ends after a period of inactivity, such as 30 minutes.",
+    "concepts": [
+      "session-window"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f37",
+    "front": "Three things you can do with a stream?",
+    "back": "Write it to a database, cache or index; push it to people (alerts, dashboards); process it into new output streams.",
+    "concepts": [
+      "stream-processing"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f38",
+    "front": "Why can't stream processors use sort-merge joins or restart from the beginning?",
+    "back": "The input is unbounded: you cannot sort it all, and a job that has run for years cannot replay everything after a crash.",
+    "concepts": [
+      "stream-processing"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f39",
+    "front": "How can you correct an untrustworthy device clock?",
+    "back": "Log event time and send time by the device clock, and receive time by the server clock. Offset = receive minus send; apply it to the event time.",
+    "concepts": [
+      "event-time"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f40",
+    "front": "Search on streams vs normal search?",
+    "back": "Normal search indexes documents and runs queries over them; stream search stores queries and runs documents past them (Elasticsearch percolator), possibly indexing the queries.",
+    "concepts": [
+      "complex-event-processing"
+    ],
+    "section_ref": "ch11.s04"
+  },
+  {
+    "id": "ch11.f41",
+    "front": "What is a stream-stream (window) join? Give an example.",
+    "back": "Joining two event streams by matching related events, such as a search and a later click in the same session, that occur within a chosen time window. The processor keeps recent events from both sides.",
+    "concepts": [
+      "stream-stream-join"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f42",
+    "front": "What is a stream-table join, and how is the table kept current?",
+    "back": "Enriching each event with data from a table, using a local copy of the table kept current by its change stream, instead of querying a remote database per event.",
+    "concepts": [
+      "stream-table-join"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f43",
+    "front": "What is a table-table join? Give an example.",
+    "back": "Joining the change streams of two tables to maintain a materialized view of their join, as with Twitter timelines built from tweets and follows.",
+    "concepts": [
+      "table-table-join"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f44",
+    "front": "What does exactly-once semantics really mean?",
+    "back": "The guarantee that the visible result of processing is as if every record were processed exactly once, even though failed work is retried internally.",
+    "concepts": [
+      "exactly-once-semantics"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f45",
+    "front": "What is microbatching, and what are its trade-offs?",
+    "back": "Splitting a stream into ~1-second batches processed like tiny batch jobs (Spark Streaming). Smaller batches: more overhead; larger: more delay. Implies processing-time tumbling windows of the batch size.",
+    "concepts": [
+      "microbatching"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f46",
+    "front": "How does checkpointing give fault tolerance in Flink?",
+    "back": "Periodically writing a stream operator's state to durable storage, triggered by barriers in the stream, so a failed operator can restart from the last checkpoint and discard output produced since.",
+    "concepts": [
+      "checkpointing"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f47",
+    "front": "What is a slowly changing dimension, and how does it make joins deterministic?",
+    "back": "A dimension whose values change over time, such as tax rates. Giving each version its own identifier and referencing it from facts keeps joins deterministic, at the cost of keeping all versions.",
+    "concepts": [
+      "slowly-changing-dimension"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f48",
+    "front": "What do all three stream joins have in common?",
+    "back": "Each keeps state from one input (recent events, a table copy, or both tables) and queries it with events from the other; the order of state updates matters.",
+    "concepts": [
+      "stream-stream-join",
+      "stream-table-join",
+      "table-table-join"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f49",
+    "front": "Twitter timelines as a table-table join?",
+    "back": "Streams of tweets and follows maintain a materialized view: each new tweet goes to all followers' timelines, and each follow adds the followee's recent tweets. The change to a join follows the product rule (uv)' = u'v + uv'.",
+    "concepts": [
+      "table-table-join",
+      "materialized-view"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f50",
+    "front": "Why are microbatching and checkpointing not enough for external side effects?",
+    "back": "They discard internal output after a failure, but a database write, a message to another system or an email already sent cannot be discarded, so it repeats on restart.",
+    "concepts": [
+      "checkpointing",
+      "exactly-once-semantics"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f51",
+    "front": "Assumptions behind idempotent stream writes?",
+    "back": "Replay of the same messages in the same order (a log), deterministic processing, no concurrent writers to the same value, and fencing during failover.",
+    "concepts": [
+      "idempotence",
+      "fencing-token"
+    ],
+    "section_ref": "ch11.s05"
+  },
+  {
+    "id": "ch11.f52",
+    "front": "Three ways to recover stream operator state?",
+    "back": "Remote replicated store (slow per message); local state replicated periodically (Flink snapshots, Kafka Streams changelog topics); or rebuild from input (replay a short window or a compacted CDC stream).",
+    "concepts": [
+      "checkpointing",
+      "log-compaction"
+    ],
+    "section_ref": "ch11.s05"
   }
 ]
