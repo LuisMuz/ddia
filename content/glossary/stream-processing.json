@@ -1,0 +1,13 @@
+{
+  "slug": "stream-processing",
+  "term": "Stream processing",
+  "aliases": [
+    "Near-real-time processing",
+    "Nearline processing"
+  ],
+  "definition": "Consuming inputs and producing outputs like a batch job, but acting on each event shortly after it happens rather than on a fixed dataset, which gives lower latency than the equivalent batch system.",
+  "related": [
+    "batch-processing"
+  ],
+  "first_section": "ch10.s01"
+}

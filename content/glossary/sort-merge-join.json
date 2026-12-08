@@ -1,0 +1,12 @@
+{
+  "slug": "sort-merge-join",
+  "term": "Sort-merge join",
+  "aliases": [],
+  "definition": "A join in which both inputs are sorted by the join key and then merged, so matching records arrive together. In MapReduce, mappers sort by key and each reducer merges the sorted records from both sides.",
+  "related": [
+    "reduce-side-join",
+    "secondary-sort",
+    "join"
+  ],
+  "first_section": "ch10.s02"
+}

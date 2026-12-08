@@ -1,0 +1,14 @@
+{
+  "slug": "partitioned-hash-join",
+  "term": "Partitioned hash join",
+  "aliases": [
+    "Bucketed map join"
+  ],
+  "definition": "A map-side join for inputs partitioned identically by the join key: each mapper loads one partition of the smaller input into a hash table and joins it with the same-numbered partition of the other.",
+  "related": [
+    "map-side-join",
+    "broadcast-hash-join",
+    "hash-partitioning"
+  ],
+  "first_section": "ch10.s02"
+}

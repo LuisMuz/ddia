@@ -1,0 +1,15 @@
+{
+  "slug": "mapper",
+  "term": "Mapper",
+  "aliases": [
+    "Map task",
+    "Map function"
+  ],
+  "definition": "The MapReduce callback called once per input record. It extracts or computes any number of key-value pairs from the record and keeps no state between records, preparing the data for sorting by key.",
+  "related": [
+    "reducer",
+    "shuffle",
+    "mapreduce"
+  ],
+  "first_section": "ch10.s02"
+}

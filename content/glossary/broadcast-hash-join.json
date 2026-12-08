@@ -1,0 +1,14 @@
+{
+  "slug": "broadcast-hash-join",
+  "term": "Broadcast hash join",
+  "aliases": [
+    "Replicated join",
+    "MapJoin"
+  ],
+  "definition": "A map-side join where every mapper loads the whole small input into an in-memory hash table, then scans its block of the large input and looks up each record's key.",
+  "related": [
+    "map-side-join",
+    "partitioned-hash-join"
+  ],
+  "first_section": "ch10.s02"
+}

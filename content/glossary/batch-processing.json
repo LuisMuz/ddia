@@ -1,0 +1,15 @@
+{
+  "slug": "batch-processing",
+  "term": "Batch processing",
+  "aliases": [
+    "Offline system",
+    "Batch job"
+  ],
+  "definition": "Running a job over a large, fixed input to produce output, with no user waiting for the result. Jobs take minutes to days, often run on a schedule, and are judged mainly by throughput.",
+  "related": [
+    "stream-processing",
+    "mapreduce",
+    "derived-data"
+  ],
+  "first_section": "ch10.s01"
+}

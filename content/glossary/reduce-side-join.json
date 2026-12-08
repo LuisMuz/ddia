@@ -1,0 +1,11 @@
+{
+  "slug": "reduce-side-join",
+  "term": "Reduce-side join",
+  "aliases": [],
+  "definition": "A join whose logic runs in the reducers: mappers key both inputs by the join key, and the shuffle brings matching records together. It needs no assumptions about the inputs but pays for sorting, copying and merging.",
+  "related": [
+    "sort-merge-join",
+    "map-side-join"
+  ],
+  "first_section": "ch10.s02"
+}

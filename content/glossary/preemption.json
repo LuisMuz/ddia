@@ -1,0 +1,13 @@
+{
+  "slug": "preemption",
+  "term": "Preemption",
+  "aliases": [
+    "Task preemption"
+  ],
+  "definition": "A scheduler killing a lower-priority task to free resources for a higher-priority one. Frequent preemption on shared clusters is why MapReduce retries individual tasks and writes eagerly to disk.",
+  "related": [
+    "batch-processing",
+    "mapreduce"
+  ],
+  "first_section": "ch10.s03"
+}

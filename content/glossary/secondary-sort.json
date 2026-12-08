@@ -1,0 +1,11 @@
+{
+  "slug": "secondary-sort",
+  "term": "Secondary sort",
+  "aliases": [],
+  "definition": "Arranging the records within each reducer's key group in a chosen order, for example the user's profile first and then their events by timestamp, so the reducer can process them in one pass.",
+  "related": [
+    "sort-merge-join",
+    "reducer"
+  ],
+  "first_section": "ch10.s02"
+}

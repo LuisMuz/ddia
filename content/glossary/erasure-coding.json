@@ -1,0 +1,14 @@
+{
+  "slug": "erasure-coding",
+  "term": "Erasure coding",
+  "aliases": [
+    "Reed–Solomon code",
+    "Reed-Solomon code"
+  ],
+  "definition": "Storing data with extra computed parity so that lost blocks can be reconstructed, using less space than full replicas. Reading then combines data from several machines, which gives up locality.",
+  "related": [
+    "distributed-filesystem",
+    "replication"
+  ],
+  "first_section": "ch10.s02"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "derived-data",
+  "term": "Derived data",
+  "aliases": [
+    "Derived data system"
+  ],
+  "definition": "Data computed from data held in another system, such as a cache, index, materialized view or recommendation model. It is redundant and can be recreated from its source if lost, but it often makes reads much faster.",
+  "related": [
+    "system-of-record",
+    "materialized-view",
+    "batch-processing"
+  ],
+  "first_section": "ch10.s01"
+}

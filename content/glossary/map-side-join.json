@@ -1,0 +1,13 @@
+{
+  "slug": "map-side-join",
+  "term": "Map-side join",
+  "aliases": [],
+  "definition": "A join done entirely in the mappers, with no reducers and no sorting, by relying on assumptions about the inputs: one is small, or both are partitioned (and possibly sorted) the same way.",
+  "related": [
+    "broadcast-hash-join",
+    "partitioned-hash-join",
+    "map-side-merge-join",
+    "reduce-side-join"
+  ],
+  "first_section": "ch10.s02"
+}

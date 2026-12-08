@@ -1,0 +1,14 @@
+{
+  "slug": "data-lake",
+  "term": "Data lake",
+  "aliases": [
+    "Enterprise data hub"
+  ],
+  "definition": "A central store, such as HDFS or object storage, where data from across an organization is collected in its raw form and interpreted later by its consumers (schema-on-read), instead of being modelled before import.",
+  "related": [
+    "schema-on-read",
+    "data-warehouse",
+    "etl"
+  ],
+  "first_section": "ch10.s03"
+}

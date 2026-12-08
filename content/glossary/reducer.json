@@ -1,0 +1,15 @@
+{
+  "slug": "reducer",
+  "term": "Reducer",
+  "aliases": [
+    "Reduce task",
+    "Reduce function"
+  ],
+  "definition": "The MapReduce callback called once per key with an iterator over all values for that key, after the framework has sorted and grouped the mappers' output. It can emit any number of output records.",
+  "related": [
+    "mapper",
+    "shuffle",
+    "mapreduce"
+  ],
+  "first_section": "ch10.s02"
+}

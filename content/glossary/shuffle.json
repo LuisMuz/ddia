@@ -1,0 +1,12 @@
+{
+  "slug": "shuffle",
+  "term": "Shuffle",
+  "aliases": [],
+  "definition": "In MapReduce, partitioning mapper output by a hash of the key, sorting it, and copying each partition to the reducer responsible for it. Despite the name there is no randomness.",
+  "related": [
+    "mapper",
+    "reducer",
+    "hash-partitioning"
+  ],
+  "first_section": "ch10.s02"
+}

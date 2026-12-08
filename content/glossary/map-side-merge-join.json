@@ -1,0 +1,11 @@
+{
+  "slug": "map-side-merge-join",
+  "term": "Map-side merge join",
+  "aliases": [],
+  "definition": "A map-side join for inputs that are partitioned the same way and sorted by the join key: a mapper reads both files in key order and matches records, so neither input needs to fit in memory.",
+  "related": [
+    "map-side-join",
+    "sort-merge-join"
+  ],
+  "first_section": "ch10.s02"
+}

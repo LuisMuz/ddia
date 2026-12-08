@@ -1,0 +1,11 @@
+{
+  "slug": "human-fault-tolerance",
+  "term": "Human fault tolerance",
+  "aliases": [],
+  "definition": "The ability to recover from buggy code. When inputs are immutable and outputs are replaced whole, you can roll back the code and rerun the job, or switch back to the previous output.",
+  "related": [
+    "batch-processing",
+    "derived-data"
+  ],
+  "first_section": "ch10.s03"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "distributed-filesystem",
+  "term": "Distributed filesystem",
+  "aliases": [
+    "HDFS",
+    "Hadoop Distributed File System",
+    "GFS"
+  ],
+  "definition": "A filesystem spread over the disks of many shared-nothing machines, with a central node tracking which blocks live where and blocks replicated or erasure-coded for fault tolerance. HDFS is the example used by MapReduce.",
+  "related": [
+    "mapreduce",
+    "erasure-coding",
+    "shared-nothing-architecture"
+  ],
+  "first_section": "ch10.s02"
+}

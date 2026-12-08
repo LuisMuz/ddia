@@ -32,7 +32,13 @@
         "Simple Log Analysis",
         "The Unix Philosophy"
       ],
-      "terms": [],
+      "terms": [
+        "system-of-record",
+        "derived-data",
+        "batch-processing",
+        "stream-processing",
+        "unix-philosophy"
+      ],
       "key_takeaways": [
         "A system of record holds the authoritative data; derived data (caches, indexes, views) can always be recomputed from it",
         "Services are measured by response time, batch jobs by throughput, and stream processors sit between the two",
@@ -55,7 +61,21 @@
         "Reduce-Side Joins and Grouping",
         "Map-Side Joins"
       ],
-      "terms": [],
+      "terms": [
+        "distributed-filesystem",
+        "mapper",
+        "shuffle",
+        "reducer",
+        "erasure-coding",
+        "reduce-side-join",
+        "secondary-sort",
+        "sort-merge-join",
+        "sessionization",
+        "map-side-join",
+        "broadcast-hash-join",
+        "partitioned-hash-join",
+        "map-side-merge-join"
+      ],
       "key_takeaways": [
         "A MapReduce job maps records to key-value pairs, sorts and partitions them by key in the shuffle, and reduces all values for each key",
         "Map tasks run near their input blocks; reducers are chosen by a hash of the key, and jobs chain into workflows through directories",
@@ -77,7 +97,11 @@
         "The Output of Batch Workflows",
         "Comparing Hadoop to Distributed Databases"
       ],
-      "terms": [],
+      "terms": [
+        "human-fault-tolerance",
+        "preemption",
+        "data-lake"
+      ],
       "key_takeaways": [
         "Batch outputs are usually derived structures such as search indexes or read-only key-value stores, built as immutable files",
         "Writing to a live database from a batch job is slow, overloads it and leaks partial results; build files and swap them in atomically",
