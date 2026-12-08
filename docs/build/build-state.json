@@ -1535,7 +1535,7 @@
       "sub_steps": [
         {
           "name": "sections",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "terms",
@@ -1570,7 +1570,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "section 10.4 written, module metadata finalized. Next: 9 glossary terms.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
