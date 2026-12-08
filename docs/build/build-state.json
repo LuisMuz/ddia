@@ -1517,7 +1517,7 @@
       "id": "C10b",
       "phase": 2,
       "title": "Ch 10 Batch — beyond MapReduce",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C10a"
       ],
@@ -1571,7 +1571,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

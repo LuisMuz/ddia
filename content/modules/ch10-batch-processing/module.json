@@ -12,10 +12,21 @@
     431,
     438
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "This chapter starts Part III by separating systems of record from derived data, then studies batch processing: jobs that derive new output from a bounded, immutable input. It begins with Unix pipelines and the Unix philosophy, follows the same ideas into MapReduce on a distributed filesystem, and explains MapReduce execution, reduce-side and map-side joins, skew, and why batch outputs should be immutable files. It compares Hadoop with MPP databases, then covers dataflow engines such as Spark and Flink, the Pregel model for iterative graph processing, and the move toward declarative, optimized high-level APIs.",
+  "learning_objectives": [
+    "Distinguish systems of record from derived data, and online, batch and stream systems by their performance measures",
+    "Explain how the Unix philosophy (uniform interface, separate logic and wiring, immutable inputs) carries over to MapReduce",
+    "Trace a MapReduce job through map tasks, hash partitioning, the shuffle and reducers, and explain how jobs form workflows",
+    "Choose between sort-merge, broadcast hash, partitioned hash and map-side merge joins, and handle hot keys",
+    "Explain why batch outputs should be immutable files swapped in atomically, and how this gives human fault tolerance",
+    "Compare MapReduce with MPP databases and dataflow engines, including how each tolerates faults",
+    "Describe the Pregel model for iterative graph processing and when a single machine is the better choice"
+  ],
+  "prerequisites": [
+    "ch03",
+    "ch06"
+  ],
   "sections": [
     {
       "id": "ch10.s01",
@@ -115,7 +126,7 @@
       "title": "Beyond MapReduce",
       "book_pages": [
         419,
-        429
+        430
       ],
       "file": "sections/04-beyond-mapreduce.md",
       "estimated_minutes": 33,
@@ -123,10 +134,18 @@
         "Beyond MapReduce",
         "Materialization of Intermediate State",
         "Graphs and Iterative Processing",
-        "High-Level APIs and Languages"
+        "High-Level APIs and Languages",
+        "Summary"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Fully materializing intermediate state makes jobs wait for stragglers, adds redundant mappers and replicates temporary files",
+        "Dataflow engines run a whole workflow as one job, sort only where needed and keep intermediate data in memory or on local disk",
+        "Without durable intermediate state, lost data is recomputed from lineage or checkpoints, so operators should be deterministic",
+        "The Pregel model keeps vertex state in memory across supersteps; graphs that fit on one machine are often faster there",
+        "Declarative high-level APIs let optimizers pick join algorithms and use columnar, vectorized execution, so batch engines and MPP databases converge",
+        "Batch jobs derive output from bounded input, so they finish; streams (Chapter 11) have unbounded input"
+      ]
     }
   ]
 }
