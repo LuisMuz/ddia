@@ -5,6 +5,7 @@ import { TermPage } from "../features/glossary/TermPage";
 import { CourseMapPage } from "../features/map/CourseMapPage";
 import { ModulePage } from "../features/module/ModulePage";
 import { QuizPage } from "../features/quiz/QuizPage";
+import { ConceptMapPage } from "../features/concepts/ConceptMapPage";
 import { ReaderPage } from "../features/reader/ReaderPage";
 import { ReviewPage } from "../features/review/ReviewPage";
 import { SearchPage } from "../features/search/SearchPage";
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
       { path: "read/:sectionId", element: <ReaderPage /> },
       { path: "quiz/:moduleId", element: <QuizPage /> },
       { path: "review", element: <ReviewPage /> },
+      { path: "concepts", element: <ConceptMapPage /> },
       { path: "glossary", element: <GlossaryPage /> },
       { path: "glossary/:slug", element: <TermPage /> },
       { path: "search", element: <SearchPage /> },

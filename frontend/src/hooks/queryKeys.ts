@@ -10,7 +10,8 @@ export const queryKeys = {
   note: (sectionId: string) => ["note", sectionId] as const,
   dashboard: ["dashboard"] as const,
   review: ["review"] as const,
+  concepts: ["concepts"] as const,
 };
 
 /** Everything that shows learner state; invalidated after any learner write. */
-export const learnerStateKeys = [["course"], ["module"], ["section"], ["dashboard"]] as const;
+export const learnerStateKeys = [["course"], ["module"], ["section"], ["dashboard"], ["concepts"]] as const;

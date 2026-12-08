@@ -24,6 +24,11 @@ export function TermPage() {
       <h1 className="mt-1 font-read text-3xl font-semibold [font-stretch:100%]">{t.term}</h1>
       {t.aliases.length > 0 && <p className="mt-1 text-ink-soft">Also called {t.aliases.join(", ")}</p>}
       <p className="mt-5 font-read text-read leading-relaxed [font-stretch:100%]">{t.definition}</p>
+      <p className="mt-3 text-sm">
+        <Link to={`/concepts?term=${t.slug}`} className="underline underline-offset-3">
+          See what it connects to on the concept map
+        </Link>
+      </p>
 
       {t.long_explanation_md && (
         <div className="mt-6">

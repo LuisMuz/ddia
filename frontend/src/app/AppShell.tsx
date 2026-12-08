@@ -17,6 +17,7 @@ const NAV = [
   { to: "/review", label: "Review", end: false },
   { to: "/survey", label: "Survey", end: false },
   { to: "/glossary", label: "Glossary", end: false },
+  { to: "/concepts", label: "Concepts", end: false },
 ] as const;
 
 /** Cards waiting in the review queue (due plus today's new cards), shown beside "Review" in the header. */

@@ -159,14 +159,22 @@ export function useReviewQueue() {
   return useQuery({ queryKey: queryKeys.review, queryFn: () => unwrap(api.GET("/api/review/due")) });
 }
 
-/** Record one review. The session keeps its own card list, so only the dashboard is refreshed here. */
+/** Record one review. The session keeps its own card list, so only the dashboard and concept scores refresh. */
 export function useReviewCard() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ cardId, grade }: { cardId: string; grade: ReviewGrade }) =>
       unwrap(api.POST("/api/review/{card_id}", { params: { path: { card_id: cardId } }, body: { grade } })),
-    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.dashboard }),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: queryKeys.dashboard }),
+        client.invalidateQueries({ queryKey: queryKeys.concepts }),
+      ]),
   });
+}
+
+export function useConceptGraph() {
+  return useQuery({ queryKey: queryKeys.concepts, queryFn: () => unwrap(api.GET("/api/concepts")) });
 }
 
 export function useExport() {
