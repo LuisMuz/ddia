@@ -12,10 +12,20 @@
     481,
     488
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "This chapter treats streams as the unbounded counterpart of batch data. It compares direct messaging, AMQP/JMS-style message brokers and log-based brokers such as Kafka, then shows that database writes are streams too: change data capture keeps derived systems in sync without dual writes, log compaction keeps a full copy, and event sourcing builds applications on immutable events. It covers what stream processors are used for, the difficulties of event time versus processing time and window types, stream-stream, stream-table and table-table joins, and fault tolerance through microbatching, checkpointing, atomic commit and idempotence.",
+  "learning_objectives": [
+    "Compare direct messaging, AMQP/JMS-style brokers and log-based brokers on ordering, load balancing, durability and replay",
+    "Explain why dual writes make systems inconsistent and how change data capture and log compaction keep derived data in sync",
+    "Describe event sourcing, the command versus event distinction, CQRS, and the benefits and limits of immutable events",
+    "Distinguish event time from processing time, handle straggler events, and choose between tumbling, hopping, sliding and session windows",
+    "Design stream-stream, stream-table and table-table joins and explain why joins over time can be nondeterministic",
+    "Explain how microbatching, checkpointing, atomic commit and idempotence give exactly-once (effectively-once) semantics"
+  ],
+  "prerequisites": [
+    "ch09",
+    "ch10"
+  ],
   "sections": [
     {
       "id": "ch11.s01",
@@ -118,23 +128,38 @@
         "Reasoning About Time"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Stream processors read inputs read-only and append outputs like batch jobs, but cannot sort unbounded input or restart from the beginning",
+        "Uses include complex event processing (stored queries, streaming events), windowed analytics, materialized views and search on streams",
+        "Windowing by processing time distorts results after delays, restarts and replays; event time gives deterministic results",
+        "You never know a window is complete: drop and count straggler events, or publish corrections",
+        "Untrusted device clocks can be corrected with event, send and receive timestamps",
+        "Tumbling, hopping, sliding and session windows group events differently over time"
+      ]
     },
     {
       "id": "ch11.s05",
       "title": "Stream Joins and Fault Tolerance",
       "book_pages": [
         472,
-        479
+        480
       ],
       "file": "sections/05-stream-joins-fault-tolerance.md",
       "estimated_minutes": 24,
       "covers": [
         "Stream Joins",
-        "Fault Tolerance"
+        "Fault Tolerance",
+        "Summary"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Stream joins keep state from one input and query it with the other: recent events, a table copy, or both tables",
+        "Stream-table joins keep a local copy of the table current through change data capture",
+        "Without a fixed order across streams, joins can be nondeterministic; versioned records (slowly changing dimensions) fix that",
+        "Exactly-once really means effectively-once: retries happen, but the visible result is as if they did not",
+        "Microbatching and checkpointing give exactly-once inside the framework; external effects need atomic commit or idempotent writes",
+        "Operator state is recovered from replicated snapshots, a compacted changelog topic, or by replaying recent input"
+      ]
     }
   ]
 }

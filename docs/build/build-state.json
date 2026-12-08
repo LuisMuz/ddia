@@ -1639,7 +1639,7 @@
       "id": "C11b",
       "phase": 2,
       "title": "Ch 11 Streams — processing streams, joins, fault tolerance",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C11a"
       ],
@@ -1694,7 +1694,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
