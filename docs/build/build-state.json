@@ -1910,7 +1910,7 @@
         },
         {
           "name": "weak-areas-ui",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "tests",
