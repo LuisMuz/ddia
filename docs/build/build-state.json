@@ -1954,7 +1954,7 @@
       "id": "X4",
       "phase": 3,
       "title": "Mixed practice, final exam, interview drill",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "X3"
       ],
@@ -1977,10 +1977,10 @@
           "status": "done"
         }
       ],
-      "resume_note": "",
+      "resume_note": "X4 done: /api/practice/{mixed,exam,drill} and /practice pages. Next: X5 (polish: dark mode, responsive, accessibility, README).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Practice draws across all modules: exam 36 questions (3 per chapter) on the real content; make test 129 backend + 48 frontend passed (6 + 5 new); ruff, mypy, tsc, eslint, prettier clean; hub, drill (clock, interview angle) and exam checked in Chrome."
     },
     {
       "id": "X5",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "X4",
+  "next_unit": "X5",
   "totals": {
     "units": 39,
-    "done": 36
+    "done": 37
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

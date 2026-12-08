@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · X4 Mixed practice, final exam, interview drill
+- **Done:** `GET /api/practice/{mixed,exam,drill}` draws a seeded set across chapters, one chapter at a time, weak and
+  unpractised concepts first; `POST`/`GET …/attempts` store and list attempts keyed by mode in
+  `learner_quiz_attempts`, so they feed section and concept mastery. Exam: 3 auto-graded questions per chapter across
+  difficulties, 60 minutes suggested, answers at the end. Drill: open questions with the section's interview angle,
+  4 minutes each. `/practice` hub (chapter picker, size) and `/practice/:mode?seed=` runs; `QuestionCard` gained
+  context and after-reveal slots. The dashboard titles practice attempts, and survey links send them to `/practice`.
+- **Verified:** `make test` 129 + 48 passed; ruff, mypy, tsc, eslint, prettier clean; exam of 36 questions drawn
+  from the real content; hub, drill and exam checked in Chrome.
+- **Next:** X5 (polish: dark mode, responsive layout, keyboard navigation, accessibility audit, README).
+- **Open questions:** the Checkpoint A review request is still open. The nav now has six items; X5 should check it
+  on narrow screens.
+
 ## 2026-12-07 · X3 Concept map
 - **Done:** `GET /api/concepts` (chapters with prerequisites and part, every term in course order with its mastery
   score, related-term edges deduplicated to one per pair). `/concepts` page in the nav: each chapter is a route with
