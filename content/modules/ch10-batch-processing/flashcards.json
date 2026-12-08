@@ -1,0 +1,307 @@
+[
+  {
+    "id": "ch10.f01",
+    "front": "What is a system of record?",
+    "back": "The system holding the authoritative version of some data. New data is written there first, each fact is stored once (usually normalized), and if another system disagrees, the system of record is correct by definition.",
+    "concepts": [
+      "system-of-record"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f02",
+    "front": "What is derived data, and give three examples?",
+    "back": "Data computed from another system and recreatable from it if lost: caches, search indexes, materialized views, denormalized values, recommendation models built from logs.",
+    "concepts": [
+      "derived-data"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f03",
+    "front": "What is batch processing, and how is it measured?",
+    "back": "Running a job over a large, fixed input to produce output, with nobody waiting; jobs take minutes to days and often run on a schedule. Measured by throughput.",
+    "concepts": [
+      "batch-processing"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f04",
+    "front": "Where does stream processing sit between online services and batch jobs?",
+    "back": "Consuming inputs and producing outputs like a batch job, but acting on each event shortly after it happens rather than on a fixed dataset, which gives lower latency than the equivalent batch system.",
+    "concepts": [
+      "stream-processing"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f05",
+    "front": "State the core ideas of the Unix philosophy.",
+    "back": "Each program does one thing well; any output can become another program's input; try software early and rebuild freely; build tools to lighten tasks. Enabled by a uniform interface (byte streams) and stdin/stdout wiring.",
+    "concepts": [
+      "unix-philosophy"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f06",
+    "front": "Online services vs batch vs stream systems: the main measure of each?",
+    "back": "Services: response time (and availability). Batch: throughput. Stream: latency between an event and its processing, lower than batch.",
+    "concepts": [
+      "batch-processing",
+      "stream-processing"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f07",
+    "front": "Sort-based vs hash-based aggregation: which scales past memory, and why?",
+    "back": "Sorting: it spills sorted runs to disk and merges them with sequential I/O (like SSTables). A hash table needs every distinct key in memory.",
+    "concepts": [
+      "batch-processing"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f08",
+    "front": "Three properties that make Unix tools good for experimenting?",
+    "back": "Inputs treated as immutable (rerun freely); you can end the pipeline anywhere and inspect it with less; a stage's output can be saved to a file and the later stages restarted from it.",
+    "concepts": [
+      "unix-philosophy"
+    ],
+    "section_ref": "ch10.s01"
+  },
+  {
+    "id": "ch10.f09",
+    "front": "How does HDFS turn many machines' disks into one filesystem?",
+    "back": "A daemon on each machine serves its local disks over the network; a central NameNode tracks which blocks are where. Blocks are replicated or erasure-coded across machines, with no special hardware.",
+    "concepts": [
+      "distributed-filesystem"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f10",
+    "front": "What does a MapReduce mapper do, and what state does it keep?",
+    "back": "The MapReduce callback called once per input record. It extracts or computes any number of key-value pairs from the record and keeps no state between records, preparing the data for sorting by key.",
+    "concepts": [
+      "mapper"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f11",
+    "front": "What is the shuffle in MapReduce?",
+    "back": "Partitioning mapper output by a hash of the key, sorting each partition on the mapper's disk, and copying it to the responsible reducer, which merges the sorted files. No randomness involved.",
+    "concepts": [
+      "shuffle"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f12",
+    "front": "What does a MapReduce reducer receive?",
+    "back": "The MapReduce callback called once per key with an iterator over all values for that key, after the framework has sorted and grouped the mappers' output. It can emit any number of output records.",
+    "concepts": [
+      "reducer"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f13",
+    "front": "Erasure coding vs full replication in a distributed filesystem?",
+    "back": "Storing data with extra computed parity so that lost blocks can be reconstructed, using less space than full replicas. Reading then combines data from several machines, which gives up locality.",
+    "concepts": [
+      "erasure-coding"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f14",
+    "front": "What is a reduce-side join, and what is its main cost?",
+    "back": "A join whose logic runs in the reducers: mappers key both inputs by the join key, and the shuffle brings matching records together. It needs no assumptions about the inputs but pays for sorting, copying and merging.",
+    "concepts": [
+      "reduce-side-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f15",
+    "front": "What is a secondary sort used for in a join?",
+    "back": "Ordering records within a key group so the reducer sees, say, the user profile first and then the events in timestamp order, so it can join in one pass.",
+    "concepts": [
+      "secondary-sort"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f16",
+    "front": "How does a sort-merge join work in MapReduce?",
+    "back": "Mappers key both inputs by the join key; partitioning and sorting put matching records next to each other in one reducer, which merges them. One record in memory at a time, no network requests.",
+    "concepts": [
+      "sort-merge-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f17",
+    "front": "What is sessionization, and why does it need grouping?",
+    "back": "Grouping all activity events of one user session, keyed by a session cookie or user ID, to reconstruct the sequence of actions the user took, for example to evaluate an A/B test.",
+    "concepts": [
+      "sessionization"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f18",
+    "front": "What is a map-side join?",
+    "back": "A join done entirely in the mappers, with no reducers and no sorting, by relying on assumptions about the inputs: one is small, or both are partitioned (and possibly sorted) the same way.",
+    "concepts": [
+      "map-side-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f19",
+    "front": "When and how does a broadcast hash join work?",
+    "back": "When one input fits in memory: every mapper loads the whole small input into a hash table and scans its block of the large input, looking up each key. Pig: replicated join; Hive: MapJoin.",
+    "concepts": [
+      "broadcast-hash-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f20",
+    "front": "What does a partitioned hash join require?",
+    "back": "Both inputs partitioned the same way: same number of partitions, same key, same hash function. Each mapper loads only one partition of the smaller side. Hive calls it a bucketed map join.",
+    "concepts": [
+      "partitioned-hash-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f21",
+    "front": "What does a map-side merge join require, and what is its advantage?",
+    "back": "Both inputs partitioned identically and sorted by the join key. A mapper merges them in key order, so neither has to fit in memory.",
+    "concepts": [
+      "map-side-merge-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f22",
+    "front": "The four steps of a MapReduce job, and which ones you write?",
+    "back": "1. Split input into records. 2. Map: extract key-value pairs. 3. Sort by key (implicit). 4. Reduce: process all values per key. You write only map and reduce.",
+    "concepts": [
+      "mapper",
+      "reducer",
+      "mapreduce"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f23",
+    "front": "What is 'putting the computation near the data'?",
+    "back": "The scheduler runs each map task on a machine that holds a replica of its input block, if it has spare resources, saving network transfer (data locality).",
+    "concepts": [
+      "data-locality",
+      "mapper"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f24",
+    "front": "How are MapReduce jobs chained into workflows?",
+    "back": "By directory name: one job writes an output directory, and the next reads it. A job may start only after its input jobs succeed; schedulers such as Oozie, Luigi and Airflow manage this.",
+    "concepts": [
+      "mapreduce"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f25",
+    "front": "How do you handle a hot key in a MapReduce join or grouping?",
+    "back": "Join: sample to find hot keys, send their records to several random reducers, and replicate the other side to each (Pig's skewed join). Grouping: aggregate in two stages, random reducers first, then combine.",
+    "concepts": [
+      "skew",
+      "hot-spot"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f26",
+    "front": "How is a reduce-side join's output laid out, compared with a map-side join's?",
+    "back": "Reduce-side: partitioned and sorted by the join key. Map-side: like the large input, since there is one map task per block of it.",
+    "concepts": [
+      "reduce-side-join",
+      "map-side-join"
+    ],
+    "section_ref": "ch10.s02"
+  },
+  {
+    "id": "ch10.f27",
+    "front": "What is human fault tolerance?",
+    "back": "The ability to recover from buggy code. When inputs are immutable and outputs are replaced whole, you can roll back the code and rerun the job, or switch back to the previous output.",
+    "concepts": [
+      "human-fault-tolerance"
+    ],
+    "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f28",
+    "front": "What is preemption, and why does it matter for MapReduce?",
+    "back": "A scheduler killing low-priority tasks to free resources for higher-priority ones. On Google's shared clusters it was common (about 5% per task-hour), so MapReduce retries per task and writes eagerly to disk.",
+    "concepts": [
+      "preemption"
+    ],
+    "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f29",
+    "front": "What is a data lake?",
+    "back": "A central store, such as HDFS or object storage, where data from across an organization is collected in its raw form and interpreted later by its consumers (schema-on-read), instead of being modelled before import.",
+    "concepts": [
+      "data-lake"
+    ],
+    "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f30",
+    "front": "Three reasons not to write to a live database from a batch job?",
+    "back": "Per-record requests are far slower than batch throughput; parallel tasks can overload the database; it breaks all-or-nothing output, exposing failed, retried or speculative tasks' results.",
+    "concepts": [
+      "batch-processing"
+    ],
+    "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f31",
+    "front": "How does Voldemort load the output of a batch job?",
+    "back": "The job builds read-only database files in HDFS; servers copy them to local disk while serving the old files, then atomically switch. Rollback means switching back.",
+    "concepts": [
+      "derived-data",
+      "human-fault-tolerance"
+    ],
+    "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f32",
+    "front": "Hadoop vs MPP databases: three differences?",
+    "back": "Storage: any bytes, dumped raw, versus modelled up front. Processing: arbitrary code and many engines versus SQL only. Faults: retry individual tasks and write to disk, versus abort the whole query and keep data in memory.",
+    "concepts": [
+      "mpp",
+      "data-lake"
+    ],
+    "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f33",
+    "front": "With 100 tasks of 10 minutes each and about 5% preemption risk per task-hour, how likely is at least one kill?",
+    "back": "Over 50%. Each 10-minute task has about a 0.83% chance (5% / 6) of being killed, and 1 - 0.9917^100 is about 0.57. That is why MapReduce retries per task.",
+    "concepts": [
+      "preemption"
+    ],
+    "section_ref": "ch10.s03"
+  }
+]
