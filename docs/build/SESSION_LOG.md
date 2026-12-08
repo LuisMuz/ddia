@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · X3 Concept map
+- **Done:** `GET /api/concepts` (chapters with prerequisites and part, every term in course order with its mastery
+  score, related-term edges deduplicated to one per pair). `/concepts` page in the nav: each chapter is a route with
+  a stop per term in teaching order, shaped by practice state (hollow, half, filled, ochre ring); choosing a term
+  draws curves to its related terms and fills a side panel (definition, mastery, related terms, where it is taught,
+  chapter prerequisites). Prerequisite arcs sit in the left margin, inked for the selected chapter. Opens on the
+  weakest concept; `?term=` selects; one tab stop with arrow keys, Home and End. Term pages link to it.
+- **Verified:** `make test` 123 + 43 passed; ruff, mypy, tsc, eslint, prettier clean; 358 terms, 586 pairs and 12
+  chapters rendered in Chrome, keyboard movement and selection checked.
+- **Next:** X4 (mixed practice, final exam, interview drill).
+- **Open questions:** the Checkpoint A review request is still open. Narrow screens scroll the map sideways (X5).
+
 ## 2026-12-07 · X2 Spaced repetition and mastery
 - **Done:** `learner_card_reviews` (migration 0003), an append-only review log; each card's SM-2 schedule is derived
   by replaying it. `GET /api/review/due` (due first, then up to 20 new cards a day from sections marked done) and

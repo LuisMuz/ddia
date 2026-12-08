@@ -1926,7 +1926,7 @@
       "id": "X3",
       "phase": 3,
       "title": "Concept map: graph of terms and module prerequisites",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "X2"
       ],
@@ -1945,10 +1945,10 @@
           "status": "done"
         }
       ],
-      "resume_note": "",
+      "resume_note": "X3 done: GET /api/concepts and /concepts page (chapter routes, related curves, prerequisite arcs, roving keyboard). Next: X4 (mixed practice, final exam, interview drill).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Concept map renders all 358 terms, 586 related pairs and 12 chapters with prerequisites: make test 123 backend + 43 frontend passed (3 + 5 new); ruff, mypy, tsc, eslint, prettier clean; checked in Chrome (selection, keyboard, related curves, prerequisite arcs)."
     },
     {
       "id": "X4",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "X3",
+  "next_unit": "X4",
   "totals": {
     "units": 39,
-    "done": 35
+    "done": 36
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

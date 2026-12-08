@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 35 / 39
-- **Next unit:** X3
+- **Units done:** 36 / 39
+- **Next unit:** X4
 
 ## Checkpoints
 
@@ -55,7 +55,7 @@
 | [x] | D | 2 | Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3 |  | done | C12b |
 | [x] | X1 | 3 | Consolidate glossary: dedupe, aliases, related links across chapters |  | done | D |
 | [x] | X2 | 3 | Spaced repetition (SM-2) and mastery model |  | done | X1 |
-| [ ] | X3 | 3 | Concept map: graph of terms and module prerequisites |  | pending | X2 |
+| [x] | X3 | 3 | Concept map: graph of terms and module prerequisites |  | done | X2 |
 | [ ] | X4 | 3 | Mixed practice, final exam, interview drill |  | pending | X3 |
 | [ ] | X5 | 3 | Polish: dark mode, responsive layout, accessibility, README |  | pending | X4 |
 | [ ] | X6 | 3 | Final audit: links, quiz answers vs explanations, validator over everything |  | pending | X5 |
