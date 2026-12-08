@@ -3,8 +3,28 @@
 A local, single-user study companion for *Designing Data-Intensive Applications* (Martin Kleppmann):
 modules, glossary, search, quizzes, flashcards, exercises and progress tracking. Read the book alongside it.
 
-> Status: all 12 chapters are fully written; cross-chapter features and final polish are being added.
+> Status: all 12 chapters are written and every feature is built; a final audit is under way.
 > See `docs/build/STATE.md` for build progress.
+
+## What it does
+
+The course is a territory you chart: each chapter is a route of sections that ink in as you learn them.
+
+- **Chart** (home): the whole book. Due reviews and concepts that need work come first, then "continue reading".
+- **Reader:** each section's explanation, diagrams (enlarge to zoom), trade-offs, real systems, an interview angle and
+  check-yourself questions, always with the book pages to read. Term hover cards and private notes sit in the margin.
+- **Review:** flashcards from the sections you mark done, scheduled with SM-2. Recall first, then show the answer
+  and grade it (Space, then 1–4).
+- **Practice:** mixed practice across chapters, a 36-question final exam and an interview drill. Each chapter also
+  has its own quiz, opened from the chapter page.
+- **Survey:** reviews, weak concepts (a mastery score from quizzes and cards), coverage by part, quiz history, and
+  export or import of your data.
+- **Glossary and Concepts:** 358 terms, each with where it is taught; the concept map shows how they connect and
+  which chapters build on which.
+- **Search** (`/`): sections, terms, questions and your notes.
+
+Day and night charts follow your system until you choose one in the header. The app is keyboard-usable and aims
+for WCAG 2.2 AA (`docs/ACCESSIBILITY.md`).
 
 ## Requirements
 
@@ -32,6 +52,7 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 | `make extract` | Phase 0 PDF extraction |
 | `make check-tools` | Show Python, uv, bun and pdftotext versions |
 | `make dev` | Sync content, then run the API (:8000) and the app at http://localhost:5173 |
+| `make web` | Run only the frontend dev server |
 
 ## Use it
 
@@ -50,5 +71,5 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 
 - `AGENT_PROMPT.md`: full build spec. `CLAUDE.md`: session protocol.
 - `docs/ARCHITECTURE.md`: how content, app code and learner state fit together, and how to add a chapter.
-- `docs/DESIGN.md`: visual design brief.
+- `docs/DESIGN.md`: visual design brief. `docs/ACCESSIBILITY.md`: accessibility audit and accepted exceptions.
 - `docs/build/`: build ledger, session log and decisions.
