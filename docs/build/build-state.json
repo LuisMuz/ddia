@@ -1870,7 +1870,7 @@
         },
         {
           "name": "aliases",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "related",
@@ -1881,7 +1881,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "dedupe and aliases done. Next: related links (287 one-way).",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
