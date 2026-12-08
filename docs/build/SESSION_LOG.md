@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · X2 Spaced repetition and mastery
+- **Done:** `learner_card_reviews` (migration 0003), an append-only review log; each card's SM-2 schedule is derived
+  by replaying it. `GET /api/review/due` (due first, then up to 20 new cards a day from sections marked done) and
+  `POST /api/review/{card}`. Concept mastery is an EMA (alpha 0.3) over quiz points and card grades; it drives the
+  weak list and the new `study_next` (due reviews, weakest concept, new cards, then reading). Export version 2
+  carries card reviews; version 1 still imports. Frontend: `/review` page (answer folded until Space, grades on 1–4
+  with interval hints, Again repeats once at the end), a waiting count in the header, due reviews as the chart's
+  primary action, and a Reviews section first on the survey report. Settings live in `ReviewSettings`.
+- **Verified:** `make test` 120 + 38 passed; ruff, mypy, tsc, eslint and prettier clean; review flow and chart
+  surfacing checked in Chrome against the smoke DB.
+- **Next:** X3 (concept map: graph of terms and module prerequisites).
+- **Open questions:** the Checkpoint A review request is still open. Day boundaries for "new cards today" are UTC.
+
 ## 2026-12-07 · X1 Consolidate the glossary
 - **Done:** checked all 358 terms. No name or alias collisions. Near-duplicates by name or definition are distinct
   concepts. No orphans: every term is linked from prose and listed in a section. Added 7 aliases the sections already

@@ -1890,7 +1890,7 @@
       "id": "X2",
       "phase": 3,
       "title": "Spaced repetition (SM-2) and mastery model",
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "X1"
       ],
@@ -1914,13 +1914,13 @@
         },
         {
           "name": "tests",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "Backend done (review log + SM-2 replay, EMA mastery, dashboard study_next/review, export v2). Next: review UI (/review page) and weak-areas UI.",
+      "resume_note": "X2 done: SM-2 over an append-only review log, EMA concept mastery, /review page, reviews and weak concepts before reading. Next: X3 (concept map).",
       "started": null,
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Review queue and weak areas work: make test 120 backend + 38 frontend passed (9 + 6 new); tsc, eslint, prettier, ruff, mypy clean; review page, nav count and chart surfacing checked in the browser against the smoke DB."
     },
     {
       "id": "X3",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "X2",
+  "next_unit": "X3",
   "totals": {
     "units": 39,
-    "done": 34
+    "done": 35
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
