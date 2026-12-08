@@ -6,6 +6,16 @@
     <meta name="theme-color" content="#EEF1EC" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>DDIA Study</title>
+    <script>
+      // Apply a saved day/night choice before the first paint (src/lib/theme.ts keeps it in step).
+      try {
+        var t = localStorage.getItem("ddia-theme");
+        if (t === "day" || t === "night") {
+          document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="theme-color"]').content = t === "night" ? "#142030" : "#EEF1EC";
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

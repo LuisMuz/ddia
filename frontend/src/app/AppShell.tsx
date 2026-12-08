@@ -11,6 +11,7 @@ import {
 
 import { RouteGlyph } from "../components/RouteGlyph";
 import { useDashboard } from "../hooks/api";
+import { setTheme, useTheme } from "../lib/theme";
 
 const NAV = [
   { to: "/", label: "Chart", end: true },
@@ -95,6 +96,41 @@ function SearchBox() {
   );
 }
 
+/** Day or night chart. The label says what pressing it does. */
+function ThemeToggle() {
+  const theme = useTheme();
+  const next = theme === "night" ? "day" : "night";
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        setTheme(next);
+      }}
+      className="flex items-center gap-1.5 rounded-sm px-1.5 py-1 text-sm text-ink-soft hover:text-ink"
+    >
+      <svg
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      >
+        {next === "night" ? (
+          <path d="M12.5 10.2A5.5 5.5 0 0 1 5.8 3.5a5.5 5.5 0 1 0 6.7 6.7z" />
+        ) : (
+          <>
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3" />
+          </>
+        )}
+      </svg>
+      {next === "night" ? "Night chart" : "Day chart"}
+    </button>
+  );
+}
+
 export function AppShell() {
   const waiting = useWaitingCards();
   return (
@@ -145,8 +181,9 @@ export function AppShell() {
               ))}
             </ul>
           </nav>
-          <div className="ml-auto w-full sm:w-auto">
+          <div className="ml-auto flex w-full items-center gap-3 sm:w-auto">
             <SearchBox />
+            <ThemeToggle />
           </div>
         </div>
       </header>

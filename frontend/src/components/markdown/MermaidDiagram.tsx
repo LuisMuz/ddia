@@ -1,38 +1,58 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
+import { useTheme, type Theme } from "../../lib/theme";
 import { DiagramZoom } from "./DiagramZoom";
 
 type State = { kind: "loading" } | { kind: "ready"; svg: string } | { kind: "error"; message: string };
 
-let initialised = false;
+/** Diagram palettes from the survey-chart tokens, so diagrams look native in both themes (docs/DESIGN.md). */
+const PALETTES: Record<Theme, Record<string, string>> = {
+  day: {
+    background: "#EEF1EC",
+    primaryColor: "#C9D6DE",
+    primaryBorderColor: "#1D2B3A",
+    primaryTextColor: "#1D2B3A",
+    secondaryColor: "#E3E8E1",
+    tertiaryColor: "#EEF1EC",
+    lineColor: "#1D2B3A",
+    textColor: "#1D2B3A",
+    noteBkgColor: "#E3E8E1",
+    noteBorderColor: "#8FA89A",
+    actorBkg: "#C9D6DE",
+    actorBorder: "#1D2B3A",
+    signalColor: "#1D2B3A",
+  },
+  night: {
+    background: "#142030",
+    primaryColor: "#2C4257",
+    primaryBorderColor: "#DCE3E8",
+    primaryTextColor: "#DCE3E8",
+    secondaryColor: "#1C2B3E",
+    tertiaryColor: "#142030",
+    lineColor: "#DCE3E8",
+    textColor: "#DCE3E8",
+    noteBkgColor: "#1C2B3E",
+    noteBorderColor: "#6F8C7E",
+    actorBkg: "#2C4257",
+    actorBorder: "#DCE3E8",
+    signalColor: "#DCE3E8",
+  },
+};
 
-async function renderDiagram(id: string, source: string): Promise<string> {
+let initialisedFor: Theme | null = null;
+
+async function renderDiagram(id: string, source: string, theme: Theme): Promise<string> {
   const { default: mermaid } = await import("mermaid");
-  if (!initialised) {
-    // Themed from the survey-chart tokens so diagrams look native (docs/DESIGN.md, Mermaid).
+  if (initialisedFor !== theme) {
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "strict",
       theme: "base",
+      darkMode: theme === "night",
       fontFamily: '"Archivo Variable", "Helvetica Neue", Arial, sans-serif',
-      themeVariables: {
-        background: "#EEF1EC",
-        primaryColor: "#C9D6DE",
-        primaryBorderColor: "#1D2B3A",
-        primaryTextColor: "#1D2B3A",
-        secondaryColor: "#E3E8E1",
-        tertiaryColor: "#EEF1EC",
-        lineColor: "#1D2B3A",
-        textColor: "#1D2B3A",
-        noteBkgColor: "#E3E8E1",
-        noteBorderColor: "#8FA89A",
-        actorBkg: "#C9D6DE",
-        actorBorder: "#1D2B3A",
-        signalColor: "#1D2B3A",
-        fontSize: "15px",
-      },
+      themeVariables: { ...PALETTES[theme], fontSize: "15px" },
     });
-    initialised = true;
+    initialisedFor = theme;
   }
   const { svg } = await mermaid.render(id, source);
   return svg;
@@ -48,6 +68,7 @@ function captionBefore(el: HTMLElement | null): string {
 /** A Mermaid diagram from a ```mermaid fence, rendered client-side on demand (the library loads lazily). */
 export function MermaidDiagram({ source }: { source: string }) {
   const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const theme = useTheme();
   const [state, setState] = useState<State>({ kind: "loading" });
   const [zoomTitle, setZoomTitle] = useState<string | null>(null);
   const wrapper = useRef<HTMLDivElement>(null);
@@ -59,7 +80,7 @@ export function MermaidDiagram({ source }: { source: string }) {
 
   useEffect(() => {
     let live = true;
-    renderDiagram(id, source).then(
+    renderDiagram(id, source, theme).then(
       (svg) => {
         if (live) setState({ kind: "ready", svg });
       },
@@ -71,7 +92,7 @@ export function MermaidDiagram({ source }: { source: string }) {
     return () => {
       live = false;
     };
-  }, [id, source]);
+  }, [id, source, theme]);
 
   if (state.kind === "error") {
     return (
