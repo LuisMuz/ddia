@@ -1,0 +1,303 @@
+[
+  {
+    "id": "ch10.q01",
+    "type": "multi",
+    "prompt": "Which are derived data rather than a system of record?",
+    "options": [
+      "A Redis cache of product pages",
+      "An Elasticsearch index of products",
+      "The orders table where new orders are first written",
+      "A materialized view of daily sales totals"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Caches, search indexes and materialized views can be rebuilt from the source; the orders table that receives new orders first and is authoritative is the system of record.",
+    "section_ref": "ch10.s01",
+    "concepts": [
+      "derived-data",
+      "system-of-record"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q02",
+    "type": "single",
+    "prompt": "What is the primary performance measure of a batch job?",
+    "options": [
+      "Response time",
+      "Availability",
+      "Throughput",
+      "Tail latency"
+    ],
+    "answer": 2,
+    "explanation": "Nobody waits on a batch job, so what matters is how quickly it gets through an input of a given size.",
+    "section_ref": "ch10.s01",
+    "concepts": [
+      "batch-processing",
+      "throughput"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q03",
+    "type": "single",
+    "prompt": "A pipeline counts requests per URL with sort | uniq -c, while a script keeps a hash table of URL counters. When does the pipeline clearly win?",
+    "options": [
+      "When the log has very many lines for a few URLs",
+      "When the number of distinct URLs is too large for memory",
+      "Always, because sort is written in C",
+      "Never: hash tables are always faster"
+    ],
+    "answer": 1,
+    "explanation": "The hash table's working set grows with distinct keys; once that exceeds memory, sorting spills runs to disk and merges them sequentially.",
+    "section_ref": "ch10.s01",
+    "concepts": [
+      "unix-philosophy"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q04",
+    "type": "scenario",
+    "prompt": "A team's nightly job reads the production orders database, rewrites rows in place to 'clean' them, and then builds reports. After a bug corrupted thousands of orders, they could not recover. Using the ideas of systems of record, derived data and the Unix philosophy, redesign the job.",
+    "answer": "Treat the orders database as the system of record and never modify it from the job: read it (or a snapshot or export) as immutable input. Write cleaned data and reports as derived outputs to new locations (dated directories or tables) that replace the previous version wholesale. Then a bug only produces bad derived output: fix the code and rerun, or point readers back at yesterday's output. Splitting the job into stages with inspectable intermediate files also makes it easier to debug.",
+    "explanation": "Immutable inputs and replaceable outputs make mistakes recoverable.",
+    "section_ref": "ch10.s01",
+    "concepts": [
+      "system-of-record",
+      "derived-data",
+      "unix-philosophy"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q05",
+    "type": "true_false",
+    "prompt": "In Unix, programs compose well partly because they read stdin and write stdout, letting the shell user decide where input comes from and output goes.",
+    "answer": true,
+    "explanation": "Separating logic from wiring lets any program, including your own, be plugged into a pipeline.",
+    "section_ref": "ch10.s01",
+    "concepts": [
+      "unix-philosophy"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q06",
+    "type": "single",
+    "prompt": "In MapReduce, which steps does the job author write?",
+    "options": [
+      "Splitting input into records and sorting",
+      "The mapper and the reducer",
+      "The sort and the reducer",
+      "The shuffle and the mapper"
+    ],
+    "answer": 1,
+    "explanation": "The input format parser splits records and the framework sorts implicitly; you supply the mapper and reducer.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "mapper",
+      "reducer",
+      "mapreduce"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q07",
+    "type": "single",
+    "prompt": "How does MapReduce make sure all values with the same key reach the same reducer?",
+    "options": [
+      "The NameNode routes each key",
+      "Mappers send every pair to every reducer",
+      "Mapper output is partitioned by a hash of the key",
+      "Reducers scan all mapper output and filter"
+    ],
+    "answer": 2,
+    "explanation": "Each mapper partitions its output by a hash of the key, so a given key always maps to the same reduce task.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "shuffle",
+      "hash-partitioning"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q08",
+    "type": "true_false",
+    "prompt": "The shuffle phase randomly redistributes records across reducers to balance load.",
+    "answer": false,
+    "explanation": "It partitions by key hash, sorts, and copies partitions to reducers; nothing is random.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "shuffle"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q09",
+    "type": "scenario",
+    "prompt": "You must join 2 TB of click events with a 300 MB table of user profiles to compute page popularity by age group. A colleague proposes calling the user service's API from each mapper. Explain why that is a poor idea and give two better join strategies, saying when each applies.",
+    "answer": "Per-record remote calls limit throughput to network round trips, can overwhelm the user service, and make the job nondeterministic because profiles keep changing. Instead, copy a snapshot of the users into the distributed filesystem. Since 300 MB fits in memory, a broadcast hash join is simplest: every mapper loads all users into a hash table and scans its block of events. Without that assumption, a reduce-side sort-merge join keys both inputs by user ID, so each reducer gets a user's profile (via secondary sort, first) followed by their events. If both datasets were already partitioned identically by user ID, a partitioned hash join would also work.",
+    "explanation": "Batch joins should be local: copy the data, then join by key.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "broadcast-hash-join",
+      "sort-merge-join",
+      "reduce-side-join"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q10",
+    "type": "scenario",
+    "prompt": "A daily job groups replies by the account they reply to. It usually takes 20 minutes, but on days a celebrity posts, it takes 6 hours while every other reducer has finished in minutes. Explain the cause and two remedies.",
+    "answer": "A hot key (linchpin object) sends all of its records to a single reducer, causing skew; the job finishes only when that reducer does. Remedies: two-stage aggregation, where the first job sends records for the hot key to random reducers that pre-aggregate and a second job combines the partial results; or, for joins, sample to find hot keys and spread their records over several random reducers while replicating the other side's matching records to each (Pig's skewed join), or name the hot keys explicitly (Crunch's sharded join, Hive's skew metadata with a map-side join).",
+    "explanation": "One hot key makes one reducer the bottleneck.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "skew",
+      "hot-spot",
+      "reducer"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch10.q11",
+    "type": "single",
+    "prompt": "Two datasets are both partitioned into 32 partitions by the same hash of user ID, and both are sorted by user ID within each partition. Neither fits in memory. Which join avoids a shuffle?",
+    "options": [
+      "Broadcast hash join",
+      "Reduce-side sort-merge join",
+      "Nested remote lookups",
+      "Map-side merge join"
+    ],
+    "answer": 3,
+    "explanation": "With identical partitioning and sort order, a mapper can merge the two inputs in key order without loading either into memory.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "map-side-merge-join",
+      "map-side-join"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q12",
+    "type": "single",
+    "prompt": "How is the output of a map-side join partitioned and sorted?",
+    "options": [
+      "Like the large input",
+      "By the join key",
+      "Randomly",
+      "By the small input's key order"
+    ],
+    "answer": 0,
+    "explanation": "One map task runs per block of the large input, so the output follows the large input's layout; a reduce-side join's output is organized by the join key.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "map-side-join"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch10.q13",
+    "type": "scenario",
+    "prompt": "A workflow of three Hadoop jobs is wired by directory names. Job 2 starts on a cron timer at 02:00, but job 1 sometimes runs late and job 2 then reads a half-written or missing directory. Explain what MapReduce guarantees about job output and how to wire the workflow properly.",
+    "answer": "A job's output only counts once the job has completed successfully; partial output of a failed or running job is not valid, and Hadoop itself has no notion of workflows, so jobs are independent and wired only by directory name. Job 2 must start only after job 1 has finished successfully: use a workflow scheduler (Oozie, Azkaban, Luigi, Airflow) that models the dependency, or have job 1 write to a temporary directory and atomically rename it (or write a success marker) that job 2 waits for. Higher-level tools such as Pig, Hive or Cascading can generate and wire the stages automatically.",
+    "explanation": "Chained jobs depend on complete, successful outputs; schedule by dependency, not by clock.",
+    "section_ref": "ch10.s02",
+    "concepts": [
+      "mapreduce",
+      "batch-processing"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q14",
+    "type": "multi",
+    "prompt": "Why is writing to a production database from inside reducers a bad idea?",
+    "options": [
+      "Per-record network requests are far slower than batch throughput",
+      "Many parallel tasks can overwhelm the database and hurt other queries",
+      "Results of failed, retried or speculative tasks become visible",
+      "It modifies the job's input files in HDFS"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "It is slow, can overload the database, and exposes partial results from failed or retried tasks; it does not inherently corrupt the input files.",
+    "section_ref": "ch10.s03",
+    "concepts": [
+      "batch-processing"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q15",
+    "type": "scenario",
+    "prompt": "A recommendations job writes 'people you may know' for 200 million users. A bad model version is deployed and the results are clearly wrong. Describe an output design that makes recovery fast, and which property of batch processing it relies on.",
+    "answer": "Have the job build a complete read-only key-value database as files in a new, versioned output directory (as Voldemort, Terrapin or HBase bulk loading support), then let the serving nodes copy the files and atomically switch to them while still holding the previous version. Recovery is switching back to the previous version, or rolling back the model and rerunning. It relies on immutable inputs and outputs that are replaced wholesale with no side effects, which is human fault tolerance.",
+    "explanation": "Immutable, versioned outputs make bad deployments reversible.",
+    "section_ref": "ch10.s03",
+    "concepts": [
+      "human-fault-tolerance",
+      "derived-data"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q16",
+    "type": "single",
+    "prompt": "Why can MapReduce safely retry a failed task?",
+    "options": [
+      "Tasks write to a transactional database",
+      "Inputs are immutable and failed tasks' output is discarded",
+      "Every task holds a distributed lock",
+      "Reducers deduplicate all records"
+    ],
+    "answer": 1,
+    "explanation": "Inputs never change and the framework discards a failed task's partial output, so a rerun produces the same result.",
+    "section_ref": "ch10.s03",
+    "concepts": [
+      "batch-processing",
+      "mapreduce"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q17",
+    "type": "single",
+    "prompt": "What does the 'sushi principle' express?",
+    "options": [
+      "Process data while it is fresh",
+      "Keep data in small partitions",
+      "Raw data is better",
+      "Each team owns its own schema"
+    ],
+    "answer": 2,
+    "explanation": "Dumping raw data quickly and interpreting it later, possibly in several ways, is often worth more than modelling it perfectly up front.",
+    "section_ref": "ch10.s03",
+    "concepts": [
+      "data-lake",
+      "schema-on-read"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q18",
+    "type": "scenario",
+    "prompt": "Your organization runs batch jobs on a dedicated cluster where tasks are almost never killed. An engineer asks why the framework writes every intermediate result to disk and retries per task instead of keeping data in memory like an MPP database. Explain the original reasoning and whether it applies here.",
+    "answer": "MapReduce was designed for Google's mixed-use clusters, where low-priority batch tasks are frequently preempted (around 5% per task-hour), so with 100 ten-minute tasks there is over a 50% chance at least one is killed; per-task retries and eager disk writes avoid rerunning whole jobs, and overcommitting resources this way raised utilization. On a dedicated cluster without preemption, failures are rare, so these overheads buy little; engines that pipeline data in memory and recompute on rare failures (the dataflow engines of the next section, or MPP-style systems) are a better fit.",
+    "explanation": "Task-level recovery was a response to preemption, not to flaky hardware.",
+    "section_ref": "ch10.s03",
+    "concepts": [
+      "preemption",
+      "mpp"
+    ],
+    "difficulty": 3
+  }
+]
