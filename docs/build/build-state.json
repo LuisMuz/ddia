@@ -1762,7 +1762,7 @@
       "id": "C12b",
       "phase": 2,
       "title": "Ch 12 Future — correctness, integrity, doing the right thing",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C12a"
       ],
@@ -1782,7 +1782,7 @@
       "sub_steps": [
         {
           "name": "sections",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "terms",
@@ -1818,7 +1818,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
