@@ -1485,7 +1485,7 @@
         },
         {
           "name": "quiz",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "flashcards",
@@ -1508,7 +1508,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "21 terms added (5 + 13 + 3). Next: quiz for 10.1-10.3.",
+      "resume_note": "quiz done (18 questions, 6 scenarios). Next: flashcards.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
