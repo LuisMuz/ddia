@@ -1579,7 +1579,7 @@
       "id": "C11a",
       "phase": 2,
       "title": "Ch 11 Streams — event streams, CDC, event sourcing",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C10b"
       ],
@@ -1631,7 +1631,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

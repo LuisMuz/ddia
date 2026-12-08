@@ -21,7 +21,7 @@
       "id": "ch11.s01",
       "title": "Transmitting Event Streams",
       "book_pages": [
-        440,
+        439,
         451
       ],
       "file": "sections/01-transmitting-event-streams.md",
@@ -32,7 +32,13 @@
         "Partitioned Logs"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Streams process unbounded data event by event instead of in artificial daily or hourly batches",
+        "Messaging systems differ in what they do when consumers are slow (drop, buffer, backpressure) and whether messages survive crashes",
+        "AMQP/JMS brokers delete acknowledged messages and load-balance per message, which reorders messages on redelivery",
+        "Log-based brokers keep an append-only, partitioned log; consumers track one offset per partition and can replay old messages",
+        "A log is a huge on-disk ring buffer: a slow consumer only hurts itself, but loses messages once they expire"
+      ]
     },
     {
       "id": "ch11.s02",
@@ -49,7 +55,13 @@
         "Change Data Capture"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "A database write is an event, and a replication log is a stream of such events",
+        "Dual writes to several systems suffer ordering races and partial failures that leave them silently inconsistent",
+        "Change data capture makes one database the leader and applies its ordered changes to every derived system",
+        "A new consumer starts from a snapshot tied to a log offset, or reads a log-compacted topic from offset 0",
+        "Databases increasingly expose change streams as a supported API instead of retrofitted CDC"
+      ]
     },
     {
       "id": "ch11.s03",
@@ -65,7 +77,13 @@
         "State, Streams, and Immutability"
       ],
       "terms": [],
-      "key_takeaways": []
+      "key_takeaways": [
+        "Event sourcing records user intent as immutable events and derives current state deterministically by replay",
+        "Commands are validated before they become events; consumers cannot reject events already in the log",
+        "State and the changelog are two sides of the same coin; the log can be the system of record and the database its cache",
+        "Immutable events give auditability, recovery from bugs and several read views from one log (CQRS)",
+        "Costs: asynchronous views break read-your-writes, history grows, and true deletion (excision) is hard"
+      ]
     },
     {
       "id": "ch11.s04",
