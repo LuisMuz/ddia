@@ -2,6 +2,21 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · X6 Final audit
+- **Done:**
+  - Rechecked all 89 resource URLs (87 HTTP 200; the 2 MySQL pages block scripts but load through the fetch tool).
+  - Audited all 289 quiz answers: no shape problems, and the 7 explanation flags were read and found correct.
+  - Restated 14 true/false statements as true claims, since 39 of 46 had been False (now 21 True, 25 False).
+  - Gave the 4 select-all questions that had every option correct one wrong option each.
+  - Wrote `docs/build/AUDIT.md` with per-chapter content figures.
+- **Verified:**
+  - `validate --strict --verbose` 0/0/0; a fresh-database sync works.
+  - `make lint` is clean; `make test` 129 + 49 passed; the production build succeeds.
+  - A clean clone sets up and passes tests by following the README, with no `source/` or databases tracked.
+- **Next:** none. Every unit in the ledger is done.
+- **Open questions:** the Checkpoint A review request is still open; apply the feedback when it arrives. Answers given
+  before the quiz edits keep their recorded points.
+
 ## 2026-12-07 · X5 Polish: dark mode, responsive, accessibility, README
 - **Done:** Night chart tokens (`data-theme`, else the system preference), a header toggle that remembers the choice,
   an inline script so a saved theme applies before first paint, and Mermaid re-rendered with a night palette. Phones:

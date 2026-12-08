@@ -2018,7 +2018,7 @@
       "id": "X6",
       "phase": 3,
       "title": "Final audit: links, quiz answers vs explanations, validator over everything",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "X5"
       ],
@@ -2038,19 +2038,19 @@
         },
         {
           "name": "audit-report",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "",
+      "resume_note": "X6 done: links rechecked, quiz answers audited and rebalanced, validator and clean-clone run clean. Ledger complete; only the Checkpoint A review feedback is outstanding.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "All 89 resource URLs reachable; quiz audit: 0 shape problems, 7 flags read and correct, T/F rebalanced 21/25, 4 select-all fixed; validate strict 0/0/0; fresh sync, make lint, make test 129 + 49, bun build and a clean clone all pass."
     }
   ],
-  "next_unit": "X6",
+  "next_unit": null,
   "totals": {
     "units": 39,
-    "done": 38
+    "done": 39
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
