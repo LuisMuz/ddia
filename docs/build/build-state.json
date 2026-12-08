@@ -5,7 +5,7 @@
     "chapters": 12,
     "pdf": "source/ddia.pdf"
   },
-  "current_phase": 1,
+  "current_phase": 3,
   "checkpoints": {
     "A": {
       "status": "done",
