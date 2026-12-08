@@ -35,11 +35,11 @@ content/                 course.json, id-migrations.json, glossary/<slug>.json,
                          modules/chNN-<slug>/{module.json, sections/*.md, quiz.json,
                          flashcards.json, exercises.md, resources.json}
 backend/app/
-  config.py              Settings (env DDIA_CONTENT_DIR, DDIA_DB_PATH), MasteryThresholds, ReviewSettings, ContentRules
+  config.py              Settings (env DDIA_CONTENT_DIR, DDIA_DB_PATH), MasteryThresholds, ReviewSettings, PracticeSettings, ContentRules
   content/               schemas (Pydantic), loader, markdown helpers, validator, sync, CLI
   models/                SQLAlchemy: content.py (read-only to the API), learner.py (read-write)
   repositories/          queries, one module per table family
-  services/              course, progress, mastery, quiz, review, glossary, concepts, search, notes, dashboard, backup
+  services/              course, progress, mastery, quiz, practice, review, glossary, concepts, search, notes, dashboard, backup
   api/                   schemas.py (API models, separate from content schemas), routers/, deps.py
 backend/alembic/         migrations: 0001 schema, 0002 content_meta + FTS5 tables, 0003 learner_card_reviews
 backend/tests/           content validator, sync, API (pytest)
@@ -112,6 +112,7 @@ are mapped to one JSON error shape `{error: {code, message}}`.
 | `GET /api/search?q=&type=` | FTS5 over sections, terms, questions and your notes, with highlighted snippets |
 | `GET /api/quiz/{module}`, `POST /api/quiz/{module}/attempts`, `GET …/attempts` | quiz, graded attempt, history |
 | `GET/PUT /api/notes/{section}` | one note per section, indexed for search |
+| `GET /api/practice/{mixed,exam,drill}?modules=&count=&seed=`, `POST …/attempts`, `GET …/attempts` | cross-chapter set (seeded), graded attempt, history |
 | `GET /api/concepts` | concept map: chapters with prerequisites, every term in course order with mastery, related-term edges |
 | `GET /api/review/due`, `POST /api/review/{card}` | today's review queue (due, then new); record a grade, get the new schedule |
 | `GET /api/dashboard` | progress by part, study next, review counts, weak concepts, quiz summary, recent activity |
@@ -128,6 +129,12 @@ computed on read, never stored, so changing a threshold needs no data migration.
 log of grades (again, hard, good, easy). Each card's SM-2 schedule is derived by replaying its reviews, so nothing
 else is stored and export/import carries only the log. A card joins the queue when its section is marked done, at
 most 20 new cards a day; due cards come first, most overdue first.
+
+**Practice** (`services/practice.py`, sizes in `PracticeSettings`): sets are drawn with a seeded RNG across chapters,
+one chapter at a time, weak and unpractised concepts first. Mixed practice defaults to chapters with a section done;
+the exam takes three auto-graded questions per chapter across difficulty levels and reveals answers only at the end;
+the drill serves open (self-graded) questions with the section's "Interview angle". Attempts go in
+`learner_quiz_attempts` with `module_id` set to the mode, so they count towards section and concept mastery.
 
 **Concept mastery** (`concept_mastery` in `services/mastery.py`): an exponential moving average (alpha 0.3) per
 concept over quiz answers (points 0-1) and card reviews (again 0, hard 0.5, good 0.8, easy 1), oldest first, so
@@ -149,6 +156,7 @@ Vite + React 19 + TypeScript (strict), React Router, TanStack Query, Tailwind CS
 | `/read/:sectionId` | reader: route rail, reading column, margin with your note and term sidenotes |
 | `/modules/:moduleId` | chapter overview |
 | `/quiz/:moduleId` | quiz player: commit before reveal, self-grade open answers, results by section and concept |
+| `/practice`, `/practice/:mode?seed=` | practice hub; mixed practice, final exam or interview drill run |
 | `/concepts` | concept map: a route per chapter, a stop per term, related-term curves, prerequisite arcs; `?term=` selects |
 | `/review` | flashcard review: one card, answer folded until shown, self-grade with interval hints |
 | `/survey` | progress report: reviews, needs work, continue reading, coverage, quiz history, export/import |

@@ -1962,19 +1962,19 @@
       "sub_steps": [
         {
           "name": "mixed-quiz",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "final-exam",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "interview-drill",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "tests",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "",
