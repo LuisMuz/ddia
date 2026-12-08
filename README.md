@@ -3,7 +3,7 @@
 A local, single-user study companion for *Designing Data-Intensive Applications* (Martin Kleppmann):
 modules, glossary, search, quizzes, flashcards, exercises and progress tracking. Read the book alongside it.
 
-> Status: the app is complete and Parts I and II (chapters 1–9) are fully written; chapters 10–12 are being added one at a time.
+> Status: all 12 chapters are fully written; cross-chapter features and final polish are being added.
 > See `docs/build/STATE.md` for build progress.
 
 ## Requirements
