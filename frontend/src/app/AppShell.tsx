@@ -22,6 +22,9 @@ const NAV = [
   { to: "/concepts", label: "Concepts", end: false },
 ] as const;
 
+/** The book's page at its publisher, credited in the footer (URL given by the user, 2026-12-08). */
+const BOOK_URL = "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/";
+
 /** Cards waiting in the review queue (due plus today's new cards), shown beside "Review" in the header. */
 function useWaitingCards(): number {
   const review = useDashboard().data?.review;
@@ -190,6 +193,24 @@ export function AppShell() {
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
         <Outlet />
       </main>
+      <footer className="mt-16 border-t border-water-deep">
+        <div className="mx-auto max-w-7xl px-5 py-5">
+          <p className="max-w-[72ch] text-sm text-ink-soft">
+            An unofficial study companion to <cite>Designing Data-Intensive Applications</cite> by Martin
+            Kleppmann (O&rsquo;Reilly, 2017), not affiliated with or endorsed by the author or publisher. The
+            explanations here are original; read them alongside{" "}
+            <a
+              href={BOOK_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-ink underline decoration-contour underline-offset-2 hover:decoration-ink"
+            >
+              your own copy of the book
+            </a>
+            .
+          </p>
+        </div>
+      </footer>
       <ScrollRestoration />
     </div>
   );
