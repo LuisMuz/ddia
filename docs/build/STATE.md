@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 31 / 39
-- **Next unit:** C12b
+- **Units done:** 32 / 39
+- **Next unit:** D
 
 ## Checkpoints
 
@@ -51,7 +51,7 @@
 | [x] | C11a | 2 | Ch 11 Streams — event streams, CDC, event sourcing | 440–464 | done | C10b |
 | [x] | C11b | 2 | Ch 11 Streams — processing streams, joins, fault tolerance | 464–480 | done | C11a |
 | [x] | C12a | 2 | Ch 12 Future — data integration, unbundling databases | 490–515 | done | C11b |
-| [ ] | C12b | 2 | Ch 12 Future — correctness, integrity, doing the right thing | 515–544 | pending | C12a |
+| [x] | C12b | 2 | Ch 12 Future — correctness, integrity, doing the right thing | 515–544 | done | C12a |
 | [ ] | D | 2 | Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3 |  | pending | C12b |
 | [ ] | X1 | 3 | Consolidate glossary: dedupe, aliases, related links across chapters |  | pending | D |
 | [ ] | X2 | 3 | Spaced repetition (SM-2) and mastery model |  | pending | X1 |

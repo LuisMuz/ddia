@@ -1762,7 +1762,7 @@
       "id": "C12b",
       "phase": 2,
       "title": "Ch 12 Future — correctness, integrity, doing the right thing",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C12a"
       ],
@@ -1806,21 +1806,21 @@
         },
         {
           "name": "module-meta",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (8 + 3 todo). Next: browser check and finish.",
+      "resume_note": "C12b done; chapter 12 module complete, so all 12 chapters are written.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 12.4-12.6 (pp. 515-544) and chapter 12 finalized: 22 terms, 31 questions (10 scenarios, 32%), 45 cards, 3 exercises, 8 verified resources + 3 todo. validate --strict 0/0; make test 111 + 32 passed; all six diagrams checked in the browser."
     },
     {
       "id": "D",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C12b",
+  "next_unit": "D",
   "totals": {
     "units": 39,
-    "done": 31
+    "done": 32
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

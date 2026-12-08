@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C12b Chapter 12: correctness, integrity, ethics (module complete)
+- **Done:** sections 12.4 (the end-to-end argument, operation IDs, uniqueness through partitioned logs, transfers
+  without 2PC; pp. 515–524), 12.5 (timeliness versus integrity, loosely interpreted constraints, coordination-avoiding
+  systems, trust but verify, auditability, Merkle trees; pp. 524–533) and 12.6 (predictive analytics, bias, feedback
+  loops, surveillance, consent, privacy, legislation, chapter summary; pp. 533–544). 13 terms, 16 questions
+  (5 scenarios), 24 cards, exercise 3, 4 resources opened on 2026-12-07. Module complete: 22 terms, 31 questions (32%
+  scenarios), 45 cards, 3 exercises, 8 resources + 3 todo. All 12 chapters are now written.
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; the three new diagrams render at 90% or more.
+- **Next:** see `next_unit` in the ledger (Checkpoint D).
+- **Open questions:** the Checkpoint A review request is still open. The quiz commit c464810 says five scenarios but
+  added four; f09d21d added the fifth and records the correction.
+
 ## 2026-12-07 · C12a Chapter 12: data integration, unbundling, derived state
 - **Done:** sections 12.1 (data integration, ordering writes through one log, derived data versus distributed
   transactions, limits of total order, causality, reprocessing, lambda versus unified processing; pp. 489–499), 12.2
