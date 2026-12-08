@@ -1555,7 +1555,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "module-meta",
@@ -1570,7 +1570,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (50 total). Next: exercise 3 and the remaining resources.",
+      "resume_note": "resources done (8 total, 1 todo). Next: validate, browser check of 10.4, finish module.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
