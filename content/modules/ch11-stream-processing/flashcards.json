@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ch11.f01",
+    "front": "What is an event in stream processing?",
+    "back": "A small, self-contained, immutable record of something that happened at some time, such as a user action or a sensor reading, usually with a timestamp. A producer creates it once and many consumers may process it.",
+    "concepts": [
+      "event"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f02",
+    "front": "How does a log-based message broker store and deliver messages?",
+    "back": "A broker that stores messages in an append-only log split into partitions, totally ordered within each partition. Reading does not delete, so consumers can replay old messages by resetting their offset.",
+    "concepts": [
+      "log-based-message-broker"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f03",
+    "front": "What is a topic?",
+    "back": "A named group of related events that producers write to and consumers subscribe to, the streaming counterpart of a file. In log-based brokers, a topic is a set of partitions.",
+    "concepts": [
+      "topic"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f04",
+    "front": "What is the publish/subscribe model?",
+    "back": "A messaging model in which many producers publish messages to a topic and many consumers subscribe to receive them, instead of one sender talking to one receiver.",
+    "concepts": [
+      "publish-subscribe"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f05",
+    "front": "What is backpressure, and what are its alternatives?",
+    "back": "Blocking a producer from sending more data until the consumer catches up, as Unix pipes and TCP do with small fixed buffers. The alternatives are dropping messages or buffering them.",
+    "concepts": [
+      "backpressure"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f06",
+    "front": "What is a consumer group?",
+    "back": "A set of consumers that share the work of a topic: each message, or in log-based brokers each partition, goes to one member, while different groups each receive every message.",
+    "concepts": [
+      "consumer-group"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f07",
+    "front": "What does a message acknowledgment do, and what happens without one?",
+    "back": "A consumer's explicit message to a broker that it has finished processing a message, so the broker can remove it. Without one, the broker redelivers the message, which can reorder or duplicate it.",
+    "concepts": [
+      "acknowledgment"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f08",
+    "front": "What is a consumer offset, and why is it cheaper than per-message acks?",
+    "back": "The position up to which a consumer has processed a log partition. Everything below it is done, so the broker records one number instead of acknowledging each message; a replacement consumer resumes from it.",
+    "concepts": [
+      "consumer-offset"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f09",
+    "front": "AMQP/JMS broker vs log-based broker: four differences?",
+    "back": "Deletion on ack vs retention; per-message vs per-partition load balancing; per-message acks vs one offset per partition; no replay vs replay by resetting the offset.",
+    "concepts": [
+      "log-based-message-broker",
+      "message-broker"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f10",
+    "front": "Load balancing vs fan-out in messaging?",
+    "back": "Load balancing: each message to one consumer, sharing the work. Fan-out: each message to every consumer. Combined: several groups each get every message, one member per message within a group.",
+    "concepts": [
+      "consumer-group"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f11",
+    "front": "When is a JMS/AMQP broker preferable to a log?",
+    "back": "When messages are expensive to process, you want to parallelize message by message, and order matters little.",
+    "concepts": [
+      "message-broker"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f12",
+    "front": "How long can a disk-based log buffer messages?",
+    "back": "A 6 TB disk written at 150 MB/s fills in about 11 hours; real deployments write far slower, so logs hold days or weeks.",
+    "concepts": [
+      "log-based-message-broker"
+    ],
+    "section_ref": "ch11.s01"
+  },
+  {
+    "id": "ch11.f13",
+    "front": "What are dual writes, and why are they dangerous?",
+    "back": "Application code writing the same change to several systems, such as a database and a search index. Concurrent writers can reach them in different orders, and one write can fail, leaving the systems silently inconsistent.",
+    "concepts": [
+      "dual-writes"
+    ],
+    "section_ref": "ch11.s02"
+  },
+  {
+    "id": "ch11.f14",
+    "front": "What does log compaction keep, and what does it enable?",
+    "back": "Keeping only the most recent message for each key in a log and discarding older ones (a tombstone deletes the key). The log then holds a full copy of the current data in space proportional to it.",
+    "concepts": [
+      "log-compaction"
+    ],
+    "section_ref": "ch11.s02"
+  },
+  {
+    "id": "ch11.f15",
+    "front": "Why is a replication log a stream?",
+    "back": "It is a sequence of write events from the leader; followers apply them in order and reach the same state (state machine replication).",
+    "concepts": [
+      "state-machine-replication",
+      "change-data-capture"
+    ],
+    "section_ref": "ch11.s02"
+  },
+  {
+    "id": "ch11.f16",
+    "front": "Two ways to implement change data capture?",
+    "back": "Database triggers writing to a changelog table (fragile, costly), or parsing the replication log: PostgreSQL WAL, MySQL binlog, MongoDB oplog (more robust; schema changes are a challenge).",
+    "concepts": [
+      "change-data-capture"
+    ],
+    "section_ref": "ch11.s02"
+  },
+  {
+    "id": "ch11.f17",
+    "front": "How do you bootstrap a new derived system from CDC?",
+    "back": "Take a consistent snapshot tied to a known log offset and apply changes from there, or read a log-compacted topic from offset 0.",
+    "concepts": [
+      "change-data-capture",
+      "log-compaction"
+    ],
+    "section_ref": "ch11.s02"
+  },
+  {
+    "id": "ch11.f18",
+    "front": "What is event sourcing?",
+    "back": "Building an application on an append-only log of immutable events that record user actions and intent. Current state is derived from the log by deterministic replay, and several read views can be built from it.",
+    "concepts": [
+      "event-sourcing"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f19",
+    "front": "What is CQRS?",
+    "back": "Separating the form in which data is written (such as an event log) from the forms in which it is read (one or more read-optimized views derived from it).",
+    "concepts": [
+      "cqrs"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f20",
+    "front": "Command vs event in event sourcing?",
+    "back": "A command is a request that may still fail validation. Once validated and accepted, it becomes an event: an immutable fact that consumers cannot reject.",
+    "concepts": [
+      "command"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f21",
+    "front": "How are mistakes corrected in an append-only ledger?",
+    "back": "A new record that corrects an earlier mistake, such as a refund for a wrong charge, instead of erasing it. The original stays in the log for auditing.",
+    "concepts": [
+      "compensating-transaction"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f22",
+    "front": "What is excision, and why is it hard?",
+    "back": "Rewriting an immutable history as if some data was never written, for privacy law or a leak (Datomic: excision; Fossil: shunning). Hard because copies live in storage engines, SSDs and immutable backups.",
+    "concepts": [
+      "excision"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f23",
+    "front": "State vs changelog, as calculus?",
+    "back": "State is the integral of the event stream over time; the change stream is the derivative of state. The log can be the system of record and the database a cache of its latest values.",
+    "concepts": [
+      "event-sourcing"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f24",
+    "front": "Three advantages of immutable events?",
+    "back": "Auditability (corrections are new events); recovery from bugs by rebuilding derived state; more information kept (e.g., items removed from a cart).",
+    "concepts": [
+      "event-sourcing",
+      "human-fault-tolerance"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f25",
+    "front": "How does an event log simplify concurrency control?",
+    "back": "A self-contained event makes a user action one atomic append; with the log and state partitioned alike, one single-threaded consumer per partition needs no locks.",
+    "concepts": [
+      "event-sourcing",
+      "serial-execution"
+    ],
+    "section_ref": "ch11.s03"
+  },
+  {
+    "id": "ch11.f26",
+    "front": "Main downside of deriving views from an event log?",
+    "back": "Consumers are asynchronous, so a user may not see their own write in a derived view; fix with synchronous view updates in one transaction or via total order broadcast.",
+    "concepts": [
+      "event-sourcing",
+      "read-after-write-consistency"
+    ],
+    "section_ref": "ch11.s03"
+  }
+]
