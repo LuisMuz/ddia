@@ -1662,7 +1662,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -1693,7 +1693,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "sections 11.4-11.5 written, module finalized. Next: 17 glossary terms.",
+      "resume_note": "17 terms added. Next: quiz for 11.4-11.5.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
