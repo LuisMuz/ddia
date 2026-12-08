@@ -13,7 +13,7 @@ distributed transactions have a mixed reputation.
 believing that. It comes late in the book because it is subtle; even researchers took decades to understand it. Two
 places it is needed:
 
-- **Leader election:** all nodes must agree on the leader. If a network fault contests leadership, a bad failover can
+- **Leader election:** all nodes must agree on the leader. If a [[network-partition|network fault]] contests leadership, a bad failover can
   create [[split-brain|split brain]], with two leaders accepting writes and diverging.
 - **[[atomic-commit|Atomic commit]]:** a transaction spanning nodes or partitions may fail on some and succeed on
   others. To keep ACID atomicity, all must agree to commit or all must abort. (Formally slightly different from
@@ -24,10 +24,10 @@ algorithm can always reach consensus if a node may crash. Yet consensus algorith
 *asynchronous* model, a deterministic algorithm with no clocks or timeouts. Allow timeouts or any way of suspecting
 crashed nodes (even one that is sometimes wrong), or just random numbers, and consensus becomes solvable. FLP is
 theoretically important, but practical systems usually reach consensus. 2PC is a kind of consensus algorithm, though
-not a very good one; Zab (ZooKeeper) and Raft (etcd) are better ones (section 9.7).
+not a very good one; Zab ([[coordination-service|ZooKeeper]]) and Raft (etcd) are better ones (section 9.7).
 
 **From single-node to distributed atomic commit.** Atomicity stops failed transactions from leaving half-finished
-results, which matters especially for multi-object transactions and secondary indexes that must match the primary
+results, which matters especially for [[multi-object-transaction|multi-object transactions]] and secondary indexes that must match the primary
 data. On one node the storage engine does it: write the data durably (for example to the write-ahead log), then append
 a commit record. After a crash, the transaction counts as committed if and only if the commit record reached disk. The
 deciding moment is when *one disk controller* finishes writing that record.
@@ -40,14 +40,14 @@ sending "commit" to every node fails atomicity:
 - some nodes crash before writing the commit record and roll back on recovery.
 
 And a commit must be *irrevocable*: once committed, data is visible and other transactions may rely on it (the basis
-of read committed), so it cannot be retracted. (A later *compensating transaction* can undo effects, but that is a
+of [[read-committed|read committed]]), so it cannot be retracted. (A later *compensating transaction* can undo effects, but that is a
 separate transaction, and cross-transaction correctness becomes the application's problem.) So a node may commit only
 when it is sure all the others will too. Most NoSQL stores do not support distributed transactions; various clustered
 relational systems do.
 
 **[[two-phase-commit|Two-phase commit]].** A classic algorithm, used inside some databases and exposed to applications
-as XA transactions (Java's JTA) or WS-AtomicTransaction. (Do not confuse it with two-phase locking: 2PC gives atomic
-commit, 2PL gives serializable isolation.) It adds a *coordinator* (transaction manager), often a library inside the
+as XA transactions (Java's JTA) or WS-AtomicTransaction. (Do not confuse it with [[two-phase-locking|two-phase locking]]: 2PC gives atomic
+commit, 2PL gives [[serializability|serializable isolation]].) It adds a *coordinator* (transaction manager), often a library inside the
 application process (a Java EE container) but sometimes a separate service: Narayana, JOTM, BTM, MSDTC. The databases
 are *participants*. Phase 1: the coordinator sends *prepare* to every participant. Phase 2: if all say yes, it sends
 *commit*; if any says no, *abort*. It is like a wedding: the officiant asks each partner, and only after two "I do"s
@@ -112,7 +112,7 @@ server dies, so does the coordinator: participants stay in doubt until that serv
 log. The database cannot contact the coordinator directly; everything goes through the client library.
 
 **Holding locks while in doubt.** Why care? Locks. Transactions hold exclusive locks on rows they modified (to prevent
-dirty writes), and shared locks on rows read under 2PL, until commit or abort. An in-doubt transaction keeps them: if
+[[dirty-write|dirty writes]]), and shared locks on rows read under 2PL, until commit or abort. An in-doubt transaction keeps them: if
 the coordinator takes 20 minutes to restart, the locks are held 20 minutes; if its log is lost, forever, or until an
 administrator intervenes. Other transactions touching those rows block (perhaps even for reads), so large parts of the
 application can become unavailable.

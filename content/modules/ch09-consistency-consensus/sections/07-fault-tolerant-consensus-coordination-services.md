@@ -21,7 +21,7 @@ which incompatible operation wins. Formally, nodes propose values and the algori
 Agreement and integrity are the core: everyone decides the same, and nobody changes their mind. Without fault
 tolerance the first three are easy: make one node a dictator. But if it fails, nothing is decided, which is exactly 2PC
 with a dead coordinator. Termination formalises fault tolerance: the algorithm must make progress even if some nodes
-fail. (Termination is a liveness property; the other three are safety properties.) The model assumes a crashed node
+fail. (Termination is a [[liveness-property|liveness property]]; the other three are safety properties.) The model assumes a crashed node
 never returns, as if its datacentre were buried in a landslide, so any algorithm that waits for recovery, such as 2PC,
 fails termination.
 
@@ -29,7 +29,7 @@ fails termination.
   fewer than half the nodes are crashed or unreachable.
 - Most implementations keep the safety properties even if a majority fails or the network is badly broken: an outage
   can stop progress but cannot cause invalid decisions.
-- Most algorithms assume no Byzantine faults. Byzantine-tolerant consensus is possible if fewer than one-third of
+- Most algorithms assume no [[byzantine-fault|Byzantine faults]]. Byzantine-tolerant consensus is possible if fewer than one-third of
   nodes are faulty.
 
 **Consensus algorithms and total order broadcast.** The best known are Viewstamped Replication (VSR), Paxos, Raft and
@@ -45,10 +45,10 @@ repeated rounds of consensus, one per delivered message:
 VSR, Raft and Zab implement total order broadcast directly, which is more efficient than one value at a time; for
 Paxos the optimisation is called Multi-Paxos.
 
-**Single-leader replication and consensus.** Single-leader replication sends all writes through the leader in one
+**Single-leader replication and consensus.** [[leader-based-replication|Single-leader replication]] sends all writes through the leader in one
 order, which looks like total order broadcast. Why did Chapter 5 not need consensus? Because of how the leader is
 chosen. If operators pick it by hand, that is a "dictator" consensus: fine in practice, but it fails termination, since
-progress after a leader failure needs humans. Automatic failover gets closer, but avoiding split brain requires all
+progress after a leader failure needs humans. Automatic failover gets closer, but avoiding [[split-brain|split brain]] requires all
 nodes to agree on the leader, which is consensus, and consensus algorithms are total order broadcast, which is like
 single-leader replication, which needs a leader... To elect a leader you need a leader?
 
@@ -70,7 +70,7 @@ consistent state after a new leader is elected, so safety always holds.
 everything is uncertain, while staying fault-tolerant as long as a majority works and is reachable. It provides total
 order broadcast and so fault-tolerant linearizable atomic operations. But it has costs:
 
-- Voting on proposals is a form of *synchronous replication*, whereas many databases choose asynchronous replication
+- Voting on proposals is a form of *[[synchronous-replication|synchronous replication]]*, whereas many databases choose [[asynchronous-replication|asynchronous replication]]
   for performance, accepting possible loss of committed data on failover.
 - It needs a strict majority: 3 nodes to tolerate 1 failure, 5 to tolerate 2. During a network split only the
   majority side makes progress.
@@ -88,7 +88,7 @@ HBase, Hadoop YARN, OpenStack Nova or Kafka. These services hold small amounts o
 written to disk), replicated with fault-tolerant total order broadcast. ZooKeeper is modelled on Google's Chubby lock
 service and offers:
 
-- **Linearizable atomic operations:** compare-and-set implements a lock that only one of several concurrent clients
+- **Linearizable atomic operations:** [[compare-and-set|compare-and-set]] implements a lock that only one of several concurrent clients
   gets, atomically and linearizably despite failures. Locks are usually [[lease|leases]] that expire if the client
   fails.
 - **Total ordering of operations:** every operation gets a monotonically increasing transaction ID (`zxid`) and
@@ -107,7 +107,7 @@ useful.
 - choosing a leader or primary among several instances of a process, with takeover on failure (single-leader
   databases, job schedulers, other stateful systems);
 - assigning partitions of a database, message streams, file storage or actor system to nodes, and moving them as
-  nodes join, leave or fail (rebalancing).
+  nodes join, leave or fail ([[rebalancing|rebalancing]]).
 
 Atomic operations, ephemeral nodes and notifications make this automatic, without human intervention. It is not easy,
 even with libraries such as Apache Curator, but far better than implementing consensus from scratch, which has a poor
@@ -117,7 +117,7 @@ many clients, so applications "outsource" consensus, operation ordering and fail
 changes millions of times a second (tools such as Apache BookKeeper exist for that).
 
 **Service discovery.** ZooKeeper, etcd and Consul are often used to find the IP address of a service: in the cloud,
-VMs come and go, so services register their endpoints on startup. But service discovery does not really need
+VMs come and go, so services register their endpoints on startup. But [[service-discovery|service discovery]] does not really need
 consensus. DNS, the traditional answer, uses layers of caching, is not linearizable, and slightly stale answers are
 usually fine; being reliably available matters more. Leader election does need consensus, so if the consensus system
 already knows the leader, it can help others discover it. Some consensus systems offer read-only caching replicas that
@@ -130,7 +130,7 @@ consensus lets nodes *agree* on who is alive. A node may still be wrongly declar
 choosing the lowest-numbered member as leader only works if everyone agrees who the members are.
 
 **Chapter summary.** Linearizability makes replicated data look like a single copy with atomic operations; it is easy
-to understand but slow, especially with large network delays. Causality orders events by cause and effect; it is a
+to understand but slow, especially with large network delays. [[happens-before|Causality]] orders events by cause and effect; it is a
 weaker model where history branches and merges, with no coordination overhead and much less sensitivity to network
 problems. But some things, such as a unique username, cannot be done with causal ordering alone (even with Lamport
 timestamps), which led to consensus: deciding something so that all nodes agree and the decision is irrevocable. Many

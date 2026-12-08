@@ -10,7 +10,9 @@
   "related": [
     "leader",
     "follower",
-    "failover"
+    "failover",
+    "total-order-broadcast",
+    "consensus"
   ],
   "first_section": "ch05.s01"
 }

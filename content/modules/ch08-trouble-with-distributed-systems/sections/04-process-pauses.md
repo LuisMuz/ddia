@@ -102,7 +102,7 @@ sequenceDiagram
   safepoints, allocation stalls and the other pause sources in the list remain.
 - Kubernetes and cloud hosts pause and migrate workloads; `steal` in `top` or `vmstat` shows how much CPU the
   hypervisor gave to other tenants.
-- ZooKeeper session timeouts are commonly raised after GC pauses caused clients (such as HBase region servers) to
+- [[coordination-service|ZooKeeper]] session timeouts are commonly raised after GC pauses caused clients (such as HBase region servers) to
   lose their sessions and be declared dead.
 
 ## Pitfalls and misconceptions

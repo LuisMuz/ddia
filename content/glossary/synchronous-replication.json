@@ -7,7 +7,8 @@
   "definition": "The leader waits for a follower to confirm a write before reporting success. The follower is always up to date, but if it is slow or down, writes block; usually only one follower is synchronous.",
   "related": [
     "asynchronous-replication",
-    "leader-based-replication"
+    "leader-based-replication",
+    "consensus"
   ],
   "first_section": "ch05.s01"
 }

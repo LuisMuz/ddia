@@ -7,7 +7,8 @@
   ],
   "definition": "An update that applies only if the value is unchanged since it was last read; otherwise it has no effect and the read-modify-write cycle is retried. Unsafe if the condition reads an old snapshot.",
   "related": [
-    "lost-update"
+    "lost-update",
+    "consensus"
   ],
   "first_section": "ch07.s03"
 }

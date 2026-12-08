@@ -8,7 +8,7 @@ from unreliable parts and assume that anything that can go wrong will.
 
 ## Explanation
 
-**Even more pessimism.** Earlier chapters handled failover, replication lag and race conditions, but were still too
+**Even more pessimism.** Earlier chapters handled failover, [[replication-lag|replication lag]] and race conditions, but were still too
 optimistic. This chapter assumes everything that can go wrong will (except deliberate lying, Byzantine faults, which
 come later). Distributed systems have many new ways to fail; the job is to meet users' guarantees anyway. Chapter 9
 shows algorithms that do so; first we need to know what we are up against: unreliable networks, unreliable clocks and

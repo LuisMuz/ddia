@@ -8,7 +8,9 @@
   "related": [
     "conflict-resolution",
     "write-conflict",
-    "logical-clock"
+    "logical-clock",
+    "clock-drift",
+    "lamport-timestamp"
   ],
   "first_section": "ch05.s03"
 }

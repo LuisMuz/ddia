@@ -6,7 +6,9 @@
   "related": [
     "failover",
     "leader",
-    "fencing-token"
+    "fencing-token",
+    "consensus",
+    "leader-election"
   ],
   "first_section": "ch05.s01"
 }

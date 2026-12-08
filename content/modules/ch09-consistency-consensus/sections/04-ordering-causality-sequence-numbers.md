@@ -3,7 +3,7 @@
 Ordering keeps recurring because it preserves *causality*: cause before effect, question before answer. Causality is a
 [[partial-order|partial order]], since concurrent operations are incomparable, while linearizability imposes a
 [[total-order|total order]]. Linearizability implies [[causal-consistency|causal consistency]], but causal consistency
-is the strongest model that stays fast and available under network faults. Sequence numbers make ordering cheap, and
+is the strongest model that stays fast and available under [[network-partition|network faults]]. Sequence numbers make ordering cheap, and
 [[lamport-timestamp|Lamport timestamps]] give a total order consistent with causality. But a total order is not enough
 for decisions such as a unique username: you must also know when the order is *final*.
 
@@ -11,20 +11,20 @@ for decisions such as a unique username: you must also know when the order is *f
 
 **Ordering everywhere.** A linearizable register executes operations in a well-defined order. The theme recurs
 throughout the book: a single leader's main job is to order writes in the replication log (without one, concurrent
-writes conflict); serializability makes transactions behave as if executed in some sequential order; timestamps and
+writes conflict); [[serializability|serializability]] makes transactions behave as if executed in some sequential order; timestamps and
 clocks try to impose order on a disorderly world. Ordering, linearizability and consensus turn out to be deeply
 connected, and the theory clarifies what systems can and cannot do.
 
 **Ordering and causality.** Causality has appeared many times:
 
-- *Consistent prefix reads:* seeing an answer before its question violates cause and effect; the answer is causally
+- *[[consistent-prefix-reads|Consistent prefix reads]]:* seeing an answer before its question violates cause and effect; the answer is causally
   dependent on the question.
 - *Multi-leader overtaking:* an update can arrive before the row it updates was created.
 - *[[happens-before|Happens-before]]:* A before B, B before A, or concurrent. If A happened before B, B may have known
   about, built on or depended on A; concurrent operations have no causal link.
-- *Snapshot isolation:* a "consistent" snapshot is consistent with causality. If it contains the answer it contains
-  the question; read skew means reading a state that violates causality.
-- *Write skew:* going off call depended causally on observing who was on call; SSI detects write skew by tracking
+- *[[snapshot-isolation|Snapshot isolation]]:* a "consistent" snapshot is consistent with causality. If it contains the answer it contains
+  the question; [[read-skew|read skew]] means reading a state that violates causality.
+- *[[write-skew|Write skew]]:* going off call depended causally on observing who was on call; SSI detects write skew by tracking
   such dependencies.
 - *Alice and Bob:* Alice's exclamation depended on the score being announced, so Bob should see it too; the image
   resizer race is the same pattern.
@@ -52,7 +52,7 @@ around. That makes it simple and appealing, but it hurts performance and availab
 delays, which is why some systems abandon it and become hard to use. Linearizability is not the only way to preserve
 causality, though. Causal consistency is the strongest model that does not slow down because of network delays and
 stays available during network failures (CAP does not apply). Many systems that seem to need linearizability really
-need only causal consistency. Research databases that preserve causality with eventual-consistency-like performance
+need only causal consistency. Research databases that preserve causality with the performance of [[eventual-consistency|eventually consistent]] ones
 were promising in 2017 but not yet in production.
 
 **Capturing causal dependencies.** To preserve causality, a replica processing an operation must first have
@@ -68,14 +68,14 @@ and it is unclear which reads a write depends on. Instead, order events with seq
 [[logical-clock|logical clock]] (counters, not quartz). They are compact and totally ordered. We can generate them in a
 total order *consistent with causality*: if A happened before B, A gets the lower number; concurrent operations are
 ordered arbitrarily. (A total order inconsistent with causality is easy, for example comparing random UUIDs, but tells
-you nothing.) In single-leader replication, the leader simply increments a counter per operation in the replication
+you nothing.) In [[leader-based-replication|single-leader replication]], the leader simply increments a counter per operation in the replication
 log, and a follower applying the log in order is always causally consistent, even if it lags.
 
 **Noncausal sequence number generators.** Without a single leader (multi-leader, leaderless, or partitioned
 databases), common approaches are:
 
 - each node generates its own numbers (one odd, one even; or node ID bits in the number);
-- attach a high-resolution time-of-day timestamp (what last write wins uses);
+- attach a high-resolution time-of-day timestamp (what [[last-write-wins|last write wins]] uses);
 - preallocate blocks (node A takes 1–1,000, node B 1,001–2,000).
 
 All are faster and more scalable than one leader's counter and give unique, roughly increasing numbers, but none is
@@ -134,7 +134,7 @@ sequenceDiagram
 ## In real systems
 
 - Hybrid logical clocks (in CockroachDB, YugabyteDB and MongoDB's cluster time) combine a physical timestamp with a
-  Lamport-style counter, staying close to wall-clock time while respecting causality.
+  Lamport-style counter, staying close to [[time-of-day-clock|wall-clock time]] while respecting causality.
 - MongoDB's causally consistent sessions pass an operation time and cluster time with each request, the "carry the
   maximum you have seen" idea from Lamport timestamps.
 - Twitter's Snowflake IDs (timestamp, machine ID, sequence) are roughly time-ordered but, as the book notes, not

@@ -11,7 +11,8 @@
     "register",
     "strict-serializability",
     "cap-theorem",
-    "causal-consistency"
+    "causal-consistency",
+    "quorum"
   ],
   "first_section": "ch09.s02"
 }

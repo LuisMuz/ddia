@@ -6,7 +6,8 @@
   "related": [
     "synchronous-replication",
     "replication-lag",
-    "eventual-consistency"
+    "eventual-consistency",
+    "consensus"
   ],
   "first_section": "ch05.s01"
 }

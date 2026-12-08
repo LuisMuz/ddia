@@ -63,7 +63,7 @@ leaves everything apparently working while correctness quietly degrades, so the 
 rather than a crash. If software needs synchronised clocks, monitor the offsets between machines and declare any node
 that drifts too far dead.
 
-**Timestamps for ordering events.** In multi-leader replication, client A writes x = 1 on node 1 and it replicates to
+**Timestamps for ordering events.** In [[multi-leader-replication|multi-leader replication]], client A writes x = 1 on node 1 and it replicates to
 node 3; client B then increments x to 2 on node 3; both writes reach node 2. Writes carry the originating node's
 time-of-day timestamp, and even with excellent sync (under 3 ms skew) A's write is stamped 42.004 s and B's later write
 42.003 s. Node 2 keeps x = 1 and drops B's increment. This is [[last-write-wins|last write wins]] (LWW), widely used in
@@ -73,7 +73,7 @@ problems:
 - Writes mysteriously vanish: a node with a lagging clock cannot overwrite values written by a node with a fast clock
   until the skew has passed, so arbitrary data is dropped silently with no error.
 - LWW cannot tell quick sequential writes (B's increment clearly came after A's write) from truly concurrent ones;
-  that needs causality tracking such as version vectors.
+  that needs [[happens-before|causality]] tracking such as [[version-vector|version vectors]].
 - Two nodes can generate the same timestamp, especially at millisecond resolution; a random tiebreaker resolves it but
   can also violate causality.
 

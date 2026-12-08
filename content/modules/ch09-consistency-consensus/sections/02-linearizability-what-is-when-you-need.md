@@ -3,7 +3,7 @@
 [[linearizability|Linearizability]] makes a replicated system behave as if there were a single copy of the data and
 every operation on it were atomic. It is a *recency* guarantee: once any read has seen a new value, every later read
 must see it too. It applies to single objects ([[register|registers]]), unlike
-[[serializability|serializability]], which is about multi-object transactions. You need it for locks and
+[[serializability|serializability]], which is about [[multi-object-transaction|multi-object transactions]]. You need it for locks and
 [[leader-election|leader election]], for hard uniqueness constraints, and whenever two communication channels can race.
 
 ## Explanation
@@ -36,7 +36,7 @@ afterwards must return 1**, even if the write has not yet completed.
 
 You can picture each operation taking effect at a single instant inside its bar. Joining those instants gives a
 sequence that must be a valid history for a register (each read returns the most recently written value), and the
-line joining them must always move forward in time. With compare-and-set added (`cas(x, old, new)` succeeds only if
+line joining them must always move forward in time. With [[compare-and-set|compare-and-set]] added (`cas(x, old, new)` succeeds only if
 *x* still equals `old`), some consequences:
 
 - Requests sent in one order may be applied in another if they are concurrent: perhaps a read was delayed in the
@@ -55,10 +55,10 @@ recording the timing of every request and response and searching for a valid seq
 - [[serializability|Serializability]] is an *isolation* property of *transactions* touching multiple objects: the
   result equals some serial order, which may differ from the order the transactions actually ran.
 - Linearizability is a *recency* guarantee on reads and writes of a *single object*. It does not group operations, so
-  it does not prevent write skew unless you add measures such as materialising conflicts.
+  it does not prevent [[write-skew|write skew]] unless you add measures such as materialising conflicts.
 
 A database providing both offers [[strict-serializability|strict serializability]] (strong one-copy serializability).
-Two-phase locking and actual serial execution are typically linearizable; serializable snapshot isolation is not,
+[[two-phase-locking|Two-phase locking]] and [[serial-execution|actual serial execution]] are typically linearizable; [[serializable-snapshot-isolation|serializable snapshot isolation]] is not,
 because reads come from a snapshot that by design excludes more recent writes.
 
 **When you need it.** A stale sports score harms nobody, but some things only work with linearizability:
@@ -121,7 +121,7 @@ sequenceDiagram
 - Unique indexes in a single-leader relational database rely on the leader serialising inserts; enforcing uniqueness
   across regions needs a linearizable (consensus-backed) store such as Spanner.
 - Until December 2020, Amazon S3 was only eventually consistent for overwrites and some reads, which produced exactly
-  the upload-then-process races described here; it now offers strong read-after-write consistency.
+  the upload-then-process races described here; it now offers strong [[read-after-write-consistency|read-after-write consistency]].
 
 ## Pitfalls and misconceptions
 

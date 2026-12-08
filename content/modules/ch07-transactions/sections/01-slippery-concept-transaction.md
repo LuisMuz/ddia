@@ -1,7 +1,7 @@
 ## Big idea
 
 A [[transaction|transaction]] groups several reads and writes into one unit that either commits entirely or aborts
-entirely, so the application can retry instead of untangling partial failures. Its guarantees are summarised as
+entirely, so the application can retry instead of untangling [[partial-failure|partial failures]]. Its guarantees are summarised as
 [[acid|ACID]]: [[atomicity|atomicity]] (abortability), [[acid-consistency|consistency]] (really the application's
 invariants), [[isolation|isolation]] (concurrent transactions do not interfere) and [[durability|durability]]
 (committed data survives). Each term is fuzzier than the acronym suggests, and
@@ -28,7 +28,7 @@ design choice.
 
 **ACID.** Härder and Reuter coined the acronym in 1983 to give fault tolerance precise terms, but implementations
 differ (isolation especially), so "ACID compliant" says little: it has become mostly marketing. Systems that are not
-ACID are sometimes called *BASE* (basically available, soft state, eventual consistency), which is vaguer still; it
+ACID are sometimes called *BASE* (basically available, soft state, [[eventual-consistency|eventual consistency]]), which is vaguer still; it
 effectively means "not ACID".
 
 - **[[atomicity|Atomicity]].** In multi-threaded programming, "atomic" means no other thread can see a half-done
@@ -38,7 +38,7 @@ effectively means "not ACID".
   retrying risks duplicates. With it, an aborted transaction changed nothing and can be retried. *Abortability* would
   be a better name.
 - **[[acid-consistency|Consistency]].** The word has at least four meanings: replica consistency (Chapter 5),
-  consistent hashing (Chapter 6), linearizability in the CAP theorem (Chapter 9), and, in ACID, the database being in
+  [[consistent-hashing|consistent hashing]] (Chapter 6), [[linearizability|linearizability]] in the [[cap-theorem|CAP theorem]] (Chapter 9), and, in ACID, the database being in
   a "good state". ACID consistency means application *invariants* stay true (credits and debits balance) if every
   transaction preserves them. The *application* must write correct transactions; the database can check only some
   invariants (foreign keys, uniqueness) and stores whatever it is given. Atomicity, isolation and durability are
@@ -59,7 +59,7 @@ effectively means "not ACID".
 - A dead machine's disk keeps your data but makes it unavailable; replicas stay available.
 - Correlated faults (power loss, a bug that crashes every node on the same input) can take out all replicas at once,
   so in-memory databases still write to disk.
-- Asynchronous replication can lose recent writes when the leader fails.
+- [[asynchronous-replication|Asynchronous replication]] can lose recent writes when the leader fails.
 - On sudden power loss, SSDs have violated their guarantees, even `fsync`; disk firmware has bugs.
 - Storage engine and filesystem interactions can corrupt files after a crash.
 - Data can silently rot on disk; if unnoticed, replicas and recent backups may be corrupt too, so you need historical
@@ -118,7 +118,7 @@ simple and effective, but not perfect:
 - Retry only transient errors (deadlock, isolation violation, network blip, failover), not permanent ones such as a
   constraint violation.
 - Side effects outside the database (sending an email) happen even if the transaction aborts; coordinating several
-  systems needs two-phase commit (Chapter 9).
+  systems needs [[two-phase-commit|two-phase commit]] (Chapter 9).
 - If the client process dies while retrying, the data it was writing is lost.
 
 ## Diagram

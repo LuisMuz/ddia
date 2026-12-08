@@ -9,7 +9,8 @@
     "request-routing",
     "gossip-protocol",
     "leader-election",
-    "consensus"
+    "consensus",
+    "fencing-token"
   ],
   "first_section": "ch06.s05"
 }

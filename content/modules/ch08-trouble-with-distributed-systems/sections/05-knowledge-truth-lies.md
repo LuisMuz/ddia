@@ -46,7 +46,7 @@ section 8.4.
 lock service grants a lock or lease, it also returns a *fencing token*, a number that increases with every grant. Every
 write to the storage service must include the current token. In the example, client 1 gets token 33 and pauses;
 client 2 gets 34 and writes; when client 1 returns with 33, storage has already processed 34 and rejects 33. With
-ZooKeeper as the lock service, the transaction ID `zxid` or the node version `cversion` can serve as the token, since
+[[coordination-service|ZooKeeper]] as the lock service, the transaction ID `zxid` or the node version `cversion` can serve as the token, since
 both increase monotonically.
 
 - The *resource* must check tokens and reject older ones; clients checking their own lock status is not enough.
@@ -125,7 +125,7 @@ defined by every element being smaller than the one to its right. For a fencing-
 An algorithm is correct in a system model if it always satisfies its properties in every situation the model allows.
 But if all nodes crash, nothing can make progress, which is why properties come in two kinds. Uniqueness and monotonic
 sequence are [[safety-property|safety]] properties; availability is a [[liveness-property|liveness]] property. A
-giveaway is the word "eventually" (and yes, eventual consistency is a liveness property). Informally, safety means
+giveaway is the word "eventually" (and yes, [[eventual-consistency|eventual consistency]] is a liveness property). Informally, safety means
 "nothing bad happens" and liveness "something good eventually happens", but the precise definitions are better:
 
 - A violated safety property can be pinned to a point in time (the operation that returned a duplicate token), and the

@@ -1,7 +1,7 @@
 ## Big idea
 
-Single-leader replication can be linearizable, if reads go to a leader that really is the leader. Consensus algorithms
-are linearizable, multi-leader replication is not, and leaderless quorums are best assumed not to be. Linearizability
+[[leader-based-replication|Single-leader replication]] can be linearizable, if reads go to a leader that really is the leader. Consensus algorithms
+are linearizable, [[multi-leader-replication|multi-leader replication]] is not, and leaderless quorums are best assumed not to be. Linearizability
 has a cost. During a network fault, replicas cut off from the rest must become unavailable to stay linearizable: the
 honest core of the [[cap-theorem|CAP theorem]]. Even without faults it is slow, because response time is bounded below
 by network delay uncertainty. Most systems give it up for performance, not fault tolerance.
@@ -12,28 +12,28 @@ by network delay uncertainty. Most systems give it up for performance, not fault
 then a single failure loses the data or makes it unreachable. So we replicate, and compare the Chapter 5 methods:
 
 - **Single-leader: potentially linearizable.** Reads from the leader, or from synchronously updated followers, can be
-  linearizable. Not every such database is, by design (snapshot isolation) or through concurrency bugs. It also relies
+  linearizable. Not every such database is, by design ([[snapshot-isolation|snapshot isolation]]) or through concurrency bugs. It also relies
   on knowing who the leader is: a node that wrongly believes it is the leader (section 8.5) will likely violate
   linearizability, and asynchronous failover can lose committed writes, violating durability *and* linearizability.
   (Sharding with a leader per partition does not matter, since linearizability is a single-object guarantee.)
 - **Consensus algorithms: linearizable.** They resemble single-leader replication but include measures against split
-  brain and stale replicas, so they can implement linearizable storage safely; ZooKeeper and etcd work this way.
+  brain and stale replicas, so they can implement linearizable storage safely; [[coordination-service|ZooKeeper]] and etcd work this way.
 - **Multi-leader: not linearizable.** Writes are processed on several nodes concurrently and replicated
   asynchronously, so conflicts arise, an artefact of there being no single copy.
 - **Leaderless: probably not linearizable.** People claim "strong consistency" from *w* + *r* > *n*, but it depends on
-  the configuration and the definition. [[last-write-wins|Last write wins]] on time-of-day clocks (as in Cassandra) is
-  almost certainly not linearizable because of clock skew, and [[sloppy-quorum|sloppy quorums]] ruin it entirely.
+  the configuration and the definition. [[last-write-wins|Last write wins]] on [[time-of-day-clock|time-of-day clocks]] (as in Cassandra) is
+  almost certainly not linearizable because of [[clock-drift|clock skew]], and [[sloppy-quorum|sloppy quorums]] ruin it entirely.
 
 **Linearizability and quorums.** Even strict quorums can fail it, because of variable network delay. With *n* = 3,
 a writer sends *x* = 1 to all three replicas (*w* = 3). Concurrently, reader A queries two replicas (*r* = 2) and gets
 the new value from one of them; then reader B, starting after A has finished, queries a different two replicas and
 gets the old value from both. The quorum condition holds, yet B sees an older value than A: Alice and Bob again.
 
-- Dynamo-style quorums can be made linearizable at a performance cost: readers must do read repair *synchronously*
+- Dynamo-style quorums can be made linearizable at a performance cost: readers must do [[read-repair|read repair]] *synchronously*
   before returning, and writers must read the latest state from a quorum before writing.
 - Riak skips synchronous read repair for performance. Cassandra waits for it on quorum reads but still loses
   linearizability with concurrent writes to a key because of last write wins.
-- Only reads and writes can be made linearizable this way, not compare-and-set, which needs consensus.
+- Only reads and writes can be made linearizable this way, not [[compare-and-set|compare-and-set]], which needs consensus.
 
 Safest assumption: a leaderless Dynamo-style system is not linearizable.
 

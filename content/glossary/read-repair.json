@@ -5,7 +5,8 @@
   "definition": "When a read from several replicas reveals a stale one, the client writes the newer value back to it. Only repairs values that are actually read.",
   "related": [
     "anti-entropy",
-    "quorum"
+    "quorum",
+    "linearizability"
   ],
   "first_section": "ch05.s04"
 }

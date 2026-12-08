@@ -28,7 +28,7 @@ its *own* documents: adding a red car to partition 0 adds its ID to partition 0'
   several indexes (colour *and* make).
 
 If your database only supports key-value access and you build an index by hand (a map from value to IDs), keeping it
-consistent with the data is hard: races and partial failures desynchronise it easily (multi-object transactions,
+consistent with the data is hard: races and [[partial-failure|partial failures]] desynchronise it easily ([[multi-object-transaction|multi-object transactions]],
 Chapter 7).
 
 **By term (global index).** Instead, build one index that covers all partitions. It cannot live on one node, which
@@ -78,7 +78,7 @@ flowchart TB
 - Elasticsearch shards are local indexes: every search fans out to one copy of each shard and merges the results.
 - DynamoDB still distinguishes local secondary indexes (same partition key) from global secondary indexes, which are
   eventually consistent.
-- Many teams maintain their own "global index" as a second table or a search cluster fed by change data capture, which
+- Many teams maintain their own "global index" as a second table or a search cluster fed by [[change-data-capture|change data capture]], which
   is asynchronous by construction.
 
 ## Pitfalls and misconceptions

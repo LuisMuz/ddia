@@ -7,7 +7,8 @@
     "phantom",
     "lost-update",
     "snapshot-isolation",
-    "serializability"
+    "serializability",
+    "linearizability"
   ],
   "first_section": "ch07.s03"
 }

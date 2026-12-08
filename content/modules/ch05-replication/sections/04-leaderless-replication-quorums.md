@@ -55,13 +55,13 @@ stale reads are likelier, in exchange for lower latency and higher availability 
 
 - With a sloppy quorum (below), the *w* writes and *r* reads may land on different nodes, so there is no overlap.
 - Concurrent writes have no clear order. The only safe answer is to merge them; picking a winner by timestamp (last
-  write wins) loses writes to clock skew.
+  write wins) loses writes to [[clock-drift|clock skew]].
 - A write concurrent with a read may be on only some replicas, so the read may return either value.
 - A write that succeeded on fewer than *w* replicas is reported as failed but not rolled back where it did succeed, so
   later reads may or may not see it.
 - If a node with the new value fails and is restored from a replica with an old value, the new value may end up on
   fewer than *w* nodes.
-- Even when everything works, unlucky timing can return stale data (Chapter 9, linearizability and quorums).
+- Even when everything works, unlucky timing can return stale data (Chapter 9, [[linearizability|linearizability]] and quorums).
 
 So Dynamo-style databases suit workloads that tolerate eventual consistency. *w* and *r* tune the *probability* of
 stale reads; they are not guarantees. Typically you do not get read-your-writes, monotonic reads or consistent prefix
@@ -134,7 +134,7 @@ sequenceDiagram
 
 ## Pitfalls and misconceptions
 
-- **"w + r > n guarantees the latest value."** Sloppy quorums, concurrent writes, partial failures and restores all
+- **"w + r > n guarantees the latest value."** Sloppy quorums, concurrent writes, [[partial-failure|partial failures]] and restores all
   break it.
 - **"A failed write did not happen."** It may have succeeded on some replicas and appear in later reads.
 - **"Quorums must be majorities."** Any overlapping read and write sets work; majorities are just a common choice.

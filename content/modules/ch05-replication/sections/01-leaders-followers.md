@@ -116,7 +116,7 @@ and 9).
 - **[[statement-based-replication|Statement-based replication]].** The leader ships each `INSERT`, `UPDATE` and
   `DELETE`, and followers re-execute it. It breaks on nondeterministic functions (`NOW()`, `RAND()`); on statements
   that depend on existing data or auto-increment, which must run in exactly the same order (awkward with concurrent
-  transactions); and on side effects from triggers, stored procedures and user-defined functions. The leader can
+  transactions); and on side effects from triggers, [[stored-procedure|stored procedures]] and user-defined functions. The leader can
   replace nondeterministic calls with fixed values, but edge cases abound. MySQL used it before 5.1 and still may for
   compactness, switching to row-based logging for nondeterministic statements. VoltDB makes it safe by requiring
   deterministic transactions.

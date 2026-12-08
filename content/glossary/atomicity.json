@@ -8,7 +8,8 @@
   "related": [
     "transaction",
     "isolation",
-    "atomic-commit"
+    "atomic-commit",
+    "two-phase-commit"
   ],
   "first_section": "ch07.s01"
 }

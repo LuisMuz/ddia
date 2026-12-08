@@ -152,7 +152,7 @@ flowchart TB
 
 ## Pitfalls and misconceptions
 
-- **Confusing 2PL with 2PC.** Two-phase locking is concurrency control; two-phase commit is atomic commitment across
+- **Confusing 2PL with 2PC.** Two-phase locking is concurrency control; [[two-phase-commit|two-phase commit]] is atomic commitment across
   nodes.
 - **Long or interactive transactions under 2PL.** They hold locks and stall everyone queued behind them.
 - **Serial execution with a growing dataset.** Once data spills out of memory, the single thread waits on disk.

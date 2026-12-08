@@ -27,7 +27,7 @@ analytic systems, even though each is tuned differently.
 partitioning; then rebalancing when nodes come and go; finally, how requests find the right partition.
 
 **Partitioning plus replication.** Each record is in exactly one partition, but that partition is stored on several
-nodes for fault tolerance, and a node usually stores several partitions. With leader-based replication, each
+nodes for fault tolerance, and a node usually stores several partitions. With [[leader-based-replication|leader-based replication]], each
 partition's leader sits on one node and its followers on others, so a node is leader for some partitions and follower
 for others. Everything in Chapter 5 applies to replicating partitions, and the choice of partitioning scheme is mostly
 independent of the replication scheme, so the rest of the chapter ignores replication.

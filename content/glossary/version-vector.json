@@ -8,7 +8,8 @@
   "definition": "A set of version numbers, one per replica, kept for each key and passed between clients and replicas so the database can tell overwrites from concurrent writes in leaderless replication.",
   "related": [
     "happens-before",
-    "siblings"
+    "siblings",
+    "lamport-timestamp"
   ],
   "first_section": "ch05.s05"
 }

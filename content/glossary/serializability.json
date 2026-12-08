@@ -9,7 +9,8 @@
     "serial-execution",
     "two-phase-locking",
     "serializable-snapshot-isolation",
-    "strict-serializability"
+    "strict-serializability",
+    "linearizability"
   ],
   "first_section": "ch07.s04"
 }

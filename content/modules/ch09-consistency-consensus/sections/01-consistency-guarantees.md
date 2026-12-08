@@ -17,7 +17,7 @@ on them. A transaction lets an application pretend there are no crashes (atomici
 and perfect storage (durability), even though all of those happen.
 
 **Consensus as an abstraction.** One of the most important is *consensus*, getting all nodes to agree on something,
-which is surprisingly tricky with network faults and process failures. With it, a single-leader database can elect a
+which is surprisingly tricky with [[network-partition|network faults]] and process failures. With it, a single-leader database can elect a
 new leader on failover and make sure all nodes agree there is exactly one, avoiding [[split-brain|split brain]] and
 the data loss it causes. Before the algorithms (later in the chapter), we need the range of guarantees that a
 distributed system can provide, and the limits of what is possible at all, which theory and practice have explored for
@@ -43,7 +43,7 @@ is about race conditions between concurrent transactions, while distributed cons
 of replicas despite delays and faults. The chapter's three parts turn out to be deeply linked:
 
 1. linearizability, one of the strongest models in common use, with its pros and cons;
-2. ordering events, especially causality and total order;
+2. ordering events, especially [[happens-before|causality]] and total order;
 3. atomically committing a distributed transaction, which leads to solutions for consensus.
 
 ## Diagram
@@ -70,7 +70,7 @@ flowchart LR
 
 - DynamoDB and Cassandra default to eventually consistent reads and offer stronger reads as an explicit, costlier
   option (strongly consistent reads, `QUORUM` or `SERIAL` consistency levels).
-- Coordination services such as etcd and ZooKeeper package consensus as a reusable abstraction so that applications do
+- [[coordination-service|Coordination services]] such as etcd and ZooKeeper package consensus as a reusable abstraction so that applications do
   not implement it themselves.
 - Jepsen analyses regularly find databases whose documented consistency guarantees fail under network faults, the
   "edge cases appear only under faults" point made concrete.

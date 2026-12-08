@@ -20,7 +20,7 @@ write reaches every replica, they converge. But neither client in the example kn
 happened first: they are *concurrent*, and their order is undefined. [[last-write-wins|LWW]] imposes an arbitrary
 order anyway, usually with timestamps. It was the only resolution method in Cassandra and an option in Riak. It
 converges at the cost of durability: of several concurrent writes, all acknowledged to their clients, only one
-survives. It can even drop writes that were *not* concurrent, because of clock skew (Chapter 8). It is acceptable
+survives. It can even drop writes that were *not* concurrent, because of [[clock-drift|clock skew]] (Chapter 8). It is acceptable
 where losing writes is fine, such as caches. Otherwise, the only safe way to use LWW is to write each key once and
 treat it as immutable, for example Cassandra's recommended practice of a UUID key per write.
 

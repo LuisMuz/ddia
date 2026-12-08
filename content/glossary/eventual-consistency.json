@@ -7,7 +7,8 @@
     "replication-lag",
     "read-after-write-consistency",
     "monotonic-reads",
-    "linearizability"
+    "linearizability",
+    "causal-consistency"
   ],
   "first_section": "ch05.s02"
 }

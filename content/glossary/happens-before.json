@@ -9,7 +9,8 @@
   "related": [
     "concurrency",
     "version-vector",
-    "causal-consistency"
+    "causal-consistency",
+    "lamport-timestamp"
   ],
   "first_section": "ch05.s05"
 }

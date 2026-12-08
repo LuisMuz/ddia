@@ -2,14 +2,14 @@
 
 [[total-order-broadcast|Total order broadcast]] delivers every message reliably to every node in the same order, and
 once a message is delivered the order before it is fixed. It is a replicated log: the basis of
-[[state-machine-replication|state machine replication]], serial transaction execution and fencing tokens. You can build
-linearizable compare-and-set from it, and it from a linearizable increment-and-get register. Both are equivalent to
+[[state-machine-replication|state machine replication]], serial transaction execution and [[fencing-token|fencing tokens]]. You can build
+linearizable [[compare-and-set|compare-and-set]] from it, and it from a linearizable increment-and-get register. Both are equivalent to
 consensus.
 
 ## Explanation
 
 **The problem.** On one CPU core the total order is simply execution order. Across nodes, agreeing on one order is
-tricky, and timestamp ordering is weaker than single-leader replication: a uniqueness constraint built on it cannot
+tricky, and timestamp ordering is weaker than [[leader-based-replication|single-leader replication]]: a uniqueness constraint built on it cannot
 tolerate any fault. A single leader orders everything on one core, but then: how do you scale past one leader's
 throughput, and how do you fail over? That is the problem of [[total-order-broadcast|total order broadcast]], also
 called atomic broadcast (a confusing name, unrelated to ACID atomicity) or total order multicast.
@@ -26,13 +26,13 @@ partitions is possible but needs extra coordination.
 These must hold even with faulty nodes or networks. Messages cannot be delivered during a network interruption, but the
 algorithm retries until they get through, and then still delivers them in the right order.
 
-**Using it.** ZooKeeper and etcd implement total order broadcast, a hint of its link to consensus.
+**Using it.** [[coordination-service|ZooKeeper]] and etcd implement total order broadcast, a hint of its link to consensus.
 
 - *Database replication:* if each message is a write and every replica processes the same writes in the same order,
   replicas stay consistent, apart from temporary lag. This is
   [[state-machine-replication|state machine replication]] (Chapter 11 returns to it).
-- *Serializable transactions:* if each message is a deterministic stored procedure and every node runs them in the same
-  order, partitions and replicas stay consistent (actual serial execution).
+- *Serializable transactions:* if each message is a deterministic [[stored-procedure|stored procedure]] and every node runs them in the same
+  order, partitions and replicas stay consistent ([[serial-execution|actual serial execution]]).
 - *Order fixed at delivery:* a node may not retroactively insert a message before ones already delivered. This is what
   makes total order broadcast stronger than timestamp ordering.
 - *A log:* delivering a message is like appending to a log (replication log, transaction log, write-ahead log); every
@@ -54,7 +54,7 @@ ID). Using the log:
    acknowledge; if the first is someone else's, abort.
 
 All nodes see log entries in the same order, so they agree which concurrent claim came first and whether each write
-committed or aborted. Serializable multi-object transactions can be built on a log similarly. This makes *writes*
+committed or aborted. Serializable [[multi-object-transaction|multi-object transactions]] can be built on a log similarly. This makes *writes*
 linearizable, but reads from a store updated asynchronously from the log may be stale: the result is
 [[sequential-consistency|sequential consistency]] (timeline consistency), slightly weaker than linearizability. To make
 reads linearizable:

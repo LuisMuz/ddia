@@ -1425,7 +1425,7 @@
       "id": "C",
       "phase": 2,
       "title": "Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C09c"
       ],
@@ -1449,7 +1449,7 @@
         }
       ],
       "resume_note": "Not started. The user asked to stop after the chapter 9 module (2026-12-07), so the session paused here. Start Checkpoint C next session: cross-link terms within Part II (ch05-ch09), make validate --strict clean across the part, make state, tag v0.3-part2.",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },

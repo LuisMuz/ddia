@@ -8,7 +8,8 @@
     "read-skew",
     "repeatable-read",
     "write-skew",
-    "serializable-snapshot-isolation"
+    "serializable-snapshot-isolation",
+    "causal-consistency"
   ],
   "first_section": "ch07.s02"
 }

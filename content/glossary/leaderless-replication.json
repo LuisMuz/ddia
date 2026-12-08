@@ -8,7 +8,8 @@
   "related": [
     "quorum",
     "read-repair",
-    "anti-entropy"
+    "anti-entropy",
+    "linearizability"
   ],
   "first_section": "ch05.s04"
 }

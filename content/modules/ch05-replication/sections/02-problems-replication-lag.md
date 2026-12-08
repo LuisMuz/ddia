@@ -44,7 +44,7 @@ vs mobile network), so you may need to send all of a user's devices to the same 
 **Anomaly 2: time going backward.** A user refreshes and each request goes to a random replica. The first read, from a
 fresh follower, shows a new comment; the second, from a laggier one, does not. The comment appears, then vanishes.
 [[monotonic-reads|Monotonic reads]] prevent this: once a user has seen newer data, they never see older data in later
-reads. It is weaker than strong consistency but stronger than eventual consistency. A simple implementation sends each
+reads. It is weaker than [[linearizability|strong consistency]] but stronger than eventual consistency. A simple implementation sends each
 user's reads to the same replica, for example chosen by a hash of the user ID, rerouting only if that replica fails.
 
 **Anomaly 3: answers before questions.** Mr. Poons asks how far into the future Mrs. Cake can see; she answers "about
