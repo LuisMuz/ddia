@@ -65,7 +65,8 @@ install `poppler-utils`, and run `make extract` for per-chapter text with page m
 
 ## Disclaimer
 
-Unofficial and non-commercial. Not affiliated with or endorsed by Martin Kleppmann or O'Reilly Media. The repo
+A free, non-commercial study companion. It is not sold, has no ads, and is not affiliated with or endorsed by
+Martin Kleppmann or O'Reilly Media. The repo
 contains none of the book's text or figures. Get the book from
 [O'Reilly](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) or any
 bookseller.
