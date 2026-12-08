@@ -6,7 +6,8 @@
   "related": [
     "anti-entropy",
     "quorum",
-    "linearizability"
+    "linearizability",
+    "leaderless-replication"
   ],
   "first_section": "ch05.s04"
 }

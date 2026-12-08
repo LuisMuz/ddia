@@ -5,7 +5,8 @@
   "definition": "Checking the integrity of data, for example by rereading stored data, verifying hashes or rerunning derivations, to detect corruption from hardware faults or software bugs and trace its cause.",
   "related": [
     "integrity",
-    "merkle-tree"
+    "merkle-tree",
+    "event-sourcing"
   ],
   "first_section": "ch12.s05"
 }

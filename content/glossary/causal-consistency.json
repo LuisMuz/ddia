@@ -6,7 +6,10 @@
   "related": [
     "linearizability",
     "happens-before",
-    "lamport-timestamp"
+    "lamport-timestamp",
+    "eventual-consistency",
+    "snapshot-isolation",
+    "partial-order"
   ],
   "first_section": "ch09.s04"
 }

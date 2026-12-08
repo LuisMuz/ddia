@@ -8,7 +8,11 @@
   "related": [
     "thrift",
     "field-tag",
-    "schema-evolution"
+    "schema-evolution",
+    "encoding",
+    "messagepack",
+    "interface-definition-language",
+    "variable-length-integer"
   ],
   "first_section": "ch04.s02"
 }

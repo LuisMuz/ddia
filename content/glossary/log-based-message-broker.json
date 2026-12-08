@@ -12,7 +12,10 @@
     "consumer-offset",
     "topic",
     "append-only-log",
-    "log-compaction"
+    "log-compaction",
+    "total-order-broadcast",
+    "message-broker",
+    "consumer-group"
   ],
   "first_section": "ch11.s01"
 }

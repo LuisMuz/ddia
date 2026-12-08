@@ -9,7 +9,11 @@
     "page",
     "branching-factor",
     "write-ahead-log",
-    "lsm-tree"
+    "lsm-tree",
+    "relational-model",
+    "index",
+    "range-query",
+    "storage-engine"
   ],
   "first_section": "ch03.s02",
   "long_explanation_md": "A lookup starts at the root page and follows the child reference whose key range contains the key, down to a leaf. Inserts that overflow a page split it in two and update the parent, keeping the tree balanced. Updates overwrite pages in place, so a **write-ahead log** protects against crashes and **latches** protect against concurrent threads."

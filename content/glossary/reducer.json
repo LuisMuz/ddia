@@ -9,7 +9,9 @@
   "related": [
     "mapper",
     "shuffle",
-    "mapreduce"
+    "mapreduce",
+    "secondary-sort",
+    "sessionization"
   ],
   "first_section": "ch10.s02"
 }

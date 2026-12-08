@@ -11,7 +11,9 @@
   "definition": "The value below which a given share of measurements fall. A p99 response time of 1 s means 99% of requests finish faster than 1 s. The median is the 50th percentile (p50).",
   "related": [
     "response-time",
-    "tail-latency"
+    "tail-latency",
+    "telemetry",
+    "service-level-agreement"
   ],
   "first_section": "ch01.s03",
   "long_explanation_md": "Sort the response times of a period from fastest to slowest. The **median** (p50) is the middle value: half the requests were faster. **p95, p99 and p999** show the slow tail.\n\nTwo rules from Chapter 1:\n\n- Measure on the client side, where queueing delay is visible.\n- Never average percentiles across machines or time windows. Merge the underlying histograms, then read the percentile."

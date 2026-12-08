@@ -11,7 +11,10 @@
     "data-locality",
     "schema-on-read",
     "one-to-many-relationship",
-    "encoding"
+    "encoding",
+    "data-model",
+    "impedance-mismatch",
+    "nosql"
   ],
   "first_section": "ch02.s01"
 }

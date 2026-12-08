@@ -8,7 +8,9 @@
   "related": [
     "topic",
     "event-sourcing",
-    "stream-processing"
+    "stream-processing",
+    "command",
+    "complex-event-processing"
   ],
   "first_section": "ch11.s01"
 }

@@ -10,7 +10,10 @@
     "replication",
     "dual-writes",
     "log-compaction",
-    "event-sourcing"
+    "event-sourcing",
+    "data-integration",
+    "stream-table-join",
+    "unbundled-database"
   ],
   "first_section": "ch05.s01"
 }

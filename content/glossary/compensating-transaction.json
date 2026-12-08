@@ -6,7 +6,8 @@
   ],
   "definition": "A new record that corrects an earlier mistake, such as a refund for a wrong charge, instead of erasing it. The original stays in the log for auditing.",
   "related": [
-    "event-sourcing"
+    "event-sourcing",
+    "coordination-avoiding-system"
   ],
   "first_section": "ch11.s03"
 }

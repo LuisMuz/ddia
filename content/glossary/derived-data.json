@@ -8,7 +8,12 @@
   "related": [
     "system-of-record",
     "materialized-view",
-    "batch-processing"
+    "batch-processing",
+    "cqrs",
+    "data-integration",
+    "reprocessing",
+    "unbundled-database",
+    "write-path"
   ],
   "first_section": "ch10.s01"
 }

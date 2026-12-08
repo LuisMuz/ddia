@@ -9,7 +9,10 @@
   "related": [
     "b-tree",
     "append-only-log",
-    "memtable"
+    "memtable",
+    "wal-shipping",
+    "durability",
+    "copy-on-write"
   ],
   "first_section": "ch03.s02"
 }

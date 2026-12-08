@@ -8,7 +8,9 @@
   "related": [
     "etl",
     "star-schema",
-    "olap"
+    "olap",
+    "data-lake",
+    "mpp"
   ],
   "first_section": "ch03.s03"
 }

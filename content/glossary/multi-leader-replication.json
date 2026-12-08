@@ -10,7 +10,8 @@
     "write-conflict",
     "conflict-resolution",
     "replication-topology",
-    "linearizability"
+    "linearizability",
+    "replication"
   ],
   "first_section": "ch05.s03"
 }

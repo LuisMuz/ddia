@@ -10,7 +10,11 @@
     "sstable",
     "memtable",
     "compaction",
-    "b-tree"
+    "b-tree",
+    "throughput",
+    "bloom-filter",
+    "index",
+    "storage-engine"
   ],
   "first_section": "ch03.s01",
   "long_explanation_md": "**Write path:** append to a log (crash safety) and insert into the memtable; when the memtable reaches a few megabytes, write it out as a new SSTable.\n\n**Read path:** memtable, then SSTables from newest to oldest, with Bloom filters to skip files that cannot contain the key.\n\n**Background:** merge and compact SSTables (size-tiered or leveled), dropping overwritten values and tombstoned keys."

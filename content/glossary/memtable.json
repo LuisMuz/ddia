@@ -5,7 +5,8 @@
   "definition": "An in-memory balanced tree (such as a red-black tree) that holds recent writes in key order until it is large enough to be written out as an SSTable. Backed by a log for crash recovery.",
   "related": [
     "sstable",
-    "lsm-tree"
+    "lsm-tree",
+    "write-ahead-log"
   ],
   "first_section": "ch03.s01"
 }

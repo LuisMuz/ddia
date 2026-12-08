@@ -6,7 +6,9 @@
   "related": [
     "lease",
     "quorum",
-    "coordination-service"
+    "coordination-service",
+    "split-brain",
+    "epoch-number"
   ],
   "first_section": "ch08.s05"
 }

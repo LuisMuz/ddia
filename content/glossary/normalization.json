@@ -8,7 +8,8 @@
   "related": [
     "denormalization",
     "many-to-one-relationship",
-    "foreign-key"
+    "foreign-key",
+    "snowflake-schema"
   ],
   "first_section": "ch02.s01"
 }

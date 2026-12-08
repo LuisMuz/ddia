@@ -10,7 +10,8 @@
     "write-conflict",
     "logical-clock",
     "clock-drift",
-    "lamport-timestamp"
+    "lamport-timestamp",
+    "concurrency"
   ],
   "first_section": "ch05.s03"
 }

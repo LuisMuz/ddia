@@ -6,7 +6,8 @@
   "related": [
     "normalization",
     "join",
-    "many-to-many-relationship"
+    "many-to-many-relationship",
+    "one-to-many-relationship"
   ],
   "first_section": "ch02.s01"
 }

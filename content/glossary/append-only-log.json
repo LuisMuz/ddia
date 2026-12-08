@@ -8,7 +8,9 @@
   "related": [
     "log-segment",
     "write-ahead-log",
-    "compaction"
+    "compaction",
+    "log-based-message-broker",
+    "hash-index"
   ],
   "first_section": "ch03.s01"
 }

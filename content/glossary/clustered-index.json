@@ -5,7 +5,8 @@
   "definition": "An index that stores the full row inside the index itself, avoiding the hop to a heap file. In MySQL's InnoDB the primary key is always clustered; SQL Server allows one per table.",
   "related": [
     "heap-file",
-    "covering-index"
+    "covering-index",
+    "secondary-index"
   ],
   "first_section": "ch03.s02"
 }

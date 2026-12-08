@@ -5,7 +5,8 @@
   "definition": "A lock on all objects matching a search condition, including ones that do not exist yet, so two-phase locking can prevent phantoms. Slow to check when there are many locks.",
   "related": [
     "index-range-lock",
-    "phantom"
+    "phantom",
+    "two-phase-locking"
   ],
   "first_section": "ch07.s04"
 }

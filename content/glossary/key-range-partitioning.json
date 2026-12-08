@@ -8,7 +8,8 @@
   "related": [
     "hash-partitioning",
     "dynamic-partitioning",
-    "hot-spot"
+    "hot-spot",
+    "partitioning"
   ],
   "first_section": "ch06.s02"
 }

@@ -6,7 +6,11 @@
   "related": [
     "data-cube",
     "denormalization",
-    "table-table-join"
+    "table-table-join",
+    "write-path",
+    "derived-data",
+    "materialization",
+    "read-path"
   ],
   "first_section": "ch03.s04"
 }

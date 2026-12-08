@@ -5,7 +5,9 @@
   "definition": "The delay between a write on the leader and its appearance on a follower. Usually under a second, but it can grow to minutes under load or network trouble.",
   "related": [
     "asynchronous-replication",
-    "eventual-consistency"
+    "eventual-consistency",
+    "follower",
+    "read-after-write-consistency"
   ],
   "first_section": "ch05.s02"
 }

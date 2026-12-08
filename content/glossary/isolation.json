@@ -8,7 +8,9 @@
   "related": [
     "read-committed",
     "snapshot-isolation",
-    "serializability"
+    "serializability",
+    "acid",
+    "atomicity"
   ],
   "first_section": "ch07.s01"
 }

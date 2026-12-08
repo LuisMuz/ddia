@@ -7,7 +7,11 @@
   "definition": "Assigning each partition a range of hash values and placing a key by the hash of the key. Spreads keys evenly but destroys their order, making range queries expensive.",
   "related": [
     "key-range-partitioning",
-    "consistent-hashing"
+    "consistent-hashing",
+    "partitioned-hash-join",
+    "shuffle",
+    "partitioning",
+    "hot-spot"
   ],
   "first_section": "ch06.s02"
 }

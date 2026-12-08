@@ -8,7 +8,10 @@
     "many-to-many-relationship",
     "relational-model",
     "secondary-index",
-    "star-schema"
+    "star-schema",
+    "sort-merge-join",
+    "many-to-one-relationship",
+    "denormalization"
   ],
   "first_section": "ch02.s01"
 }

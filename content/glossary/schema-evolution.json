@@ -6,7 +6,12 @@
   "related": [
     "backward-compatibility",
     "forward-compatibility",
-    "field-tag"
+    "field-tag",
+    "reprocessing",
+    "evolvability",
+    "schema-on-read",
+    "schema-on-write",
+    "protocol-buffers"
   ],
   "first_section": "ch04.s02"
 }

@@ -7,7 +7,8 @@
   "definition": "Compressing a column with n distinct values into n bitmaps, one bit per row, set where the row has that value. Filters become fast bitwise AND and OR operations.",
   "related": [
     "run-length-encoding",
-    "column-oriented-storage"
+    "column-oriented-storage",
+    "vectorized-processing"
   ],
   "first_section": "ch03.s04"
 }

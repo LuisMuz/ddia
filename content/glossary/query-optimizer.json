@@ -8,7 +8,8 @@
   "related": [
     "access-path",
     "declarative-query-language",
-    "index"
+    "index",
+    "relational-model"
   ],
   "first_section": "ch02.s02"
 }

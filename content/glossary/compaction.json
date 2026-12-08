@@ -10,7 +10,10 @@
     "tombstone",
     "size-tiered-compaction",
     "leveled-compaction",
-    "log-compaction"
+    "log-compaction",
+    "tail-latency",
+    "append-only-log",
+    "lsm-tree"
   ],
   "first_section": "ch03.s01"
 }

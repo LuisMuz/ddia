@@ -7,7 +7,8 @@
   "definition": "A data structure such as a set, map, counter or ordered list that replicas can update concurrently and that merges conflicts automatically and sensibly.",
   "related": [
     "conflict-resolution",
-    "operational-transformation"
+    "operational-transformation",
+    "siblings"
   ],
   "first_section": "ch05.s03"
 }

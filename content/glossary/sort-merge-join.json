@@ -6,7 +6,8 @@
   "related": [
     "reduce-side-join",
     "secondary-sort",
-    "join"
+    "join",
+    "map-side-merge-join"
   ],
   "first_section": "ch10.s02"
 }

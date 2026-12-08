@@ -7,7 +7,8 @@
   "definition": "Handling more load by moving to a more powerful machine. Simple, but top-end hardware is expensive and there is a ceiling.",
   "related": [
     "horizontal-scaling",
-    "scalability"
+    "scalability",
+    "shared-memory-architecture"
   ],
   "first_section": "ch01.s03"
 }

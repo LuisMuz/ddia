@@ -8,7 +8,9 @@
   "related": [
     "normalization",
     "join",
-    "materialized-view"
+    "materialized-view",
+    "multi-object-transaction",
+    "cqrs"
   ],
   "first_section": "ch02.s02"
 }

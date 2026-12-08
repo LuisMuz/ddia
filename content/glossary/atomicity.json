@@ -9,7 +9,8 @@
     "transaction",
     "isolation",
     "atomic-commit",
-    "two-phase-commit"
+    "two-phase-commit",
+    "acid"
   ],
   "first_section": "ch07.s01"
 }

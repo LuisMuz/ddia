@@ -7,7 +7,8 @@
   "definition": "A guarantee that a user always sees their own updates after making them, for example after reloading a page. It promises nothing about other users' updates.",
   "related": [
     "monotonic-reads",
-    "replication-lag"
+    "replication-lag",
+    "eventual-consistency"
   ],
   "first_section": "ch05.s02"
 }

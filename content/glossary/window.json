@@ -9,7 +9,11 @@
     "tumbling-window",
     "hopping-window",
     "sliding-window",
-    "session-window"
+    "session-window",
+    "stream-processing",
+    "event-time",
+    "processing-time",
+    "straggler-event"
   ],
   "first_section": "ch11.s04"
 }

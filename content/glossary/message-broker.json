@@ -11,7 +11,8 @@
     "remote-procedure-call",
     "log-based-message-broker",
     "acknowledgment",
-    "backpressure"
+    "backpressure",
+    "publish-subscribe"
   ],
   "first_section": "ch04.s03"
 }

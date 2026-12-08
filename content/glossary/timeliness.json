@@ -5,7 +5,9 @@
   "definition": "The property that users observe the system in an up-to-date state. Violations, such as stale reads, are temporary and resolve if you wait and retry. Linearizability is a strong form of it.",
   "related": [
     "integrity",
-    "linearizability"
+    "linearizability",
+    "eventual-consistency",
+    "coordination-avoiding-system"
   ],
   "first_section": "ch12.s05"
 }

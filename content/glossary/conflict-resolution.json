@@ -8,7 +8,10 @@
   "related": [
     "last-write-wins",
     "crdt",
-    "write-conflict"
+    "write-conflict",
+    "trigger-based-replication",
+    "multi-leader-replication",
+    "operational-transformation"
   ],
   "first_section": "ch05.s03"
 }

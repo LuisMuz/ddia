@@ -8,7 +8,8 @@
     "leader",
     "fencing-token",
     "consensus",
-    "leader-election"
+    "leader-election",
+    "network-partition"
   ],
   "first_section": "ch05.s01"
 }

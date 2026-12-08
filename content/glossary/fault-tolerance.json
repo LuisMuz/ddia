@@ -11,7 +11,9 @@
     "failure",
     "fault-injection",
     "idempotence",
-    "partial-failure"
+    "partial-failure",
+    "reliability",
+    "rolling-upgrade"
   ],
   "first_section": "ch01.s02"
 }

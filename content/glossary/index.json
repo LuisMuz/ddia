@@ -7,7 +7,11 @@
     "hash-index",
     "b-tree",
     "secondary-index",
-    "lsm-tree"
+    "lsm-tree",
+    "query-optimizer",
+    "storage-engine",
+    "concatenated-index",
+    "oltp"
   ],
   "first_section": "ch03.s01"
 }

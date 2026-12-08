@@ -7,7 +7,10 @@
     "event",
     "command",
     "cqrs",
-    "change-data-capture"
+    "change-data-capture",
+    "auditing",
+    "compensating-transaction",
+    "excision"
   ],
   "first_section": "ch11.s03"
 }

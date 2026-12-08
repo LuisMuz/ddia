@@ -6,7 +6,8 @@
   ],
   "definition": "The system holding the authoritative version of some data. New data is written there first, each fact is stored once (usually normalized), and if another system disagrees, the system of record is correct by definition.",
   "related": [
-    "derived-data"
+    "derived-data",
+    "data-integration"
   ],
   "first_section": "ch10.s01"
 }

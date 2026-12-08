@@ -7,7 +7,8 @@
   "definition": "Concurrency through actors: each has private state and processes one asynchronous message at a time, and messages may be lost. Distributed frameworks (Akka, Orleans, Erlang OTP) send them across nodes.",
   "related": [
     "message-broker",
-    "location-transparency"
+    "location-transparency",
+    "bulk-synchronous-parallel"
   ],
   "first_section": "ch04.s03"
 }

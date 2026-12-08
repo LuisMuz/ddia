@@ -6,7 +6,8 @@
   "related": [
     "rdf",
     "cypher",
-    "triple-store"
+    "triple-store",
+    "datalog"
   ],
   "first_section": "ch02.s05"
 }

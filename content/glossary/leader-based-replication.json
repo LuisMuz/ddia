@@ -12,7 +12,9 @@
     "follower",
     "failover",
     "total-order-broadcast",
-    "consensus"
+    "consensus",
+    "replication",
+    "synchronous-replication"
   ],
   "first_section": "ch05.s01"
 }

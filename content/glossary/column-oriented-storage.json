@@ -9,7 +9,10 @@
   "related": [
     "olap",
     "bitmap-encoding",
-    "column-family"
+    "column-family",
+    "data-locality",
+    "sort-key",
+    "vectorized-processing"
   ],
   "first_section": "ch03.s04",
   "long_explanation_md": "**Why it is fast for analytics:** a query touching 3 of 100+ columns reads 3 files; repetitive columns compress well (bitmaps, run-length encoding); compressed chunks are processed in tight vectorized loops.\n\n**Costs:** reassembling whole rows touches every file, and in-place updates are impossible with compressed, sorted columns, so writes go to an in-memory store and are merged in bulk, as in an LSM-tree."

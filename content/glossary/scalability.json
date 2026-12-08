@@ -7,7 +7,9 @@
     "load-parameters",
     "vertical-scaling",
     "horizontal-scaling",
-    "reliability"
+    "reliability",
+    "elasticity",
+    "nonfunctional-requirements"
   ],
   "first_section": "ch01.s03"
 }

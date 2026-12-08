@@ -9,7 +9,8 @@
   "related": [
     "follower",
     "leader-based-replication",
-    "failover"
+    "failover",
+    "split-brain"
   ],
   "first_section": "ch05.s01"
 }

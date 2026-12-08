@@ -8,7 +8,9 @@
     "heap-file",
     "clustered-index",
     "local-index",
-    "global-index"
+    "global-index",
+    "join",
+    "covering-index"
   ],
   "first_section": "ch03.s02"
 }

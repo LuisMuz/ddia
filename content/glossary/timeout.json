@@ -5,7 +5,10 @@
   "definition": "Giving up on a response after a set time and assuming failure. Short timeouts declare slow nodes dead; long ones delay recovery. A timed-out request may still have been processed.",
   "related": [
     "phi-accrual-failure-detector",
-    "asynchronous-network"
+    "asynchronous-network",
+    "cascading-failure",
+    "partial-failure",
+    "network-congestion"
   ],
   "first_section": "ch08.s02"
 }

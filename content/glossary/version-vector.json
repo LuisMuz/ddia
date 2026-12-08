@@ -9,7 +9,8 @@
   "related": [
     "happens-before",
     "siblings",
-    "lamport-timestamp"
+    "lamport-timestamp",
+    "logical-clock"
   ],
   "first_section": "ch05.s05"
 }

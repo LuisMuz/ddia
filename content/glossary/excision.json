@@ -6,7 +6,8 @@
   ],
   "definition": "Truly deleting data from an immutable history, rewriting it as if the data had never been written, for example for privacy law or a leak. Datomic calls it excision; Fossil calls it shunning.",
   "related": [
-    "event-sourcing"
+    "event-sourcing",
+    "privacy"
   ],
   "first_section": "ch11.s03"
 }

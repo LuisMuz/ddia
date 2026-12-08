@@ -8,7 +8,9 @@
   "related": [
     "federated-database",
     "change-data-capture",
-    "derived-data"
+    "derived-data",
+    "unix-philosophy",
+    "xa-transactions"
   ],
   "first_section": "ch12.s02"
 }

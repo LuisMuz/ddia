@@ -6,7 +6,8 @@
   "related": [
     "mapper",
     "reducer",
-    "hash-partitioning"
+    "hash-partitioning",
+    "mapreduce"
   ],
   "first_section": "ch10.s02"
 }

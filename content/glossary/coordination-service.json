@@ -10,7 +10,8 @@
     "gossip-protocol",
     "leader-election",
     "consensus",
-    "fencing-token"
+    "fencing-token",
+    "membership-service"
   ],
   "first_section": "ch06.s05"
 }

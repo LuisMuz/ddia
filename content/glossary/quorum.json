@@ -9,7 +9,9 @@
   "related": [
     "sloppy-quorum",
     "leaderless-replication",
-    "fencing-token"
+    "fencing-token",
+    "linearizability",
+    "read-repair"
   ],
   "first_section": "ch05.s04"
 }

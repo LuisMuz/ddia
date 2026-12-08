@@ -8,7 +8,10 @@
     "read-after-write-consistency",
     "monotonic-reads",
     "linearizability",
-    "causal-consistency"
+    "causal-consistency",
+    "timeliness",
+    "consistency-model",
+    "asynchronous-replication"
   ],
   "first_section": "ch05.s02"
 }

@@ -8,7 +8,8 @@
   "related": [
     "vertical-scaling",
     "shared-nothing-architecture",
-    "scalability"
+    "scalability",
+    "elasticity"
   ],
   "first_section": "ch01.s03"
 }

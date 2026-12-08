@@ -10,7 +10,9 @@
     "two-phase-locking",
     "serializable-snapshot-isolation",
     "strict-serializability",
-    "linearizability"
+    "linearizability",
+    "isolation",
+    "write-skew"
   ],
   "first_section": "ch07.s04"
 }

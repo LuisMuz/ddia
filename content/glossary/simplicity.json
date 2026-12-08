@@ -6,7 +6,9 @@
   "related": [
     "accidental-complexity",
     "abstraction",
-    "maintainability"
+    "maintainability",
+    "big-ball-of-mud",
+    "evolvability"
   ],
   "first_section": "ch01.s04"
 }

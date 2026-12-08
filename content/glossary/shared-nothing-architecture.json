@@ -4,7 +4,10 @@
   "aliases": [],
   "definition": "An architecture in which each node has its own CPU, memory and disk and nodes coordinate only over the network. Another name for distributing load across multiple machines.",
   "related": [
-    "horizontal-scaling"
+    "horizontal-scaling",
+    "shared-disk-architecture",
+    "shared-memory-architecture",
+    "distributed-filesystem"
   ],
   "first_section": "ch01.s03"
 }

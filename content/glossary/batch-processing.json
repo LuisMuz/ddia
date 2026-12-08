@@ -11,7 +11,10 @@
     "mapreduce",
     "derived-data",
     "dataflow-engine",
-    "bounded-data"
+    "bounded-data",
+    "lambda-architecture",
+    "unix-philosophy",
+    "human-fault-tolerance"
   ],
   "first_section": "ch10.s01"
 }

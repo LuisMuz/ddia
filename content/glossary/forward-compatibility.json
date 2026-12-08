@@ -6,7 +6,8 @@
   "related": [
     "backward-compatibility",
     "schema-evolution",
-    "rolling-upgrade"
+    "rolling-upgrade",
+    "evolvability"
   ],
   "first_section": "ch04.s01"
 }

@@ -8,7 +8,8 @@
   "related": [
     "event",
     "publish-subscribe",
-    "log-based-message-broker"
+    "log-based-message-broker",
+    "stream-processing"
   ],
   "first_section": "ch11.s01"
 }

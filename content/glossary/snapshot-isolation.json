@@ -9,7 +9,9 @@
     "repeatable-read",
     "write-skew",
     "serializable-snapshot-isolation",
-    "causal-consistency"
+    "causal-consistency",
+    "truetime",
+    "isolation"
   ],
   "first_section": "ch07.s02"
 }

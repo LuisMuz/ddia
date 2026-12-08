@@ -8,7 +8,8 @@
   "definition": "A design philosophy for web services built on HTTP: simple data formats, URLs identifying resources, and HTTP features for caching, authentication and content negotiation. Dominant for public APIs.",
   "related": [
     "soap",
-    "remote-procedure-call"
+    "remote-procedure-call",
+    "service-oriented-architecture"
   ],
   "first_section": "ch04.s03"
 }

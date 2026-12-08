@@ -7,7 +7,9 @@
   "definition": "Keeping copies of the same data on several machines connected by a network, to reduce latency, survive failures and scale reads. The hard part is propagating changes; the main algorithms are single-leader, multi-leader and leaderless.",
   "related": [
     "leader-based-replication",
-    "multi-leader-replication"
+    "multi-leader-replication",
+    "erasure-coding",
+    "change-data-capture"
   ],
   "first_section": "ch05.s01"
 }

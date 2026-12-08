@@ -12,7 +12,10 @@
     "strict-serializability",
     "cap-theorem",
     "causal-consistency",
-    "quorum"
+    "quorum",
+    "eventual-consistency",
+    "multi-leader-replication",
+    "leaderless-replication"
   ],
   "first_section": "ch09.s02"
 }

@@ -8,7 +8,8 @@
   "related": [
     "stream-stream-join",
     "table-table-join",
-    "change-data-capture"
+    "change-data-capture",
+    "slowly-changing-dimension"
   ],
   "first_section": "ch11.s05"
 }

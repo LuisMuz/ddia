@@ -8,7 +8,10 @@
   "related": [
     "writers-schema",
     "readers-schema",
-    "object-container-file"
+    "object-container-file",
+    "schema-on-read",
+    "encoding",
+    "variable-length-integer"
   ],
   "first_section": "ch04.s02",
   "long_explanation_md": "**Evolution rules:** add or remove only fields that have a default; null is allowed only through a union type such as `union { null, long }`; renaming uses aliases in the reader's schema (backward compatible only).\n\n**Finding the writer's schema:** in a file header (object container file), by a version number stored with each record and looked up in a schema database, or negotiated when a connection opens."

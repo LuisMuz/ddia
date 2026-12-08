@@ -5,7 +5,8 @@
   "definition": "The central warehouse table in which each row is one event, such as a sale or a click, with attributes (price, cost) and foreign keys to dimension tables. Often enormous and very wide.",
   "related": [
     "star-schema",
-    "dimension-table"
+    "dimension-table",
+    "foreign-key"
   ],
   "first_section": "ch03.s03"
 }

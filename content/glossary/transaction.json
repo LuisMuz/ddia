@@ -5,7 +5,8 @@
   "definition": "A group of reads and writes executed as one logical unit that either commits entirely or aborts entirely, so the application can retry instead of handling partial failure.",
   "related": [
     "acid",
-    "multi-object-transaction"
+    "multi-object-transaction",
+    "atomicity"
   ],
   "first_section": "ch07.s01"
 }

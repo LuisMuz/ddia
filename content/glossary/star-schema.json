@@ -9,7 +9,10 @@
   "related": [
     "fact-table",
     "dimension-table",
-    "snowflake-schema"
+    "snowflake-schema",
+    "join",
+    "relational-model",
+    "data-warehouse"
   ],
   "first_section": "ch03.s03"
 }

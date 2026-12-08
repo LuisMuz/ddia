@@ -9,7 +9,8 @@
     "percentile",
     "tail-latency-amplification",
     "head-of-line-blocking",
-    "compaction"
+    "compaction",
+    "latency"
   ],
   "first_section": "ch01.s03"
 }

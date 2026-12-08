@@ -6,7 +6,9 @@
   "related": [
     "partial-synchrony",
     "crash-recovery",
-    "byzantine-fault"
+    "byzantine-fault",
+    "flp-result",
+    "partial-failure"
   ],
   "first_section": "ch08.s05"
 }

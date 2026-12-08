@@ -5,7 +5,8 @@
   "definition": "Moving partitions (data and requests) between nodes when load or data grows or a node fails, ideally keeping load fair, staying online and moving no more data than necessary.",
   "related": [
     "dynamic-partitioning",
-    "partitioning"
+    "partitioning",
+    "consistent-hashing"
   ],
   "first_section": "ch06.s04"
 }

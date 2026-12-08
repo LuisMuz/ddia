@@ -10,7 +10,9 @@
     "vertex",
     "edge",
     "property-graph",
-    "triple-store"
+    "triple-store",
+    "pagerank",
+    "graph-traversal"
   ],
   "first_section": "ch02.s04"
 }

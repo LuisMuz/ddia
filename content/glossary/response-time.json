@@ -6,7 +6,8 @@
   "related": [
     "latency",
     "percentile",
-    "throughput"
+    "throughput",
+    "head-of-line-blocking"
   ],
   "first_section": "ch01.s03"
 }

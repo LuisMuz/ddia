@@ -9,7 +9,9 @@
     "microbatching",
     "checkpointing",
     "idempotence",
-    "atomic-commit"
+    "atomic-commit",
+    "two-phase-commit",
+    "stream-processing"
   ],
   "first_section": "ch11.s05"
 }

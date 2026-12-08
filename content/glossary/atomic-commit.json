@@ -6,7 +6,10 @@
   "related": [
     "two-phase-commit",
     "atomicity",
-    "consensus"
+    "consensus",
+    "multi-object-transaction",
+    "dual-writes",
+    "exactly-once-semantics"
   ],
   "first_section": "ch09.s06"
 }

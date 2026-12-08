@@ -9,7 +9,9 @@
   "related": [
     "oltp",
     "data-warehouse",
-    "column-oriented-storage"
+    "column-oriented-storage",
+    "mapreduce",
+    "mpp"
   ],
   "first_section": "ch03.s03"
 }

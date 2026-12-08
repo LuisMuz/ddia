@@ -7,7 +7,8 @@
   "definition": "A quartz clock running faster or slower than real time (Google assumes up to 200 ppm), so clocks on different nodes diverge between synchronisations.",
   "related": [
     "ntp",
-    "truetime"
+    "truetime",
+    "last-write-wins"
   ],
   "first_section": "ch08.s03"
 }

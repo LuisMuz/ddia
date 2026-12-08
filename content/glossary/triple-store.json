@@ -6,7 +6,10 @@
   "related": [
     "rdf",
     "sparql",
-    "property-graph"
+    "property-graph",
+    "graph-model",
+    "datalog",
+    "semantic-web"
   ],
   "first_section": "ch02.s05"
 }

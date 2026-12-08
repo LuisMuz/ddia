@@ -12,7 +12,9 @@
     "topic",
     "window",
     "event-time",
-    "exactly-once-semantics"
+    "exactly-once-semantics",
+    "complex-event-processing",
+    "lambda-architecture"
   ],
   "first_section": "ch10.s01"
 }

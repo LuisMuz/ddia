@@ -11,7 +11,8 @@
     "mapreduce",
     "materialization",
     "pipelined-execution",
-    "resilient-distributed-dataset"
+    "resilient-distributed-dataset",
+    "batch-processing"
   ],
   "first_section": "ch10.s04"
 }

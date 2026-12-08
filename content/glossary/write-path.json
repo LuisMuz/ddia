@@ -5,7 +5,10 @@
   "definition": "The part of data's journey computed eagerly as data arrives, updating every derived dataset whether or not anyone has asked for it.",
   "related": [
     "read-path",
-    "derived-data"
+    "derived-data",
+    "fan-out",
+    "materialized-view",
+    "offline-first"
   ],
   "first_section": "ch12.s03"
 }

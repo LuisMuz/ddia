@@ -6,7 +6,8 @@
   "related": [
     "lsm-tree",
     "b-tree",
-    "index"
+    "index",
+    "in-memory-database"
   ],
   "first_section": "ch03.s01"
 }

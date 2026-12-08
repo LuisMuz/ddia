@@ -6,7 +6,8 @@
   "related": [
     "fault-tolerance",
     "timeout",
-    "system-model"
+    "system-model",
+    "network-partition"
   ],
   "first_section": "ch08.s01"
 }

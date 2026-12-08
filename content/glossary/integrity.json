@@ -5,7 +5,9 @@
   "definition": "The absence of corruption: no lost, contradictory or false data, and derived data correctly reflecting its source. Violations are permanent and need explicit detection and repair.",
   "related": [
     "timeliness",
-    "auditing"
+    "auditing",
+    "acid",
+    "coordination-avoiding-system"
   ],
   "first_section": "ch12.s05"
 }

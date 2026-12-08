@@ -11,7 +11,8 @@
     "predicate-lock",
     "index-range-lock",
     "pessimistic-concurrency-control",
-    "two-phase-commit"
+    "two-phase-commit",
+    "serializability"
   ],
   "first_section": "ch07.s04"
 }

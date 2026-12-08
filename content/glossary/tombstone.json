@@ -6,7 +6,8 @@
   "related": [
     "compaction",
     "log-segment",
-    "siblings"
+    "siblings",
+    "log-compaction"
   ],
   "first_section": "ch03.s01"
 }

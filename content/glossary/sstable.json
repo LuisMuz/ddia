@@ -8,7 +8,11 @@
   "related": [
     "memtable",
     "lsm-tree",
-    "compaction"
+    "compaction",
+    "bloom-filter",
+    "postings-list",
+    "range-query",
+    "column-family"
   ],
   "first_section": "ch03.s01"
 }

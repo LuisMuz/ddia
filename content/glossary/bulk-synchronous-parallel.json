@@ -10,7 +10,8 @@
   "related": [
     "pagerank",
     "vertex",
-    "actor-model"
+    "actor-model",
+    "transitive-closure"
   ],
   "first_section": "ch10.s04"
 }

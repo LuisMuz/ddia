@@ -9,7 +9,9 @@
     "atomicity",
     "acid-consistency",
     "isolation",
-    "durability"
+    "durability",
+    "integrity",
+    "transaction"
   ],
   "first_section": "ch07.s01"
 }

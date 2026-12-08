@@ -6,7 +6,8 @@
   "related": [
     "lsm-tree",
     "b-tree",
-    "compaction"
+    "compaction",
+    "throughput"
   ],
   "first_section": "ch03.s02"
 }

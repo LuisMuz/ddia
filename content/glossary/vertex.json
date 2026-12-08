@@ -8,7 +8,8 @@
   "definition": "One of the two kinds of object in a graph: a thing such as a person, a web page or a road junction. In a property graph it has a unique ID, edges in and out, and properties.",
   "related": [
     "edge",
-    "graph-model"
+    "graph-model",
+    "bulk-synchronous-parallel"
   ],
   "first_section": "ch02.s04"
 }

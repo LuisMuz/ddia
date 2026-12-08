@@ -8,7 +8,9 @@
   "definition": "Building an application as services, split by area of functionality, that call each other over the network. Each is owned by one team and deployed independently, so APIs must stay compatible.",
   "related": [
     "rest",
-    "remote-procedure-call"
+    "remote-procedure-call",
+    "stateless-service",
+    "soap"
   ],
   "first_section": "ch04.s03"
 }

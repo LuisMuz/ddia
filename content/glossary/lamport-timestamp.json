@@ -6,7 +6,10 @@
   "related": [
     "logical-clock",
     "version-vector",
-    "total-order-broadcast"
+    "total-order-broadcast",
+    "last-write-wins",
+    "happens-before",
+    "causal-consistency"
   ],
   "first_section": "ch09.s04"
 }

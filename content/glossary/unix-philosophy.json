@@ -5,7 +5,8 @@
   "definition": "Design principles for composable software: each program does one thing well, any program's output can become another's input, software is tried early and rebuilt freely, and tools are built to lighten tasks. Pipes, a uniform interface and stdin/stdout make it work.",
   "related": [
     "batch-processing",
-    "mapreduce"
+    "mapreduce",
+    "unbundled-database"
   ],
   "first_section": "ch10.s01"
 }

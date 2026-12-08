@@ -9,7 +9,8 @@
     "schema-on-write",
     "document-model",
     "schema-evolution",
-    "avro"
+    "avro",
+    "data-lake"
   ],
   "first_section": "ch02.s02",
   "long_explanation_md": "Splitting `name` into `first_name` and `last_name` shows the difference:\n\n- **Schema-on-read:** write new documents with the new fields; reading code handles old documents (`if no first_name, derive it from name`).\n- **Schema-on-write:** `ALTER TABLE` to add the column (usually fast), then `UPDATE` every row (slow on big tables), or leave it `NULL` and fill it at read time.\n\nSchema-on-read suits heterogeneous data; schema-on-write documents and enforces a shared shape."

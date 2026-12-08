@@ -9,7 +9,8 @@
   "related": [
     "key-range-partitioning",
     "hash-partitioning",
-    "rebalancing"
+    "rebalancing",
+    "skew"
   ],
   "first_section": "ch06.s01"
 }

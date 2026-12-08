@@ -6,7 +6,9 @@
   "related": [
     "dirty-read",
     "dirty-write",
-    "snapshot-isolation"
+    "snapshot-isolation",
+    "isolation",
+    "read-skew"
   ],
   "first_section": "ch07.s02"
 }

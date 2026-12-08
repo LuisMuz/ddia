@@ -8,7 +8,8 @@
   "related": [
     "version-vector",
     "tombstone",
-    "crdt"
+    "crdt",
+    "concurrency"
   ],
   "first_section": "ch05.s05"
 }

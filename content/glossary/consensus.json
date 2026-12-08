@@ -6,7 +6,12 @@
   "related": [
     "total-order-broadcast",
     "epoch-number",
-    "atomic-commit"
+    "atomic-commit",
+    "asynchronous-replication",
+    "failover",
+    "leader-based-replication",
+    "split-brain",
+    "synchronous-replication"
   ],
   "first_section": "ch09.s07"
 }

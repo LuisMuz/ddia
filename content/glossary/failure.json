@@ -5,7 +5,8 @@
   "definition": "The system as a whole stops providing the service users need. Fault-tolerant design keeps individual faults from becoming failures.",
   "related": [
     "fault",
-    "fault-tolerance"
+    "fault-tolerance",
+    "cascading-failure"
   ],
   "first_section": "ch01.s02"
 }

@@ -6,7 +6,8 @@
   ],
   "definition": "A tree in which each node holds a hash of its children, so the root hash summarizes a whole dataset and a short proof shows that a record belongs to it. Used in certificate transparency and distributed ledgers.",
   "related": [
-    "auditing"
+    "auditing",
+    "byzantine-fault"
   ],
   "first_section": "ch12.s05"
 }

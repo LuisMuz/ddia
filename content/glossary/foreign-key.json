@@ -7,7 +7,8 @@
     "join",
     "document-reference",
     "normalization",
-    "fact-table"
+    "fact-table",
+    "acid-consistency"
   ],
   "first_section": "ch02.s02"
 }

@@ -10,7 +10,8 @@
   "related": [
     "messagepack",
     "protocol-buffers",
-    "avro"
+    "avro",
+    "document-model"
   ],
   "first_section": "ch04.s01"
 }
