@@ -35,13 +35,13 @@ content/                 course.json, id-migrations.json, glossary/<slug>.json,
                          modules/chNN-<slug>/{module.json, sections/*.md, quiz.json,
                          flashcards.json, exercises.md, resources.json}
 backend/app/
-  config.py              Settings (env DDIA_CONTENT_DIR, DDIA_DB_PATH), MasteryThresholds, ContentRules
+  config.py              Settings (env DDIA_CONTENT_DIR, DDIA_DB_PATH), MasteryThresholds, ReviewSettings, ContentRules
   content/               schemas (Pydantic), loader, markdown helpers, validator, sync, CLI
   models/                SQLAlchemy: content.py (read-only to the API), learner.py (read-write)
   repositories/          queries, one module per table family
-  services/              course, progress, mastery, quiz, glossary, search, notes, dashboard, backup
+  services/              course, progress, mastery, quiz, review, glossary, search, notes, dashboard, backup
   api/                   schemas.py (API models, separate from content schemas), routers/, deps.py
-backend/alembic/         migrations: 0001 schema, 0002 content_meta + FTS5 tables
+backend/alembic/         migrations: 0001 schema, 0002 content_meta + FTS5 tables, 0003 learner_card_reviews
 backend/tests/           content validator, sync, API (pytest)
 frontend/src/
   api/                   openapi.json + generated schema.d.ts, typed openapi-fetch client, Readable<> aliases
@@ -112,8 +112,9 @@ are mapped to one JSON error shape `{error: {code, message}}`.
 | `GET /api/search?q=&type=` | FTS5 over sections, terms, questions and your notes, with highlighted snippets |
 | `GET /api/quiz/{module}`, `POST /api/quiz/{module}/attempts`, `GET …/attempts` | quiz, graded attempt, history |
 | `GET/PUT /api/notes/{section}` | one note per section, indexed for search |
-| `GET /api/dashboard` | progress by part, continue reading, weak concepts, quiz summary, recent activity |
-| `GET /api/export`, `POST /api/import[?force=true]` | learner state as one JSON file; 409 if the file is older than local changes |
+| `GET /api/review/due`, `POST /api/review/{card}` | today's review queue (due, then new); record a grade, get the new schedule |
+| `GET /api/dashboard` | progress by part, study next, review counts, weak concepts, quiz summary, recent activity |
+| `GET /api/export`, `POST /api/import[?force=true]` | learner state as one JSON file (version 2 adds card reviews; version 1 still imports); 409 if older than local changes |
 
 **Mastery** (`services/mastery.py`, thresholds in `MasteryThresholds`): a section is *done* when you mark it. It is
 *mastered* when it is done and you score at least 80% on the questions that cover it: those whose `section_ref`
@@ -121,6 +122,16 @@ is the section, or that test a term it lists. The latest answer to each question
 when all its sections are, and its latest quiz attempt is at least 80%.
 Concept scores come from the questions tagged with that concept, and partial self-grades count 0.5. Mastery is
 computed on read, never stored, so changing a threshold needs no data migration.
+
+**Spaced repetition** (`services/review.py`, numbers in `ReviewSettings`): `learner_card_reviews` is an append-only
+log of grades (again, hard, good, easy). Each card's SM-2 schedule is derived by replaying its reviews, so nothing
+else is stored and export/import carries only the log. A card joins the queue when its section is marked done, at
+most 20 new cards a day; due cards come first, most overdue first.
+
+**Concept mastery** (`concept_mastery` in `services/mastery.py`): an exponential moving average (alpha 0.3) per
+concept over quiz answers (points 0-1) and card reviews (again 0, hard 0.5, good 0.8, easy 1), oldest first, so
+recent evidence counts most. Concepts under 60% are the weak list. The dashboard's `study_next` orders due reviews,
+then the weakest concept, then new cards, then the next section to read.
 
 **Search**: `fts_content` is rebuilt from content on every sync. `fts_notes` is kept in step by the notes service
 and by import. User input is always quoted token by token, so FTS operators in a query are never interpreted.
@@ -137,7 +148,8 @@ Vite + React 19 + TypeScript (strict), React Router, TanStack Query, Tailwind CS
 | `/read/:sectionId` | reader: route rail, reading column, margin with your note and term sidenotes |
 | `/modules/:moduleId` | chapter overview |
 | `/quiz/:moduleId` | quiz player: commit before reveal, self-grade open answers, results by section and concept |
-| `/survey` | progress report: needs work, continue reading, coverage, quiz history, export/import |
+| `/review` | flashcard review: one card, answer folded until shown, self-grade with interval hints |
+| `/survey` | progress report: reviews, needs work, continue reading, coverage, quiz history, export/import |
 | `/glossary`, `/glossary/:slug` | glossary and term pages |
 | `/search` | search results with kind filters |
 
