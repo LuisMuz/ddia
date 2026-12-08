@@ -299,5 +299,115 @@
       "mpp"
     ],
     "difficulty": 3
+  },
+  {
+    "id": "ch10.q19",
+    "type": "multi",
+    "prompt": "Which are downsides of MapReduce fully materializing intermediate state?",
+    "options": [
+      "A job cannot start until every task of the previous job has finished",
+      "Mappers often just re-read and re-prepare what a reducer wrote",
+      "Temporary files are replicated across several nodes",
+      "Lost intermediate data cannot be recovered after a failure"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Waiting for stragglers, redundant mappers and replicated temporary files are the costs; durability of intermediate state is actually what makes MapReduce recovery easy.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "materialization",
+      "straggler"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q20",
+    "type": "single",
+    "prompt": "How does Spark tolerate the loss of a machine holding intermediate data?",
+    "options": [
+      "It writes every intermediate result to HDFS with three replicas",
+      "It recomputes the lost partitions from their lineage",
+      "It restarts the whole application from the beginning",
+      "It reads the data from a hot standby replica"
+    ],
+    "answer": 1,
+    "explanation": "RDDs record lineage, so lost partitions are recomputed from an earlier stage or the original input.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "resilient-distributed-dataset",
+      "dataflow-engine"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q21",
+    "type": "true_false",
+    "prompt": "A sort operator can be fully pipelined, emitting output records before its input is complete.",
+    "answer": false,
+    "explanation": "The last input record might have the lowest key and need to come first, so a sort must consume all its input before producing output.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "pipelined-execution"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch10.q22",
+    "type": "scenario",
+    "prompt": "A Spark job samples 1% of users with random() and then joins the sample with orders. After an executor is lost mid-job, the totals sometimes disagree with an earlier run, and the job occasionally restarts large downstream stages. Explain why and how to fix it.",
+    "answer": "After the failure, Spark recomputes the lost partitions from lineage. Because the sampling is nondeterministic (unseeded randomness, possibly also hash-table order or wall-clock time), the recomputed partition can contain different users than the original, which downstream operators had already consumed, so results disagree and Spark may have to rerun downstream stages too. Fix: make operators deterministic, for example by sampling with a fixed seed or by hashing the user ID; avoid the clock and external lookups inside operators; or checkpoint or persist the sample once so it is never recomputed.",
+    "explanation": "Recomputation after faults needs deterministic operators.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "resilient-distributed-dataset",
+      "dataflow-engine"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch10.q23",
+    "type": "single",
+    "prompt": "In the Pregel model, what happens in each superstep?",
+    "options": [
+      "Each vertex processes the messages sent to it in the previous superstep and may send new ones",
+      "All vertices query their neighbours directly over the network",
+      "The whole graph is re-read from HDFS and re-sorted",
+      "A reducer is called once per edge"
+    ],
+    "answer": 0,
+    "explanation": "A function runs for each vertex with the messages sent to it in the previous superstep; vertices keep their state in memory between supersteps.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "bulk-synchronous-parallel"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q24",
+    "type": "scenario",
+    "prompt": "A team runs PageRank on a 40 GB graph on a 50-node Giraph cluster and finds it slower than a colleague's single-threaded program on a 256 GB server. Explain why that is plausible and when the cluster would be the right choice.",
+    "answer": "Distributed graph processing partitions vertices by arbitrary ID, so most edges cross machines; messages between vertices are often bigger than the graph, network overhead dominates, and every superstep waits for the slowest partition. A graph that fits in one machine's memory avoids all that, so a single-threaded algorithm can win (the COST argument). The cluster becomes necessary only when the graph no longer fits on one machine, even on its disks (where frameworks such as GraphChi work).",
+    "explanation": "If the graph fits on one machine, distribution may only add overhead.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "bulk-synchronous-parallel",
+      "pagerank"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch10.q25",
+    "type": "scenario",
+    "prompt": "An analyst's Spark job uses RDD map and filter functions written in Python to keep 3 of 200 columns and filter rows, then joins with a small dimension table by hand-written code. A colleague rewrites it with the DataFrame API and it runs 10 times faster. Explain where the speed-up comes from.",
+    "answer": "Declarative operations let the optimizer see what the job needs: it reads only the 3 needed columns from columnar files such as Parquet and pushes filters down; it runs filters and projections with code generation and vectorized loops instead of calling a function per record (and, for Python, without serializing each row to a Python worker); and it chooses the join algorithm itself, broadcasting the small table instead of shuffling both sides. Arbitrary callbacks hide all of this from the optimizer.",
+    "explanation": "Declarative APIs let the optimizer choose columns, loops and join algorithms.",
+    "section_ref": "ch10.s04",
+    "concepts": [
+      "dataflow-engine"
+    ],
+    "difficulty": 3
   }
 ]
