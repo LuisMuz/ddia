@@ -6,6 +6,17 @@ modules, glossary, search, quizzes, flashcards, exercises and progress tracking.
 > Status: complete. All 12 chapters are written, every feature is built, and the final audit is in `docs/build/AUDIT.md`.
 > See `docs/build/STATE.md` for build progress.
 
+## Disclaimer
+
+This is an unofficial, non-commercial study companion. It is not affiliated with, sponsored by or endorsed by
+Martin Kleppmann or O'Reilly Media. *Designing Data-Intensive Applications* is © Martin Kleppmann, published by
+O'Reilly Media; the title is used only to say which book this companion follows.
+
+The repository contains none of the book's text or figures. The explanations, quizzes, flashcards, exercises and
+diagrams are written from scratch, and page numbers point you to the book to read. You need your own copy of the book, bought from
+O'Reilly or another bookseller. The PDF extraction step reads your copy locally, and its output stays in `source/`, which is
+never committed.
+
 ## What it does
 
 The course is a territory you chart: each chapter is a route of sections that ink in as you learn them.
