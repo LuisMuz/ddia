@@ -1501,14 +1501,14 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
           "status": "pending"
         }
       ],
-      "resume_note": "resources done (4 verified, 1 todo). Next: validate and self-review, including a browser check of the diagrams.",
+      "resume_note": "validated: strict 0/0, make test passed, diagrams checked in the browser. Next: self-review and finish.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
