@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import type { QuestionOut } from "../../api/types";
@@ -13,6 +13,12 @@ interface QuestionCardProps {
   onAnswered: (answered: Answered) => void;
   onNext: () => void;
   isLast: boolean;
+  /** Shown beside the question number, e.g. the chapter a mixed-practice question comes from. */
+  context?: ReactNode;
+  /** Shown under the explanation once the answer is revealed. */
+  afterReveal?: ReactNode;
+  /** Label of the button after the last question. */
+  finishLabel?: string;
 }
 
 const SELF_GRADES: { grade: SelfGrade; label: string }[] = [
@@ -22,7 +28,17 @@ const SELF_GRADES: { grade: SelfGrade; label: string }[] = [
 ];
 
 /** One question: the learner commits an answer, then sees the explanation. Retrieval before reveal. */
-export function QuestionCard({ question, number, total, onAnswered, onNext, isLast }: QuestionCardProps) {
+export function QuestionCard({
+  question,
+  number,
+  total,
+  onAnswered,
+  onNext,
+  isLast,
+  context,
+  afterReveal,
+  finishLabel = "See results",
+}: QuestionCardProps) {
   const [response, setResponse] = useState<Response>(question.type === "multi" ? [] : null);
   const [revealed, setRevealed] = useState<Answered | null>(null);
   const [selfGrade, setSelfGrade] = useState<SelfGrade | null>(null);
@@ -49,6 +65,7 @@ export function QuestionCard({ question, number, total, onAnswered, onNext, isLa
     <div>
       <p className="text-sm text-ink-soft">
         Question {number} of {total}
+        {context}
       </p>
       <fieldset className="mt-2">
         <legend className="font-read text-xl leading-snug font-semibold [font-stretch:100%]">
@@ -149,6 +166,7 @@ export function QuestionCard({ question, number, total, onAnswered, onNext, isLa
               </div>
             </fieldset>
           )}
+          {afterReveal}
         </section>
       )}
 
@@ -158,7 +176,7 @@ export function QuestionCard({ question, number, total, onAnswered, onNext, isLa
           onClick={onNext}
           className="mt-8 rounded-md bg-carmine px-4 py-2.5 font-semibold text-paper hover:bg-carmine-deep"
         >
-          {isLast ? "See results" : "Next question"}
+          {isLast ? finishLabel : "Next question"}
         </button>
       )}
     </div>
@@ -173,7 +191,7 @@ interface OptionsProps {
   onChange: (response: Response) => void;
 }
 
-function Options({ question, name, response, locked, onChange }: OptionsProps) {
+export function Options({ question, name, response, locked, onChange }: OptionsProps) {
   const choices: { value: number | boolean; label: string }[] =
     question.type === "true_false"
       ? [

@@ -8,7 +8,14 @@ import {
 } from "@tanstack/react-query";
 
 import { api, unwrap } from "../api/client";
-import type { AnswerIn, ExportFile, ProgressStatus, ReviewGrade, SearchKind } from "../api/types";
+import type {
+  AnswerIn,
+  ExportFile,
+  PracticeMode,
+  ProgressStatus,
+  ReviewGrade,
+  SearchKind,
+} from "../api/types";
 import { learnerStateKeys, queryKeys } from "./queryKeys";
 
 function invalidateLearnerState(client: QueryClient): Promise<unknown> {
@@ -175,6 +182,48 @@ export function useReviewCard() {
 
 export function useConceptGraph() {
   return useQuery({ queryKey: queryKeys.concepts, queryFn: () => unwrap(api.GET("/api/concepts")) });
+}
+
+/** A practice set. Sets are seeded, so the set never changes under the learner while they answer. */
+export function usePracticeSet(
+  mode: PracticeMode,
+  modules: readonly string[],
+  count: number | null,
+  seed: number,
+) {
+  return useQuery({
+    queryKey: queryKeys.practice(mode, modules, count, seed),
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/practice/{mode}", {
+          params: {
+            path: { mode },
+            query: { modules: modules.length ? [...modules] : undefined, count: count ?? undefined, seed },
+          },
+        }),
+      ),
+    staleTime: Infinity,
+  });
+}
+
+export function usePracticeAttempts(mode: PracticeMode) {
+  return useQuery({
+    queryKey: queryKeys.practiceAttempts(mode),
+    queryFn: () => unwrap(api.GET("/api/practice/{mode}/attempts", { params: { path: { mode } } })),
+  });
+}
+
+export function useSubmitPractice(mode: PracticeMode) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { answers: AnswerIn[]; started_at: string | null }) =>
+      unwrap(api.POST("/api/practice/{mode}/attempts", { params: { path: { mode } }, body })),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: queryKeys.practiceAttempts(mode) }),
+        invalidateLearnerState(client),
+      ]),
+  });
 }
 
 export function useExport() {

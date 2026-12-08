@@ -12,12 +12,17 @@ import { YourData } from "./YourData";
 const ACTIVITY_WORDS: Record<ActivityItem["kind"], string> = {
   section_done: "Marked as done",
   section_visited: "Read",
-  quiz_attempt: "Took the quiz",
+  quiz_attempt: "Answered questions in",
   note_saved: "Wrote a note on",
 };
 
+/** Quiz attempts are keyed by module, or by practice mode for cross-chapter practice. */
+function quizLink(key: string): string {
+  return ["mixed", "exam", "drill"].includes(key) ? "/practice" : `/quiz/${key}`;
+}
+
 function activityLink(item: ActivityItem): string {
-  return item.kind === "quiz_attempt" ? `/quiz/${item.module_id ?? item.ref_id}` : `/read/${item.ref_id}`;
+  return item.kind === "quiz_attempt" ? quizLink(item.module_id ?? item.ref_id) : `/read/${item.ref_id}`;
 }
 
 /** The survey report: what needs work first, then where to continue, then how much of the territory is charted. */
@@ -160,7 +165,7 @@ export function SurveyPage() {
               {d.quiz.map((q) => (
                 <tr key={q.module_id} className="border-b border-water-deep">
                   <td className="py-1.5">
-                    <Link to={`/quiz/${q.module_id}`} className="hover:underline hover:underline-offset-4">
+                    <Link to={quizLink(q.module_id)} className="hover:underline hover:underline-offset-4">
                       {q.module_title}
                     </Link>
                   </td>

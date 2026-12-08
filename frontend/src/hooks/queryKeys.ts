@@ -11,6 +11,9 @@ export const queryKeys = {
   dashboard: ["dashboard"] as const,
   review: ["review"] as const,
   concepts: ["concepts"] as const,
+  practice: (mode: string, modules: readonly string[], count: number | null, seed: number) =>
+    ["practice", mode, modules.join(","), count, seed] as const,
+  practiceAttempts: (mode: string) => ["practice-attempts", mode] as const,
 };
 
 /** Everything that shows learner state; invalidated after any learner write. */

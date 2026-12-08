@@ -6,6 +6,8 @@ import { CourseMapPage } from "../features/map/CourseMapPage";
 import { ModulePage } from "../features/module/ModulePage";
 import { QuizPage } from "../features/quiz/QuizPage";
 import { ConceptMapPage } from "../features/concepts/ConceptMapPage";
+import { PracticeHub } from "../features/practice/PracticeHub";
+import { PracticeSession } from "../features/practice/PracticeSession";
 import { ReaderPage } from "../features/reader/ReaderPage";
 import { ReviewPage } from "../features/review/ReviewPage";
 import { SearchPage } from "../features/search/SearchPage";
@@ -27,6 +29,8 @@ export const routes: RouteObject[] = [
       { path: "quiz/:moduleId", element: <QuizPage /> },
       { path: "review", element: <ReviewPage /> },
       { path: "concepts", element: <ConceptMapPage /> },
+      { path: "practice", element: <PracticeHub /> },
+      { path: "practice/:mode", element: <PracticeSession /> },
       { path: "glossary", element: <GlossaryPage /> },
       { path: "glossary/:slug", element: <TermPage /> },
       { path: "search", element: <SearchPage /> },

@@ -15,6 +15,7 @@ import { useDashboard } from "../hooks/api";
 const NAV = [
   { to: "/", label: "Chart", end: true },
   { to: "/review", label: "Review", end: false },
+  { to: "/practice", label: "Practice", end: false },
   { to: "/survey", label: "Survey", end: false },
   { to: "/glossary", label: "Glossary", end: false },
   { to: "/concepts", label: "Concepts", end: false },
