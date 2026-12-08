@@ -96,7 +96,7 @@ The log-analysis pipeline: each tool does one job and passes plain text to the n
 
 ```mermaid
 flowchart LR
-  L["access.log"] --> A["awk: URL field"] --> S["sort"] --> U["uniq -c: count"] --> R["sort -r -n"] --> H["head -n 5"]
+  L["access.log"] --> A["awk: pull out URL"] --> C["sort, uniq -c: count per URL"] --> T["sort -rn, head: top five"]
 ```
 
 ## Trade-offs

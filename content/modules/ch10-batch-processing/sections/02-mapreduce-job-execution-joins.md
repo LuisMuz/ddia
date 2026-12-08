@@ -151,12 +151,11 @@ reducer merges them.
 
 ```mermaid
 flowchart LR
-  E["Activity events"] --> ME["Mapper: key = user ID"]
-  U["User profiles"] --> MU["Mapper: key = user ID"]
-  ME --> SH["Shuffle: partition by hash of key, sort"]
+  E["Activity events"] --> ME["Map: key by user ID"]
+  U["User profiles"] --> MU["Map: key by user ID"]
+  ME --> SH["Shuffle: hash-partition, sort"]
   MU --> SH
-  SH --> R["Reducer: profile first, then events"]
-  R --> O["URL, viewer age"]
+  SH --> R["Reduce: profile, then events; emit URL and age"]
 ```
 
 ## Trade-offs
