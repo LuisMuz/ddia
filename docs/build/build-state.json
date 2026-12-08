@@ -1517,7 +1517,7 @@
       "id": "C10b",
       "phase": 2,
       "title": "Ch 10 Batch — beyond MapReduce",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C10a"
       ],
@@ -1559,7 +1559,7 @@
         },
         {
           "name": "module-meta",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -1567,13 +1567,13 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "validated: strict 0/0, make test passed, all four chapter 10 diagrams checked in the browser. Next: finish.",
+      "resume_note": "C10b done; chapter 10 module complete. Next: C11a (Chapter 11, Stream Processing).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Section 10.4 (pp. 419-431) and chapter 10 finalized: 30 terms, 25 questions (9 scenarios, 36%), 50 cards, 3 exercises, 8 verified resources + 1 todo. validate --strict 0/0; make test 111 + 32 passed; all four diagrams checked in the browser."
     },
     {
       "id": "C11a",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C10b",
+  "next_unit": "C11a",
   "totals": {
     "units": 39,
-    "done": 27
+    "done": 28
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

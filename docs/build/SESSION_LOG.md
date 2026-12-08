@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C10b Chapter 10: beyond MapReduce (module complete)
+- **Done:** section 10.4 (materialization of intermediate state, dataflow engines, recomputation from lineage and
+  determinism, Pregel and iterative graph processing, declarative high-level APIs, chapter summary; pp. 419–431).
+  9 terms, 7 questions (3 scenarios), 17 cards, exercise 3 (materialized stages vs one Spark job, join plans,
+  nondeterministic recomputation, PageRank as supersteps), 4 resources opened on 2026-12-07 (RDD and Pregel papers,
+  COST, Spark SQL tuning). Module complete: 30 terms, 25 questions (36% scenarios), 50 cards, 3 exercises,
+  8 resources + 1 todo (GNU sort manual: HTTP 429).
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; the 10.4 diagram was redrawn after the browser
+  check (Mermaid put the two subgraphs side by side, too small to read).
+- **Next:** C11a (Chapter 11, Stream Processing).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · C10a Chapter 10: Unix tools and MapReduce
 - **Done:** sections 10.1 (Part III introduction on systems of record and derived data, online/batch/stream systems,
   log analysis with Unix tools, sort versus hash aggregation, the Unix philosophy; pp. 385–388, 389–397), 10.2 (HDFS,
