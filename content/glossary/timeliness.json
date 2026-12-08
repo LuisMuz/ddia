@@ -1,0 +1,11 @@
+{
+  "slug": "timeliness",
+  "term": "Timeliness",
+  "aliases": [],
+  "definition": "The property that users observe the system in an up-to-date state. Violations, such as stale reads, are temporary and resolve if you wait and retry. Linearizability is a strong form of it.",
+  "related": [
+    "integrity",
+    "linearizability"
+  ],
+  "first_section": "ch12.s05"
+}

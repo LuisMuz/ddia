@@ -1,0 +1,12 @@
+{
+  "slug": "purpose-limitation",
+  "term": "Purpose limitation",
+  "aliases": [
+    "Data minimization"
+  ],
+  "definition": "The data protection principle that personal data is collected for specified, explicit and legitimate purposes, not used incompatibly with them, and limited to what is adequate and relevant for those purposes.",
+  "related": [
+    "privacy"
+  ],
+  "first_section": "ch12.s06"
+}

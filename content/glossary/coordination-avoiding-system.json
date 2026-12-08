@@ -1,0 +1,14 @@
+{
+  "slug": "coordination-avoiding-system",
+  "term": "Coordination-avoiding system",
+  "aliases": [
+    "Coordination avoidance"
+  ],
+  "definition": "A data system that keeps strong integrity without synchronous coordination, using exactly-once dataflow and constraints checked after the fact, so it performs well and stays available, for example across datacentres, at the cost of timeliness.",
+  "related": [
+    "integrity",
+    "timeliness",
+    "compensating-transaction"
+  ],
+  "first_section": "ch12.s05"
+}

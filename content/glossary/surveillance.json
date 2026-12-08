@@ -1,0 +1,10 @@
+{
+  "slug": "surveillance",
+  "term": "Surveillance",
+  "aliases": [],
+  "definition": "Tracking people's behaviour as a side effect of using a service, mainly to serve others such as advertisers, and keeping detailed profiles. The author argues much ad-funded data collection fits this description.",
+  "related": [
+    "privacy"
+  ],
+  "first_section": "ch12.s06"
+}

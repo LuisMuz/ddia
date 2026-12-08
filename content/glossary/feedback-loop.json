@@ -1,0 +1,13 @@
+{
+  "slug": "feedback-loop",
+  "term": "Feedback loop",
+  "aliases": [
+    "Self-reinforcing feedback loop"
+  ],
+  "definition": "A cycle in which a system's predictions change the situation they predict, reinforcing themselves, such as a lower credit score making it harder to find work, which lowers the score further.",
+  "related": [
+    "predictive-analytics",
+    "systems-thinking"
+  ],
+  "first_section": "ch12.s06"
+}

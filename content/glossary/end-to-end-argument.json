@@ -1,0 +1,11 @@
+{
+  "slug": "end-to-end-argument",
+  "term": "End-to-end argument",
+  "aliases": [],
+  "definition": "The principle (Saltzer, Reed and Clark, 1984) that some functions, such as duplicate suppression, integrity checking and encryption, can be implemented completely only by the endpoints of a communication. Lower layers can provide partial versions that help performance.",
+  "related": [
+    "operation-identifier",
+    "idempotence"
+  ],
+  "first_section": "ch12.s04"
+}

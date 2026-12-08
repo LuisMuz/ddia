@@ -1,0 +1,10 @@
+{
+  "slug": "predictive-analytics",
+  "term": "Predictive analytics",
+  "aliases": [],
+  "definition": "Using data analysis and machine learning to predict individuals' future behaviour, such as default, reoffending or insurance claims, and to make automated decisions about them.",
+  "related": [
+    "feedback-loop"
+  ],
+  "first_section": "ch12.s06"
+}

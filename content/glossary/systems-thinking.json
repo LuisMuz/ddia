@@ -1,0 +1,10 @@
+{
+  "slug": "systems-thinking",
+  "term": "Systems thinking",
+  "aliases": [],
+  "definition": "Analysing a whole system, including the people who interact with it rather than only the software, to foresee consequences such as feedback loops and whether it amplifies or reduces inequality.",
+  "related": [
+    "feedback-loop"
+  ],
+  "first_section": "ch12.s06"
+}
