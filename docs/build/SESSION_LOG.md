@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C11a Chapter 11: event streams, CDC, event sourcing
+- **Done:** sections 11.1 (chapter introduction, messaging systems, direct messaging, brokers, acknowledgments,
+  partitioned logs, offsets, retention and replay; pp. 439–451), 11.2 (databases and streams, dual writes, change data
+  capture, initial snapshots, log compaction, change stream APIs; pp. 451–457) and 11.3 (event sourcing, commands
+  versus events, state and immutability, CQRS, concurrency control, limits of immutability; pp. 457–464). 15 terms,
+  16 questions (5 scenarios), 26 cards, 2 exercises (RabbitMQ versus Kafka; dual writes to Debezium CDC and an
+  event-sourced cart), 4 resources opened on 2026-12-07 plus 1 in `resources_todo` (Kafka design docs: redirect stub).
+  Module stays `stub` until C11b.
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; all three diagrams render at 79% scale or more.
+- **Next:** C11b, sections 11.4–11.5 (processing streams, time, joins, fault tolerance; pp. 464–479).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · C10b Chapter 10: beyond MapReduce (module complete)
 - **Done:** section 10.4 (materialization of intermediate state, dataflow engines, recomputation from lineage and
   determinism, Pregel and iterative graph processing, declarative high-level APIs, chapter summary; pp. 419–431).

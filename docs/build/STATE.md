@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 28 / 39
-- **Next unit:** C11a
+- **Units done:** 29 / 39
+- **Next unit:** C11b
 
 ## Checkpoints
 
@@ -48,7 +48,7 @@
 | [x] | C | 2 | Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2 |  | done | C09c |
 | [x] | C10a | 2 | Ch 10 Batch — Unix tools, MapReduce | 391–419 | done | C |
 | [x] | C10b | 2 | Ch 10 Batch — beyond MapReduce | 419–430 | done | C10a |
-| [ ] | C11a | 2 | Ch 11 Streams — event streams, CDC, event sourcing | 440–464 | pending | C10b |
+| [x] | C11a | 2 | Ch 11 Streams — event streams, CDC, event sourcing | 440–464 | done | C10b |
 | [ ] | C11b | 2 | Ch 11 Streams — processing streams, joins, fault tolerance | 464–480 | pending | C11a |
 | [ ] | C12a | 2 | Ch 12 Future — data integration, unbundling databases | 490–515 | pending | C11b |
 | [ ] | C12b | 2 | Ch 12 Future — correctness, integrity, doing the right thing | 515–544 | pending | C12a |

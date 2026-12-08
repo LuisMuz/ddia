@@ -1579,7 +1579,7 @@
       "id": "C11a",
       "phase": 2,
       "title": "Ch 11 Streams — event streams, CDC, event sourcing",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C10b"
       ],
@@ -1623,17 +1623,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (4 + 1 todo). Next: validate and browser check.",
+      "resume_note": "C11a done. Next: C11b, sections 11.4-11.5 (pp. 464-479), then finalize the chapter 11 module; 4 resource slots left.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 11.1-11.3 (pp. 439-464): 15 terms, 16 questions (5 scenarios), 26 cards, 2 exercises, 4 verified resources + 1 todo. validate --strict 0/0; make test 111 + 32 passed; three diagrams checked in the browser."
     },
     {
       "id": "C11b",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C11a",
+  "next_unit": "C11b",
   "totals": {
     "units": 39,
-    "done": 28
+    "done": 29
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
