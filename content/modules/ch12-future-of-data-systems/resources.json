@@ -1,0 +1,61 @@
+{
+  "resources": [
+    {
+      "title": "Questioning the Lambda Architecture (Jay Kreps, 2014)",
+      "url": "https://www.oreilly.com/radar/questioning-the-lambda-architecture/",
+      "kind": "article",
+      "why": "The case against maintaining separate batch and stream code, and the alternative of reprocessing by replaying a retained log through the same stream job.",
+      "section_refs": [
+        "ch12.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Apache Beam Programming Guide",
+      "url": "https://beam.apache.org/documentation/programming-guide/",
+      "kind": "docs",
+      "why": "One pipeline model for batch and streaming, with event-time windowing and triggers, runnable on Flink, Spark or Google Cloud Dataflow.",
+      "section_refs": [
+        "ch12.s01"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "postgres_fdw (PostgreSQL documentation)",
+      "url": "https://www.postgresql.org/docs/current/postgres-fdw.html",
+      "kind": "docs",
+      "why": "A concrete federated query interface: foreign tables that let one PostgreSQL server query and modify data on another.",
+      "section_refs": [
+        "ch12.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Differential Dataflow (TimelyDataflow project)",
+      "url": "https://github.com/TimelyDataflow/differential-dataflow",
+      "kind": "docs",
+      "why": "The research system the author cites for incrementally maintained views: operators such as join, reduce and iterate update only the outputs affected by input changes.",
+      "section_refs": [
+        "ch12.s02",
+        "ch12.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "The Log: What every software engineer should know about real-time data's unifying abstraction",
+      "kind": "article",
+      "author": "Jay Kreps",
+      "why": "The essay that coined unbundling: logs as the backbone for data integration and derived views (sections 12.1 and 12.2).",
+      "note": "The LinkedIn engineering URL returned 404 on 2026-12-07; find the current location and verify."
+    },
+    {
+      "title": "Local-first software: You own your data, in spite of the cloud",
+      "kind": "article",
+      "author": "Ink & Switch",
+      "why": "Offline-first applications that keep a local replica and sync in the background (section 12.3).",
+      "note": "inkandswitch.com/local-first/ returned an empty page to the fetcher on 2026-12-07; recheck."
+    }
+  ]
+}
