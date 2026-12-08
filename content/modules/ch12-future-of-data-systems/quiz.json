@@ -252,5 +252,265 @@
       "materialized-view"
     ],
     "difficulty": 2
+  },
+  {
+    "id": "ch12.q16",
+    "type": "single",
+    "prompt": "A client sends COMMIT for a transfer, then its connection times out before the reply. It reconnects and retries the same transaction. What can go wrong?",
+    "options": [
+      "Nothing: TCP suppresses the duplicate",
+      "The transfer may be applied twice",
+      "The database will deadlock",
+      "The second attempt always aborts"
+    ],
+    "answer": 1,
+    "explanation": "The first attempt may have committed; the retry is a new transaction outside TCP's duplicate suppression, so the money may move twice.",
+    "section_ref": "ch12.s04",
+    "concepts": [
+      "idempotence",
+      "end-to-end-argument"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q17",
+    "type": "multi",
+    "prompt": "Which mechanisms on their own cannot stop a user's resubmitted form from executing twice?",
+    "options": [
+      "TCP sequence numbers",
+      "Serializable transactions",
+      "Two-phase commit between the server and the database",
+      "A client-generated operation ID checked by a unique constraint"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "TCP, per-connection transactions and 2PC each work only within their own hop; only an ID generated at the client and checked at the database spans the whole path.",
+    "section_ref": "ch12.s04",
+    "concepts": [
+      "end-to-end-argument",
+      "operation-identifier"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q18",
+    "type": "scenario",
+    "prompt": "A payments page sometimes charges customers twice when they click Pay again after a timeout on a mobile network. The backend uses serializable PostgreSQL transactions. Explain why they do not help and design a fix.",
+    "answer": "The second click sends a new HTTP POST, which the server treats as a new request and the database as a new, independent transaction, so serializability does not detect the duplicate: duplicate suppression must be end to end. Fix: generate an operation ID in the client when the payment form is created (a UUID in a hidden field, or an idempotency key header), send it with every attempt, and store it in a requests table with a UNIQUE constraint, inserting it in the same transaction as the charge. A retry fails the insert and the transaction aborts, so the server returns the result of the first attempt. The same ID should be passed to the payment provider as its idempotency key, so every hop deduplicates.",
+    "explanation": "Only an ID passed from the client to the database makes the operation idempotent end to end.",
+    "section_ref": "ch12.s04",
+    "concepts": [
+      "end-to-end-argument",
+      "operation-identifier"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q19",
+    "type": "single",
+    "prompt": "How does a log-based system decide which of several concurrent requests for the same username wins?",
+    "options": [
+      "Each replica accepts the first request it sees",
+      "The client with the lowest latency wins",
+      "Requests are partitioned by username and processed in log order by one thread",
+      "A two-phase commit across all partitions"
+    ],
+    "answer": 2,
+    "explanation": "Requests are partitioned by hash of the username, and one processor reads each partition sequentially, so the first request in the log wins.",
+    "section_ref": "ch12.s04",
+    "concepts": [
+      "total-order-broadcast",
+      "consensus"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q20",
+    "type": "scenario",
+    "prompt": "Design a money transfer between accounts on different partitions that applies each transfer exactly once to both accounts despite crashes, without two-phase commit.",
+    "answer": "The client assigns a unique request ID and appends a single transfer request message to a log partitioned by request ID; this one append is atomic. A stream processor reads the requests and deterministically emits a debit instruction to the payer's partition and a credit instruction to the payee's partition, each carrying the request ID. Processors on those partitions apply instructions and deduplicate by request ID. If the first processor crashes, it resumes from its checkpoint and may emit the same instructions again, which are removed downstream. To prevent overdrafts, a processor partitioned by payer account validates balances before a request is admitted to the log. The result is applied exactly once to both accounts without atomic commit, but it is asynchronous: clients that need the result wait on an output stream.",
+    "explanation": "Log the request once, derive the other changes deterministically, and deduplicate by request ID.",
+    "section_ref": "ch12.s04",
+    "concepts": [
+      "operation-identifier",
+      "idempotence",
+      "atomic-commit"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch12.q21",
+    "type": "true_false",
+    "prompt": "Asynchronous multi-leader replication can enforce a uniqueness constraint immediately as long as each leader checks its own data.",
+    "answer": false,
+    "explanation": "Two leaders can concurrently accept conflicting writes; rejecting violations immediately requires synchronous coordination.",
+    "section_ref": "ch12.s04",
+    "concepts": [
+      "multi-leader-replication",
+      "consensus"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q22",
+    "type": "single",
+    "prompt": "A credit card transaction from an hour ago is not yet on your statement. Which property is affected, and how serious is it?",
+    "options": [
+      "Timeliness: temporary and expected",
+      "Integrity: permanent corruption",
+      "Both: the statement is corrupt",
+      "Neither: statements are not data"
+    ],
+    "answer": 0,
+    "explanation": "That is a timeliness lag, which resolves itself; a statement whose totals do not add up would be an integrity violation.",
+    "section_ref": "ch12.s05",
+    "concepts": [
+      "timeliness",
+      "integrity"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q23",
+    "type": "multi",
+    "prompt": "Which mechanisms let stream processing systems preserve integrity without atomic commit?",
+    "options": [
+      "Representing each write as a single atomically written message",
+      "Deriving other state with deterministic functions",
+      "Passing a client-generated request ID through every stage",
+      "Keeping messages immutable so derived data can be reprocessed"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "All four combine: one atomic message per write, deterministic derivation, end-to-end request IDs, and immutable, reprocessable events.",
+    "section_ref": "ch12.s05",
+    "concepts": [
+      "integrity",
+      "exactly-once-semantics"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q24",
+    "type": "scenario",
+    "prompt": "An online ticket seller uses a single global lock to guarantee no seat is ever sold twice, and it suffers outages during peak sales. Product managers suggest relaxing the guarantee. Analyse the options with timeliness, integrity and apologies.",
+    "answer": "The lock gives timeliness in enforcing the constraint but costs availability, and outages also cause apologies (lost sales, angry customers). Options: partition seats by event or section and decide each partition in log order (keeping strict uniqueness with less coordination); or accept orders optimistically and check afterwards, compensating the rare double sale with a refund, upgrade or alternative seat, as airlines do with overbooking. Either way integrity must hold: no lost orders, no payment taken without a ticket or refund. Keep synchronous checks only where recovery is impossible or very expensive (for example a sold-out final). The goal is the sweet spot between apologies for inconsistencies and apologies for outages; zero apologies is not achievable.",
+    "explanation": "Weigh the cost of apologies against the cost of coordination; integrity is never optional.",
+    "section_ref": "ch12.s05",
+    "concepts": [
+      "timeliness",
+      "integrity",
+      "compensating-transaction",
+      "coordination-avoiding-system"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch12.q25",
+    "type": "single",
+    "prompt": "Why do HDFS and Amazon S3 continually read back stored files and compare them with replicas?",
+    "options": [
+      "To balance load across disks",
+      "To compress old files",
+      "To refresh caches",
+      "To detect silent corruption before every copy is lost"
+    ],
+    "answer": 3,
+    "explanation": "Disks can silently corrupt data; reading and comparing detects corruption early so it can be repaired from a good copy.",
+    "section_ref": "ch12.s05",
+    "concepts": [
+      "auditing",
+      "integrity"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q26",
+    "type": "single",
+    "prompt": "What does a Merkle tree make efficient?",
+    "options": [
+      "Proving that a record belongs to a dataset",
+      "Sorting records by key",
+      "Reaching consensus without hashing",
+      "Compressing records"
+    ],
+    "answer": 0,
+    "explanation": "A tree of hashes lets you prove a record is part of a dataset with a short proof checked against the root hash.",
+    "section_ref": "ch12.s05",
+    "concepts": [
+      "merkle-tree",
+      "auditing"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q27",
+    "type": "single",
+    "prompt": "A loan model never sees applicants' ethnicity but rejects one ethnic group far more often. What is the most likely explanation?",
+    "options": [
+      "Random chance",
+      "Proxy features correlated with ethnicity carry the historical bias",
+      "The model is overfitting to noise",
+      "Ethnicity leaked through the user interface"
+    ],
+    "answer": 1,
+    "explanation": "Other features, such as postcode, act as proxies for the protected trait, and the model learned the bias in its historical data.",
+    "section_ref": "ch12.s06",
+    "concepts": [
+      "predictive-analytics"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q28",
+    "type": "true_false",
+    "prompt": "Privacy means keeping personal information secret.",
+    "answer": false,
+    "explanation": "Privacy is the freedom to decide what to reveal to whom: a decision right, not secrecy.",
+    "section_ref": "ch12.s06",
+    "concepts": [
+      "privacy"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q29",
+    "type": "scenario",
+    "prompt": "Your team proposes keeping every user's location history forever because \"storage is cheap and it might be useful\". Using the chapter's arguments, explain the risks and propose engineering safeguards.",
+    "answer": "Data is a liability as well as an asset: it can be breached, leaked by insiders, demanded by governments, sold if the company fails, or misused by future management, and location data is highly revealing. Collecting it for unspecified future uses also conflicts with purpose limitation and data minimization in data protection law (GDPR), and users cannot meaningfully consent to uses they do not know about. Safeguards: collect location only for a stated purpose and at the needed precision, set retention limits and purge or aggregate data when it is no longer needed (TTLs, lifecycle rules), support deletion even in immutable logs and backups (for example crypto-shredding with per-user keys), restrict access cryptographically rather than only by policy, and explain clearly to users what is collected and why.",
+    "explanation": "Collect less, keep it briefly, and enforce access cryptographically.",
+    "section_ref": "ch12.s06",
+    "concepts": [
+      "privacy",
+      "purpose-limitation",
+      "surveillance"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q30",
+    "type": "single",
+    "prompt": "Employers check credit scores; a worker hit by misfortune misses bills, cannot get hired, and sinks further. What is this an example of?",
+    "options": [
+      "An echo chamber",
+      "Purpose limitation",
+      "A self-reinforcing feedback loop",
+      "A Byzantine fault"
+    ],
+    "answer": 2,
+    "explanation": "A self-reinforcing feedback loop: the prediction worsens the situation that feeds the next prediction.",
+    "section_ref": "ch12.s06",
+    "concepts": [
+      "feedback-loop",
+      "systems-thinking"
+    ],
+    "difficulty": 1
   }
 ]
