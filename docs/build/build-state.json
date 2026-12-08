@@ -1874,14 +1874,14 @@
         },
         {
           "name": "related",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
           "status": "pending"
         }
       ],
-      "resume_note": "dedupe and aliases done. Next: related links (287 one-way).",
+      "resume_note": "dedupe, aliases, related done. Next: validate and finish.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
