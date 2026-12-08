@@ -2,6 +2,17 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C11b Chapter 11: time, joins, fault tolerance (module complete)
+- **Done:** sections 11.4 (uses of stream processing, CEP, analytics, materialized views, search on streams, event
+  versus processing time, stragglers, device clocks, window types; pp. 464–472) and 11.5 (stream-stream, stream-table
+  and table-table joins, time dependence and slowly changing dimensions, microbatching, checkpointing, atomic commit,
+  idempotence, state recovery, chapter summary; pp. 472–481). 17 terms, 13 questions (4 scenarios), 26 cards,
+  exercise 3 (event-time windows, stream joins, effectively-once writes), 4 resources opened on 2026-12-07. Module
+  complete: 32 terms, 29 questions (31% scenarios), 52 cards, 3 exercises, 8 resources + 1 todo.
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; both new diagrams render at 90% scale.
+- **Next:** C12a (Chapter 12, The Future of Data Systems).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · C11a Chapter 11: event streams, CDC, event sourcing
 - **Done:** sections 11.1 (chapter introduction, messaging systems, direct messaging, brokers, acknowledgments,
   partitioned logs, offsets, retention and replay; pp. 439–451), 11.2 (databases and streams, dual writes, change data

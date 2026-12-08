@@ -1639,7 +1639,7 @@
       "id": "C11b",
       "phase": 2,
       "title": "Ch 11 Streams — processing streams, joins, fault tolerance",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C11a"
       ],
@@ -1682,21 +1682,21 @@
         },
         {
           "name": "module-meta",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (8 + 1 todo). Next: browser check and finish.",
+      "resume_note": "C11b done; chapter 11 module complete. Next: C12a (Chapter 12, The Future of Data Systems).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 11.4-11.5 (pp. 464-481) and chapter 11 finalized: 32 terms, 29 questions (9 scenarios, 31%), 52 cards, 3 exercises, 8 verified resources + 1 todo. validate --strict 0/0; make test 111 + 32 passed; all five diagrams checked in the browser."
     },
     {
       "id": "C12a",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C11b",
+  "next_unit": "C12a",
   "totals": {
     "units": 39,
-    "done": 29
+    "done": 30
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
