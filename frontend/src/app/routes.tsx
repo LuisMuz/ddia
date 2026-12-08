@@ -6,6 +6,7 @@ import { CourseMapPage } from "../features/map/CourseMapPage";
 import { ModulePage } from "../features/module/ModulePage";
 import { QuizPage } from "../features/quiz/QuizPage";
 import { ReaderPage } from "../features/reader/ReaderPage";
+import { ReviewPage } from "../features/review/ReviewPage";
 import { SearchPage } from "../features/search/SearchPage";
 import { SurveyPage } from "../features/survey/SurveyPage";
 import { AppShell } from "./AppShell";
@@ -23,6 +24,7 @@ export const routes: RouteObject[] = [
       { path: "modules/:moduleId", element: <ModulePage /> },
       { path: "read/:sectionId", element: <ReaderPage /> },
       { path: "quiz/:moduleId", element: <QuizPage /> },
+      { path: "review", element: <ReviewPage /> },
       { path: "glossary", element: <GlossaryPage /> },
       { path: "glossary/:slug", element: <TermPage /> },
       { path: "search", element: <SearchPage /> },

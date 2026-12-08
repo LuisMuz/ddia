@@ -10,12 +10,20 @@ import {
 } from "react-router";
 
 import { RouteGlyph } from "../components/RouteGlyph";
+import { useDashboard } from "../hooks/api";
 
 const NAV = [
   { to: "/", label: "Chart", end: true },
+  { to: "/review", label: "Review", end: false },
   { to: "/survey", label: "Survey", end: false },
   { to: "/glossary", label: "Glossary", end: false },
 ] as const;
+
+/** Cards waiting in the review queue (due plus today's new cards), shown beside "Review" in the header. */
+function useWaitingCards(): number {
+  const review = useDashboard().data?.review;
+  return review ? review.due + review.new : 0;
+}
 
 function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -86,6 +94,7 @@ function SearchBox() {
 }
 
 export function AppShell() {
+  const waiting = useWaitingCards();
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -107,6 +116,11 @@ export function AppShell() {
                   <NavLink
                     to={item.to}
                     end={item.end}
+                    aria-label={
+                      item.to === "/review" && waiting > 0
+                        ? `Review, ${String(waiting)} ${waiting === 1 ? "card" : "cards"} waiting`
+                        : undefined
+                    }
                     className={({ isActive }) =>
                       `inline-block border-b-2 py-1 text-[0.95rem] ${
                         isActive
@@ -116,6 +130,14 @@ export function AppShell() {
                     }
                   >
                     {item.label}
+                    {item.to === "/review" && waiting > 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="ml-1.5 text-sm font-normal text-ink-soft tabular-nums"
+                      >
+                        {waiting}
+                      </span>
+                    )}
                   </NavLink>
                 </li>
               ))}

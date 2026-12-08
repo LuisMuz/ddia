@@ -9,6 +9,7 @@ export const queryKeys = {
   attempts: (moduleId: string) => ["attempts", moduleId] as const,
   note: (sectionId: string) => ["note", sectionId] as const,
   dashboard: ["dashboard"] as const,
+  review: ["review"] as const,
 };
 
 /** Everything that shows learner state; invalidated after any learner write. */

@@ -233,3 +233,19 @@
 .prose-read details[open] > summary {
   margin-bottom: 0.4rem;
 }
+
+/* Review: the answer unfolds downward from the fold line when the learner asks for it (motion that answers an action). */
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-70deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.unfold {
+  transform-origin: top;
+  animation: unfold 220ms ease-out;
+}

@@ -8,7 +8,7 @@ import {
 } from "@tanstack/react-query";
 
 import { api, unwrap } from "../api/client";
-import type { AnswerIn, ExportFile, ProgressStatus, SearchKind } from "../api/types";
+import type { AnswerIn, ExportFile, ProgressStatus, ReviewGrade, SearchKind } from "../api/types";
 import { learnerStateKeys, queryKeys } from "./queryKeys";
 
 function invalidateLearnerState(client: QueryClient): Promise<unknown> {
@@ -153,6 +153,20 @@ export function useSaveNote(sectionId: string) {
 
 export function useDashboard() {
   return useQuery({ queryKey: queryKeys.dashboard, queryFn: () => unwrap(api.GET("/api/dashboard")) });
+}
+
+export function useReviewQueue() {
+  return useQuery({ queryKey: queryKeys.review, queryFn: () => unwrap(api.GET("/api/review/due")) });
+}
+
+/** Record one review. The session keeps its own card list, so only the dashboard is refreshed here. */
+export function useReviewCard() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ cardId, grade }: { cardId: string; grade: ReviewGrade }) =>
+      unwrap(api.POST("/api/review/{card_id}", { params: { path: { card_id: cardId } }, body: { grade } })),
+    onSuccess: () => client.invalidateQueries({ queryKey: queryKeys.dashboard }),
+  });
 }
 
 export function useExport() {
