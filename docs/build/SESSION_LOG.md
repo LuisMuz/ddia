@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C12a Chapter 12: data integration, unbundling, derived state
+- **Done:** sections 12.1 (data integration, ordering writes through one log, derived data versus distributed
+  transactions, limits of total order, causality, reprocessing, lambda versus unified processing; pp. 489–499), 12.2
+  (unbundling databases, federation versus unbundling, designing around dataflow, stream processors versus services;
+  pp. 499–509) and 12.3 (write and read paths, offline-first clients, pushing changes, reads as events; pp. 509–515).
+  9 terms, 15 questions (5 scenarios), 21 cards, 2 exercises, 4 resources opened on 2026-12-07.
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; the three diagrams render, and 12.3 was cut from
+  822 to 544 px wide so it shows at full size.
+- **Next:** C12b (sections 12.4–12.6; finalizes the chapter 12 module).
+- **Open questions:** the Checkpoint A review request is still open. resources_todo has Kreps's "The Log" (404) and
+  Ink & Switch's local-first essay (empty page).
+
 ## 2026-12-07 · C11b Chapter 11: time, joins, fault tolerance (module complete)
 - **Done:** sections 11.4 (uses of stream processing, CEP, analytics, materialized views, search on streams, event
   versus processing time, stragglers, device clocks, window types; pp. 464–472) and 11.5 (stream-stream, stream-table

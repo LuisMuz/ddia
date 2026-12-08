@@ -1702,7 +1702,7 @@
       "id": "C12a",
       "phase": 2,
       "title": "Ch 12 Future — data integration, unbundling databases",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C11b"
       ],
@@ -1746,17 +1746,17 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "resources done (4 + 2 todo). Next: browser check and finish.",
+      "resume_note": "C12a done: sections 12.1-12.3. Next: C12b (sections 12.4-12.6, finalizes ch12: summary, objectives, content_status, one more exercise, more resources).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 12.1-12.3 (pp. 489-515): 9 terms, 15 questions (5 scenarios, 33%), 21 cards, 2 exercises, 4 verified resources + 2 todo. validate --strict 0/0; make test 111 + 32 passed; three diagrams checked in the browser (12.3 resized)."
     },
     {
       "id": "C12b",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C12a",
+  "next_unit": "C12b",
   "totals": {
     "units": 39,
-    "done": 30
+    "done": 31
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
