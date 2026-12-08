@@ -1457,7 +1457,7 @@
       "id": "C10a",
       "phase": 2,
       "title": "Ch 10 Batch — Unix tools, MapReduce",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C"
       ],
@@ -1505,13 +1505,13 @@
         },
         {
           "name": "self-review",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "validated: strict 0/0, make test passed, diagrams checked in the browser. Next: self-review and finish.",
+      "resume_note": "C10a done. Next: C10b, section 10.4 Beyond MapReduce (pp. 419-430), then finalize the chapter 10 module (summary, objectives, prerequisites, content_status complete); 4 resource slots left.",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Sections 10.1-10.3 (pp. 385-419): 21 terms, 18 questions (6 scenarios), 33 cards, 2 exercises, 4 verified resources + 1 todo. validate --strict 0/0; make test 111 + 32 passed; three diagrams checked in the browser."
     },
     {
       "id": "C10b",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "C10a",
+  "next_unit": "C10b",
   "totals": {
     "units": 39,
-    "done": 26
+    "done": 27
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 26 / 39
-- **Next unit:** C10a
+- **Units done:** 27 / 39
+- **Next unit:** C10b
 
 ## Checkpoints
 
@@ -46,7 +46,7 @@
 | [x] | C09c | 2 | Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination | 352–374 | done | C09b |
 | [x] | F-diagram-zoom | 3 | Framework: open a diagram in a zoomable modal from a button in its corner (user feedback: large diagrams render with tiny text) |  | done | C09c |
 | [x] | C | 2 | Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2 |  | done | C09c |
-| [ ] | C10a | 2 | Ch 10 Batch — Unix tools, MapReduce | 391–419 | pending | C |
+| [x] | C10a | 2 | Ch 10 Batch — Unix tools, MapReduce | 391–419 | done | C |
 | [ ] | C10b | 2 | Ch 10 Batch — beyond MapReduce | 419–430 | pending | C10a |
 | [ ] | C11a | 2 | Ch 11 Streams — event streams, CDC, event sourcing | 440–464 | pending | C10b |
 | [ ] | C11b | 2 | Ch 11 Streams — processing streams, joins, fault tolerance | 464–480 | pending | C11a |

@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · C10a Chapter 10: Unix tools and MapReduce
+- **Done:** sections 10.1 (Part III introduction on systems of record and derived data, online/batch/stream systems,
+  log analysis with Unix tools, sort versus hash aggregation, the Unix philosophy; pp. 385–388, 389–397), 10.2 (HDFS,
+  MapReduce execution and workflows, reduce-side sort-merge joins, grouping, skew, map-side joins; pp. 397–411) and
+  10.3 (search indexes and key-value stores as outputs, human fault tolerance, Hadoop versus MPP databases,
+  preemption; pp. 411–419). 21 terms, 18 questions (6 scenarios), 33 cards, 2 exercises (sort versus hash under
+  memory limits; mini MapReduce with joins, a hot key and versioned outputs), 4 resources opened on 2026-12-07 plus
+  1 in `resources_todo` (GNU sort manual: HTTP 429). Module stays `stub` until C10b.
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; all three diagrams render near natural size
+  (the pipeline and join diagrams were regrouped after the browser check).
+- **Next:** C10b, section 10.4 (Beyond MapReduce; pp. 419–430), then finalize the module.
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · Checkpoint C: Part II complete
 - **Done:** cross-linked Part II: 77 first mentions, per section, of terms defined in another Part II chapter now
   link to their glossary entries (for example clock skew in chapter 5, two-phase commit in chapter 7, snapshot
