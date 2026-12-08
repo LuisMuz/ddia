@@ -170,6 +170,43 @@ class TermDetail(TermSummary):
     question_count: int
 
 
+# --------------------------------------------------------------------------- concept map
+
+
+class ConceptChapter(ApiModel):
+    """A chapter row on the concept map, with the chapters it builds on."""
+
+    id: str
+    number: int
+    title: str
+    part_number: int
+    part_title: str
+    prerequisites: list[str]
+    available: bool = Field(description="True when the chapter's content is written")
+
+
+class ConceptNode(ApiModel):
+    slug: str
+    term: str
+    definition: str
+    module_id: str
+    first_section: str
+    position: int = Field(description="Course order of the section that introduces the term (0-based)")
+    score: float | None = Field(description="Concept mastery 0-1; null until the concept has been practised")
+    observations: int
+
+
+class ConceptEdge(ApiModel):
+    source: str
+    target: str
+
+
+class ConceptGraph(ApiModel):
+    chapters: list[ConceptChapter]
+    terms: list[ConceptNode] = Field(description="Every glossary term, in course order")
+    edges: list[ConceptEdge] = Field(description="Related-term links, one per pair")
+
+
 # --------------------------------------------------------------------------- search
 
 

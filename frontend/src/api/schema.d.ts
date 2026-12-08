@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/concepts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Concept Graph */
+        get: operations["getConceptGraph"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/course": {
         parameters: {
             query?: never;
@@ -412,6 +429,51 @@ export interface components {
              */
             submitted_at: string;
         };
+        /**
+         * ConceptChapter
+         * @description A chapter row on the concept map, with the chapters it builds on.
+         */
+        ConceptChapter: {
+            /**
+             * Available
+             * @description True when the chapter's content is written
+             */
+            available: boolean;
+            /** Id */
+            id: string;
+            /** Number */
+            number: number;
+            /** Part Number */
+            part_number: number;
+            /** Part Title */
+            part_title: string;
+            /** Prerequisites */
+            prerequisites: string[];
+            /** Title */
+            title: string;
+        };
+        /** ConceptEdge */
+        ConceptEdge: {
+            /** Source */
+            source: string;
+            /** Target */
+            target: string;
+        };
+        /** ConceptGraph */
+        ConceptGraph: {
+            /** Chapters */
+            chapters: components["schemas"]["ConceptChapter"][];
+            /**
+             * Edges
+             * @description Related-term links, one per pair
+             */
+            edges: components["schemas"]["ConceptEdge"][];
+            /**
+             * Terms
+             * @description Every glossary term, in course order
+             */
+            terms: components["schemas"]["ConceptNode"][];
+        };
         /** ConceptMastery */
         ConceptMastery: {
             /**
@@ -434,6 +496,31 @@ export interface components {
              * @description Where the concept is first taught
              */
             section_id: string | null;
+            /** Slug */
+            slug: string;
+            /** Term */
+            term: string;
+        };
+        /** ConceptNode */
+        ConceptNode: {
+            /** Definition */
+            definition: string;
+            /** First Section */
+            first_section: string;
+            /** Module Id */
+            module_id: string;
+            /** Observations */
+            observations: number;
+            /**
+             * Position
+             * @description Course order of the section that introduces the term (0-based)
+             */
+            position: number;
+            /**
+             * Score
+             * @description Concept mastery 0-1; null until the concept has been practised
+             */
+            score: number | null;
             /** Slug */
             slug: string;
             /** Term */
@@ -1228,6 +1315,26 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getConceptGraph: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConceptGraph"];
+                };
+            };
+        };
+    };
     getCourse: {
         parameters: {
             query?: never;

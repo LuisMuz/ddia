@@ -274,6 +274,106 @@
         "title": "AttemptOut",
         "type": "object"
       },
+      "ConceptChapter": {
+        "description": "A chapter row on the concept map, with the chapters it builds on.",
+        "properties": {
+          "available": {
+            "description": "True when the chapter's content is written",
+            "title": "Available",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "part_number": {
+            "title": "Part Number",
+            "type": "integer"
+          },
+          "part_title": {
+            "title": "Part Title",
+            "type": "string"
+          },
+          "prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Prerequisites",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "title",
+          "part_number",
+          "part_title",
+          "prerequisites",
+          "available"
+        ],
+        "title": "ConceptChapter",
+        "type": "object"
+      },
+      "ConceptEdge": {
+        "properties": {
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target"
+        ],
+        "title": "ConceptEdge",
+        "type": "object"
+      },
+      "ConceptGraph": {
+        "properties": {
+          "chapters": {
+            "items": {
+              "$ref": "#/components/schemas/ConceptChapter"
+            },
+            "title": "Chapters",
+            "type": "array"
+          },
+          "edges": {
+            "description": "Related-term links, one per pair",
+            "items": {
+              "$ref": "#/components/schemas/ConceptEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "terms": {
+            "description": "Every glossary term, in course order",
+            "items": {
+              "$ref": "#/components/schemas/ConceptNode"
+            },
+            "title": "Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "chapters",
+          "terms",
+          "edges"
+        ],
+        "title": "ConceptGraph",
+        "type": "object"
+      },
       "ConceptMastery": {
         "properties": {
           "last_seen_at": {
@@ -321,6 +421,63 @@
           "section_id"
         ],
         "title": "ConceptMastery",
+        "type": "object"
+      },
+      "ConceptNode": {
+        "properties": {
+          "definition": {
+            "title": "Definition",
+            "type": "string"
+          },
+          "first_section": {
+            "title": "First Section",
+            "type": "string"
+          },
+          "module_id": {
+            "title": "Module Id",
+            "type": "string"
+          },
+          "observations": {
+            "title": "Observations",
+            "type": "integer"
+          },
+          "position": {
+            "description": "Course order of the section that introduces the term (0-based)",
+            "title": "Position",
+            "type": "integer"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Concept mastery 0-1; null until the concept has been practised",
+            "title": "Score"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "term",
+          "definition",
+          "module_id",
+          "first_section",
+          "position",
+          "score",
+          "observations"
+        ],
+        "title": "ConceptNode",
         "type": "object"
       },
       "ConceptScore": {
@@ -2405,6 +2562,27 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/concepts": {
+      "get": {
+        "operationId": "getConceptGraph",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConceptGraph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Concept Graph",
+        "tags": [
+          "concepts"
+        ]
+      }
+    },
     "/api/course": {
       "get": {
         "description": "Parts, modules and sections, with the learner's status merged in.",
