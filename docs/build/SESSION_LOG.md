@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · Checkpoint C: Part II complete
+- **Done:** cross-linked Part II: 77 first mentions, per section, of terms defined in another Part II chapter now
+  link to their glossary entries (for example clock skew in chapter 5, two-phase commit in chapter 7, snapshot
+  isolation and write skew in chapter 9). Generic words such as leader, transaction and conflict stay unlinked.
+  24 glossary entries gained 27 cross-chapter related terms. README status updated. Tagged `v0.3-part2`.
+- **Verified:** `validate --strict` 0 errors, 0 warnings; `make test` 111 + 32 passed; lint clean; cross-chapter
+  links and term cards open in the browser (9.4).
+- **Next:** C10a (Chapter 10, Batch Processing).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · F-diagram-zoom Zoomable diagram modal (user feedback)
 - **Done:** user feedback said large diagrams render with tiny text. Every diagram now has an "Enlarge" button in its
   top-right corner (the figure gained top padding so the button does not cover it). It opens `DiagramZoom`, a native

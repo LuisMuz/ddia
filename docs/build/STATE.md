@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 25 / 39
-- **Next unit:** C
+- **Units done:** 26 / 39
+- **Next unit:** C10a
 
 ## Checkpoints
 
@@ -13,7 +13,7 @@
 | --- | --- | --- | --- | --- |
 | A | done | 2026-12-07 | v0.1-architecture | P1.4 |
 | B | done | 2026-12-07 | v0.2-part1 | P1.4, C02a, C02b, C03a, C03b, C04 |
-| C | pending |  | v0.3-part2 | C05a, C05b, C06, C07a, C07b, C08a, C08b, C09a, C09b, C09c |
+| C | done | 2026-12-07 | v0.3-part2 | C05a, C05b, C06, C07a, C07b, C08a, C08b, C09a, C09b, C09c |
 | D | pending |  | v0.4-part3 | C10a, C10b, C11a, C11b, C12a, C12b |
 
 ## Units
@@ -45,7 +45,7 @@
 | [x] | C09b | 2 | Ch 9 Consistency — ordering, causality, total order broadcast | 339–352 | done | C09a |
 | [x] | C09c | 2 | Ch 9 Consensus — 2PC, fault-tolerant consensus, coordination | 352–374 | done | C09b |
 | [x] | F-diagram-zoom | 3 | Framework: open a diagram in a zoomable modal from a button in its corner (user feedback: large diagrams render with tiny text) |  | done | C09c |
-| [ ] | C | 2 | Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2 |  | pending | C09c |
+| [x] | C | 2 | Checkpoint C: cross-link terms within Part II, validator clean across the part, tag v0.3-part2 |  | done | C09c |
 | [ ] | C10a | 2 | Ch 10 Batch — Unix tools, MapReduce | 391–419 | pending | C |
 | [ ] | C10b | 2 | Ch 10 Batch — beyond MapReduce | 419–430 | pending | C10a |
 | [ ] | C11a | 2 | Ch 11 Streams — event streams, CDC, event sourcing | 440–464 | pending | C10b |
