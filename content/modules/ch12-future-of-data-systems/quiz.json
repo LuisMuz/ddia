@@ -512,5 +512,19 @@
       "systems-thinking"
     ],
     "difficulty": 1
+  },
+  {
+    "id": "ch12.q31",
+    "type": "scenario",
+    "prompt": "A city plans a model that predicts which neighbourhoods need more police patrols, trained on past arrest records. Using the chapter's arguments, identify the risks and propose safeguards.",
+    "answer": "Arrest records reflect where police patrolled in the past, not only where crime happened, so historical bias is in the data; neighbourhood acts as a proxy for race and class. The model would send more patrols to the same areas, producing more arrests there, which retrain the model to send even more: a self-reinforcing feedback loop that looks objective. Residents are effectively judged by who lives near them, the predictions are statistical and may be wrong for individuals, and those affected have little recourse. Safeguards: apply systems thinking before deploying, including the people affected; measure outcomes across groups and audit for proxy bias; avoid training on data the system itself generates, or correct for it; make the model and its inputs transparent and open to appeal; keep humans accountable for decisions; and consider whether the prediction should be made at all.",
+    "explanation": "Biased history plus self-reinforcing loops can codify discrimination behind a veneer of objectivity.",
+    "section_ref": "ch12.s06",
+    "concepts": [
+      "predictive-analytics",
+      "feedback-loop",
+      "systems-thinking"
+    ],
+    "difficulty": 3
   }
 ]
