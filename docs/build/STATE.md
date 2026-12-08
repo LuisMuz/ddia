@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 33 / 39
-- **Next unit:** X1
+- **Units done:** 34 / 39
+- **Next unit:** X2
 
 ## Checkpoints
 
@@ -53,7 +53,7 @@
 | [x] | C12a | 2 | Ch 12 Future — data integration, unbundling databases | 490–515 | done | C11b |
 | [x] | C12b | 2 | Ch 12 Future — correctness, integrity, doing the right thing | 515–544 | done | C12a |
 | [x] | D | 2 | Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3 |  | done | C12b |
-| [ ] | X1 | 3 | Consolidate glossary: dedupe, aliases, related links across chapters |  | pending | D |
+| [x] | X1 | 3 | Consolidate glossary: dedupe, aliases, related links across chapters |  | done | D |
 | [ ] | X2 | 3 | Spaced repetition (SM-2) and mastery model |  | pending | X1 |
 | [ ] | X3 | 3 | Concept map: graph of terms and module prerequisites |  | pending | X2 |
 | [ ] | X4 | 3 | Mixed practice, final exam, interview drill |  | pending | X3 |

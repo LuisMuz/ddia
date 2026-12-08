@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · X1 Consolidate the glossary
+- **Done:** checked all 358 terms. No name or alias collisions. Near-duplicates by name or definition are distinct
+  concepts. No orphans: every term is linked from prose and listed in a section. Added 7 aliases the sections already
+  use (XA, CAP, HLL, operation ID, logical timestamp, map-side hash join, log-based broker). Related links are now
+  two-way up to 8 per term, cross-chapter first, plus 15 curated cross-chapter pairs: 275 entries added, 34 left
+  one-way at hub terms.
+- **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed.
+- **Next:** X2 (spaced repetition, SM-2, and the mastery model).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · D Checkpoint D: Part III cross-linked, tagged v0.4-part3
 - **Done:** 29 cross-chapter glossary links within Part III (first plain mention per section). Skipped generic or
   ambiguous matches: stream, event, command, HBase's write path, an ACID integrity constraint, stragglers meaning late

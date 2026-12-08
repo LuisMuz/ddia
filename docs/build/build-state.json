@@ -1858,7 +1858,7 @@
       "id": "X1",
       "phase": 3,
       "title": "Consolidate glossary: dedupe, aliases, related links across chapters",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "D"
       ],
@@ -1878,13 +1878,13 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "dedupe, aliases, related done. Next: validate and finish.",
+      "resume_note": "X1 done: 358 terms, no duplicates or orphans, 7 aliases added, related links two-way (cap 8). Next: X2 (spaced repetition and mastery).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "No duplicate or orphan terms (358); 7 aliases; 275 related entries added (34 remain one-way at the cap of 8); validate --strict 0/0; make test 111 + 32 passed."
     },
     {
       "id": "X2",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "X1",
+  "next_unit": "X2",
   "totals": {
     "units": 39,
-    "done": 33
+    "done": 34
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",
