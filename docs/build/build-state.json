@@ -1603,7 +1603,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -1630,7 +1630,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "sections 11.1-11.3 written. Next: 15 glossary terms.",
+      "resume_note": "15 terms added. Next: quiz for 11.1-11.3.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
