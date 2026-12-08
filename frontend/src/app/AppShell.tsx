@@ -126,7 +126,7 @@ function ThemeToggle() {
           </>
         )}
       </svg>
-      {next === "night" ? "Night chart" : "Day chart"}
+      <span className="sr-only sm:not-sr-only">{next === "night" ? "Night chart" : "Day chart"}</span>
     </button>
   );
 }
@@ -148,7 +148,7 @@ export function AppShell() {
             <span className="text-lg font-semibold tracking-tight">DDIA Study</span>
           </Link>
           <nav aria-label="Main" className="order-3 sm:order-none">
-            <ul className="flex gap-6">
+            <ul className="grid grid-cols-3 gap-x-4 gap-y-1 sm:flex sm:gap-x-6">
               {NAV.map((item) => (
                 <li key={item.to}>
                   <NavLink

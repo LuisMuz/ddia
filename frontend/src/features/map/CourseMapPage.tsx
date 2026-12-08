@@ -85,8 +85,8 @@ export function CourseMapPage() {
                 to={`/read/${next.id}`}
                 className={
                   due > 0
-                    ? "inline-flex items-center gap-2 rounded-md border border-ink px-4 py-2.5 font-semibold hover:bg-paper-deep"
-                    : "inline-flex items-center gap-2 rounded-md bg-carmine px-4 py-2.5 font-semibold text-paper hover:bg-carmine-deep"
+                    ? "inline-flex shrink-0 items-center gap-2 rounded-md border border-ink px-4 py-2.5 font-semibold whitespace-nowrap hover:bg-paper-deep"
+                    : "inline-flex shrink-0 items-center gap-2 rounded-md bg-carmine px-4 py-2.5 font-semibold whitespace-nowrap text-paper hover:bg-carmine-deep"
                 }
               >
                 <Pin size={12} className={due > 0 ? "" : "[&_path]:fill-paper [&_circle]:fill-carmine"} />
