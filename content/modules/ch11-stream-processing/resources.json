@@ -40,6 +40,46 @@
         "ch11.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "The Dataflow Model (Akidau et al., VLDB 2015)",
+      "url": "https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/",
+      "kind": "paper",
+      "why": "The model behind Google Cloud Dataflow and Apache Beam: event-time windows, watermarks and triggers for out-of-order data.",
+      "section_refs": [
+        "ch11.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Streaming 101: The world beyond batch (Tyler Akidau, 2015)",
+      "url": "https://www.oreilly.com/radar/the-world-beyond-batch-streaming-101/",
+      "kind": "article",
+      "why": "A readable explanation of unbounded data, event time versus processing time, and windowing.",
+      "section_refs": [
+        "ch11.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Stateful Stream Processing (Apache Flink documentation)",
+      "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/",
+      "kind": "docs",
+      "why": "How Flink keeps operator state fault-tolerant with barrier-based checkpoints and savepoints.",
+      "section_refs": [
+        "ch11.s05"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Exactly-once Semantics is Possible: Here's How Apache Kafka Does it (Narkhede and Wang, 2017)",
+      "url": "https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/",
+      "kind": "article",
+      "why": "At-most-once, at-least-once and exactly-once delivery, and how idempotent producers and transactions provide the last.",
+      "section_refs": [
+        "ch11.s05"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": [
