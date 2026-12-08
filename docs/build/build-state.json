@@ -1994,7 +1994,7 @@
       "sub_steps": [
         {
           "name": "dark-mode",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "responsive",
@@ -2009,7 +2009,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "dark-mode in progress: night tokens added to index.css (data-theme=night, or system dark unless data-theme=day). Still to do: src/lib/theme.ts (useTheme via useSyncExternalStore, localStorage ddia-theme), inline script in index.html to set data-theme before render plus theme-color, a day/night toggle in AppShell, MermaidDiagram re-initialise with a night palette (bg #142030, nodes #2C4257, lines/text #DCE3E8) keyed on theme. Then responsive (6-item nav), a11y audit (input borders water-deep fail 3:1 in day mode), README.",
+      "resume_note": "dark-mode done. Next: responsive (6-item nav on narrow screens, concept map scroll), a11y audit (day input borders water-deep under 3:1), README.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
