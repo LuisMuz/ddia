@@ -1826,7 +1826,7 @@
       "id": "D",
       "phase": 2,
       "title": "Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C12b"
       ],
@@ -1834,7 +1834,7 @@
       "sub_steps": [
         {
           "name": "cross-link",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -1850,7 +1850,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
