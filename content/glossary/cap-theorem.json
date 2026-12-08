@@ -2,7 +2,8 @@
   "slug": "cap-theorem",
   "term": "CAP theorem",
   "aliases": [
-    "CP and AP"
+    "CP and AP",
+    "CAP"
   ],
   "definition": "The observation that during a network partition a system must choose between linearizability and total availability. Its narrow formal scope and confusing definitions limit its practical value.",
   "related": [

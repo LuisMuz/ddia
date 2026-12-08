@@ -1,7 +1,9 @@
 {
   "slug": "hyperloglog",
   "term": "HyperLogLog",
-  "aliases": [],
+  "aliases": [
+    "HLL"
+  ],
   "definition": "A probabilistic algorithm that estimates how many distinct items a stream contains, using very little memory, at the cost of a small, bounded error.",
   "related": [
     "bloom-filter"

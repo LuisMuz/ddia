@@ -4,7 +4,8 @@
   "aliases": [
     "Kafka",
     "Kinesis",
-    "Partitioned log"
+    "Partitioned log",
+    "Log-based broker"
   ],
   "definition": "A broker that stores messages in an append-only log split into partitions, totally ordered within each partition. Reading does not delete, so consumers can replay old messages by resetting their offset.",
   "related": [
