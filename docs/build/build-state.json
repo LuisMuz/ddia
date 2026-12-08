@@ -2018,7 +2018,7 @@
       "id": "X6",
       "phase": 3,
       "title": "Final audit: links, quiz answers vs explanations, validator over everything",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "X5"
       ],
@@ -2026,11 +2026,11 @@
       "sub_steps": [
         {
           "name": "links",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz-answers",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validator",
@@ -2042,7 +2042,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     }
