@@ -1898,11 +1898,11 @@
       "sub_steps": [
         {
           "name": "srs-backend",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "mastery-backend",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "review-ui",
@@ -1917,7 +1917,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
+      "resume_note": "Backend done (review log + SM-2 replay, EMA mastery, dashboard study_next/review, export v2). Next: review UI (/review page) and weak-areas UI.",
       "started": null,
       "completed": null,
       "verified": null
