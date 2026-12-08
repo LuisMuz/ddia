@@ -77,3 +77,40 @@ the random spreading in step 5, seed the choice per record.
   a bad release is undone by switching a symlink, not by repairing data.
 
 </details>
+
+## Exercise 3: Materialize, pipeline, recompute, and run PageRank as supersteps
+
+**Goal:** feel the difference between [[materialization|materialized]] MapReduce-style stages and a
+[[dataflow-engine|dataflow engine]], see why recomputation needs deterministic operators, and implement
+[[pagerank|PageRank]] in the [[bulk-synchronous-parallel|Pregel]] style.
+
+**Steps:**
+
+1. Install PySpark locally (`pip install pyspark`, Java 17 or later). Take the events and users data from Exercise 2.
+   Write the age-by-URL workflow twice: as three stages that each write Parquet output and are read back by the next,
+   and as one DataFrame job. Compare running time and the stages in the Spark UI (`http://localhost:4040`).
+2. Run `explain()` on the single-job version. Find the join strategy (`BroadcastHashJoin` or `SortMergeJoin`), then
+   change `spark.sql.autoBroadcastJoinThreshold` or add a `broadcast()` hint and watch the plan and the timing change.
+3. Add a sampling step with `rand()` and no seed, cache nothing, and force recomputation (for example by unpersisting and
+   recounting, or by killing the local executor mid-job). Compare the results of two computations of the same stage.
+   Then use `rand(seed=42)` or a hash of the user ID and show that the results become stable.
+4. Download a small public web graph (for example a SNAP dataset with a few hundred thousand edges). Implement PageRank
+   as supersteps in plain Python: each vertex keeps its rank in memory, sends `rank / out_degree` along its out-edges,
+   and updates to `0.15 / N + 0.85 * sum(incoming)`. Stop when the total change falls below a threshold.
+5. Implement the same algorithm on Spark (DataFrames or GraphFrames) and compare running times and the number of
+   iterations with the single-threaded version. Record how many bytes are shuffled per iteration in the Spark UI.
+
+**Hints:** use `spark.sparkContext.setCheckpointDir` and `checkpoint()` to cut a long iterative lineage. In step 4, count
+the vertices that sent no messages in each superstep, since that is the work Pregel skips. Keep the graph small enough
+to run on a laptop.
+
+<details><summary>Solution outline</summary>
+
+- The materialized version writes and re-reads every intermediate dataset and runs its stages strictly one after
+  another. The single job skips those writes, can fold stages together, and is usually several times faster.
+- The optimizer broadcasts the small users table under the threshold and falls back to a sort-merge join above it.
+- Unseeded sampling changes on recomputation, so totals drift; with a seed or a hash-based sample they are identical.
+- On a graph that fits in memory, single-threaded PageRank is often as fast as or faster than local Spark, because
+  each Spark iteration shuffles messages and adds per-iteration overhead. The COST argument, made concrete.
+
+</details>
