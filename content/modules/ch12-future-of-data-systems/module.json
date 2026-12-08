@@ -12,10 +12,21 @@
     545,
     552
   ],
-  "content_status": "stub",
-  "summary": "",
-  "learning_objectives": [],
-  "prerequisites": [],
+  "content_status": "complete",
+  "summary": "The final chapter argues how data systems should be built. Because no single tool serves every use, applications combine specialized systems, and the author recommends deriving every representation from one ordered log through batch and stream processing rather than using distributed transactions, with one engine replacing the lambda architecture. Seen this way, an organization's dataflow is an unbundled database, applications are derivation functions, and the write path can extend to users' devices. It then asks how to stay correct: end-to-end operation IDs, constraints enforced through partitioned logs, the split between timeliness and integrity, coordination-avoiding systems and continuous auditing. It closes with the ethics of predictive analytics, surveillance and privacy.",
+  "learning_objectives": [
+    "Explain how to integrate specialized data systems by deriving them from one ordered log, and compare that with distributed transactions",
+    "Describe the lambda architecture's problems and what a unified batch and stream processing system needs",
+    "Contrast federated and unbundled databases, and design applications as derivation functions over streams of state changes",
+    "Use the write path and read path to reason about indexes, caches, materialized views and clients that subscribe to changes",
+    "Apply the end-to-end argument with operation IDs, and enforce constraints across partitions without atomic commit",
+    "Distinguish timeliness from integrity, and explain coordination-avoiding systems, compensating actions and continuous auditing",
+    "Discuss the ethical risks of predictive analytics, feedback loops, surveillance and data retention, and practical safeguards"
+  ],
+  "prerequisites": [
+    "ch10",
+    "ch11"
+  ],
   "sections": [
     {
       "id": "ch12.s01",
@@ -112,8 +123,17 @@
         "The End-to-End Argument for Databases",
         "Enforcing Constraints"
       ],
-      "terms": [],
-      "key_takeaways": []
+      "terms": [
+        "end-to-end-argument",
+        "operation-identifier"
+      ],
+      "key_takeaways": [
+        "Strong database guarantees do not stop application bugs or duplicate user requests from corrupting data",
+        "The end-to-end argument: duplicate suppression, integrity checks and encryption are only complete at the endpoints",
+        "A client-generated operation ID checked by a unique constraint makes a request idempotent across every hop",
+        "Uniqueness needs consensus; a log partitioned by the unique value and processed by one thread provides it",
+        "A multi-partition transfer is correct without atomic commit if the request is logged once and debits and credits are derived from it"
+      ]
     },
     {
       "id": "ch12.s05",
@@ -128,15 +148,28 @@
         "Timeliness and Integrity",
         "Trust, but Verify"
       ],
-      "terms": [],
-      "key_takeaways": []
+      "terms": [
+        "timeliness",
+        "integrity",
+        "coordination-avoiding-system",
+        "auditing",
+        "merkle-tree"
+      ],
+      "key_takeaways": [
+        "Consistency mixes timeliness (up-to-date reads, temporary violations) and integrity (no corruption, permanent violations)",
+        "Integrity matters far more than timeliness, and dataflow systems keep it without atomic commit",
+        "Many constraints can be checked after the fact and fixed with a compensating action, if apologies are cheap enough",
+        "Coordination-avoiding systems keep integrity with weak timeliness, gaining performance and availability",
+        "Hardware and software both fail, so systems should continually audit their data end to end",
+        "Deterministic, event-based dataflow and Merkle trees make data auditable"
+      ]
     },
     {
       "id": "ch12.s06",
       "title": "Doing the Right Thing",
       "book_pages": [
         533,
-        543
+        544
       ],
       "file": "sections/06-doing-right-thing.md",
       "estimated_minutes": 33,
@@ -145,8 +178,21 @@
         "Predictive Analytics",
         "Privacy and Tracking"
       ],
-      "terms": [],
-      "key_takeaways": []
+      "terms": [
+        "predictive-analytics",
+        "feedback-loop",
+        "surveillance",
+        "privacy",
+        "systems-thinking",
+        "purpose-limitation"
+      ],
+      "key_takeaways": [
+        "Engineers share responsibility for the consequences of the systems they build",
+        "Predictive analytics can exclude people unfairly, codify past bias through proxies, and offer little recourse",
+        "Feedback loops can turn a prediction into a self-fulfilling downward spiral; systems thinking helps foresee them",
+        "Ad-funded tracking is surveillance, consent to it is rarely meaningful, and privacy rights shift to companies",
+        "Data is a liability as well as an asset: collect less, purge it when no longer needed, and protect access cryptographically"
+      ]
     }
   ]
 }
