@@ -1547,7 +1547,7 @@
         },
         {
           "name": "flashcards",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "exercises",
@@ -1570,7 +1570,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "quiz done (25 total, 9 scenarios). Next: flashcards.",
+      "resume_note": "flashcards done (50 total). Next: exercise 3 and the remaining resources.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
