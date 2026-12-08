@@ -429,16 +429,15 @@
     "options": [
       "An unreplicated coordinator is a single point of failure",
       "Application servers holding the coordinator log stop being stateless",
-      "No cross-system deadlock detection or SSI",
+      "It cannot span databases from different vendors",
       "Any unavailable participant makes the transaction fail"
     ],
     "answer": [
       0,
       1,
-      2,
       3
     ],
-    "explanation": "All four: the coordinator can be a single point of failure, its log makes app servers stateful, XA cannot detect cross-system deadlocks or support SSI, and 2PC needs every participant, amplifying failures.",
+    "explanation": "The coordinator can be a single point of failure, its log makes app servers stateful, and 2PC needs every participant, amplifying failures. XA also cannot detect cross-system deadlocks or support SSI. Spanning different vendors' systems is exactly what XA is for.",
     "section_ref": "ch09.s06",
     "concepts": [
       "xa-transactions",

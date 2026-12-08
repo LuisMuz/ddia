@@ -62,9 +62,9 @@
   {
     "id": "ch11.q04",
     "type": "true_false",
-    "prompt": "In a log-based broker, one consumer falling far behind slows down the broker for all other consumers.",
-    "answer": false,
-    "explanation": "Each consumer just has an offset; a lagging one only risks missing expired segments, and others are unaffected.",
+    "prompt": "In a log-based broker, a consumer that falls far behind does not slow down the other consumers.",
+    "answer": true,
+    "explanation": "True. Each consumer just has an offset; a lagging one only risks missing segments that expire, and the others are unaffected.",
     "section_ref": "ch11.s01",
     "concepts": [
       "log-based-message-broker"
@@ -410,9 +410,9 @@
   {
     "id": "ch11.q26",
     "type": "true_false",
-    "prompt": "Exactly-once semantics means each input message is physically processed only once.",
-    "answer": false,
-    "explanation": "Retries do happen; the guarantee is that the visible effect is as if each message were processed once (effectively-once).",
+    "prompt": "Exactly-once semantics allows a message to be processed more than once, as long as the visible effect is as if it were processed once.",
+    "answer": true,
+    "explanation": "True. Retries do happen; the guarantee is about the effect (effectively-once), not the number of physical attempts.",
     "section_ref": "ch11.s05",
     "concepts": [
       "exactly-once-semantics"

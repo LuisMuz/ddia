@@ -68,16 +68,15 @@
     "options": [
       "Switch queues when many senders target one link",
       "Busy CPUs delaying the receiving application",
-      "Virtual machines paused while others use the core",
+      "Clock drift on the receiving machine",
       "TCP flow control and retransmission timeouts"
     ],
     "answer": [
       0,
       1,
-      2,
       3
     ],
-    "explanation": "Switch queues, OS run queues, hypervisor pauses and TCP flow control and retransmission all add queueing delay.",
+    "explanation": "Switch queues, OS run queues and TCP flow control and retransmission all add queueing delay, and so do hypervisor pauses. Clock drift does not delay any packet; it only distorts how you measure the delay.",
     "section_ref": "ch08.s02",
     "concepts": [
       "network-congestion"
@@ -219,17 +218,16 @@
     "prompt": "Which can pause a running thread for a long time without it noticing?",
     "options": [
       "A stop-the-world garbage collection",
-      "The VM being suspended for live migration",
+      "A network partition between its node and the others",
       "A page fault under memory pressure",
       "An operator accidentally sending SIGSTOP"
     ],
     "answer": [
       0,
-      1,
       2,
       3
     ],
-    "explanation": "All of them: stop-the-world GC, VM suspension or live migration, swapping (page faults) and SIGSTOP.",
+    "explanation": "Stop-the-world GC, swapping (page faults) and SIGSTOP all freeze the thread without it noticing, as does suspending its VM. A network partition cuts the node off, but the thread keeps running.",
     "section_ref": "ch08.s04",
     "concepts": [
       "process-pause"

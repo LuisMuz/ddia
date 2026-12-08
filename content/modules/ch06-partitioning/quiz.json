@@ -20,9 +20,9 @@
   {
     "id": "ch06.q02",
     "type": "true_false",
-    "prompt": "In a partitioned, leader-based database, a node is either a leader for all its partitions or a follower for all of them.",
-    "answer": false,
-    "explanation": "A node typically leads some partitions and follows others, spreading leadership load across the cluster.",
+    "prompt": "In a partitioned, leader-based database, a node can be the leader for some partitions and a follower for others.",
+    "answer": true,
+    "explanation": "True. A node typically leads some partitions and follows others, which spreads leadership load across the cluster.",
     "section_ref": "ch06.s01",
     "concepts": [
       "partitioning",

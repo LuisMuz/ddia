@@ -42,9 +42,9 @@
   {
     "id": "ch03.q03",
     "type": "true_false",
-    "prompt": "In an LSM storage engine, the log kept alongside the memtable must be sorted by key.",
-    "answer": false,
-    "explanation": "Its only job is to rebuild the memtable after a crash, so order does not matter; it is discarded once the memtable is written out as an SSTable.",
+    "prompt": "In an LSM storage engine, the log kept alongside the memtable can be written in arrival order rather than sorted by key.",
+    "answer": true,
+    "explanation": "True. Its only job is to rebuild the memtable after a crash, so order does not matter; it is discarded once the memtable is written out as an SSTable.",
     "section_ref": "ch03.s01",
     "concepts": [
       "memtable",
@@ -107,9 +107,9 @@
   {
     "id": "ch03.q07",
     "type": "true_false",
-    "prompt": "A B-tree with a branching factor of 500 needs many levels to hold terabytes of data.",
-    "answer": false,
-    "explanation": "Depth grows as O(log n) with a large base: four levels of 4 KB pages with a branching factor of 500 hold up to 256 TB.",
+    "prompt": "A B-tree with a branching factor of 500 can hold terabytes of data in about four levels.",
+    "answer": true,
+    "explanation": "True. Depth grows as O(log n) with a large base: four levels of 4 KB pages with a branching factor of 500 hold up to 256 TB.",
     "section_ref": "ch03.s02",
     "concepts": [
       "branching-factor",

@@ -108,9 +108,9 @@
   {
     "id": "ch02.q07",
     "type": "true_false",
-    "prompt": "For many-to-one and many-to-many relationships, document and relational databases work in fundamentally different ways.",
-    "answer": false,
-    "explanation": "Both name the related item by an identifier (foreign key or document reference) and resolve it at read time with a join or follow-up queries.",
+    "prompt": "For many-to-one and many-to-many relationships, document and relational databases both refer to the related item by an identifier.",
+    "answer": true,
+    "explanation": "True. Both name the related item by an identifier (a foreign key or a document reference) and resolve it at read time, with a join or follow-up queries.",
     "section_ref": "ch02.s02",
     "concepts": [
       "foreign-key",
@@ -276,9 +276,9 @@
   {
     "id": "ch02.q17",
     "type": "true_false",
-    "prompt": "In Cypher, -[:WITHIN*0..]-> matches a path of exactly one WITHIN edge.",
-    "answer": false,
-    "explanation": "It means zero or more WITHIN edges, like * in a regular expression, so the matched place can be the location itself or nested several levels below it.",
+    "prompt": "In Cypher, -[:WITHIN*0..]-> matches a path of zero or more WITHIN edges.",
+    "answer": true,
+    "explanation": "True. Like * in a regular expression, it allows zero or more WITHIN edges, so the matched place can be the location itself or nested several levels below it.",
     "section_ref": "ch02.s04",
     "concepts": [
       "cypher",

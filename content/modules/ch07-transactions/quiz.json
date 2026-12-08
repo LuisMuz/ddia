@@ -101,9 +101,9 @@
   {
     "id": "ch07.q07",
     "type": "true_false",
-    "prompt": "Under snapshot isolation implemented with MVCC, a long-running read query blocks writers until it finishes.",
-    "answer": false,
-    "explanation": "Readers take no locks; they read old versions. Readers never block writers and writers never block readers.",
+    "prompt": "Under snapshot isolation implemented with MVCC, a long-running read query does not block writers.",
+    "answer": true,
+    "explanation": "True. Readers take no locks; they read old versions. Readers never block writers, and writers never block readers.",
     "section_ref": "ch07.s02",
     "concepts": [
       "snapshot-isolation",
@@ -264,9 +264,9 @@
   {
     "id": "ch07.q17",
     "type": "true_false",
-    "prompt": "In two-phase locking, a transaction may release its locks as soon as it has finished using each object.",
-    "answer": false,
-    "explanation": "Locks are held until commit or abort: phase one only acquires, phase two releases everything at the end.",
+    "prompt": "In two-phase locking, a transaction holds its locks until it commits or aborts.",
+    "answer": true,
+    "explanation": "True. Phase one only acquires locks and phase two releases everything at the end; releasing a lock as soon as an object is done with would break serializability.",
     "section_ref": "ch07.s04",
     "concepts": [
       "two-phase-locking"

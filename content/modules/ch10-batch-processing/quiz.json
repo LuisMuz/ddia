@@ -345,9 +345,9 @@
   {
     "id": "ch10.q21",
     "type": "true_false",
-    "prompt": "A sort operator can be fully pipelined, emitting output records before its input is complete.",
-    "answer": false,
-    "explanation": "The last input record might have the lowest key and need to come first, so a sort must consume all its input before producing output.",
+    "prompt": "A sort operator must consume all of its input before it can emit its first output record.",
+    "answer": true,
+    "explanation": "True. The last input record might have the lowest key and need to come first, so a sort cannot be fully pipelined.",
     "section_ref": "ch10.s04",
     "concepts": [
       "pipelined-execution"

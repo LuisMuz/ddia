@@ -283,9 +283,9 @@
   {
     "id": "ch01.q17",
     "type": "true_false",
-    "prompt": "Making a system simpler, in the chapter's sense, means removing features.",
-    "answer": false,
-    "explanation": "Simplicity means removing accidental complexity, which comes from the implementation rather than the problem. Functionality can stay.",
+    "prompt": "Making a system simpler, in the chapter's sense, can keep all of its features.",
+    "answer": true,
+    "explanation": "True. Simplicity means removing accidental complexity, which comes from the implementation rather than the problem. Functionality can stay.",
     "section_ref": "ch01.s04",
     "concepts": [
       "simplicity",

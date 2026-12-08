@@ -177,9 +177,9 @@
   {
     "id": "ch12.q11",
     "type": "true_false",
-    "prompt": "The author recommends composing several specialized tools even when one integrated database already meets all of an application's requirements.",
-    "answer": false,
-    "explanation": "Unbundling is about breadth; if one product does everything you need, use it, since each extra system adds operational cost.",
+    "prompt": "The author recommends using one integrated database when it already meets all of an application's requirements.",
+    "answer": true,
+    "explanation": "True. Unbundling is about breadth; if one product does everything you need, use it, since each extra system adds operational cost.",
     "section_ref": "ch12.s02",
     "concepts": [
       "unbundled-database"
@@ -381,15 +381,14 @@
       "Representing each write as a single atomically written message",
       "Deriving other state with deterministic functions",
       "Passing a client-generated request ID through every stage",
-      "Keeping messages immutable so derived data can be reprocessed"
+      "Running two-phase commit between every pair of stages"
     ],
     "answer": [
       0,
       1,
-      2,
-      3
+      2
     ],
-    "explanation": "All four combine: one atomic message per write, deterministic derivation, end-to-end request IDs, and immutable, reprocessable events.",
+    "explanation": "One atomic message per write, deterministic derivation and end-to-end request IDs combine to preserve integrity, helped by immutable events that can be reprocessed. Two-phase commit between stages is exactly the atomic commit these systems avoid.",
     "section_ref": "ch12.s05",
     "concepts": [
       "integrity",
@@ -471,9 +470,9 @@
   {
     "id": "ch12.q28",
     "type": "true_false",
-    "prompt": "Privacy means keeping personal information secret.",
-    "answer": false,
-    "explanation": "Privacy is the freedom to decide what to reveal to whom: a decision right, not secrecy.",
+    "prompt": "Privacy is the freedom to decide what to reveal to whom, rather than keeping everything secret.",
+    "answer": true,
+    "explanation": "True. Privacy is a decision right: you may share something with some people and not with others.",
     "section_ref": "ch12.s06",
     "concepts": [
       "privacy"

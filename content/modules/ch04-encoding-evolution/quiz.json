@@ -105,9 +105,9 @@
   {
     "id": "ch04.q07",
     "type": "true_false",
-    "prompt": "In Thrift and Protocol Buffers, marking a field required changes how it is encoded in the bytes.",
-    "answer": false,
-    "explanation": "Nothing in the binary data says whether a field was required; required only adds a runtime check that fails if the field is missing.",
+    "prompt": "In Thrift and Protocol Buffers, marking a field required does not change how it is encoded in the bytes.",
+    "answer": true,
+    "explanation": "True. Nothing in the binary data says whether a field was required; required only adds a runtime check that fails if the field is missing.",
     "section_ref": "ch04.s02",
     "concepts": [
       "thrift",
