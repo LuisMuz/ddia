@@ -1,0 +1,260 @@
+[
+  {
+    "id": "ch11.q01",
+    "type": "single",
+    "prompt": "A producer sends messages faster than consumers can handle. Which is NOT one of the three basic options a messaging system has?",
+    "options": [
+      "Drop messages",
+      "Buffer them in a queue",
+      "Block the producer (backpressure)",
+      "Merge messages into one"
+    ],
+    "answer": 3,
+    "explanation": "The options are dropping messages, buffering them, or applying backpressure; silently merging messages is not one of them.",
+    "section_ref": "ch11.s01",
+    "concepts": [
+      "backpressure"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q02",
+    "type": "single",
+    "prompt": "Why does an AMQP/JMS broker that load-balances messages across consumers reorder them after a crash?",
+    "options": [
+      "Brokers sort messages by size",
+      "Producers send messages in parallel",
+      "Unacknowledged messages are redelivered to another consumer that has moved on",
+      "Acknowledgments are processed out of order"
+    ],
+    "answer": 2,
+    "explanation": "An unacknowledged message is redelivered to another consumer, which may already have processed later messages.",
+    "section_ref": "ch11.s01",
+    "concepts": [
+      "acknowledgment",
+      "consumer-group"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q03",
+    "type": "multi",
+    "prompt": "Which are true of a log-based message broker such as Kafka?",
+    "options": [
+      "Messages are totally ordered within a partition",
+      "A consumer can reprocess old messages by resetting its offset",
+      "Reading a message deletes it from the log",
+      "Consumers in a group can share the work only up to the number of partitions"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Order holds only within a partition, and a group can use at most as many consumers as partitions; reading never deletes messages.",
+    "section_ref": "ch11.s01",
+    "concepts": [
+      "log-based-message-broker",
+      "consumer-offset"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q04",
+    "type": "true_false",
+    "prompt": "In a log-based broker, one consumer falling far behind slows down the broker for all other consumers.",
+    "answer": false,
+    "explanation": "Each consumer just has an offset; a lagging one only risks missing expired segments, and others are unaffected.",
+    "section_ref": "ch11.s01",
+    "concepts": [
+      "log-based-message-broker"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q05",
+    "type": "scenario",
+    "prompt": "A team processes video-transcoding jobs (each takes 2–10 minutes, jobs are independent) and separately a stream of 200,000 click events per second whose per-user order matters. They want one messaging technology for both. Recommend a broker style for each and justify.",
+    "answer": "Transcoding: an AMQP/JMS-style broker (for example RabbitMQ) with load balancing and acknowledgments, so each expensive, independent job goes to whichever worker is free and is redelivered if a worker dies; reordering does not matter and per-message parallelism beyond any partition count is useful. Clicks: a log-based broker (Kafka, Kinesis) partitioned by user ID: very high throughput, total order per partition preserves per-user order, cheap offset tracking, and replay for new consumers or bug fixes. One log-based system could do transcoding only with head-of-line blocking per partition and parallelism capped by the partition count.",
+    "explanation": "Match the broker to message cost and ordering needs.",
+    "section_ref": "ch11.s01",
+    "concepts": [
+      "log-based-message-broker",
+      "message-broker",
+      "consumer-group"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q06",
+    "type": "scenario",
+    "prompt": "A consumer of a Kafka topic with 7 days' retention crashes on a poison message on Friday evening and nobody notices until the following Monday week. What happened to the data, and what monitoring and design would have prevented loss?",
+    "answer": "The consumer's offset stayed put while the log kept growing; once segments older than 7 days were deleted, the messages between its offset and the new log start were lost for that consumer (other consumers were unaffected). Prevent it by monitoring consumer lag (in time or messages) with alerts well inside the retention window, handling poison messages (skip to a dead-letter topic after retries), and, where needed, longer retention or tiered storage. Since the log is a large ring buffer, there is normally enough time for an operator to react.",
+    "explanation": "Monitor lag; the log only buffers for its retention period.",
+    "section_ref": "ch11.s01",
+    "concepts": [
+      "consumer-offset",
+      "log-based-message-broker"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q07",
+    "type": "single",
+    "prompt": "Why does change data capture avoid the ordering race of dual writes?",
+    "options": [
+      "It uses two-phase commit between all systems",
+      "Derived systems apply changes in the database's commit order",
+      "It locks the search index during each write",
+      "It writes to the search index before the database"
+    ],
+    "answer": 1,
+    "explanation": "All derived systems apply the database's own change log in the order the database committed the writes, so the database acts as the single leader.",
+    "section_ref": "ch11.s02",
+    "concepts": [
+      "change-data-capture",
+      "dual-writes"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q08",
+    "type": "true_false",
+    "prompt": "A log-compacted topic keeps only the latest message per key, so it can be used to bootstrap a new derived system with the full current data.",
+    "answer": true,
+    "explanation": "Reading from offset 0 gives the latest value of every key; tombstones remove deleted keys.",
+    "section_ref": "ch11.s02",
+    "concepts": [
+      "log-compaction"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q09",
+    "type": "scenario",
+    "prompt": "An application writes each product update to PostgreSQL and then to Elasticsearch. Occasionally search results show stale prices that never correct themselves. Explain two causes and design a replacement.",
+    "answer": "Cause 1: concurrent updates reach PostgreSQL and Elasticsearch in different orders, so each keeps a different last value (an ordering race no retry fixes). Cause 2: the second write fails or the process crashes between the two writes, leaving them out of sync. Replacement: write only to PostgreSQL and capture its changes with CDC (for example Debezium reading the write-ahead log through logical decoding) into a Kafka topic partitioned by product ID; an indexer consumes it and applies changes to Elasticsearch in commit order, resuming from its offset after failures. Bootstrap the index from a snapshot tied to a log position (or a compacted topic), and accept a little lag.",
+    "explanation": "Make the database the leader and derived systems its followers.",
+    "section_ref": "ch11.s02",
+    "concepts": [
+      "dual-writes",
+      "change-data-capture",
+      "log-compaction"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch11.q10",
+    "type": "single",
+    "prompt": "When adding a new search index fed by CDC, what must the initial database snapshot correspond to?",
+    "options": [
+      "A known position (offset) in the change log",
+      "The time the index server started",
+      "The oldest retained log segment",
+      "The most recent tombstone"
+    ],
+    "answer": 0,
+    "explanation": "A known offset in the change log, so changes are applied from exactly where the snapshot ends.",
+    "section_ref": "ch11.s02",
+    "concepts": [
+      "change-data-capture"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q11",
+    "type": "single",
+    "prompt": "What is the key difference between change data capture and event sourcing?",
+    "options": [
+      "CDC is synchronous and event sourcing is asynchronous",
+      "Event sourcing cannot use Kafka",
+      "CDC records user intent while event sourcing records row changes",
+      "CDC extracts low-level changes from a mutable database; event sourcing records application-level events by design"
+    ],
+    "answer": 3,
+    "explanation": "CDC extracts low-level changes from a mutable database; event sourcing builds the application on immutable, application-level events.",
+    "section_ref": "ch11.s03",
+    "concepts": [
+      "event-sourcing",
+      "change-data-capture"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q12",
+    "type": "true_false",
+    "prompt": "In event sourcing, a downstream consumer may reject an event it finds invalid.",
+    "answer": false,
+    "explanation": "Once in the log, an event is an immutable fact others may have seen; commands must be validated before they become events.",
+    "section_ref": "ch11.s03",
+    "concepts": [
+      "command",
+      "event-sourcing"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q13",
+    "type": "scenario",
+    "prompt": "A ticketing site event-sources seat reservations. Two users click 'reserve' on seat 12C within milliseconds; both see a confirmation, and later a consumer finds two reservation events for the same seat. Explain the design error and two correct designs.",
+    "answer": "The commands were turned into events without synchronous validation, so both became facts that no consumer can reject. Correct designs: (1) validate and append atomically, for example with a serializable transaction (or a per-seat partition with a single-threaded validator) that checks the seat is free and appends the event in one step; (2) append a tentative reservation request to a totally ordered log partitioned by seat, let a single consumer decide in log order which request wins, and emit a separate confirmation or rejection event that the user waits for.",
+    "explanation": "Validate commands before they become events.",
+    "section_ref": "ch11.s03",
+    "concepts": [
+      "command",
+      "event-sourcing",
+      "total-order-broadcast"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch11.q14",
+    "type": "scenario",
+    "prompt": "A shop's cart table deletes rows when customers remove items. Marketing now wants to know which products were removed from carts most often last quarter, and a bug last month zeroed some quantities. Explain how an event-sourced design would help with both, and one cost it introduces.",
+    "answer": "With an immutable event log of 'item added' and 'item removed' events, the removals are still recorded, so the analytics view can be built after the fact from the log, a new read view (CQRS) without touching the cart service. For the bug, fix the projection code and rebuild the cart view by replaying the events; with compensating events if the bad data reached the log itself. Cost: views are derived asynchronously (read-your-writes issues), history keeps growing (snapshots needed), and deleting personal data for privacy requests becomes hard (excision).",
+    "explanation": "Immutable events keep information and make derived state rebuildable.",
+    "section_ref": "ch11.s03",
+    "concepts": [
+      "event-sourcing",
+      "cqrs",
+      "human-fault-tolerance"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q15",
+    "type": "single",
+    "prompt": "What does CQRS separate?",
+    "options": [
+      "Commands from network queries",
+      "Primary and secondary indexes",
+      "The form data is written in from the forms it is read in",
+      "Producers from consumers"
+    ],
+    "answer": 2,
+    "explanation": "The write-side representation (such as an event log) from one or more read-optimized views derived from it.",
+    "section_ref": "ch11.s03",
+    "concepts": [
+      "cqrs"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q16",
+    "type": "single",
+    "prompt": "Why can't you simply append a 'deleted' event to remove a user's personal data under privacy law?",
+    "options": [
+      "Logs cannot contain deletion events",
+      "The data would still be present in the earlier events and their copies",
+      "Appending is too slow",
+      "Consumers would reject the event"
+    ],
+    "answer": 1,
+    "explanation": "The original events still contain the data; you must rewrite history (excision) and chase copies in backups and storage.",
+    "section_ref": "ch11.s03",
+    "concepts": [
+      "excision"
+    ],
+    "difficulty": 2
+  }
+]
