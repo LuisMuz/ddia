@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · X5 Polish: dark mode, responsive, accessibility, README
+- **Done:** Night chart tokens (`data-theme`, else the system preference), a header toggle that remembers the choice,
+  an inline script so a saved theme applies before first paint, and Mermaid re-rendered with a night palette. Phones:
+  the six-item nav becomes a three-column grid under `sm`, the theme toggle shrinks to its icon, and the
+  continue-reading button keeps to one line. Accessibility: a `field` border token (3.5:1 day, 5.0:1 night) replaces
+  the 1.7:1 divider colour on inputs, selects and chips; the audit and two accepted exceptions are in
+  `docs/ACCESSIBILITY.md`. The README now describes the study loop and every page.
+- **Verified:** `make test` 129 + 49 passed; lint clean. In Chrome: theme switch with diagrams re-themed; no sideways
+  scroll at 390 px on 13 pages; structure audit (names, labels, headings, ids) clean on 14 pages.
+- **Next:** X6 (final audit).
+- **Open questions:** the Checkpoint A review request is still open. The browser window could not be resized, so phone
+  checks used a 390 px iframe.
+
 ## 2026-12-07 · X4 Mixed practice, final exam, interview drill
 - **Done:** `GET /api/practice/{mixed,exam,drill}` draws a seeded set across chapters, one chapter at a time, weak and
   unpractised concepts first; `POST`/`GET …/attempts` store and list attempts keyed by mode in

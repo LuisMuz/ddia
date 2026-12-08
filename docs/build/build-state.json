@@ -1986,7 +1986,7 @@
       "id": "X5",
       "phase": 3,
       "title": "Polish: dark mode, responsive layout, accessibility, README",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "X4"
       ],
@@ -2006,13 +2006,13 @@
         },
         {
           "name": "readme",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "dark-mode done. Next: responsive (6-item nav on narrow screens, concept map scroll), a11y audit (day input borders water-deep under 3:1), README.",
+      "resume_note": "X5 done: night chart and toggle, phone layout, field border contrast, docs/ACCESSIBILITY.md, README. Next: X6 (final audit).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Night chart toggle and Mermaid re-theme checked in Chrome; no page scrolls sideways at 390 px; contrast and structure audit clean on 14 pages (two documented exceptions); make test 129 backend + 49 frontend passed; lint clean."
     },
     {
       "id": "X6",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "X5",
+  "next_unit": "X6",
   "totals": {
     "units": 39,
-    "done": 37
+    "done": 38
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 37 / 39
-- **Next unit:** X5
+- **Units done:** 38 / 39
+- **Next unit:** X6
 
 ## Checkpoints
 
@@ -57,5 +57,5 @@
 | [x] | X2 | 3 | Spaced repetition (SM-2) and mastery model |  | done | X1 |
 | [x] | X3 | 3 | Concept map: graph of terms and module prerequisites |  | done | X2 |
 | [x] | X4 | 3 | Mixed practice, final exam, interview drill |  | done | X3 |
-| [ ] | X5 | 3 | Polish: dark mode, responsive layout, accessibility, README |  | pending | X4 |
+| [x] | X5 | 3 | Polish: dark mode, responsive layout, accessibility, README |  | done | X4 |
 | [ ] | X6 | 3 | Final audit: links, quiz answers vs explanations, validator over everything |  | pending | X5 |
