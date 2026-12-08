@@ -1539,7 +1539,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -1570,7 +1570,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "section 10.4 written, module metadata finalized. Next: 9 glossary terms.",
+      "resume_note": "9 terms added. Next: quiz for 10.4.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
