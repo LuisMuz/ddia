@@ -1,0 +1,12 @@
+{
+  "slug": "data-integration",
+  "term": "Data integration",
+  "aliases": [],
+  "definition": "Getting data into the right form in all the right places when an application combines several specialized tools, such as a database, a search index, caches and analytics systems. Best done by deriving every representation from one ordered log of writes.",
+  "related": [
+    "system-of-record",
+    "derived-data",
+    "change-data-capture"
+  ],
+  "first_section": "ch12.s01"
+}

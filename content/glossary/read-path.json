@@ -1,0 +1,11 @@
+{
+  "slug": "read-path",
+  "term": "Read path",
+  "aliases": [],
+  "definition": "The part of data's journey computed only when someone asks: reading derived data, processing it further and building the response. Indexes, caches and materialized views move work from it to the write path.",
+  "related": [
+    "write-path",
+    "materialized-view"
+  ],
+  "first_section": "ch12.s03"
+}

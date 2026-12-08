@@ -1,0 +1,14 @@
+{
+  "slug": "unbundled-database",
+  "term": "Unbundled database",
+  "aliases": [
+    "Database inside-out"
+  ],
+  "definition": "Composing specialized storage and processing systems, connected by event logs and change data capture, so that features a database keeps internal, such as index maintenance, work across different technologies.",
+  "related": [
+    "federated-database",
+    "change-data-capture",
+    "derived-data"
+  ],
+  "first_section": "ch12.s02"
+}

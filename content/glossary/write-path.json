@@ -1,0 +1,11 @@
+{
+  "slug": "write-path",
+  "term": "Write path",
+  "aliases": [],
+  "definition": "The part of data's journey computed eagerly as data arrives, updating every derived dataset whether or not anyone has asked for it.",
+  "related": [
+    "read-path",
+    "derived-data"
+  ],
+  "first_section": "ch12.s03"
+}

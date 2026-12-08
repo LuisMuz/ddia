@@ -1,0 +1,12 @@
+{
+  "slug": "federated-database",
+  "term": "Federated database",
+  "aliases": [
+    "Polystore"
+  ],
+  "definition": "A single query interface over many different storage engines, such as PostgreSQL foreign data wrappers. It unifies reads across systems but does not keep their writes in sync.",
+  "related": [
+    "unbundled-database"
+  ],
+  "first_section": "ch12.s02"
+}

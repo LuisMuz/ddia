@@ -1,0 +1,12 @@
+{
+  "slug": "lambda-architecture",
+  "term": "Lambda architecture",
+  "aliases": [],
+  "definition": "An architecture that records data as immutable events and runs a stream processor for fast, approximate views alongside a batch processor that later recomputes correct ones. Maintaining two systems and merging their outputs are its main costs.",
+  "related": [
+    "batch-processing",
+    "stream-processing",
+    "reprocessing"
+  ],
+  "first_section": "ch12.s01"
+}

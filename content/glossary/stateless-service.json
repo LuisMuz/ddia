@@ -1,0 +1,10 @@
+{
+  "slug": "stateless-service",
+  "term": "Stateless service",
+  "aliases": [],
+  "definition": "An application server that keeps no state between requests, so any request can go to any server and servers can be added or removed freely. Persistent state lives in a separate database.",
+  "related": [
+    "service-oriented-architecture"
+  ],
+  "first_section": "ch12.s02"
+}

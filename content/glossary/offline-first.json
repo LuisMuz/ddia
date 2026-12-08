@@ -1,0 +1,12 @@
+{
+  "slug": "offline-first",
+  "term": "Offline-first application",
+  "aliases": [
+    "Offline-first"
+  ],
+  "definition": "An application that works against a local database on the user's device and syncs with servers in the background when connected, so the interface never waits for the network.",
+  "related": [
+    "write-path"
+  ],
+  "first_section": "ch12.s03"
+}

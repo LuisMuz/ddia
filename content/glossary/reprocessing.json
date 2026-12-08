@@ -1,0 +1,12 @@
+{
+  "slug": "reprocessing",
+  "term": "Reprocessing",
+  "aliases": [],
+  "definition": "Running existing historical data through new code to derive a new view of it. It allows large restructurings of a dataset, and gradual migrations where old and new views run side by side.",
+  "related": [
+    "derived-data",
+    "schema-evolution",
+    "lambda-architecture"
+  ],
+  "first_section": "ch12.s01"
+}
