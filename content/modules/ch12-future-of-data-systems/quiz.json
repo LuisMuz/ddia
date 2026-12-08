@@ -1,0 +1,256 @@
+[
+  {
+    "id": "ch12.q01",
+    "type": "single",
+    "prompt": "An application writes each product both to PostgreSQL and to Elasticsearch. Two concurrent updates to the same product leave the stores permanently disagreeing. What does the author recommend?",
+    "options": [
+      "Retry failed writes to Elasticsearch",
+      "Write to Elasticsearch first, then PostgreSQL",
+      "Write only to PostgreSQL and derive the index from its change log",
+      "Lock both stores during each update"
+    ],
+    "answer": 2,
+    "explanation": "Make the database the only input and update the index from its change log in the same order, so one system decides the order of writes.",
+    "section_ref": "ch12.s01",
+    "concepts": [
+      "data-integration",
+      "dual-writes",
+      "change-data-capture"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q02",
+    "type": "multi",
+    "prompt": "Which situations make a single totally ordered event log impractical?",
+    "options": [
+      "Event throughput greater than one machine can handle",
+      "Several geographically distributed datacentres, each with its own leader",
+      "Microservices that each keep their own durable state",
+      "Many updates to the same object ID"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Throughput beyond one leader, a leader per datacentre and per-service state all break a single order. Many updates to one object can still be ordered by routing them to one partition.",
+    "section_ref": "ch12.s01",
+    "concepts": [
+      "total-order-broadcast",
+      "data-integration"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q03",
+    "type": "true_false",
+    "prompt": "Log-based derived data systems give read-your-own-writes guarantees by default, just like distributed transactions.",
+    "answer": false,
+    "explanation": "Derived systems are usually updated asynchronously, so a user may not yet see their own write in a derived view; transaction systems usually provide linearizability.",
+    "section_ref": "ch12.s01",
+    "concepts": [
+      "derived-data",
+      "linearizability"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q04",
+    "type": "single",
+    "prompt": "What is the main practical problem the lambda architecture creates?",
+    "options": [
+      "Stream processors cannot handle immutable events",
+      "The same logic runs in two systems and their outputs must be merged",
+      "Batch jobs cannot reprocess history",
+      "It forbids event-time windows"
+    ],
+    "answer": 1,
+    "explanation": "The same logic must be written and operated in two frameworks, and their outputs merged at read time.",
+    "section_ref": "ch12.s01",
+    "concepts": [
+      "lambda-architecture"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q05",
+    "type": "scenario",
+    "prompt": "A team wants to move its product catalogue from a document model to a graph model with no downtime and the ability to back out. Describe how derived data and reprocessing let them do it.",
+    "answer": "Keep the existing source of truth (an event log or the system of record) and build the graph model as a second, independently derived view by reprocessing all historical data, then keep it current from the stream of new changes. Run both views side by side, route a small share of users to the new view to check performance and correctness, and increase the share gradually. Each step is reversible because the old view keeps working; once all users have moved, drop the old view. This is the dual-gauge railway idea applied to data.",
+    "explanation": "Reprocessing builds the new view beside the old one; traffic moves gradually and reversibly.",
+    "section_ref": "ch12.s01",
+    "concepts": [
+      "reprocessing",
+      "derived-data"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q06",
+    "type": "scenario",
+    "prompt": "A social network sends new-message notifications from one service and stores friendships in another. A user unfriends their ex and then posts a message the ex should not see, but the ex is notified. Explain why and give two ways to reduce the problem.",
+    "answer": "The unfriend event and the message event live in different services with no defined order between them, so the notification service, which effectively joins messages with the friend list, can process the message before the unfriend, breaking the causal dependency. Options: attach logical timestamps or causal metadata so the notifier can wait for or detect missing earlier events; record an event of what the user saw or decided (the friend list version) with a unique ID and have the message event reference it, so the notifier uses the right friend-list version; or route causally related events through one ordered log partition. Conflict resolution alone does not help, because a sent notification is an external side effect that cannot be undone.",
+    "explanation": "Causal dependencies across services are lost without a shared order or explicit references.",
+    "section_ref": "ch12.s01",
+    "concepts": [
+      "total-order-broadcast",
+      "logical-clock",
+      "data-integration"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch12.q07",
+    "type": "single",
+    "prompt": "Why does the author compare CREATE INDEX to setting up a new follower replica?",
+    "options": [
+      "Both copy the data to another machine",
+      "Both require the table to be locked",
+      "Both use two-phase commit",
+      "Both snapshot the data, apply the backlog of changes since, then follow new writes"
+    ],
+    "answer": 3,
+    "explanation": "Both take a consistent snapshot, derive a new representation, process the backlog of changes since the snapshot, then keep it updated with each write.",
+    "section_ref": "ch12.s02",
+    "concepts": [
+      "secondary-index",
+      "reprocessing"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q08",
+    "type": "single",
+    "prompt": "What does a federated database (polystore) provide, and what does it not?",
+    "options": [
+      "A unified query interface over many stores, but no synchronization of writes",
+      "Synchronized writes across stores, but no query interface",
+      "Distributed transactions across all stores",
+      "A single storage engine for every data model"
+    ],
+    "answer": 0,
+    "explanation": "Federation unifies reads across systems through one query interface, but has no good answer for keeping writes to those systems in sync.",
+    "section_ref": "ch12.s02",
+    "concepts": [
+      "federated-database",
+      "unbundled-database"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q09",
+    "type": "multi",
+    "prompt": "Which properties make log-based integration preferable to distributed transactions across heterogeneous systems, according to the author?",
+    "options": [
+      "A slow or failed consumer does not stop the producer or other consumers",
+      "Different teams can develop and run components independently",
+      "Every derived view is updated synchronously with the write",
+      "It needs only an ordered log and idempotent consumers, not a shared commit protocol"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A log buffers for slow consumers, contains faults, and lets teams work independently. It does not provide synchronous read-your-writes by default.",
+    "section_ref": "ch12.s02",
+    "concepts": [
+      "unbundled-database",
+      "idempotence"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q10",
+    "type": "scenario",
+    "prompt": "A checkout service calls an exchange-rate service synchronously on every purchase. The rate service has latency spikes and occasional outages that fail checkouts. Redesign this in dataflow style and name the caveat for reprocessing old purchases.",
+    "answer": "Subscribe the checkout processor to a stream of exchange-rate updates and keep the latest rates in a local table (on the same machine or in-process). Each purchase is then joined with the local table, a stream-table join, so there is no network call on the hot path: it is faster and keeps working while the rate service is down, using the latest known rates. Caveat: the join is time-dependent. If purchases are reprocessed later, the local table holds today's rates, so you must keep historical rates (versioned by time) and join on the purchase's event time to reproduce the original amounts.",
+    "explanation": "Replace the synchronous call with a local, stream-fed table; reprocessing needs historical versions.",
+    "section_ref": "ch12.s02",
+    "concepts": [
+      "stream-table-join",
+      "unbundled-database"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q11",
+    "type": "true_false",
+    "prompt": "The author recommends composing several specialized tools even when one integrated database already meets all of an application's requirements.",
+    "answer": false,
+    "explanation": "Unbundling is about breadth; if one product does everything you need, use it, since each extra system adds operational cost.",
+    "section_ref": "ch12.s02",
+    "concepts": [
+      "unbundled-database"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q12",
+    "type": "single",
+    "prompt": "In terms of the write path and read path, what does adding a cache of common search results do?",
+    "options": [
+      "Moves work from the write path to the read path",
+      "Moves work from the read path to the write path",
+      "Removes the need for an index",
+      "Makes the read path eager"
+    ],
+    "answer": 1,
+    "explanation": "It does more work when writing (keeping those results current) to save work when reading them.",
+    "section_ref": "ch12.s03",
+    "concepts": [
+      "write-path",
+      "read-path",
+      "materialized-view"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch12.q13",
+    "type": "single",
+    "prompt": "A mobile app shows server data and must stay current, including after the phone has been offline for an hour. Which design follows the chapter's idea of extending the write path to the client?",
+    "options": [
+      "Reload the full dataset every minute",
+      "Poll the server on every screen view",
+      "Load initial state once, subscribe to pushed changes, and resume from the last offset after reconnecting",
+      "Disable the app while offline"
+    ],
+    "answer": 2,
+    "explanation": "Fetch initial state once, then subscribe to pushed changes; on reconnect, resume from the last position, like a log consumer's offset.",
+    "section_ref": "ch12.s03",
+    "concepts": [
+      "write-path",
+      "offline-first",
+      "consumer-offset"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch12.q14",
+    "type": "scenario",
+    "prompt": "An online shop wants to know whether showing a later delivery date makes customers abandon purchases. Its current logs record orders but not what each customer saw. How would treating reads as events help, and what does it cost?",
+    "answer": "Record each product-page read as an event with a unique ID, containing the result shown (predicted delivery date, stock status), and have the purchase or abandonment events reference that read event ID. This captures the causal dependency between what the user saw and what they did, so the effect of delivery dates on conversion can be analysed and reconstructed later. Serving the read through the stream processor also makes it a stream-table join. The cost is extra storage and I/O for every read, so it is worth it when provenance or causality matters; if requests are already logged for operations, making that log the source of requests adds little.",
+    "explanation": "Logging reads records what users saw, enabling causal analysis, at a storage cost.",
+    "section_ref": "ch12.s03",
+    "concepts": [
+      "read-path",
+      "stream-table-join"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch12.q15",
+    "type": "scenario",
+    "prompt": "A news site's search runs fine at 10,000 articles with a simple scan, but at 5 million articles queries are slow, and 1% of distinct queries make up half of all traffic. Using the write-path and read-path idea, propose a design and explain what each part costs.",
+    "answer": "Scanning every article is all read-path work and does not scale. Build a full-text inverted index: the write path updates the entries for every term in each new or changed article, and the read path looks up each query term and combines the lists with AND/OR. Then add a cache, effectively a materialized view, of results for the most popular queries: their reads become a single lookup, but the write path must now update those cached results whenever a new article matches. Precomputing every possible query is impossible (the space is effectively unbounded), so uncommon queries still use the index. Each layer moves work from reads to writes.",
+    "explanation": "Indexes and caches shift work from the read path to the write path; precompute only what is read often.",
+    "section_ref": "ch12.s03",
+    "concepts": [
+      "write-path",
+      "read-path",
+      "materialized-view"
+    ],
+    "difficulty": 2
+  }
+]
