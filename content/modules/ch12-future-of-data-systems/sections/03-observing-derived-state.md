@@ -93,9 +93,9 @@ The derived dataset is where the eager write path meets the lazy read path; cach
 
 ```mermaid
 flowchart LR
-  W["Writes"] -- "write path: eager" --> D[("Derived dataset: index, cache, view")]
-  D -- "read path: on request" --> R["Reads and responses"]
-  D -. "push changes" .-> C["Subscribed clients"]
+  W["Write path: eager, on every write"] --> D[("Index, cache or view")]
+  D --> R["Read path: lazy, on request"]
+  D -.-> C["Pushed to subscribed clients"]
 ```
 
 ## Trade-offs
