@@ -1437,7 +1437,7 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "state",
@@ -1448,7 +1448,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "cross-link done (77 links, 24 glossary entries). Next: validate across Part II.",
+      "resume_note": "Part II validated: validate --strict 0/0, make test 111 + 32 passed, lint clean, cross-links checked in the browser. Next: make state, tag v0.3-part2.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
