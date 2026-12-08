@@ -1,0 +1,13 @@
+{
+  "slug": "consumer-offset",
+  "term": "Consumer offset",
+  "aliases": [
+    "Offset"
+  ],
+  "definition": "The position up to which a consumer has processed a log partition. Everything below it is done, so the broker records one number instead of acknowledging each message; a replacement consumer resumes from it.",
+  "related": [
+    "log-based-message-broker",
+    "consumer-group"
+  ],
+  "first_section": "ch11.s01"
+}

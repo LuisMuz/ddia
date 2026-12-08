@@ -7,7 +7,10 @@
   "definition": "Reading a database's stream of changes (often its logical log) and sending them to other systems such as warehouses, caches or search indexes.",
   "related": [
     "logical-log",
-    "replication"
+    "replication",
+    "dual-writes",
+    "log-compaction",
+    "event-sourcing"
   ],
   "first_section": "ch05.s01"
 }

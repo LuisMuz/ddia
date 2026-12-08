@@ -9,7 +9,8 @@
     "log-segment",
     "tombstone",
     "size-tiered-compaction",
-    "leveled-compaction"
+    "leveled-compaction",
+    "log-compaction"
   ],
   "first_section": "ch03.s01"
 }

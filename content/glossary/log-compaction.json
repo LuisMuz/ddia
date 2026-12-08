@@ -1,0 +1,15 @@
+{
+  "slug": "log-compaction",
+  "term": "Log compaction",
+  "aliases": [
+    "Compacted topic"
+  ],
+  "definition": "Keeping only the most recent message for each key in a log and discarding older ones (a tombstone deletes the key). The log then holds a full copy of the current data in space proportional to it.",
+  "related": [
+    "compaction",
+    "tombstone",
+    "change-data-capture",
+    "log-based-message-broker"
+  ],
+  "first_section": "ch11.s02"
+}

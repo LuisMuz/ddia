@@ -31,7 +31,16 @@
         "Messaging Systems",
         "Partitioned Logs"
       ],
-      "terms": [],
+      "terms": [
+        "event",
+        "log-based-message-broker",
+        "topic",
+        "publish-subscribe",
+        "backpressure",
+        "consumer-group",
+        "acknowledgment",
+        "consumer-offset"
+      ],
       "key_takeaways": [
         "Streams process unbounded data event by event instead of in artificial daily or hourly batches",
         "Messaging systems differ in what they do when consumers are slow (drop, buffer, backpressure) and whether messages survive crashes",
@@ -54,7 +63,10 @@
         "Keeping Systems in Sync",
         "Change Data Capture"
       ],
-      "terms": [],
+      "terms": [
+        "dual-writes",
+        "log-compaction"
+      ],
       "key_takeaways": [
         "A database write is an event, and a replication log is a stream of such events",
         "Dual writes to several systems suffer ordering races and partial failures that leave them silently inconsistent",
@@ -76,7 +88,13 @@
         "Event Sourcing",
         "State, Streams, and Immutability"
       ],
-      "terms": [],
+      "terms": [
+        "event-sourcing",
+        "cqrs",
+        "command",
+        "compensating-transaction",
+        "excision"
+      ],
       "key_takeaways": [
         "Event sourcing records user intent as immutable events and derives current state deterministically by replay",
         "Commands are validated before they become events; consumers cannot reject events already in the log",

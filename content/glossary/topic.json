@@ -1,0 +1,14 @@
+{
+  "slug": "topic",
+  "term": "Topic",
+  "aliases": [
+    "Stream"
+  ],
+  "definition": "A named group of related events that producers write to and consumers subscribe to, the streaming counterpart of a file. In log-based brokers, a topic is a set of partitions.",
+  "related": [
+    "event",
+    "publish-subscribe",
+    "log-based-message-broker"
+  ],
+  "first_section": "ch11.s01"
+}

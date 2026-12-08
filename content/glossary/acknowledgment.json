@@ -1,0 +1,13 @@
+{
+  "slug": "acknowledgment",
+  "term": "Acknowledgment",
+  "aliases": [
+    "Ack"
+  ],
+  "definition": "A consumer's explicit message to a broker that it has finished processing a message, so the broker can remove it. Without one, the broker redelivers the message, which can reorder or duplicate it.",
+  "related": [
+    "message-broker",
+    "consumer-offset"
+  ],
+  "first_section": "ch11.s01"
+}

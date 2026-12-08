@@ -1,0 +1,14 @@
+{
+  "slug": "cqrs",
+  "term": "CQRS",
+  "aliases": [
+    "Command query responsibility segregation"
+  ],
+  "definition": "Separating the form in which data is written (such as an event log) from the forms in which it is read (one or more read-optimized views derived from it).",
+  "related": [
+    "event-sourcing",
+    "derived-data",
+    "denormalization"
+  ],
+  "first_section": "ch11.s03"
+}

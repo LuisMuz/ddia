@@ -1,0 +1,11 @@
+{
+  "slug": "command",
+  "term": "Command",
+  "aliases": [],
+  "definition": "In event sourcing, a user request that has not yet been validated and may still fail. Once it is checked and accepted, it becomes an immutable event that consumers cannot reject.",
+  "related": [
+    "event",
+    "event-sourcing"
+  ],
+  "first_section": "ch11.s03"
+}

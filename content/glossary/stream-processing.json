@@ -7,7 +7,9 @@
   ],
   "definition": "Consuming inputs and producing outputs like a batch job, but acting on each event shortly after it happens rather than on a fixed dataset, which gives lower latency than the equivalent batch system.",
   "related": [
-    "batch-processing"
+    "batch-processing",
+    "event",
+    "topic"
   ],
   "first_section": "ch10.s01"
 }

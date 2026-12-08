@@ -1,0 +1,13 @@
+{
+  "slug": "consumer-group",
+  "term": "Consumer group",
+  "aliases": [
+    "Load balancing (messaging)"
+  ],
+  "definition": "A set of consumers that share the work of a topic: each message, or in log-based brokers each partition, goes to one member, while different groups each receive every message.",
+  "related": [
+    "log-based-message-broker",
+    "consumer-offset"
+  ],
+  "first_section": "ch11.s01"
+}

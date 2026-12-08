@@ -1,0 +1,13 @@
+{
+  "slug": "event-sourcing",
+  "term": "Event sourcing",
+  "aliases": [],
+  "definition": "Building an application on an append-only log of immutable events that record user actions and intent. Current state is derived from the log by deterministic replay, and several read views can be built from it.",
+  "related": [
+    "event",
+    "command",
+    "cqrs",
+    "change-data-capture"
+  ],
+  "first_section": "ch11.s03"
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "event",
+  "term": "Event",
+  "aliases": [
+    "Event record"
+  ],
+  "definition": "A small, self-contained, immutable record of something that happened at some time, such as a user action or a sensor reading, usually with a timestamp. A producer creates it once and many consumers may process it.",
+  "related": [
+    "topic",
+    "event-sourcing",
+    "stream-processing"
+  ],
+  "first_section": "ch11.s01"
+}

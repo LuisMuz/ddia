@@ -1,0 +1,11 @@
+{
+  "slug": "dual-writes",
+  "term": "Dual writes",
+  "aliases": [],
+  "definition": "Application code writing the same change to several systems, such as a database and a search index. Concurrent writers can reach them in different orders, and one write can fail, leaving the systems silently inconsistent.",
+  "related": [
+    "change-data-capture",
+    "atomic-commit"
+  ],
+  "first_section": "ch11.s02"
+}

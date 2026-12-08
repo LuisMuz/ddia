@@ -1,0 +1,13 @@
+{
+  "slug": "publish-subscribe",
+  "term": "Publish/subscribe",
+  "aliases": [
+    "Pub/sub"
+  ],
+  "definition": "A messaging model in which many producers publish messages to a topic and many consumers subscribe to receive them, instead of one sender talking to one receiver.",
+  "related": [
+    "topic",
+    "message-broker"
+  ],
+  "first_section": "ch11.s01"
+}

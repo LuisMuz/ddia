@@ -8,7 +8,10 @@
   "definition": "An intermediary that stores messages and delivers them to consumers of a queue or topic. It buffers, redelivers, decouples sender from recipient and allows fan-out; communication is usually one-way.",
   "related": [
     "actor-model",
-    "remote-procedure-call"
+    "remote-procedure-call",
+    "log-based-message-broker",
+    "acknowledgment",
+    "backpressure"
   ],
   "first_section": "ch04.s03"
 }

@@ -1,0 +1,13 @@
+{
+  "slug": "backpressure",
+  "term": "Backpressure",
+  "aliases": [
+    "Flow control"
+  ],
+  "definition": "Blocking a producer from sending more data until the consumer catches up, as Unix pipes and TCP do with small fixed buffers. The alternatives are dropping messages or buffering them.",
+  "related": [
+    "message-broker",
+    "publish-subscribe"
+  ],
+  "first_section": "ch11.s01"
+}
