@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.models import (
     FTS_NOTES,
+    LearnerCardReview,
     LearnerNote,
     LearnerQuizAnswer,
     LearnerQuizAttempt,
@@ -86,6 +87,21 @@ def latest_points_by_question(session: Session, user_id: int) -> dict[str, float
     return latest
 
 
+# --------------------------------------------------------------------------- flashcard reviews
+
+
+def card_reviews(session: Session, user_id: int, card_id: str | None = None) -> list[LearnerCardReview]:
+    """Oldest first, the order in which the SM-2 schedule is replayed."""
+    stmt = (
+        select(LearnerCardReview)
+        .where(LearnerCardReview.user_id == user_id)
+        .order_by(LearnerCardReview.reviewed_at, LearnerCardReview.id)
+    )
+    if card_id is not None:
+        stmt = stmt.where(LearnerCardReview.card_id == card_id)
+    return list(session.scalars(stmt))
+
+
 # --------------------------------------------------------------------------- whole-user operations
 
 
@@ -95,12 +111,13 @@ def delete_all(session: Session, user_id: int) -> None:
     session.execute(delete(LearnerQuizAnswer).where(LearnerQuizAnswer.attempt_id.in_(attempt_ids)))
     session.execute(delete(LearnerQuizAttempt).where(LearnerQuizAttempt.user_id == user_id))
     session.execute(delete(LearnerNote).where(LearnerNote.user_id == user_id))
+    session.execute(delete(LearnerCardReview).where(LearnerCardReview.user_id == user_id))
     session.execute(delete(LearnerSectionProgress).where(LearnerSectionProgress.user_id == user_id))
     session.execute(text(f"DELETE FROM {FTS_NOTES} WHERE user_id = :u"), {"u": user_id})
 
 
 def has_any_data(session: Session, user_id: int) -> bool:
-    for model in (LearnerSectionProgress, LearnerNote, LearnerQuizAttempt):
+    for model in (LearnerSectionProgress, LearnerNote, LearnerQuizAttempt, LearnerCardReview):
         if session.scalar(select(model).where(model.user_id == user_id).limit(1)) is not None:
             return True
     return False

@@ -1,4 +1,8 @@
-"""Dashboard: progress overall and per part, what to read next, quiz results, weak concepts, recent activity."""
+"""Dashboard: progress, what to study next, reviews due, quiz results, weak concepts, recent activity.
+
+"Study next" puts retrieval before new reading: due reviews first, then the weakest concept, then new cards, and
+only then the next section to read.
+"""
 
 from __future__ import annotations
 
@@ -9,17 +13,57 @@ from sqlalchemy.orm import Session
 
 from app.api.schemas import (
     ActivityItem,
+    ConceptMastery,
     ContinueReading,
     Dashboard,
     ModuleQuizStat,
     PartProgress,
+    ReviewCounts,
     SectionLearnerState,
+    StudyNext,
 )
 from app.config import Settings
 from app.models import ContentSection, LearnerQuizAttempt
 from app.repositories import content as content_repo
 from app.repositories import learner as learner_repo
-from app.services.mastery import LearnerSnapshot, concept_scores, stats
+from app.services import review as review_service
+from app.services.mastery import LearnerSnapshot, concept_mastery, stats, weak_concepts
+
+
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def _study_next(review: ReviewCounts, weak: list[ConceptMastery], reading: ContinueReading | None) -> StudyNext | None:
+    if review.due:
+        return StudyNext(
+            kind="review",
+            title=f"Review {_plural(review.due, 'card')}",
+            detail="These cards are due. Recalling them now, before they fade, is what makes them stick.",
+        )
+    if weak:
+        c = weak[0]
+        return StudyNext(
+            kind="weak_concept",
+            title=c.term,
+            detail=f"Your weakest concept, at {round(c.score * 100)}%. Reread where it is taught, then test yourself.",
+            section_id=c.section_id,
+            term_slug=c.slug,
+        )
+    if review.new:
+        return StudyNext(
+            kind="review",
+            title=f"Learn {_plural(review.new, 'new card')}",
+            detail="Cards from the sections you have finished, ready for their first review.",
+        )
+    if reading:
+        return StudyNext(
+            kind="read",
+            title=reading.title,
+            detail=f"{reading.module_title}. Nothing to review yet, so keep reading.",
+            section_id=reading.id,
+        )
+    return None
 
 
 def _continue_reading(ordered: list[ContentSection], states: dict[str, SectionLearnerState]) -> ContinueReading | None:
@@ -82,14 +126,10 @@ def dashboard(session: Session, settings: Settings) -> Dashboard:
 
     attempts = learner_repo.attempts(session, user_id)
     module_titles = {s.module_id: s.module.title for s in ordered}
-    names = {t.slug: t.term for t in content_repo.all_terms(session)}
-    th = settings.mastery
-    weak = [
-        c
-        for c in concept_scores(snap.latest_points, snap.questions, names)
-        if c.possible >= th.weak_concept_min_answers and c.score < th.weak_concept_score
-    ]
-    weak.sort(key=lambda c: (c.score, -c.possible))
+    weak = weak_concepts(concept_mastery(session, settings), settings.mastery)
+    due, new, reviewed_today = review_service.counts(session, settings)
+    review = ReviewCounts(due=due, new=new, reviewed_today=reviewed_today)
+    reading = _continue_reading(ordered, states)
 
     activity: list[ActivityItem] = []
     for sid, row in snap.progress.items():
@@ -139,8 +179,10 @@ def dashboard(session: Session, settings: Settings) -> Dashboard:
     return Dashboard(
         overall=stats(list(states.values()), sum(s.body_md is not None for s in ordered)),
         parts=parts,
-        continue_reading=_continue_reading(ordered, states),
+        continue_reading=reading,
+        study_next=_study_next(review, weak, reading),
+        review=review,
         quiz=_quiz_stats(attempts, module_titles),
-        weak_concepts=weak[: th.weak_concept_limit],
+        weak_concepts=weak,
         recent_activity=activity[: settings.limits.recent_activity],
     )

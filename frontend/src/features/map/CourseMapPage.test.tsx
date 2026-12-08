@@ -26,7 +26,16 @@ describe("CourseMapPage", () => {
     mockApi({
       "GET /api/course": course(),
       "GET /api/dashboard": dashboard({
-        weak_concepts: [{ slug: "quorum", term: "Quorum", earned: 0, possible: 2, score: 0 }],
+        weak_concepts: [
+          {
+            slug: "quorum",
+            term: "Quorum",
+            score: 0,
+            observations: 2,
+            last_seen_at: "2026-12-01T10:00:00Z",
+            section_id: "ch05.s04",
+          },
+        ],
       }),
     });
     renderRoute("/");

@@ -274,6 +274,55 @@
         "title": "AttemptOut",
         "type": "object"
       },
+      "ConceptMastery": {
+        "properties": {
+          "last_seen_at": {
+            "format": "date-time",
+            "title": "Last Seen At",
+            "type": "string"
+          },
+          "observations": {
+            "description": "Quiz answers and card reviews that touched this concept",
+            "title": "Observations",
+            "type": "integer"
+          },
+          "score": {
+            "description": "Exponential moving average of quiz points and card grades, 0-1",
+            "title": "Score",
+            "type": "number"
+          },
+          "section_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the concept is first taught",
+            "title": "Section Id"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "term": {
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "term",
+          "score",
+          "observations",
+          "last_seen_at",
+          "section_id"
+        ],
+        "title": "ConceptMastery",
+        "type": "object"
+      },
       "ConceptScore": {
         "properties": {
           "earned": {
@@ -431,9 +480,22 @@
             "title": "Recent Activity",
             "type": "array"
           },
+          "review": {
+            "$ref": "#/components/schemas/ReviewCounts"
+          },
+          "study_next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StudyNext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "weak_concepts": {
             "items": {
-              "$ref": "#/components/schemas/ConceptScore"
+              "$ref": "#/components/schemas/ConceptMastery"
             },
             "title": "Weak Concepts",
             "type": "array"
@@ -443,6 +505,8 @@
           "overall",
           "parts",
           "continue_reading",
+          "study_next",
+          "review",
           "quiz",
           "weak_concepts",
           "recent_activity"
@@ -559,8 +623,46 @@
         "title": "ExportAttempt",
         "type": "object"
       },
+      "ExportCardReview": {
+        "properties": {
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "grade": {
+            "enum": [
+              "again",
+              "hard",
+              "good",
+              "easy"
+            ],
+            "title": "Grade",
+            "type": "string"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "title": "Reviewed At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_id",
+          "reviewed_at",
+          "grade"
+        ],
+        "title": "ExportCardReview",
+        "type": "object"
+      },
       "ExportFile": {
         "properties": {
+          "card_reviews": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ExportCardReview"
+            },
+            "title": "Card Reviews",
+            "type": "array"
+          },
           "exported_at": {
             "format": "date-time",
             "title": "Exported At",
@@ -598,8 +700,12 @@
             "type": "integer"
           },
           "version": {
-            "const": 1,
-            "default": 1,
+            "default": 2,
+            "description": "2 adds card_reviews; version 1 files import with none",
+            "enum": [
+              1,
+              2
+            ],
             "title": "Version",
             "type": "integer"
           }
@@ -727,6 +833,11 @@
       },
       "ImportResult": {
         "properties": {
+          "card_reviews": {
+            "default": 0,
+            "title": "Card Reviews",
+            "type": "integer"
+          },
           "notes": {
             "title": "Notes",
             "type": "integer"
@@ -1396,6 +1507,250 @@
         "title": "ResourceOut",
         "type": "object"
       },
+      "ReviewCard": {
+        "properties": {
+          "back": {
+            "title": "Back",
+            "type": "string"
+          },
+          "concepts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Concepts",
+            "type": "array"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "front": {
+            "title": "Front",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "interval_days": {
+            "description": "Current interval; 0 for a new card",
+            "title": "Interval Days",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "new",
+              "review"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "module_id": {
+            "title": "Module Id",
+            "type": "string"
+          },
+          "next_interval_days": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Interval each grade would give, for button hints",
+            "propertyNames": {
+              "enum": [
+                "again",
+                "hard",
+                "good",
+                "easy"
+              ]
+            },
+            "title": "Next Interval Days",
+            "type": "object"
+          },
+          "reviews": {
+            "title": "Reviews",
+            "type": "integer"
+          },
+          "section_ref": {
+            "title": "Section Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "module_id",
+          "section_ref",
+          "front",
+          "back",
+          "concepts",
+          "kind",
+          "due_at",
+          "interval_days",
+          "reviews",
+          "next_interval_days"
+        ],
+        "title": "ReviewCard",
+        "type": "object"
+      },
+      "ReviewCounts": {
+        "properties": {
+          "due": {
+            "description": "Cards whose next review is due now",
+            "title": "Due",
+            "type": "integer"
+          },
+          "new": {
+            "description": "New cards that can be introduced today",
+            "title": "New",
+            "type": "integer"
+          },
+          "reviewed_today": {
+            "title": "Reviewed Today",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "due",
+          "new",
+          "reviewed_today"
+        ],
+        "title": "ReviewCounts",
+        "type": "object"
+      },
+      "ReviewIn": {
+        "properties": {
+          "grade": {
+            "enum": [
+              "again",
+              "hard",
+              "good",
+              "easy"
+            ],
+            "title": "Grade",
+            "type": "string"
+          }
+        },
+        "required": [
+          "grade"
+        ],
+        "title": "ReviewIn",
+        "type": "object"
+      },
+      "ReviewOut": {
+        "properties": {
+          "card_id": {
+            "title": "Card Id",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "ease": {
+            "title": "Ease",
+            "type": "number"
+          },
+          "grade": {
+            "enum": [
+              "again",
+              "hard",
+              "good",
+              "easy"
+            ],
+            "title": "Grade",
+            "type": "string"
+          },
+          "interval_days": {
+            "title": "Interval Days",
+            "type": "integer"
+          },
+          "repetitions": {
+            "title": "Repetitions",
+            "type": "integer"
+          },
+          "reviewed_at": {
+            "format": "date-time",
+            "title": "Reviewed At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card_id",
+          "grade",
+          "reviewed_at",
+          "repetitions",
+          "ease",
+          "interval_days",
+          "due_at"
+        ],
+        "title": "ReviewOut",
+        "type": "object"
+      },
+      "ReviewQueue": {
+        "properties": {
+          "cards": {
+            "description": "Due cards first (most overdue first), then new cards",
+            "items": {
+              "$ref": "#/components/schemas/ReviewCard"
+            },
+            "title": "Cards",
+            "type": "array"
+          },
+          "due_count": {
+            "title": "Due Count",
+            "type": "integer"
+          },
+          "new_count": {
+            "description": "New cards available today, after the daily limit",
+            "title": "New Count",
+            "type": "integer"
+          },
+          "new_per_day": {
+            "title": "New Per Day",
+            "type": "integer"
+          },
+          "next_due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the next card falls due, if none is due now",
+            "title": "Next Due At"
+          },
+          "reviewed_today": {
+            "title": "Reviewed Today",
+            "type": "integer"
+          },
+          "unlocked_new": {
+            "description": "Unreviewed cards from sections marked done",
+            "title": "Unlocked New",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cards",
+          "due_count",
+          "new_count",
+          "unlocked_new",
+          "reviewed_today",
+          "new_per_day",
+          "next_due_at"
+        ],
+        "title": "ReviewQueue",
+        "type": "object"
+      },
       "SearchHit": {
         "properties": {
           "id": {
@@ -1752,6 +2107,56 @@
           "learner"
         ],
         "title": "SectionSummary",
+        "type": "object"
+      },
+      "StudyNext": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "review",
+              "weak_concept",
+              "read"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "section_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Id"
+          },
+          "term_slug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term Slug"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "detail"
+        ],
+        "title": "StudyNext",
         "type": "object"
       },
       "TermAppearance": {
@@ -2589,6 +2994,81 @@
         "summary": "Submit Attempt",
         "tags": [
           "quiz"
+        ]
+      }
+    },
+    "/api/review/due": {
+      "get": {
+        "description": "Today's queue: due cards (most overdue first), then new cards from sections marked done.",
+        "operationId": "getReviewQueue",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewQueue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Due",
+        "tags": [
+          "review"
+        ]
+      }
+    },
+    "/api/review/{card_id}": {
+      "post": {
+        "description": "Record a review and return the card's new SM-2 schedule.",
+        "operationId": "reviewCard",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "card_id",
+            "required": true,
+            "schema": {
+              "title": "Card Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review Card",
+        "tags": [
+          "review"
         ]
       }
     },

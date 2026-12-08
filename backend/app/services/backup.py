@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.api.schemas import (
     ExportAnswer,
     ExportAttempt,
+    ExportCardReview,
     ExportFile,
     ExportNote,
     ExportProgress,
@@ -16,7 +17,14 @@ from app.api.schemas import (
 )
 from app.config import Settings
 from app.errors import ProgressConflictError
-from app.models import LearnerNote, LearnerQuizAnswer, LearnerQuizAttempt, LearnerSectionProgress, utcnow
+from app.models import (
+    LearnerCardReview,
+    LearnerNote,
+    LearnerQuizAnswer,
+    LearnerQuizAttempt,
+    LearnerSectionProgress,
+    utcnow,
+)
 from app.repositories import learner as learner_repo
 
 
@@ -41,6 +49,7 @@ def export_state(session: Session, settings: Settings) -> ExportFile:
             )
             for a in attempts
         ],
+        card_reviews=[ExportCardReview.model_validate(r) for r in learner_repo.card_reviews(session, user_id)],
     )
 
 
@@ -49,6 +58,7 @@ def _change_times(session: Session, user_id: int) -> list[datetime]:
     stamps += [p.updated_at for p in learner_repo.progress_map(session, user_id).values()]
     stamps += [n.updated_at for n in learner_repo.notes(session, user_id)]
     stamps += [a.submitted_at for a in learner_repo.attempts(session, user_id)]
+    stamps += [r.reviewed_at for r in learner_repo.card_reviews(session, user_id)]
     return stamps
 
 
@@ -85,10 +95,13 @@ def import_state(session: Session, settings: Settings, data: ExportFile, force: 
             answers=[LearnerQuizAnswer(**ans.model_dump()) for ans in a.answers],
         )
         session.add(attempt)
+    for r in data.card_reviews:
+        session.add(LearnerCardReview(user_id=user_id, **r.model_dump()))
     session.commit()
     return ImportResult(
         section_progress=len(data.section_progress),
         notes=len(data.notes),
         quiz_attempts=len(data.quiz_attempts),
+        card_reviews=len(data.card_reviews),
         replaced=replaced,
     )

@@ -74,9 +74,23 @@ class LearnerNote(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow, onupdate=utcnow)
 
 
+class LearnerCardReview(Base):
+    """One flashcard review. Append-only: each card's SM-2 schedule is derived by replaying its reviews."""
+
+    __tablename__ = "learner_card_reviews"
+    __table_args__ = (CheckConstraint("grade IN ('again', 'hard', 'good', 'easy')", name="card_grade"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(Integer, default=DEFAULT_USER_ID, index=True)
+    card_id: Mapped[str] = mapped_column(String(16), index=True)
+    reviewed_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
+    grade: Mapped[str] = mapped_column(String(8))
+
+
 # Columns that hold content IDs, by ID kind. Used to apply content/id-migrations.json to learner rows.
 LEARNER_ID_COLUMNS: dict[str, list[tuple[type[Base], str]]] = {
     "section": [(LearnerSectionProgress, "section_id"), (LearnerNote, "section_id")],
     "module": [(LearnerQuizAttempt, "module_id")],
     "question": [(LearnerQuizAnswer, "question_id")],
+    "flashcard": [(LearnerCardReview, "card_id")],
 }

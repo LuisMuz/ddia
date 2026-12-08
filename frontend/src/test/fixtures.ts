@@ -232,6 +232,8 @@ export function dashboard(overrides: Partial<Dashboard> = {}): Dashboard {
       status: "reading",
       reason: "last_visited",
     },
+    study_next: null,
+    review: { due: 0, new: 0, reviewed_today: 0 },
     quiz: [],
     weak_concepts: [],
     recent_activity: [],

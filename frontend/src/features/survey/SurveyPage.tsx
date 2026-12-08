@@ -66,7 +66,7 @@ export function SurveyPage() {
                     {c.term}
                   </Link>
                   <span className="shrink-0 text-sm text-ink-soft">
-                    {c.earned} of {c.possible} points ({percent(c.score)})
+                    {percent(c.score)} over {plural(c.observations, "answer")}
                   </span>
                 </li>
               ))}

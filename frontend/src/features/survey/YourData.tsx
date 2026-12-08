@@ -16,7 +16,7 @@ function isExportFile(value: unknown): value is ExportFile {
     typeof value === "object" &&
     value !== null &&
     (value as { format?: unknown }).format === "ddia-study-export" &&
-    (value as { version?: unknown }).version === 1
+    [1, 2].includes((value as { version?: unknown }).version as number)
   );
 }
 
@@ -44,7 +44,7 @@ export function YourData() {
         onSuccess: (r) => {
           setState({
             kind: "done",
-            message: `Imported ${name}: ${plural(r.section_progress, "section")} of progress, ${plural(r.notes, "note")}, ${plural(r.quiz_attempts, "quiz attempt")}.`,
+            message: `Imported ${name}: ${plural(r.section_progress, "section")} of progress, ${plural(r.notes, "note")}, ${plural(r.quiz_attempts, "quiz attempt")}, ${plural(r.card_reviews, "card review")}.`,
           });
         },
         onError: (error) => {

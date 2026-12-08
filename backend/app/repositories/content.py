@@ -118,6 +118,16 @@ def questions(session: Session, module_id: str | None = None) -> list[ContentQue
     return list(session.scalars(stmt))
 
 
+def flashcards(session: Session) -> list[ContentFlashcard]:
+    """Every card in course order (module IDs sort in course order: ch01 ... ch12)."""
+    stmt = select(ContentFlashcard).order_by(ContentFlashcard.module_id, ContentFlashcard.position)
+    return list(session.scalars(stmt))
+
+
+def get_flashcard(session: Session, card_id: str) -> ContentFlashcard | None:
+    return session.get(ContentFlashcard, card_id)
+
+
 def count_by_module(session: Session, model: type[ContentQuestion] | type[ContentFlashcard], module_id: str) -> int:
     stmt = select(func.count()).select_from(model).where(model.module_id == module_id)
     return int(session.scalar(stmt) or 0)

@@ -8,12 +8,13 @@ import { renderRoute } from "../../test/render";
 
 const exportFile: ExportFile = {
   format: "ddia-study-export",
-  version: 1,
+  version: 2,
   exported_at: "2026-12-01T10:00:00Z",
   user_id: 1,
   section_progress: [],
   notes: [],
   quiz_attempts: [],
+  card_reviews: [],
 };
 
 describe("Your data", () => {

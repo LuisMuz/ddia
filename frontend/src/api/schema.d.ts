@@ -234,6 +234,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/review/due": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Due
+         * @description Today's queue: due cards (most overdue first), then new cards from sections marked done.
+         */
+        get: operations["getReviewQueue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/review/{card_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Review Card
+         * @description Record a review and return the card's new SM-2 schedule.
+         */
+        post: operations["reviewCard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/search": {
         parameters: {
             query?: never;
@@ -372,6 +412,33 @@ export interface components {
              */
             submitted_at: string;
         };
+        /** ConceptMastery */
+        ConceptMastery: {
+            /**
+             * Last Seen At
+             * Format: date-time
+             */
+            last_seen_at: string;
+            /**
+             * Observations
+             * @description Quiz answers and card reviews that touched this concept
+             */
+            observations: number;
+            /**
+             * Score
+             * @description Exponential moving average of quiz points and card grades, 0-1
+             */
+            score: number;
+            /**
+             * Section Id
+             * @description Where the concept is first taught
+             */
+            section_id: string | null;
+            /** Slug */
+            slug: string;
+            /** Term */
+            term: string;
+        };
         /** ConceptScore */
         ConceptScore: {
             /** Earned */
@@ -433,8 +500,10 @@ export interface components {
             quiz: components["schemas"]["ModuleQuizStat"][];
             /** Recent Activity */
             recent_activity: components["schemas"]["ActivityItem"][];
+            review: components["schemas"]["ReviewCounts"];
+            study_next: components["schemas"]["StudyNext"] | null;
             /** Weak Concepts */
-            weak_concepts: components["schemas"]["ConceptScore"][];
+            weak_concepts: components["schemas"]["ConceptMastery"][];
         };
         /** ExportAnswer */
         ExportAnswer: {
@@ -465,8 +534,28 @@ export interface components {
              */
             submitted_at: string;
         };
+        /** ExportCardReview */
+        ExportCardReview: {
+            /** Card Id */
+            card_id: string;
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "again" | "hard" | "good" | "easy";
+            /**
+             * Reviewed At
+             * Format: date-time
+             */
+            reviewed_at: string;
+        };
         /** ExportFile */
         ExportFile: {
+            /**
+             * Card Reviews
+             * @default []
+             */
+            card_reviews: components["schemas"]["ExportCardReview"][];
             /**
              * Exported At
              * Format: date-time
@@ -488,10 +577,11 @@ export interface components {
             user_id: number;
             /**
              * Version
-             * @default 1
-             * @constant
+             * @description 2 adds card_reviews; version 1 files import with none
+             * @default 2
+             * @enum {integer}
              */
-            version: 1;
+            version: 1 | 2;
         };
         /** ExportNote */
         ExportNote: {
@@ -538,6 +628,11 @@ export interface components {
         };
         /** ImportResult */
         ImportResult: {
+            /**
+             * Card Reviews
+             * @default 0
+             */
+            card_reviews: number;
             /** Notes */
             notes: number;
             /** Quiz Attempts */
@@ -780,6 +875,120 @@ export interface components {
             /** Why */
             why: string;
         };
+        /** ReviewCard */
+        ReviewCard: {
+            /** Back */
+            back: string;
+            /** Concepts */
+            concepts: string[];
+            /** Due At */
+            due_at: string | null;
+            /** Front */
+            front: string;
+            /** Id */
+            id: string;
+            /**
+             * Interval Days
+             * @description Current interval; 0 for a new card
+             */
+            interval_days: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "new" | "review";
+            /** Module Id */
+            module_id: string;
+            /**
+             * Next Interval Days
+             * @description Interval each grade would give, for button hints
+             */
+            next_interval_days: {
+                [key: string]: number;
+            };
+            /** Reviews */
+            reviews: number;
+            /** Section Ref */
+            section_ref: string;
+        };
+        /** ReviewCounts */
+        ReviewCounts: {
+            /**
+             * Due
+             * @description Cards whose next review is due now
+             */
+            due: number;
+            /**
+             * New
+             * @description New cards that can be introduced today
+             */
+            new: number;
+            /** Reviewed Today */
+            reviewed_today: number;
+        };
+        /** ReviewIn */
+        ReviewIn: {
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "again" | "hard" | "good" | "easy";
+        };
+        /** ReviewOut */
+        ReviewOut: {
+            /** Card Id */
+            card_id: string;
+            /**
+             * Due At
+             * Format: date-time
+             */
+            due_at: string;
+            /** Ease */
+            ease: number;
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "again" | "hard" | "good" | "easy";
+            /** Interval Days */
+            interval_days: number;
+            /** Repetitions */
+            repetitions: number;
+            /**
+             * Reviewed At
+             * Format: date-time
+             */
+            reviewed_at: string;
+        };
+        /** ReviewQueue */
+        ReviewQueue: {
+            /**
+             * Cards
+             * @description Due cards first (most overdue first), then new cards
+             */
+            cards: components["schemas"]["ReviewCard"][];
+            /** Due Count */
+            due_count: number;
+            /**
+             * New Count
+             * @description New cards available today, after the daily limit
+             */
+            new_count: number;
+            /** New Per Day */
+            new_per_day: number;
+            /**
+             * Next Due At
+             * @description When the next card falls due, if none is due now
+             */
+            next_due_at: string | null;
+            /** Reviewed Today */
+            reviewed_today: number;
+            /**
+             * Unlocked New
+             * @description Unreviewed cards from sections marked done
+             */
+            unlocked_new: number;
+        };
         /** SearchHit */
         SearchHit: {
             /**
@@ -910,6 +1119,22 @@ export interface components {
             learner: components["schemas"]["SectionLearnerState"];
             /** Order */
             order: number;
+            /** Title */
+            title: string;
+        };
+        /** StudyNext */
+        StudyNext: {
+            /** Detail */
+            detail: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "review" | "weak_concept" | "read";
+            /** Section Id */
+            section_id?: string | null;
+            /** Term Slug */
+            term_slug?: string | null;
             /** Title */
             title: string;
         };
@@ -1402,6 +1627,61 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AttemptOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getReviewQueue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewQueue"];
+                };
+            };
+        };
+    };
+    reviewCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewOut"];
                 };
             };
             /** @description Validation Error */

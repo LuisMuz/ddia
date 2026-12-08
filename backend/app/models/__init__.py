@@ -18,6 +18,7 @@ from app.models.content import (
 from app.models.learner import (
     DEFAULT_USER_ID,
     LEARNER_ID_COLUMNS,
+    LearnerCardReview,
     LearnerNote,
     LearnerQuizAnswer,
     LearnerQuizAttempt,
@@ -35,7 +36,7 @@ CONTENT_TABLES = [
     ContentFlashcard,
     ContentResource,
 ]
-LEARNER_TABLES = [LearnerSectionProgress, LearnerQuizAttempt, LearnerQuizAnswer, LearnerNote]
+LEARNER_TABLES = [LearnerSectionProgress, LearnerQuizAttempt, LearnerQuizAnswer, LearnerNote, LearnerCardReview]
 
 __all__ = [
     "CONTENT_TABLES",
@@ -55,6 +56,7 @@ __all__ = [
     "ContentSection",
     "ContentSectionTerm",
     "ContentTerm",
+    "LearnerCardReview",
     "LearnerNote",
     "LearnerQuizAnswer",
     "LearnerQuizAttempt",

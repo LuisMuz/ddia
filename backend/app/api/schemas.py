@@ -15,6 +15,7 @@ ProgressStatus = Literal["not_started", "reading", "done"]
 ContentStatus = Literal["stub", "draft", "complete"]
 QuestionType = Literal["single", "multi", "true_false", "short_answer", "scenario"]
 SelfGrade = Literal["correct", "partial", "wrong"]
+ReviewGrade = Literal["again", "hard", "good", "easy"]
 SearchKind = Literal["section", "term", "question", "note"]
 AnswerValue = bool | int | list[int] | str
 
@@ -294,13 +295,79 @@ class ActivityItem(ApiModel):
     detail: str | None = None
 
 
+class ConceptMastery(ApiModel):
+    slug: str
+    term: str
+    score: float = Field(description="Exponential moving average of quiz points and card grades, 0-1")
+    observations: int = Field(description="Quiz answers and card reviews that touched this concept")
+    last_seen_at: AwareDatetime
+    section_id: str | None = Field(description="Where the concept is first taught")
+
+
+class ReviewCounts(ApiModel):
+    due: int = Field(description="Cards whose next review is due now")
+    new: int = Field(description="New cards that can be introduced today")
+    reviewed_today: int
+
+
+class StudyNext(ApiModel):
+    kind: Literal["review", "weak_concept", "read"]
+    title: str
+    detail: str
+    section_id: str | None = None
+    term_slug: str | None = None
+
+
 class Dashboard(ApiModel):
     overall: ProgressStats
     parts: list[PartProgress]
     continue_reading: ContinueReading | None
+    study_next: StudyNext | None
+    review: ReviewCounts
     quiz: list[ModuleQuizStat]
-    weak_concepts: list[ConceptScore]
+    weak_concepts: list[ConceptMastery]
     recent_activity: list[ActivityItem]
+
+
+# --------------------------------------------------------------------------- spaced repetition
+
+
+class ReviewCard(ApiModel):
+    id: str
+    module_id: str
+    section_ref: str
+    front: str
+    back: str
+    concepts: list[str]
+    kind: Literal["new", "review"]
+    due_at: AwareDatetime | None
+    interval_days: int = Field(description="Current interval; 0 for a new card")
+    reviews: int
+    next_interval_days: dict[ReviewGrade, int] = Field(description="Interval each grade would give, for button hints")
+
+
+class ReviewQueue(ApiModel):
+    cards: list[ReviewCard] = Field(description="Due cards first (most overdue first), then new cards")
+    due_count: int
+    new_count: int = Field(description="New cards available today, after the daily limit")
+    unlocked_new: int = Field(description="Unreviewed cards from sections marked done")
+    reviewed_today: int
+    new_per_day: int
+    next_due_at: AwareDatetime | None = Field(description="When the next card falls due, if none is due now")
+
+
+class ReviewIn(ApiModel):
+    grade: ReviewGrade
+
+
+class ReviewOut(ApiModel):
+    card_id: str
+    grade: ReviewGrade
+    reviewed_at: AwareDatetime
+    repetitions: int
+    ease: float
+    interval_days: int
+    due_at: AwareDatetime
 
 
 # --------------------------------------------------------------------------- export / import
@@ -338,18 +405,26 @@ class ExportAttempt(ApiModel):
     answers: list[ExportAnswer]
 
 
+class ExportCardReview(ApiModel):
+    card_id: str
+    reviewed_at: AwareDatetime
+    grade: ReviewGrade
+
+
 class ExportFile(ApiModel):
     format: Literal["ddia-study-export"] = "ddia-study-export"
-    version: Literal[1] = 1
+    version: Literal[1, 2] = Field(default=2, description="2 adds card_reviews; version 1 files import with none")
     exported_at: AwareDatetime
     user_id: int
     section_progress: list[ExportProgress]
     notes: list[ExportNote]
     quiz_attempts: list[ExportAttempt]
+    card_reviews: list[ExportCardReview] = []
 
 
 class ImportResult(ApiModel):
     section_progress: int
     notes: int
     quiz_attempts: int
+    card_reviews: int = 0
     replaced: bool = Field(description="Existing learner data was replaced")
