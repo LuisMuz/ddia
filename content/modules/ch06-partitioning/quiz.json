@@ -68,7 +68,7 @@
     "options": [
       "Clock skew; synchronise clocks",
       "Too many partitions; merge them",
-      "The hash function is weak; use MD5",
+      "The hash function maps neighbouring timestamps to the same node; switch to MD5 for a better spread",
       "Writes all land in the newest time range; lead the key with the sensor ID"
     ],
     "answer": 3,
@@ -204,7 +204,7 @@
       "The hash function is skewed",
       "Dynamic partitioning starts with one region; pre-split the table",
       "Rebalancing is disabled; enable it",
-      "Too many regions were created up front"
+      "Too many regions were created up front, so the master spent the first hour assigning them"
     ],
     "answer": 1,
     "explanation": "With dynamic partitioning, an empty table starts as one region until it grows past the split threshold, so one server takes all writes. Pre-splitting the table on expected key boundaries spreads the load from the start.",

@@ -58,8 +58,8 @@
     "prompt": "A JavaScript front end displays order IDs generated as 64-bit integers by the back end. Some IDs shown to users are off by a few units. What is going on, and how do you fix it?",
     "options": [
       "The database rounds IDs on insert",
-      "MessagePack truncates long numbers",
-      "JSON numbers are parsed as doubles, which cannot hold integers above 2^53 exactly; send IDs as strings",
+      "MessagePack truncates long numbers to 53 bits when it encodes them, so switch the API to plain JSON",
+      "JSON numbers are parsed as doubles, which lose precision above 2^53; send the IDs as strings",
       "The browser caches old IDs"
     ],
     "answer": 2,
@@ -143,7 +143,7 @@
     "prompt": "A consumer reads Avro records from a database where records were written over three years with five schema versions. How can it decode each record correctly?",
     "options": [
       "Prefix each record with its schema version and look up the writer's schema in a schema database",
-      "Always decode with the newest schema; Avro resolves the rest",
+      "Always decode with the newest schema; Avro's resolution rules fill in whatever older records are missing",
       "Embed the full schema in every record",
       "Use field tags to find each field"
     ],
@@ -175,7 +175,7 @@
     "type": "single",
     "prompt": "Why is changing a Protocol Buffers field from int32 to int64 not fully safe?",
     "options": [
-      "New code cannot read old int32 data",
+      "New code cannot read old int32 data, because the encoded length no longer matches the declared field type",
       "Old code reading new data truncates values that do not fit in 32 bits",
       "The field tag must change",
       "Varints cannot hold 64-bit values"
@@ -250,7 +250,7 @@
     "type": "scenario",
     "prompt": "A payments client calls a charge API, gets a timeout, and retries. The customer is charged twice. What principle was missing, and how do you add it?",
     "options": [
-      "Location transparency: hide the network better",
+      "Location transparency: hide the network better so the client cannot tell a remote call from a local one",
       "Use SOAP instead of REST",
       "Disable retries entirely",
       "Idempotence: send a unique request key so the server performs the charge only once"

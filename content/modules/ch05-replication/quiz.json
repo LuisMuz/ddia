@@ -59,7 +59,7 @@
     "prompt": "Your team wants zero-downtime upgrades of the database software: upgrade followers first, then fail over to one. The database replicates by shipping its write-ahead log. What is the risk?",
     "options": [
       "WAL shipping cannot replicate deletes",
-      "WAL shipping is statement-based and nondeterministic",
+      "WAL shipping is statement-based, so nondeterministic functions such as NOW() give different results on each follower",
       "The WAL is tied to the storage format, so mixed versions may not replicate; a logical log would allow it",
       "Followers cannot be promoted when using WAL shipping"
     ],
@@ -122,7 +122,7 @@
     "prompt": "A news site load-balances reads randomly across five asynchronous replicas. Readers report that a breaking-news comment appears, then disappears on refresh, then appears again. Which fix addresses this most directly?",
     "options": [
       "Make all replicas synchronous",
-      "Read everything from the leader for one minute",
+      "Read everything from the leader for one minute after any user writes, then switch back to the replicas",
       "Use last write wins",
       "Route each user's reads to the same replica, chosen by a hash of the user ID"
     ],
@@ -152,7 +152,7 @@
     "type": "single",
     "prompt": "What is the main reason to use multi-leader replication across datacenters?",
     "options": [
-      "It eliminates write conflicts",
+      "It eliminates write conflicts, because each datacenter only ever accepts writes for its own users' records",
       "It makes transactions cheaper",
       "Writes complete in the local datacenter, and each datacenter keeps working if another fails",
       "It removes the need for followers"
@@ -193,7 +193,7 @@
     "prompt": "A shopping cart replicated with multi-leader resolution keeps every item added on any replica, but deletions are lost on merge. What do customers see, and what kind of tool is designed to avoid hand-written merge bugs like this?",
     "options": [
       "Deleted items reappear; CRDTs provide data types that merge adds and removes correctly",
-      "Carts empty randomly; use statement-based replication",
+      "Carts empty randomly after a merge; switching to statement-based replication keeps each replica's operations intact",
       "Prices change; use synchronous replication",
       "Nothing visible; conflicts only affect logs"
     ],
@@ -280,7 +280,7 @@
     "options": [
       "Clock skew; use last write wins",
       "The quorum is too large; lower w",
-      "Hinted handoff is corrupting values",
+      "Hinted handoff is corrupting values on the replaced node; disable it and let quorums handle failures",
       "Read repair only fixes values that are read; enable anti-entropy"
     ],
     "answer": 3,
@@ -344,7 +344,7 @@
       "[milk, flour] as version 3, keeping [eggs] (version 2) as a sibling",
       "Only [milk, flour], discarding [eggs]",
       "Only [eggs], rejecting the stale write",
-      "[milk, flour, eggs] merged by the server"
+      "[milk, flour, eggs]: the server merges the two versions itself and stores the union as version 3"
     ],
     "answer": 0,
     "explanation": "The write supersedes values at version 1 or below ([milk]) but is concurrent with version 2 ([eggs]), so it stores [milk, flour] as version 3 and keeps [eggs] as a sibling.",
@@ -375,8 +375,8 @@
     "options": [
       "Version numbers overflow too quickly",
       "Vectors are needed to encrypt values",
-      "Version vectors replace the need for merging siblings",
-      "Several replicas accept writes, so each needs its own version counter to tell overwrites from concurrent writes"
+      "Version vectors remove the need to merge siblings, because the database can always pick the newest value from them",
+      "Several replicas accept writes, so each needs its own counter to tell overwrites from concurrent writes"
     ],
     "answer": 3,
     "explanation": "With several replicas accepting writes concurrently, each needs its own counter; the vector of per-replica versions shows which writes each value has seen, distinguishing overwrites from concurrent writes.",

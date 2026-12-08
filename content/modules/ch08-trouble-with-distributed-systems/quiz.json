@@ -4,7 +4,7 @@
     "type": "single",
     "prompt": "What makes partial failures especially hard to deal with?",
     "options": [
-      "They always crash the whole system",
+      "They always bring down the whole system, so one failing component means a full outage",
       "They are nondeterministic, and you may not know whether an operation succeeded",
       "They only happen in supercomputers",
       "TCP hides them completely"
@@ -103,7 +103,7 @@
     "prompt": "Why do datacentre networks and the internet use packet switching rather than circuits with bounded delay?",
     "options": [
       "Circuits cannot carry digital data",
-      "Packet switching guarantees lower latency",
+      "Packet switching guarantees lower latency, because each packet can take the fastest route through the network",
       "Bursty traffic uses shared bandwidth far more efficiently than reserved circuits",
       "Circuits require UDP"
     ],
@@ -200,7 +200,7 @@
     "options": [
       "Nothing: monotonic clocks fix lease handling",
       "The thread can be paused between the check and the action until the lease has expired",
-      "The lease service may grant two leases at once",
+      "The lease service may grant two leases at once if the monotonic clocks on the two nodes drift apart",
       "Monotonic clocks cannot measure seconds"
     ],
     "answer": 1,
@@ -264,7 +264,7 @@
     "type": "single",
     "prompt": "Why must a node accept being declared dead by a quorum even if it feels fine?",
     "options": [
-      "Because quorums are always right about hardware",
+      "Because the quorum's nodes have better hardware monitoring, so they always know the node's real state",
       "Because it saves network bandwidth",
       "Because a node cannot trust its own judgement, and only one majority can exist at a time",
       "Because nodes never pause"
@@ -296,7 +296,7 @@
     "prompt": "Why does Byzantine fault tolerance not protect against a bug in your own software?",
     "options": [
       "All nodes run the same software, so the bug affects them all at once",
-      "BFT only handles network faults",
+      "BFT only handles network faults such as corrupted or forged packets, not faults inside the nodes",
       "BFT requires clocks",
       "Bugs are always crash faults"
     ],

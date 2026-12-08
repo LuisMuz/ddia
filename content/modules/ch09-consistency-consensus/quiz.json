@@ -122,7 +122,7 @@
       "Multi-leader replication",
       "Leaderless quorums with w + r > n",
       "Consensus algorithms such as those in ZooKeeper and etcd",
-      "Asynchronous single-leader replication with failover"
+      "Asynchronous single-leader replication with automatic failover to the most up-to-date follower"
     ],
     "answer": 2,
     "explanation": "Consensus algorithms prevent split brain and stale replicas; leaderless quorums can at best linearize reads and writes, not compare-and-set.",
@@ -151,7 +151,7 @@
     "prompt": "Which is the most accurate statement of the CAP theorem?",
     "options": [
       "During a network partition, choose between linearizability and total availability",
-      "Pick any two of consistency, availability and partition tolerance",
+      "Pick any two of consistency, availability and partition tolerance, and give up the third",
       "Distributed databases can never be consistent",
       "Availability always requires multi-leader replication"
     ],
@@ -381,7 +381,7 @@
       "That it has already committed",
       "That it will commit if asked, whatever happens, giving up the right to abort",
       "That the coordinator will commit",
-      "That it will abort if any other participant fails"
+      "That it will abort if any other participant fails before the coordinator decides"
     ],
     "answer": 1,
     "explanation": "It guarantees it can commit under all circumstances (data on disk, constraints checked), giving up the right to abort, without committing yet.",
@@ -477,7 +477,7 @@
     "prompt": "Why is the FLP impossibility result not a barrier to practical consensus?",
     "options": [
       "It assumes no timeouts or randomness, which real algorithms use",
-      "It only applies to Byzantine faults",
+      "It only applies to Byzantine faults, which crash-tolerant consensus algorithms do not handle",
       "It was later disproved",
       "It only applies to two nodes"
     ],
@@ -549,7 +549,7 @@
     "type": "single",
     "prompt": "Why must a consensus leader get a quorum to accept each proposal, rather than just deciding?",
     "options": [
-      "To replicate data faster",
+      "To replicate the data faster, since a quorum of followers can apply the proposal in parallel",
       "Because the overlap with the election quorum reveals any newer leader with a higher epoch",
       "Because 2PC requires it",
       "To avoid using timeouts"

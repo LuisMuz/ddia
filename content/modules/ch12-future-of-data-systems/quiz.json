@@ -5,7 +5,7 @@
     "prompt": "An application writes each product both to PostgreSQL and to Elasticsearch. Two concurrent updates to the same product leave the stores permanently disagreeing. What does the author recommend?",
     "options": [
       "Retry failed writes to Elasticsearch",
-      "Write to Elasticsearch first, then PostgreSQL",
+      "Write to Elasticsearch first, then PostgreSQL, so the index is never behind the database",
       "Write only to PostgreSQL and derive the index from its change log",
       "Lock both stores during each update"
     ],
@@ -60,7 +60,7 @@
     "type": "single",
     "prompt": "What is the main practical problem the lambda architecture creates?",
     "options": [
-      "Stream processors cannot handle immutable events",
+      "Stream processors cannot handle immutable events, so every event has to be copied into the batch layer",
       "The same logic runs in two systems and their outputs must be merged",
       "Batch jobs cannot reprocess history",
       "It forbids event-time windows"
@@ -105,7 +105,7 @@
     "type": "single",
     "prompt": "Why does the author compare CREATE INDEX to setting up a new follower replica?",
     "options": [
-      "Both copy the data to another machine",
+      "Both copy all of the table's data to another machine and block new writes until the copy is finished",
       "Both require the table to be locked",
       "Both use two-phase commit",
       "Both snapshot the data, apply the backlog of changes since, then follow new writes"
@@ -125,7 +125,7 @@
     "prompt": "What does a federated database (polystore) provide, and what does it not?",
     "options": [
       "A unified query interface over many stores, but no synchronization of writes",
-      "Synchronized writes across stores, but no query interface",
+      "Synchronized writes across all the stores, but no common interface for querying them",
       "Distributed transactions across all stores",
       "A single storage engine for every data model"
     ],
@@ -212,8 +212,8 @@
     "prompt": "A mobile app shows server data and must stay current, including after the phone has been offline for an hour. Which design follows the chapter's idea of extending the write path to the client?",
     "options": [
       "Reload the full dataset every minute",
-      "Poll the server on every screen view",
-      "Load initial state once, subscribe to pushed changes, and resume from the last offset after reconnecting",
+      "Poll the server on every screen view and keep each response in a local cache so the app also works offline",
+      "Load the initial state once, subscribe to pushed changes, and resume from the last offset on reconnect",
       "Disable the app while offline"
     ],
     "answer": 2,
@@ -316,7 +316,7 @@
       "Each replica accepts the first request it sees",
       "The client with the lowest latency wins",
       "Requests are partitioned by username and processed in log order by one thread",
-      "A two-phase commit across all partitions"
+      "A two-phase commit across all partitions, so every replica agrees on the winner before replying"
     ],
     "answer": 2,
     "explanation": "Requests are partitioned by hash of the username, and one processor reads each partition sequentially, so the first request in the log wins.",
@@ -456,7 +456,7 @@
     "options": [
       "Random chance",
       "Proxy features correlated with ethnicity carry the historical bias",
-      "The model is overfitting to noise",
+      "The model is overfitting to noise in a small training set, which happens to hit one group",
       "Ethnicity leaked through the user interface"
     ],
     "answer": 1,

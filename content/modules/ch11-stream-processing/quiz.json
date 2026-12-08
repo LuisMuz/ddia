@@ -25,7 +25,7 @@
       "Brokers sort messages by size",
       "Producers send messages in parallel",
       "Unacknowledged messages are redelivered to another consumer that has moved on",
-      "Acknowledgments are processed out of order"
+      "Acknowledgments are processed out of order, so the broker removes messages that were never actually handled"
     ],
     "answer": 2,
     "explanation": "An unacknowledged message is redelivered to another consumer, which may already have processed later messages.",
@@ -103,7 +103,7 @@
     "type": "single",
     "prompt": "Why does change data capture avoid the ordering race of dual writes?",
     "options": [
-      "It uses two-phase commit between all systems",
+      "It uses two-phase commit between the database and every derived system",
       "Derived systems apply changes in the database's commit order",
       "It locks the search index during each write",
       "It writes to the search index before the database"
@@ -168,7 +168,7 @@
     "options": [
       "CDC is synchronous and event sourcing is asynchronous",
       "Event sourcing cannot use Kafka",
-      "CDC records user intent while event sourcing records row changes",
+      "CDC records user intent as application events, while event sourcing records the low-level row changes of a database",
       "CDC extracts low-level changes from a mutable database; event sourcing records application-level events by design"
     ],
     "answer": 3,
@@ -247,7 +247,7 @@
       "Logs cannot contain deletion events",
       "The data would still be present in the earlier events and their copies",
       "Appending is too slow",
-      "Consumers would reject the event"
+      "Consumers would reject the event, because events in a log are not allowed to refer to earlier ones"
     ],
     "answer": 1,
     "explanation": "The original events still contain the data; you must rewrite history (excision) and chase copies in backups and storage.",
@@ -265,7 +265,7 @@
       "It stores data in columns",
       "It only supports SQL",
       "It stores queries persistently and streams data past them",
-      "It cannot run on more than one machine"
+      "It cannot run on more than one machine, because pattern matching needs a single global order"
     ],
     "answer": 2,
     "explanation": "CEP stores queries long-term and lets events flow past them; a database stores data and runs transient queries.",
@@ -427,7 +427,7 @@
       "Checkpoints are written asynchronously",
       "Kafka delivers duplicates",
       "Restart replays events since the last checkpoint and external effects cannot be undone",
-      "Flink does not support exactly-once"
+      "Flink does not support exactly-once processing, so any event can be processed twice after a crash"
     ],
     "answer": 2,
     "explanation": "Restarting from the last checkpoint replays events since then; internal output is discarded, but external side effects like emails cannot be.",
@@ -460,7 +460,7 @@
       "Re-running the job from offset 0 of every input",
       "Replaying a log-compacted changelog topic of state changes",
       "Querying the coordinator's memory",
-      "Asking other consumers for their state"
+      "Asking the other consumers in the group to send over copies of their state"
     ],
     "answer": 1,
     "explanation": "They write state changes to a log-compacted changelog topic and rebuild local state from it.",

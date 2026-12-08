@@ -4,7 +4,7 @@
     "type": "single",
     "prompt": "In ACID, what does atomicity describe?",
     "options": [
-      "Concurrent transactions cannot see each other's partial results",
+      "Concurrent transactions cannot see each other's partial results while they are still running",
       "A transaction that hits a fault is aborted and all its writes are discarded",
       "Committed data survives crashes",
       "Invariants always hold"
@@ -347,7 +347,7 @@
     "prompt": "How does serializable snapshot isolation differ from two-phase locking?",
     "options": [
       "Transactions never block on each other's reads or writes and are checked at commit",
-      "It holds locks until commit, like 2PL, but releases them earlier",
+      "It holds locks until commit, like 2PL, but releases read locks early so that readers never wait for writers",
       "It runs transactions one at a time",
       "It provides only snapshot isolation, not serializability"
     ],

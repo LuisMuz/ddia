@@ -5,7 +5,7 @@
     "prompt": "What is the main limitation of a Bitcask-style hash index?",
     "options": [
       "Values must be smaller than one disk block",
-      "It cannot handle frequent updates to the same key",
+      "It cannot handle frequent updates to the same key, because each update rewrites the whole file",
       "Every key must fit in memory, and range queries are inefficient",
       "It needs a write-ahead log for every read"
     ],
@@ -57,7 +57,7 @@
     "type": "scenario",
     "prompt": "A key-value service built on an LSM engine gets many lookups for keys that were never written (e.g. checking whether a coupon code exists). Lookups are slow. What is the most direct fix?",
     "options": [
-      "Switch to a hash index on disk",
+      "Switch to a hash index on disk, so each lookup costs exactly one seek even for missing keys",
       "Add Bloom filters so SSTables that cannot contain the key are skipped",
       "Disable compaction",
       "Store the keys in a heap file"
@@ -92,7 +92,7 @@
     "options": [
       "Pages are overwritten in place, so a crash during a multi-page change could corrupt the tree",
       "To make reads faster",
-      "Because B-trees cannot store values in leaf pages",
+      "Because B-trees cannot store values in leaf pages, so every value has to be logged separately before it is written",
       "To compress pages on disk"
     ],
     "answer": 0,
@@ -124,8 +124,8 @@
     "options": [
       "The B-tree pages are fragmented",
       "The Bloom filters are too large",
-      "Clustered indexes are duplicating rows",
-      "Compaction cannot keep up with incoming writes; monitoring of pending compactions should have flagged it"
+      "Clustered indexes are duplicating rows on every write, and the storage engine's default settings should have prevented it",
+      "Compaction is falling behind incoming writes; monitoring pending compactions should have caught it"
     ],
     "answer": 3,
     "explanation": "As data grows, compaction needs more bandwidth; if it falls behind, unmerged segments pile up, filling the disk and slowing reads. Engines usually do not throttle writes, so explicit monitoring is needed.",
@@ -231,7 +231,7 @@
       "Add more secondary indexes to the production tables",
       "Ask analysts to add LIMIT 100 to their queries",
       "Copy data into a separate data warehouse through ETL and point analysts there",
-      "Turn the production database into a snowflake schema"
+      "Turn the production database into a snowflake schema so that reports and checkouts no longer compete"
     ],
     "answer": 2,
     "explanation": "Heavy scans compete with user-facing transactions. A separate warehouse, fed by ETL (batch or streamed changes), lets analysts query freely and can use analytics-tuned storage.",
@@ -294,7 +294,7 @@
     "prompt": "A column store table is sorted by date_key, then product_sk. Most queries filter on the last 30 days. Which column will compress best, and why?",
     "options": [
       "date_key, because as the first sort key it forms long runs of the same value",
-      "product_sk, because it has the most distinct values",
+      "product_sk, because it has the most distinct values, which gives the compressor the most to work with",
       "customer_sk, because it is not a sort key",
       "All columns compress equally"
     ],

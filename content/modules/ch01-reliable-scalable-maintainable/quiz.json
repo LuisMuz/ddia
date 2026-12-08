@@ -4,7 +4,7 @@
     "type": "single",
     "prompt": "What usually limits a data-intensive application?",
     "options": [
-      "Raw CPU power",
+      "Raw CPU power, since most of the time is spent computing results",
       "The amount, complexity and rate of change of its data",
       "The number of programming languages it uses",
       "Screen rendering speed"
@@ -57,8 +57,8 @@
     "options": [
       "The database is unreliable and should be replaced",
       "Caches can never be used for data that changes",
-      "Your composite data system lacks a rule for invalidating or updating the cache on writes, so its guarantee is weaker than clients assume",
-      "This is a scalability problem that more cache servers would fix"
+      "The cache is never invalidated or updated on writes, so the combined system's guarantee is weaker than clients assume",
+      "This is a scalability problem: the cache is overloaded, and adding more cache servers would make updates show up faster"
     ],
     "answer": 2,
     "explanation": "Once you combine tools behind an API you are a data system designer: the API's consistency guarantee depends on how your code keeps the cache in step with the database on writes.",
@@ -89,7 +89,7 @@
     "prompt": "Which statement correctly distinguishes a fault from a failure?",
     "options": [
       "A fault is one component deviating from its spec; a failure is the whole system no longer providing service",
-      "A fault is caused by people; a failure is caused by hardware",
+      "A fault is caused by people making mistakes in operation, while a failure is caused by hardware wearing out over time",
       "They are synonyms",
       "A failure is a small fault that was logged"
     ],
@@ -141,8 +141,8 @@
     "options": [
       "A hardware fault; it is dangerous because disks are old",
       "A human error; it is dangerous because operators panic",
-      "A systematic software fault; it hits every node at once, so redundancy of identical machines does not help",
-      "A cascading failure caused by a single slow dependency"
+      "A systematic software fault: it hits every node at once, so redundant identical machines do not help",
+      "A cascading failure: one slow dependency made every server wait on it, which no amount of extra hardware can absorb"
     ],
     "answer": 2,
     "explanation": "This mirrors the 2012 leap-second bug. A software bug present on every node is a systematic fault: it is correlated, so redundancy across identical machines does not help.",
@@ -175,7 +175,7 @@
       "Writes were more frequent than reads",
       "It reduced the total number of stored tweets",
       "Timeline reads outnumbered tweet posts by almost two orders of magnitude",
-      "It made posting a tweet cheaper"
+      "It made posting a tweet cheaper, since the work moved from the writer to the reader"
     ],
     "answer": 2,
     "explanation": "Timeline reads (300k/s) outnumber posts (4.6k/s on average) by almost two orders of magnitude, so doing the work once at write time is cheaper overall.",
@@ -215,10 +215,10 @@
     "type": "scenario",
     "prompt": "Your service's median response time is 80 ms, but users complain that pages are slow. Each page triggers 20 backend calls in parallel. What is the most likely explanation?",
     "options": [
-      "The median is wrong because averages are always misleading",
+      "The median hides the problem because averages are always misleading, so the real median must be much higher than 80 ms",
       "The servers need vertical scaling",
       "Users are measuring the wrong thing",
-      "Each page waits for the slowest of 20 calls, so rare slow calls make many pages slow (tail latency amplification)"
+      "Each page waits for its slowest call, so rare slow backend calls make many pages slow (tail latency amplification)"
     ],
     "answer": 3,
     "explanation": "A page is as slow as its slowest call. With 20 calls, even a small fraction of slow calls makes a large fraction of pages slow: tail latency amplification. Look at p99/p999, measured at the client.",
@@ -237,7 +237,7 @@
     "options": [
       "Combine the servers' response-time histograms and compute p99 from the result",
       "Take the maximum of the 12 values",
-      "Average them, but weight by request count",
+      "Average them, but weight each server's p99 by the number of requests it served in the hour",
       "Report the median of the 12 values"
     ],
     "answer": 0,
@@ -298,7 +298,7 @@
     "type": "scenario",
     "prompt": "A storage system restarts failed nodes on its own and gives operators no way to pause it. During a maintenance window it keeps 'healing' nodes the team is deliberately taking down. Which operability principle is being violated?",
     "options": [
-      "Avoid dependence on individual machines",
+      "Avoid dependence on individual machines, so any node can be taken down without affecting the system",
       "Self-heal where appropriate, but give administrators manual control over the system state",
       "Provide good documentation",
       "Integrate with standard tools"

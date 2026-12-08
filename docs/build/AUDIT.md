@@ -48,6 +48,11 @@ Every chapter meets the definition of done (spec §9):
   restated as true claims with the same reasoning, giving 21 True and 25 False.
 - **Fixed, select-all questions:** in 4 questions (ch08.q05, ch08.q14, ch09.q27, ch12.q23) every option was correct.
   Each now has one plausible wrong option, ruled out in its explanation.
+- **Fixed, longest-option tell (2026-12-08):** the correct option was the single longest in 98 of 126 single-choice
+  questions (78%), so "pick the longest" beat chance. In 63 questions the wrong options were made as detailed and
+  plausible as the answer (and 8 answers were tightened), leaving 35 of 126 (28%), close to the one in four expected
+  by chance. Not all 98 were changed, or "never pick the longest" would become the new tell. Checked with
+  `audit_quiz.py` from the book-to-course skill.
 - **Answer positions:** for four-option single-choice questions the correct answer is spread 27/35/38/26 across
   positions 1–4.
 - **Learner data:** answers stored before these edits keep their recorded points.

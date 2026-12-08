@@ -254,7 +254,7 @@
     "type": "single",
     "prompt": "Why can MapReduce safely retry a failed task?",
     "options": [
-      "Tasks write to a transactional database",
+      "Tasks write to a transactional database, which rolls back a failed task's partial writes",
       "Inputs are immutable and failed tasks' output is discarded",
       "Every task holds a distributed lock",
       "Reducers deduplicate all records"
@@ -373,7 +373,7 @@
     "prompt": "In the Pregel model, what happens in each superstep?",
     "options": [
       "Each vertex processes the messages sent to it in the previous superstep and may send new ones",
-      "All vertices query their neighbours directly over the network",
+      "All vertices query their neighbours directly over the network and update themselves as soon as answers arrive",
       "The whole graph is re-read from HDFS and re-sorted",
       "A reducer is called once per edge"
     ],

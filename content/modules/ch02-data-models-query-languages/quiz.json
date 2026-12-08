@@ -4,7 +4,7 @@
     "type": "single",
     "prompt": "Which situation does the term \"impedance mismatch\" describe?",
     "options": [
-      "Two databases replicating at different speeds",
+      "Two databases replicating the same data at different speeds, so their copies drift apart",
       "A query optimizer choosing a poor plan",
       "The gap between application objects and relational tables, rows and columns",
       "Mixing JSON and XML in one document"
@@ -59,7 +59,7 @@
     "prompt": "Your team stores user profiles as JSON documents. Product now wants companies to have their own pages, and profiles should show each employer's current logo. What changes in the data model?",
     "options": [
       "Profiles must reference company entities by ID, so the app now needs joins it did not need before",
-      "Nothing: copy the logo into each profile when the profile is created",
+      "Nothing: copy the logo into each profile when it is created, since the document model handles duplication well",
       "Switch to one table per profile",
       "Store the logo as a separate field inside each position"
     ],
@@ -93,7 +93,7 @@
     "options": [
       "By writing a SQL query with a WHERE clause",
       "By following a chain of links (an access path) from a root record",
-      "By looking up the record's key in a hash index",
+      "By looking up the record's key in a hash index the database maintained for every record type",
       "By scanning a JSON document"
     ],
     "answer": 1,
@@ -124,7 +124,7 @@
     "prompt": "You need to split a `name` field into `first_name` and `last_name` for 500 million users in a relational table, without a long outage. What does the chapter suggest?",
     "options": [
       "Move everything to a document database first",
-      "Run one UPDATE over the whole table during peak hours",
+      "Run one UPDATE over the whole table during peak hours, so the change is visible to everyone at the same time",
       "Never change schemas once data is loaded",
       "Add the column (fast), leave it NULL, and derive the value at read time until rows are filled in"
     ],
@@ -142,7 +142,7 @@
     "type": "scenario",
     "prompt": "An event-ingestion service receives payloads from dozens of partner APIs whose formats change without notice. Which schema approach fits better, and why?",
     "options": [
-      "Schema-on-write, so bad payloads are rejected and lost",
+      "Schema-on-write, so every payload is checked against a fixed schema and the bad ones are rejected and lost",
       "Shred every payload into normalised tables",
       "Schema-on-read, because the structure is set by systems you do not control and varies",
       "It does not matter; both behave the same"
@@ -174,8 +174,8 @@
     "type": "single",
     "prompt": "Why can a database reorganise its storage under a SQL query but not under imperative code that loops over records?",
     "options": [
-      "SQL does not promise a row order, so the database can move records without breaking the query",
-      "SQL queries are compiled to machine code",
+      "SQL does not promise a row order, so records can move without breaking the query",
+      "SQL queries are compiled to machine code, so the database can recompile them whenever storage changes",
       "Imperative code always runs on a single core",
       "SQL queries cannot read records that were moved"
     ],
@@ -312,7 +312,7 @@
     "options": [
       "A property graph: mixed entity types, many-to-many links and variable-length path queries",
       "A document model: embed each account's devices and cards",
-      "One relational table per entity, queried with fixed joins",
+      "One relational table per entity type, queried with a fixed set of joins written for each question",
       "A triple-store published on the semantic web"
     ],
     "answer": 0,
@@ -402,7 +402,7 @@
       "SPARQL rejects duplicate predicate names",
       "Triples are stored in separate files per company",
       "Predicates are URIs in each company's own namespace, so the two 'within's are different predicates",
-      "RDF converts the second predicate to 'within_2' automatically"
+      "RDF renames the second predicate to 'within_2' automatically when the datasets are loaded into one store"
     ],
     "answer": 2,
     "explanation": "Predicates are usually URIs in different namespaces (e.g. http://a.com/ns#within vs http://b.org/ns#within), so they are different predicates. The URIs need not resolve to anything.",
