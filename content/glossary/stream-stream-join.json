@@ -1,0 +1,13 @@
+{
+  "slug": "stream-stream-join",
+  "term": "Stream-stream join",
+  "aliases": [
+    "Window join"
+  ],
+  "definition": "Joining two event streams by matching related events, such as a search and a later click in the same session, that occur within a chosen time window. The processor keeps recent events from both sides.",
+  "related": [
+    "stream-table-join",
+    "window"
+  ],
+  "first_section": "ch11.s05"
+}

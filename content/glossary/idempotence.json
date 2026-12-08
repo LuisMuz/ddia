@@ -6,7 +6,8 @@
   ],
   "definition": "An operation is idempotent if performing it several times has the same effect as once. Needed to retry network requests safely when a response was lost but the action happened.",
   "related": [
-    "remote-procedure-call"
+    "remote-procedure-call",
+    "exactly-once-semantics"
   ],
   "first_section": "ch04.s03"
 }

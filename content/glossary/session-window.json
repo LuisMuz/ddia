@@ -1,0 +1,11 @@
+{
+  "slug": "session-window",
+  "term": "Session window",
+  "aliases": [],
+  "definition": "A window with no fixed length that groups one user's events occurring close together and ends after a period of inactivity, such as 30 minutes.",
+  "related": [
+    "window",
+    "sessionization"
+  ],
+  "first_section": "ch11.s04"
+}

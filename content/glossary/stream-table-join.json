@@ -1,0 +1,14 @@
+{
+  "slug": "stream-table-join",
+  "term": "Stream-table join",
+  "aliases": [
+    "Stream enrichment"
+  ],
+  "definition": "Enriching each event with data from a table, using a local copy of the table kept current by its change stream, instead of querying a remote database per event.",
+  "related": [
+    "stream-stream-join",
+    "table-table-join",
+    "change-data-capture"
+  ],
+  "first_section": "ch11.s05"
+}

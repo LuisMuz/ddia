@@ -1,0 +1,13 @@
+{
+  "slug": "checkpointing",
+  "term": "Checkpointing",
+  "aliases": [
+    "Stream checkpoint"
+  ],
+  "definition": "Periodically writing a stream operator's state to durable storage, triggered by barriers in the stream, so a failed operator can restart from the last checkpoint and discard output produced since.",
+  "related": [
+    "microbatching",
+    "exactly-once-semantics"
+  ],
+  "first_section": "ch11.s05"
+}

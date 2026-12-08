@@ -127,7 +127,18 @@
         "Uses of Stream Processing",
         "Reasoning About Time"
       ],
-      "terms": [],
+      "terms": [
+        "complex-event-processing",
+        "event-time",
+        "processing-time",
+        "window",
+        "hyperloglog",
+        "straggler-event",
+        "tumbling-window",
+        "hopping-window",
+        "sliding-window",
+        "session-window"
+      ],
       "key_takeaways": [
         "Stream processors read inputs read-only and append outputs like batch jobs, but cannot sort unbounded input or restart from the beginning",
         "Uses include complex event processing (stored queries, streaming events), windowed analytics, materialized views and search on streams",
@@ -151,7 +162,15 @@
         "Fault Tolerance",
         "Summary"
       ],
-      "terms": [],
+      "terms": [
+        "stream-stream-join",
+        "stream-table-join",
+        "table-table-join",
+        "exactly-once-semantics",
+        "microbatching",
+        "checkpointing",
+        "slowly-changing-dimension"
+      ],
       "key_takeaways": [
         "Stream joins keep state from one input and query it with the other: recent events, a table copy, or both tables",
         "Stream-table joins keep a local copy of the table current through change data capture",

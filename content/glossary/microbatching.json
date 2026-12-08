@@ -1,0 +1,11 @@
+{
+  "slug": "microbatching",
+  "term": "Microbatching",
+  "aliases": [],
+  "definition": "Splitting a stream into small batches of about a second and processing each like a tiny batch job, as Spark Streaming does. It implies processing-time windows of the batch size.",
+  "related": [
+    "checkpointing",
+    "exactly-once-semantics"
+  ],
+  "first_section": "ch11.s05"
+}

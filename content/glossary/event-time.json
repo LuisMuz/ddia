@@ -1,0 +1,14 @@
+{
+  "slug": "event-time",
+  "term": "Event time",
+  "aliases": [
+    "Event timestamp"
+  ],
+  "definition": "The time at which an event actually happened, recorded in the event. Windowing by it is deterministic on replay, but events arrive late and out of order.",
+  "related": [
+    "processing-time",
+    "straggler-event",
+    "window"
+  ],
+  "first_section": "ch11.s04"
+}

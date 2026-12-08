@@ -1,0 +1,10 @@
+{
+  "slug": "sliding-window",
+  "term": "Sliding window",
+  "aliases": [],
+  "definition": "A window containing all events that occur within some interval of each other, without fixed boundaries, kept as a time-sorted buffer from which old events expire.",
+  "related": [
+    "window"
+  ],
+  "first_section": "ch11.s04"
+}

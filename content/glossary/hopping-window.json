@@ -1,0 +1,11 @@
+{
+  "slug": "hopping-window",
+  "term": "Hopping window",
+  "aliases": [],
+  "definition": "A fixed-length window that advances by a smaller hop, so windows overlap, for example 5-minute windows starting every minute. It smooths metrics.",
+  "related": [
+    "window",
+    "tumbling-window"
+  ],
+  "first_section": "ch11.s04"
+}

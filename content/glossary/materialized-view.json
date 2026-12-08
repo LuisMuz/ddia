@@ -5,7 +5,8 @@
   "definition": "A stored copy of a query's results, unlike a virtual view, which is expanded into its query at read time. Speeds up reads but must be updated when the underlying data changes.",
   "related": [
     "data-cube",
-    "denormalization"
+    "denormalization",
+    "table-table-join"
   ],
   "first_section": "ch03.s04"
 }

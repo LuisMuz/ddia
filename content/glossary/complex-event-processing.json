@@ -1,0 +1,13 @@
+{
+  "slug": "complex-event-processing",
+  "term": "Complex event processing",
+  "aliases": [
+    "CEP"
+  ],
+  "definition": "Searching event streams for patterns of events, using rules written in a declarative language. The engine stores the queries long-term, lets events flow past them, and emits a complex event when a pattern matches.",
+  "related": [
+    "stream-processing",
+    "event"
+  ],
+  "first_section": "ch11.s04"
+}

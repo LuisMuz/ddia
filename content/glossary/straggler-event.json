@@ -1,0 +1,13 @@
+{
+  "slug": "straggler-event",
+  "term": "Straggler event",
+  "aliases": [
+    "Late event"
+  ],
+  "definition": "An event that arrives after the window it belongs to was declared complete. It can be dropped (and counted), or included by publishing a corrected result for the window.",
+  "related": [
+    "event-time",
+    "window"
+  ],
+  "first_section": "ch11.s04"
+}

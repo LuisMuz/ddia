@@ -1,0 +1,11 @@
+{
+  "slug": "processing-time",
+  "term": "Processing time",
+  "aliases": [],
+  "definition": "The time at which a stream processor handles an event, by its own clock. Windowing by it is simple but distorts results whenever processing is delayed, restarted or replayed.",
+  "related": [
+    "event-time",
+    "window"
+  ],
+  "first_section": "ch11.s04"
+}

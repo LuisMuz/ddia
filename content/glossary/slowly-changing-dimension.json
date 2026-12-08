@@ -1,0 +1,13 @@
+{
+  "slug": "slowly-changing-dimension",
+  "term": "Slowly changing dimension",
+  "aliases": [
+    "SCD"
+  ],
+  "definition": "A dimension whose values change over time, such as tax rates. Giving each version its own identifier and referencing it from facts keeps joins deterministic, at the cost of keeping all versions.",
+  "related": [
+    "dimension-table",
+    "stream-table-join"
+  ],
+  "first_section": "ch11.s05"
+}

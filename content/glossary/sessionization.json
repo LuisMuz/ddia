@@ -4,7 +4,8 @@
   "aliases": [],
   "definition": "Grouping all activity events of one user session, keyed by a session cookie or user ID, to reconstruct the sequence of actions the user took, for example to evaluate an A/B test.",
   "related": [
-    "reducer"
+    "reducer",
+    "session-window"
   ],
   "first_section": "ch10.s02"
 }

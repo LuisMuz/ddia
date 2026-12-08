@@ -9,7 +9,10 @@
   "related": [
     "batch-processing",
     "event",
-    "topic"
+    "topic",
+    "window",
+    "event-time",
+    "exactly-once-semantics"
   ],
   "first_section": "ch10.s01"
 }

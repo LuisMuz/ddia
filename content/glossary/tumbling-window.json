@@ -1,0 +1,11 @@
+{
+  "slug": "tumbling-window",
+  "term": "Tumbling window",
+  "aliases": [],
+  "definition": "A fixed-length window in which every event belongs to exactly one window, such as one window per minute.",
+  "related": [
+    "window",
+    "hopping-window"
+  ],
+  "first_section": "ch11.s04"
+}

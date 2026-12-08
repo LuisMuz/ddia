@@ -1,0 +1,15 @@
+{
+  "slug": "exactly-once-semantics",
+  "term": "Exactly-once semantics",
+  "aliases": [
+    "Effectively-once"
+  ],
+  "definition": "The guarantee that the visible result of processing is as if every record were processed exactly once, even though failed work is retried internally.",
+  "related": [
+    "microbatching",
+    "checkpointing",
+    "idempotence",
+    "atomic-commit"
+  ],
+  "first_section": "ch11.s05"
+}

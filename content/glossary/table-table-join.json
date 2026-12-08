@@ -1,0 +1,11 @@
+{
+  "slug": "table-table-join",
+  "term": "Table-table join",
+  "aliases": [],
+  "definition": "Joining the change streams of two tables to maintain a materialized view of their join, as with Twitter timelines built from tweets and follows.",
+  "related": [
+    "stream-table-join",
+    "materialized-view"
+  ],
+  "first_section": "ch11.s05"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "window",
+  "term": "Window",
+  "aliases": [
+    "Time window"
+  ],
+  "definition": "A time interval over which a stream processor aggregates events, such as requests per second over the last five minutes. Common kinds are tumbling, hopping, sliding and session windows.",
+  "related": [
+    "tumbling-window",
+    "hopping-window",
+    "sliding-window",
+    "session-window"
+  ],
+  "first_section": "ch11.s04"
+}

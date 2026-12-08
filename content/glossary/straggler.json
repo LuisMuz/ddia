@@ -7,7 +7,8 @@
   "definition": "A task that takes much longer than the others in the same stage, because of skew or uneven load. A MapReduce job, and so the next job in a workflow, must wait for its slowest task.",
   "related": [
     "skew",
-    "materialization"
+    "materialization",
+    "straggler-event"
   ],
   "first_section": "ch10.s04"
 }
