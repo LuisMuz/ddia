@@ -1,0 +1,199 @@
+[
+  {
+    "id": "ch12.f01",
+    "front": "What is data integration, and how does the author recommend doing it?",
+    "back": "Getting data into the right form in all the right places when an application combines several specialized tools, such as a database, a search index, caches and analytics systems. Best done by deriving every representation from one ordered log of writes.",
+    "concepts": [
+      "data-integration"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f02",
+    "front": "What is reprocessing, and why does it help systems evolve?",
+    "back": "Running existing historical data through new code to derive a new view of it. It allows large restructurings of a dataset, and gradual migrations where old and new views run side by side.",
+    "concepts": [
+      "reprocessing"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f03",
+    "front": "What is the lambda architecture?",
+    "back": "An architecture that records data as immutable events and runs a stream processor for fast, approximate views alongside a batch processor that later recomputes correct ones. Maintaining two systems and merging their outputs are its main costs.",
+    "concepts": [
+      "lambda-architecture"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f04",
+    "front": "Derived data vs distributed transactions: how does each order writes and get exactly-once?",
+    "back": "Transactions: locks (2PL) for ordering, atomic commit for exactly-once, usually linearizable. Derived data: a log for ordering, deterministic retry and idempotence for exactly-once, asynchronous by default.",
+    "concepts": [
+      "derived-data",
+      "atomic-commit"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f05",
+    "front": "Four reasons a single total order of events breaks down?",
+    "back": "Throughput beyond one leader (partitioned logs), a leader per datacentre, microservices with separate state, and clients that update locally or work offline.",
+    "concepts": [
+      "total-order-broadcast"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f06",
+    "front": "Three problems with the lambda architecture?",
+    "back": "The same logic is maintained in two frameworks; the two outputs must be merged at read time (hard for joins and sessions); and an incremental batch layer brings back stragglers and window boundaries.",
+    "concepts": [
+      "lambda-architecture"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f07",
+    "front": "What does a unified batch and stream engine need?",
+    "back": "Replay of historical events through the same engine, exactly-once semantics, and windowing by event time.",
+    "concepts": [
+      "lambda-architecture",
+      "exactly-once-semantics",
+      "event-time"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f08",
+    "front": "Why is asynchronous maintenance of derived data more robust than synchronous?",
+    "back": "A fault stays local and the consumer catches up later; a distributed transaction aborts if any participant fails, spreading the failure.",
+    "concepts": [
+      "derived-data"
+    ],
+    "section_ref": "ch12.s01"
+  },
+  {
+    "id": "ch12.f09",
+    "front": "What is a federated database (polystore)?",
+    "back": "A single query interface over many different storage engines, such as PostgreSQL foreign data wrappers. It unifies reads across systems but does not keep their writes in sync.",
+    "concepts": [
+      "federated-database"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f10",
+    "front": "What is an unbundled database (\"database inside-out\")?",
+    "back": "Composing specialized storage and processing systems, connected by event logs and change data capture, so that features a database keeps internal, such as index maintenance, work across different technologies.",
+    "concepts": [
+      "unbundled-database"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f11",
+    "front": "What is a stateless service?",
+    "back": "An application server that keeps no state between requests, so any request can go to any server and servers can be added or removed freely. Persistent state lives in a separate database.",
+    "concepts": [
+      "stateless-service"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f12",
+    "front": "Unix vs relational databases: two philosophies?",
+    "back": "Unix: a thin, low-level abstraction of hardware (byte-stream files and pipes). Databases: a high-level abstraction (SQL, transactions) hiding storage, concurrency and recovery. NoSQL applies the Unix approach to distributed OLTP.",
+    "concepts": [
+      "unbundled-database"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f13",
+    "front": "What is missing for unbundled databases, per the author?",
+    "back": "A shell for data systems: a declarative way to compose them, like `mysql | elasticsearch` to index a database and keep the index updated without custom code.",
+    "concepts": [
+      "unbundled-database"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f14",
+    "front": "Maintaining derived data vs running asynchronous jobs?",
+    "back": "Derived data needs stable ordering (views derived from one log must agree) and no lost messages (one loss leaves a view permanently wrong). Job queues tolerate reordering and redelivery.",
+    "concepts": [
+      "derived-data",
+      "unbundled-database"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f15",
+    "front": "Exchange rates: microservice call vs dataflow?",
+    "back": "Dataflow subscribes to rate updates and keeps them in a local table, so each purchase does a local lookup (a stream-table join): faster and unaffected by the rate service failing. Reprocessing needs historical rates.",
+    "concepts": [
+      "stream-table-join"
+    ],
+    "section_ref": "ch12.s02"
+  },
+  {
+    "id": "ch12.f16",
+    "front": "What is the write path?",
+    "back": "The part of data's journey computed eagerly as data arrives, updating every derived dataset whether or not anyone has asked for it.",
+    "concepts": [
+      "write-path"
+    ],
+    "section_ref": "ch12.s03"
+  },
+  {
+    "id": "ch12.f17",
+    "front": "What is the read path?",
+    "back": "The part of data's journey computed only when someone asks: reading derived data, processing it further and building the response. Indexes, caches and materialized views move work from it to the write path.",
+    "concepts": [
+      "read-path"
+    ],
+    "section_ref": "ch12.s03"
+  },
+  {
+    "id": "ch12.f18",
+    "front": "What is an offline-first application?",
+    "back": "An application that works against a local database on the user's device and syncs with servers in the background when connected, so the interface never waits for the network.",
+    "concepts": [
+      "offline-first"
+    ],
+    "section_ref": "ch12.s03"
+  },
+  {
+    "id": "ch12.f19",
+    "front": "How do indexes, caches and materialized views relate to the write and read paths?",
+    "back": "They all shift the boundary: more work on the write path (precomputing) to save work on the read path. No index means all work at read time; precomputing every query is impossible.",
+    "concepts": [
+      "write-path",
+      "read-path",
+      "materialized-view"
+    ],
+    "section_ref": "ch12.s03"
+  },
+  {
+    "id": "ch12.f20",
+    "front": "How can a client stay current with server state, even after being offline?",
+    "back": "Get initial state once, then subscribe to pushed changes (WebSockets, server-sent events); on reconnect, resume from the last offset like a log consumer.",
+    "concepts": [
+      "write-path",
+      "offline-first"
+    ],
+    "section_ref": "ch12.s03"
+  },
+  {
+    "id": "ch12.f21",
+    "front": "What does treating reads as events give you?",
+    "back": "Serving a request becomes a stream-table join (a subscription is a persistent join), and logging reads records what users saw before acting, capturing causality at a storage cost.",
+    "concepts": [
+      "read-path",
+      "stream-table-join"
+    ],
+    "section_ref": "ch12.s03"
+  }
+]
