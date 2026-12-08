@@ -24,11 +24,11 @@ interactively rather than running only fixed reports.
 
 | | OLTP | OLAP |
 | --- | --- | --- |
-| Main read pattern | A few records per query, fetched by key | Aggregates over a large number of records |
-| Main write pattern | Random-access, low-latency writes from user input | Bulk import (ETL) or an event stream |
-| Used by | End users, through a web application | Internal analysts, for decision support |
-| Data represents | The latest state, now | The history of events over time |
-| Dataset size | Gigabytes to terabytes | Terabytes to petabytes |
+| How it reads | Looks up a handful of rows by key | Scans millions of rows to aggregate them |
+| How it writes | Small, scattered writes as users act, needing low latency | Large loads from ETL jobs or an event stream |
+| Who uses it | Customers, through the application | Analysts inside the company, to support decisions |
+| What the data means | Current state | Everything that happened, over time |
+| Typical size | GBs to a few TBs | TBs to PBs |
 
 The line is not always sharp, but the differences are large enough to matter for storage.
 

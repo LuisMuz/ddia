@@ -44,7 +44,7 @@ form a cohesive system in two ways:
 - *[[unbundled-database|Unbundled databases]] (unifying writes):* federation does not synchronize writes. Within one
   database, a consistent index is built in; across systems, every change must still reach every right place despite
   faults. Making it easy to plug systems together reliably, through CDC and event logs, unbundles the database's
-  index-maintenance features across technologies. It follows the Unix tradition of small tools that do one thing well,
+  index-maintenance features across technologies. It is the Unix approach again: small single-purpose tools,
   a uniform low-level API (pipes), and a higher-level language to compose them (the shell).
 
 **Making unbundling work.** Federated reads need mapping one data model to another, which is manageable; keeping writes
@@ -112,8 +112,8 @@ pattern must be hand-built), and databases inherited that passivity: to learn ab
 changes was only beginning to appear.
 
 **Dataflow: state changes and code working together.** Instead of treating the database as a passive variable, think
-about the interplay between state, state changes, and the code that processes them: code responds to state changes in
-one place by triggering state changes in another. This is the idea behind treating a database's change log as a stream,
+about the interplay between state, state changes, and the code that processes them: a change in one place causes code to run,
+and that code makes changes somewhere else. This is the idea behind treating a database's change log as a stream,
 behind actors responding to messages, and behind the 1980s *tuple spaces* model; inside a database, it is what triggers
 and index updates do. Unbundling applies it outside the database to caches, search indexes, machine learning and
 analytics, using stream processing and messaging. But maintaining [[derived-data|derived data]] is not the same as running asynchronous

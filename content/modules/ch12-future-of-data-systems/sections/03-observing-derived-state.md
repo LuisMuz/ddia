@@ -70,8 +70,8 @@ processor, and have it emit each read's result to an output stream.
 
 - Then serving requests is a [[stream-table-join|stream-table join]] between the stream of queries and the database,
   with each read routed to the partition holding its data, just as joins copartition their inputs by key. A one-off
-  read passes through the join and is forgotten; a subscription is a persistent join with past and future events on the
-  other side.
+  read passes through the join and is forgotten; a subscription stays in the join, matched against
+  events that already happened and those still to come.
 - Logging reads also helps track causal dependencies and data provenance: you can reconstruct what a user saw before
   deciding. In a shop, the predicted shipping date and stock status shown probably influence whether a customer buys;
   analysing that needs a record of what their query returned. This is the "record what the user saw" idea from section

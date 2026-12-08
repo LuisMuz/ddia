@@ -52,8 +52,8 @@ military systems that watch for signs of attack. These need sophisticated patter
   and runs documents past them; with many queries, you can index the queries as well as the documents to narrow down
   which queries might match.
 - *Message passing and RPC* are related but usually not called stream processing. Actor frameworks manage concurrency
-  and distributed execution, whereas stream processing manages data. Actor messages are often ephemeral and one-to-one,
-  whereas event logs are durable and have many subscribers. Actors can communicate in any pattern, including cycles,
+  and distributed execution, whereas stream processing manages data. An actor's message usually goes to one recipient and is
+  then gone, while an event log is kept and read by many subscribers. Actors can communicate in any pattern, including cycles,
   whereas stream processors usually form acyclic pipelines with each stream derived from well-defined inputs. There is
   overlap: Storm's distributed RPC interleaves user queries with stream events and aggregates the results. Streams can
   be processed with actor frameworks, but many do not guarantee delivery after crashes, so they are not fault-tolerant

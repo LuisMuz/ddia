@@ -100,8 +100,8 @@ suffices; across many machines and datacentres a global, causally correct ID (if
 higher) needs coordination and becomes a bottleneck with many small transactions. (Twitter's Snowflake generates
 roughly ordered unique IDs, but not causally consistent ones.) Could synchronised timestamps serve as transaction IDs?
 Only if their uncertainty is handled. Spanner does this: if two intervals do not overlap (A's latest is before B's
-earliest), B definitely happened after A. Spanner therefore *waits out* the length of the confidence interval before
-committing a read-write transaction, so any later reader's interval cannot overlap. To keep that wait short, Google
+earliest), B definitely happened after A. So before a read-write transaction commits, Spanner deliberately
+*waits* for as long as the uncertainty interval, so any later reader's interval cannot overlap. To keep that wait short, Google
 puts a GPS receiver or atomic clock in each datacentre, keeping uncertainty to about 7 ms. In 2017 this was an active
 research area not yet used in mainstream databases outside Google.
 

@@ -13,8 +13,8 @@ provide leases, fencing tokens, failure detection, change notifications and
 **The consensus problem.** Several people try to book the last seat or claim the same username: consensus decides
 which incompatible operation wins. Formally, nodes propose values and the algorithm decides one, satisfying:
 
-- **Uniform agreement:** no two nodes decide differently.
-- **Integrity:** no node decides twice.
+- **Uniform agreement:** every node that decides picks the same value.
+- **Integrity:** each node decides at most once.
 - **Validity:** a decided value was proposed by some node (this rules out trivial answers like always deciding null).
 - **Termination:** every node that does not crash eventually decides.
 

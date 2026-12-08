@@ -115,8 +115,8 @@ The communication is usually *one-way*: the sender does not wait for delivery or
 goes on a separate channel).
 
 **Message brokers.** Commercial products (TIBCO, IBM WebSphere, webMethods) once dominated; open source brokers such as
-RabbitMQ, ActiveMQ, HornetQ, NATS and Apache Kafka took over (compared in Chapter 11). Generally a producer sends a
-message to a named *queue* or *topic*, and the broker delivers it to one or more consumers or subscribers; many
+RabbitMQ, ActiveMQ, HornetQ, NATS and Apache Kafka took over (compared in Chapter 11). The usual shape: a producer
+publishes to a named *queue* or *topic*, and the broker hands each message on to one or more consumers; many
 producers and consumers can share a topic. A consumer can publish to another topic (chaining) or to a reply queue
 (request/response, like RPC). Brokers do not impose a data model: a message is bytes plus metadata, so any encoding
 works. A backward- and forward-compatible encoding lets you deploy publishers and consumers independently in any

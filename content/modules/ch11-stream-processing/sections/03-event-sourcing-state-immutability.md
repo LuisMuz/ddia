@@ -55,8 +55,8 @@ building linearizable storage on [[total-order-broadcast|total order broadcast]]
 **State, streams and immutability.** [[batch-processing|Batch processing]] benefits from immutable inputs, and so do event sourcing and CDC.
 Databases store current state, optimized for reads, and state changes. But every state is the result of the events
 that changed it: available seats result from processed reservations, an account balance from credits and debits, a
-response-time graph from individual requests. Mutable state and an append-only log of immutable events do not
-contradict each other; they are two sides of the same coin. The *changelog* records how state evolved. Mathematically,
+response-time graph from individual requests. So state that changes and a log of events
+that never change are not rivals: each is a view of the other. The *changelog* records how state evolved. Mathematically,
 state is the integral of the event stream over time, and the change stream is the derivative of state (an analogy with
 limits; a second derivative means nothing). Storing the changelog durably makes state reproducible. If you treat the
 log as the [[system-of-record|system of record]] and every mutable state as derived from it, dataflow becomes easier to reason about. Pat

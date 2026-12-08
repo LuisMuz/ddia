@@ -63,8 +63,8 @@ mismatched credits and debits), but not timeliness in enforcing the constraint, 
 
 **Coordination-avoiding data systems.** Two observations combine:
 
-1. Dataflow systems keep integrity on derived data without atomic commit, linearizability or synchronous
-   cross-partition coordination.
+1. Dataflow systems can keep derived data correct with no atomic commit, no linearizability and no partitions waiting
+   on each other.
 2. Strict constraints need timeliness and coordination, but many applications are fine with loose constraints that are
    temporarily violated and fixed later, as long as integrity holds throughout.
 

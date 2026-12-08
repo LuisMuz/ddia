@@ -303,7 +303,7 @@
   {
     "id": "ch09.f34",
     "front": "State the four properties of consensus.",
-    "back": "Uniform agreement (no two nodes decide differently), integrity (no node decides twice), validity (the decided value was proposed), termination (every non-crashed node eventually decides). The first three are safety; termination is liveness and needs a majority.",
+    "back": "Uniform agreement (every node that decides picks the same value), integrity (each node decides at most once), validity (the decided value was proposed), termination (every non-crashed node eventually decides). The first three are safety; termination is liveness and needs a majority.",
     "concepts": [
       "consensus"
     ],

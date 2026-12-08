@@ -73,8 +73,8 @@ pointers elsewhere.
 place like a [[b-tree|B-tree]] is impossible with compressed columns, and inserting a row into the middle of a sorted table
 would mean rewriting every column file, consistently, because rows are identified by position. The solution is the
 [[lsm-tree|LSM-tree]] idea from section 3.1: writes go to an in-memory store, sorted and prepared there (row- or column-oriented,
-it does not matter); when enough have accumulated, they are merged with the column files on disk and written out in
-bulk. Vertica works essentially this way. Queries combine the on-disk columns with the recent writes in memory, and
+it does not matter); once a batch has built up, it is merged into the on-disk column files and written out in
+one go. Vertica works essentially this way. Queries combine the on-disk columns with the recent writes in memory, and
 the [[query-optimizer|query optimizer]] hides the difference: analysts see inserts, updates and deletes immediately.
 
 **Precomputed aggregates.** Not every warehouse is a column store, but columns can be much faster for ad hoc
@@ -82,7 +82,7 @@ analytics, so they are spreading fast. A second idea is to cache aggregates (`CO
 that many queries use, instead of crunching raw data every time.
 
 - A plain (virtual) *view* is only a shortcut: the engine expands it into its underlying query whenever you read it.
-- A [[materialized-view|materialized view]] is an actual copy of the query results written to disk. Being a
+- A [[materialized-view|materialized view]] stores the query's results on disk as real rows. Being a
   [[denormalization|denormalised]] copy, it must be updated when the underlying data changes, which makes writes more
   expensive. That is why OLTP databases seldom use them, while read-heavy warehouses may (whether it helps depends on
   the case).

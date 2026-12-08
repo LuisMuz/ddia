@@ -41,8 +41,8 @@ with its own copy of the data in its own representation. When an item changes, a
 **Change data capture.** Replication logs were long treated as an internal detail of the database, not a public API;
 clients were meant to use the query language, not parse the log. For decades many databases offered no documented way
 to get their changes out, which made it hard to replicate them into a search index, cache or warehouse.
-[[change-data-capture|Change data capture]] (CDC) means observing all data changes written to a database and extracting
-them in a form other systems can apply, ideally as a stream, immediately as they are written. Apply the changes to a
+[[change-data-capture|Change data capture]] (CDC) means watching every write a database makes and publishing
+each change in a form other systems can apply, ideally as a stream, immediately as they are written. Apply the changes to a
 search index in the same order, and the index matches the database. The index, the warehouse and any other
 [[derived-data|derived data]] systems are just consumers of the change stream, other views of the
 [[system-of-record|system of record]].

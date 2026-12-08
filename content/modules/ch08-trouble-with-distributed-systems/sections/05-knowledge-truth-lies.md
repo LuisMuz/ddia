@@ -45,9 +45,9 @@ section 8.4.
 **[[fencing-token|Fencing tokens]].** Make sure a node under a false belief cannot disrupt the system. Every time the
 lock service grants a lock or lease, it also returns a *fencing token*, a number that increases with every grant. Every
 write to the storage service must include the current token. In the example, client 1 gets token 33 and pauses;
-client 2 gets 34 and writes; when client 1 returns with 33, storage has already processed 34 and rejects 33. With
-[[coordination-service|ZooKeeper]] as the lock service, the transaction ID `zxid` or the node version `cversion` can serve as the token, since
-both increase monotonically.
+client 2 gets 34 and writes; when client 1 returns with 33, storage has already processed 34 and rejects 33. If
+[[coordination-service|ZooKeeper]] grants the lock, it already provides a usable token: its transaction ID (`zxid`) and
+node version (`cversion`) only ever go up.
 
 - The *resource* must check tokens and reject older ones; clients checking their own lock status is not enough.
 - Resources without built-in support can sometimes be adapted, for example by putting the token in a file name.

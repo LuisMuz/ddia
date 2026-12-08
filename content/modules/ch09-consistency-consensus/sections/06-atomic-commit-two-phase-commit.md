@@ -32,7 +32,7 @@ data. On one node the storage engine does it: write the data durably (for exampl
 a commit record. After a crash, the transaction counts as committed if and only if the commit record reached disk. The
 deciding moment is when *one disk controller* finishes writing that record.
 
-With several nodes (a multi-object transaction in a partitioned database, or a term-partitioned secondary index), just
+Once a transaction touches several nodes (objects spread over partitions, or an index partitioned by term), just
 sending "commit" to every node fails atomicity:
 
 - some nodes detect a constraint violation or conflict and must abort while others commit;

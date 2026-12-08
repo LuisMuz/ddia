@@ -16,8 +16,8 @@ inputs, but a MapReduce workflow is not a SQL query, and its output is usually n
 **Building search indexes.** Google's original use of MapReduce was building its search index, as a workflow of 5 to 10
 jobs (Google later moved away from it, but Hadoop remained a good way to build Lucene and Solr indexes). A full-text
 index maps each keyword to a [[postings-list|postings list]] of document IDs (plus ranking, spelling and synonym data in
-practice). For a fixed document set, the mappers partition the documents, each reducer builds the index for its
-partition, and the index files go to the distributed filesystem; such document-partitioned indexes parallelize very
+practice). For a fixed document set, mappers split the documents into partitions, one reducer writes the index
+for each partition, and the resulting files land in the distributed filesystem; such document-partitioned indexes parallelize very
 well. The files are read-only, so they are immutable once written.
 
 - When documents change, you can rerun the whole workflow and replace the old index files wholesale. That is expensive

@@ -20,7 +20,7 @@ partitions is possible but needs extra coordination.
 
 **Two safety properties.** Total order broadcast is a message-exchange protocol that must always satisfy:
 
-- **Reliable delivery:** no message is lost; if a message is delivered to one node, it is delivered to all.
+- **Reliable delivery:** nothing goes missing; a message that reaches any node eventually reaches every node.
 - **Totally ordered delivery:** every node delivers messages in the same order.
 
 These must hold even with faulty nodes or networks. Messages cannot be delivered during a network interruption, but the
@@ -69,13 +69,13 @@ reads linearizable:
 increment-and-get (or compare-and-set). For each message, increment-and-get the register and attach the value as a
 sequence number, then send to all nodes, resending lost messages; recipients deliver in sequence-number order. Unlike
 Lamport timestamps, these numbers have **no gaps**: a node that has delivered 4 and receives 6 knows it must wait for
-5. That is the key difference between total order broadcast and timestamp ordering.
+5. Gap-free numbering is exactly what timestamp ordering lacks.
 
 How hard is a linearizable increment-and-get integer? Trivial if nothing fails: a variable on one node. The difficulty
 is network interruptions and restoring the value when that node fails. Think hard enough about a linearizable sequence
-number generator and you end up with a consensus algorithm. That is no coincidence: a linearizable compare-and-set (or
-increment-and-get) register and total order broadcast are both **equivalent to consensus**, so solving one solves the
-others, a profound and surprising result. Section 9.7 tackles consensus directly.
+number generator and you end up with a consensus algorithm. This is not an accident. Total order broadcast, a linearizable
+compare-and-set register and a linearizable increment-and-get counter are all **equivalent to consensus**: build any one
+and you can build the rest, which is a deep and unexpected result. Section 9.7 tackles consensus directly.
 
 ## Diagram
 

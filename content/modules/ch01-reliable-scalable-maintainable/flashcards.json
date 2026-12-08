@@ -383,7 +383,7 @@
   {
     "id": "ch01.f43",
     "front": "Leading cause of outages in the study of large internet services cited in Chapter 1?",
-    "back": "Operator configuration errors. Hardware (servers or network) played a role in only 10–25% of outages.",
+    "back": "Operator configuration errors. Server or network hardware was involved in just 10–25% of outages.",
     "concepts": [
       "systematic-fault",
       "reliability"

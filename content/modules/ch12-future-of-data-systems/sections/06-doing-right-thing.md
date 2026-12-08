@@ -13,8 +13,9 @@ treat users as people, collect and keep less data, and protect it as carefully a
 systems. The missing part is purpose: every system is built for some purpose, even just making money, and its
 consequences can reach far beyond it. Many datasets describe people's behaviour, interests and identity, and should be
 handled with humanity and respect. Codes such as the ACM Software Engineering Code of Ethics exist but are rarely
-discussed, applied or enforced, and some engineers and product managers are cavalier about privacy and harm. A technology
-is not good or bad in itself; what matters is how it is used and whom it affects, for a search engine as for a gun.
+discussed, applied or enforced, and some engineers and product managers are cavalier about privacy and harm. Technology
+has no moral value of its own; the judgment falls on its use and on the people it touches, for a search engine as for
+a gun.
 Engineers cannot focus only on the technology and ignore its consequences: ethical reasoning is hard, but too important
 to skip.
 
@@ -43,7 +44,7 @@ accountable when an algorithm errs, a self-driving car crashes, or a credit mode
 you explain your model's decision to a judge? Credit scores are an old form of data-driven judgement, but they rest on
 relevant facts (your own borrowing history), and errors can be corrected, if not easily. Machine-learned scores use far
 wider inputs and are far more opaque. A credit score asks "how did you behave in the past?"; predictive analytics asks
-"who is similar to you, and how did people like you behave?", which is stereotyping, for example by where you live, a
+how people who resemble you behaved, which is stereotyping, for example by where you live, a
 close proxy for race and class. People in the wrong bucket, or judged on erroneous data, have almost no recourse. And
 predictions are statistical: an average life expectancy of 80 does not mean you will die on your 80th birthday, and a
 distribution that is right overall can be wrong about individuals. Blind faith in data is not just delusional but
@@ -118,8 +119,8 @@ its value, and startups are valued by their "eyeballs". Because data is valuable
 governments through secret deals, coercion, legal compulsion or theft. A bankrupt company's personal data is sold as an
 asset, and breaches are frequent. Critics call data a "toxic asset" or "hazardous material". Every collection must weigh
 benefits against the risk of the data falling into the wrong hands: criminals, hostile intelligence services, insiders,
-future unscrupulous management, or a future regime. "It is poor civic hygiene to install technologies that could someday
-facilitate a police state." Knowledge is power, and scrutinizing others while avoiding scrutiny is a major form of power;
+future unscrupulous management, or a future regime. Bruce Schneier's warning applies: building tools a later police
+state could use is bad civic hygiene. Knowledge is power, and scrutinizing others while avoiding scrutiny is a major form of power;
 technology companies hold much of it, largely outside public oversight.
 
 **Remembering the Industrial Revolution.** The information age invites comparison with the Industrial Revolution, which

@@ -93,7 +93,7 @@ applications rely on them, accepting their cost.
 
 <details><summary>What exactly does eventual consistency guarantee?</summary>If writes stop, then after some unspecified time all replicas converge and reads return the same value. It says nothing about when, and before convergence a read may return any value or none.</details>
 
-<details><summary>How do distributed consistency models differ from transaction isolation levels?</summary>Isolation is about avoiding race conditions between concurrently executing transactions; distributed consistency is about coordinating the state of replicas in the face of delays and faults. They overlap a little but are mostly independent.</details>
+<details><summary>How do distributed consistency models differ from transaction isolation levels?</summary>Isolation is about avoiding race conditions between concurrently executing transactions; distributed consistency is about keeping replicas in agreement even though messages are delayed and nodes fail. They overlap a little but are mostly independent.</details>
 
 ## Read in the book
 

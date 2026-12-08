@@ -294,7 +294,7 @@
     "type": "multi",
     "prompt": "Which properties must total order broadcast always guarantee?",
     "options": [
-      "If a message is delivered to one node, it is delivered to all",
+      "A message that reaches any node eventually reaches every node",
       "All nodes deliver messages in the same order",
       "Messages are delivered within a bounded time",
       "Messages are delivered in physical timestamp order"

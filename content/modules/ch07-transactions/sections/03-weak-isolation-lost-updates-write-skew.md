@@ -76,8 +76,8 @@ rows; (2) the application decides whether to proceed; (3) it writes (`INSERT`, `
 and that write changes the result step 1 would now give. The steps can come in another order. In the doctors example
 the rows written were among those read, so `SELECT FOR UPDATE` can lock them. The other examples check for the
 *absence* of rows and then insert one, and there is nothing to lock. A write in one transaction that changes the
-result of another transaction's search is a phantom. Snapshot isolation avoids phantoms in read-only queries, but in
-read-write transactions they cause tricky write skew.
+result of another transaction's search is a phantom. Under snapshot isolation a query that only reads never sees
+one, but a transaction that reads and then writes can still be caught by one, which is how write skew happens.
 
 **[[materializing-conflicts|Materializing conflicts]].** If no object exists to lock, create one: a table with a row
 for every room and 15-minute slot for the next six months. A booking transaction first locks the relevant slot rows
