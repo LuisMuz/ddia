@@ -18,6 +18,9 @@ export function CourseMapPage() {
   const { progress } = course.data;
   const next = dashboard.data?.continue_reading ?? null;
   const weak = dashboard.data?.weak_concepts ?? [];
+  const review = dashboard.data?.review;
+  const due = review?.due ?? 0;
+  const waiting = due + (review?.new ?? 0);
   const nextPages = next
     ? course.data.parts
         .flatMap((p) => p.modules)
@@ -39,30 +42,54 @@ export function CourseMapPage() {
         </p>
       </div>
 
-      {(next || weak.length > 0) && (
+      {(next || weak.length > 0 || waiting > 0) && (
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-          {weak.length > 0 && (
+          {due > 0 && (
+            <Link
+              to="/review"
+              className="self-start rounded-md bg-carmine px-4 py-2.5 font-semibold text-paper hover:bg-carmine-deep sm:self-auto"
+            >
+              Review {plural(due, "card")}
+            </Link>
+          )}
+          {(weak.length > 0 || (waiting > 0 && due === 0)) && (
             <p className="order-first text-sm sm:order-last">
-              <span className="font-semibold">
-                {plural(weak.length, "concept")} {weak.length === 1 ? "needs" : "need"} work:{" "}
-              </span>
-              {weak.slice(0, 4).map((c, i) => (
-                <span key={c.slug}>
-                  {i > 0 && ", "}
-                  <Link to={`/glossary/${c.slug}`} className="underline underline-offset-3">
-                    {c.term}
+              {waiting > 0 && due === 0 && (
+                <>
+                  <Link to="/review" className="font-semibold underline underline-offset-3">
+                    {plural(waiting, "new card")} to learn
                   </Link>
-                </span>
-              ))}
+                  {weak.length > 0 && ". "}
+                </>
+              )}
+              {weak.length > 0 && (
+                <>
+                  <span className="font-semibold">
+                    {plural(weak.length, "concept")} {weak.length === 1 ? "needs" : "need"} work:{" "}
+                  </span>
+                  {weak.slice(0, 4).map((c, i) => (
+                    <span key={c.slug}>
+                      {i > 0 && ", "}
+                      <Link to={`/glossary/${c.slug}`} className="underline underline-offset-3">
+                        {c.term}
+                      </Link>
+                    </span>
+                  ))}
+                </>
+              )}
             </p>
           )}
           {next && (
             <div className="flex items-center gap-4">
               <Link
                 to={`/read/${next.id}`}
-                className="inline-flex items-center gap-2 rounded-md bg-carmine px-4 py-2.5 font-semibold text-paper hover:bg-carmine-deep"
+                className={
+                  due > 0
+                    ? "inline-flex items-center gap-2 rounded-md border border-ink px-4 py-2.5 font-semibold hover:bg-paper-deep"
+                    : "inline-flex items-center gap-2 rounded-md bg-carmine px-4 py-2.5 font-semibold text-paper hover:bg-carmine-deep"
+                }
               >
-                <Pin size={12} className="[&_path]:fill-paper [&_circle]:fill-carmine" />
+                <Pin size={12} className={due > 0 ? "" : "[&_path]:fill-paper [&_circle]:fill-carmine"} />
                 {next.reason === "last_visited" ? "Continue reading" : "Start reading"}
               </Link>
               <p className="text-sm leading-snug">
