@@ -1,0 +1,13 @@
+{
+  "slug": "resilient-distributed-dataset",
+  "term": "Resilient distributed dataset",
+  "aliases": [
+    "RDD",
+    "Lineage"
+  ],
+  "definition": "Spark's abstraction for a partitioned dataset that records its lineage (which inputs and operators produced it), so lost partitions can be recomputed after a failure instead of being stored durably.",
+  "related": [
+    "dataflow-engine"
+  ],
+  "first_section": "ch10.s04"
+}

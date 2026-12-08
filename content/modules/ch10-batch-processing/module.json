@@ -137,7 +137,17 @@
         "High-Level APIs and Languages",
         "Summary"
       ],
-      "terms": [],
+      "terms": [
+        "materialization",
+        "dataflow-engine",
+        "bulk-synchronous-parallel",
+        "straggler",
+        "resilient-distributed-dataset",
+        "pipelined-execution",
+        "pagerank",
+        "transitive-closure",
+        "bounded-data"
+      ],
       "key_takeaways": [
         "Fully materializing intermediate state makes jobs wait for stragglers, adds redundant mappers and replicates temporary files",
         "Dataflow engines run a whole workflow as one job, sort only where needed and keep intermediate data in memory or on local disk",

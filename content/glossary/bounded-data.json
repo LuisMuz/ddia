@@ -1,0 +1,13 @@
+{
+  "slug": "bounded-data",
+  "term": "Bounded data",
+  "aliases": [
+    "Bounded input"
+  ],
+  "definition": "Input of known, fixed size, such as a set of log files or a database snapshot. A batch job over bounded input knows when it has read everything, so it eventually finishes; streams are unbounded.",
+  "related": [
+    "batch-processing",
+    "stream-processing"
+  ],
+  "first_section": "ch10.s04"
+}

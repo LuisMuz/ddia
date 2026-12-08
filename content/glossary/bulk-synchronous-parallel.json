@@ -1,0 +1,16 @@
+{
+  "slug": "bulk-synchronous-parallel",
+  "term": "Bulk synchronous parallel",
+  "aliases": [
+    "BSP",
+    "Pregel model",
+    "Superstep"
+  ],
+  "definition": "A model for iterative graph processing: in each superstep, a function runs for every vertex with the messages sent to it in the previous step. Vertices keep state in memory and the framework checkpoints it.",
+  "related": [
+    "pagerank",
+    "vertex",
+    "actor-model"
+  ],
+  "first_section": "ch10.s04"
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "pagerank",
+  "term": "PageRank",
+  "aliases": [],
+  "definition": "A graph algorithm that estimates a web page's importance from the pages linking to it, repeating rounds of propagation until the scores converge. A classic iterative batch graph computation.",
+  "related": [
+    "bulk-synchronous-parallel",
+    "graph-model"
+  ],
+  "first_section": "ch10.s04"
+}

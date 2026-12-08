@@ -1,0 +1,11 @@
+{
+  "slug": "transitive-closure",
+  "term": "Transitive closure",
+  "aliases": [],
+  "definition": "All the vertices reachable from a starting vertex by repeatedly following edges, such as every place within North America. Computing it means iterating until there are no more edges to follow.",
+  "related": [
+    "graph-traversal",
+    "bulk-synchronous-parallel"
+  ],
+  "first_section": "ch10.s04"
+}

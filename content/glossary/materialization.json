@@ -1,0 +1,13 @@
+{
+  "slug": "materialization",
+  "term": "Materialization",
+  "aliases": [
+    "Materialized intermediate state"
+  ],
+  "definition": "Eagerly computing a result and writing it out instead of computing it on demand. In MapReduce workflows, writing every job's intermediate output to the distributed filesystem before the next job can read it.",
+  "related": [
+    "materialized-view",
+    "dataflow-engine"
+  ],
+  "first_section": "ch10.s04"
+}

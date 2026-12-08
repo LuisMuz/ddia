@@ -1,0 +1,11 @@
+{
+  "slug": "pipelined-execution",
+  "term": "Pipelined execution",
+  "aliases": [],
+  "definition": "Passing an operator's output to the next operator incrementally, without waiting for the input to end, like a Unix pipe. Operators that sort cannot pipeline, since they must see all input first.",
+  "related": [
+    "dataflow-engine",
+    "materialization"
+  ],
+  "first_section": "ch10.s04"
+}

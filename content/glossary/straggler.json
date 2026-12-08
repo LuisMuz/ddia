@@ -1,0 +1,13 @@
+{
+  "slug": "straggler",
+  "term": "Straggler",
+  "aliases": [
+    "Straggler task"
+  ],
+  "definition": "A task that takes much longer than the others in the same stage, because of skew or uneven load. A MapReduce job, and so the next job in a workflow, must wait for its slowest task.",
+  "related": [
+    "skew",
+    "materialization"
+  ],
+  "first_section": "ch10.s04"
+}

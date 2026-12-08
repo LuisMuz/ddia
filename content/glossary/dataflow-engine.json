@@ -1,0 +1,17 @@
+{
+  "slug": "dataflow-engine",
+  "term": "Dataflow engine",
+  "aliases": [
+    "Spark",
+    "Tez",
+    "Flink"
+  ],
+  "definition": "A batch execution engine that runs a whole workflow as one job of connected operators, sorting only where needed and passing intermediate data through memory or local disk instead of the distributed filesystem.",
+  "related": [
+    "mapreduce",
+    "materialization",
+    "pipelined-execution",
+    "resilient-distributed-dataset"
+  ],
+  "first_section": "ch10.s04"
+}
