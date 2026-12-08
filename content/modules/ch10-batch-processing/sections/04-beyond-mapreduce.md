@@ -170,19 +170,13 @@ streams, where a job is never complete.
 
 ## Diagram
 
-The same three-stage workflow in MapReduce (every intermediate result replicated to HDFS) and in a dataflow engine
-(intermediate data streamed between operators).
+Handing data from one stage to the next: MapReduce writes it to HDFS, replicated, before the next job may start; a
+dataflow engine passes it through memory or local disk.
 
 ```mermaid
-flowchart TB
-  subgraph MR["MapReduce"]
-    direction LR
-    A1["Job 1"] --> F1[("HDFS")] --> A2["Job 2"] --> F2[("HDFS")] --> A3["Job 3"]
-  end
-  subgraph DF["Dataflow engine"]
-    direction LR
-    B1["Op 1"] -- "memory" --> B2["Op 2"] -- "local disk" --> B3["Op 3"]
-  end
+flowchart LR
+  A1["MapReduce: job 1"] --> F1[("HDFS: written, replicated")] --> A2["MapReduce: job 2"]
+  B1["Dataflow: operator 1"] -- "memory or local disk" --> B2["Dataflow: operator 2"]
 ```
 
 ## Trade-offs
