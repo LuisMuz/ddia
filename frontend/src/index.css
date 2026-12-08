@@ -37,6 +37,40 @@
   --radius-md: 6px;
 }
 
+/* Night chart (docs/DESIGN.md): same roles, dark paper. Follows the system unless the learner picks one. */
+@layer base {
+  :root[data-theme="night"] {
+    --color-paper: #142030;
+    --color-paper-deep: #1c2b3e;
+    --color-ink: #dce3e8;
+    --color-ink-soft: #a3b1bf;
+    --color-contour: #6f8c7e;
+    --color-water: #2c4257;
+    --color-water-deep: #5d7890;
+    --color-carmine: #e2587a;
+    --color-carmine-deep: #ee7f9b; /* "deep" means more contrast: lighter at night */
+    --color-ochre: #d9ae48;
+    --color-lowland: #5e9e6e;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="day"]) {
+      --color-paper: #142030;
+      --color-paper-deep: #1c2b3e;
+      --color-ink: #dce3e8;
+      --color-ink-soft: #a3b1bf;
+      --color-contour: #6f8c7e;
+      --color-water: #2c4257;
+      --color-water-deep: #5d7890;
+      --color-carmine: #e2587a;
+      --color-carmine-deep: #ee7f9b; /* "deep" means more contrast: lighter at night */
+      --color-ochre: #d9ae48;
+      --color-lowland: #5e9e6e;
+      color-scheme: dark;
+    }
+  }
+}
+
 @layer base {
   html {
     background: var(--color-paper);

@@ -1986,7 +1986,7 @@
       "id": "X5",
       "phase": 3,
       "title": "Polish: dark mode, responsive layout, accessibility, README",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "X4"
       ],
@@ -2009,8 +2009,8 @@
           "status": "pending"
         }
       ],
-      "resume_note": "",
-      "started": null,
+      "resume_note": "dark-mode in progress: night tokens added to index.css (data-theme=night, or system dark unless data-theme=day). Still to do: src/lib/theme.ts (useTheme via useSyncExternalStore, localStorage ddia-theme), inline script in index.html to set data-theme before render plus theme-color, a day/night toggle in AppShell, MermaidDiagram re-initialise with a night palette (bg #142030, nodes #2C4257, lines/text #DCE3E8) keyed on theme. Then responsive (6-item nav), a11y audit (input borders water-deep fail 3:1 in day mode), README.",
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
