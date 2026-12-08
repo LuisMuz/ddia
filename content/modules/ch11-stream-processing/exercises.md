@@ -77,3 +77,45 @@ Use the cart ID as the message key so that a cart's events stay ordered in one p
   the read-your-writes lag is the consumer's processing delay, which waiting on the offset hides.
 
 </details>
+
+## Exercise 3: Event-time windows, a stream join and exactly-once
+
+**Goal:** see [[processing-time|processing-time]] artefacts, window by [[event-time|event time]] with
+[[straggler-event|stragglers]], build a [[stream-stream-join|stream-stream join]] and a
+[[stream-table-join|stream-table join]], and make an external write effectively once.
+
+**Steps:**
+
+1. Write a Python producer that emits `request` events at a steady 100 per second into Kafka, each carrying its event
+   timestamp. Delay 2% of events by 10–90 seconds before sending (simulated offline devices).
+2. Write a consumer that counts events per one-minute [[tumbling-window|tumbling window]] by processing time. Stop it
+   for two minutes, restart it, and plot the counts: find the false spike. Rewrite it to window by event time and
+   compare.
+3. Decide when to close an event-time window: emit each minute's count 30 seconds after the window ends, then either
+   count the stragglers that arrive later or publish corrections. Plot how many stragglers each policy loses.
+4. Add `search` and `click` topics keyed by session ID. Join a click with a search when they are at most 10 minutes
+   apart, keeping both sides in dictionaries with expiry. Emit "clicked" results and, when a search expires
+   unmatched, "not clicked" results. Compute a click-through rate.
+5. Add a `profiles` topic produced by a CDC-like process (compacted, keyed by user ID). Keep a local dictionary built
+   from it and enrich each click with the user's country (stream-table join). Change a profile and watch later clicks
+   pick up the new value.
+6. Write per-country click counts to PostgreSQL. First use `UPDATE ... SET n = n + 1` and commit Kafka offsets only every
+   100 messages; kill the consumer and show double counting. Then store the last applied offset per partition in the
+   same transaction as the counts, and skip events already applied. Kill it again and show that the counts are exact.
+
+**Hints:** use `confluent-kafka` with `enable.auto.commit=false`. Read timestamps from the message value, not from
+`message.timestamp()`, to keep event time explicit. For a framework version, Flink's or Kafka Streams' windowed joins
+and exactly-once settings do the same things.
+
+<details><summary>Solution outline</summary>
+
+- Processing-time counts show a dip and then a spike around the restart. Event-time counts stay flat except for the
+  late events.
+- A longer grace period loses fewer stragglers but delays results. Corrections keep totals exact at the cost of
+  rewriting earlier output.
+- The search-click join needs state on both sides and an expiry to report searches with no clicks. The enrichment
+  uses whatever profile version was current when each click was processed.
+- Plain increments plus a lagging offset commit double-count after a crash. Storing the offset with the counts in one
+  transaction makes the write idempotent and the result effectively-once.
+
+</details>
