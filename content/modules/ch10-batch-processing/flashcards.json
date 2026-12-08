@@ -303,5 +303,161 @@
       "preemption"
     ],
     "section_ref": "ch10.s03"
+  },
+  {
+    "id": "ch10.f34",
+    "front": "What does 'materializing intermediate state' mean in a MapReduce workflow?",
+    "back": "Eagerly computing a result and writing it out instead of computing it on demand. In MapReduce workflows, writing every job's intermediate output to the distributed filesystem before the next job can read it.",
+    "concepts": [
+      "materialization"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f35",
+    "front": "What is a dataflow engine, and how does it differ from MapReduce?",
+    "back": "An engine such as Spark, Tez or Flink that runs a whole workflow as one job of operators. Operators need not alternate map and reduce, sorting happens only where needed, and intermediate data stays in memory or on local disk.",
+    "concepts": [
+      "dataflow-engine"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f36",
+    "front": "How does the Pregel (BSP) model work?",
+    "back": "In each superstep, a function runs for every vertex with the messages sent to it in the previous step and can send new messages along edges. Vertex state stays in memory; the framework checkpoints it and delivers each message exactly once.",
+    "concepts": [
+      "bulk-synchronous-parallel"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f37",
+    "front": "What is a straggler, and why does it hurt MapReduce workflows?",
+    "back": "A task that takes much longer than the others in the same stage, because of skew or uneven load. A MapReduce job, and so the next job in a workflow, must wait for its slowest task.",
+    "concepts": [
+      "straggler"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f38",
+    "front": "What is an RDD, and how does it give fault tolerance?",
+    "back": "Spark's abstraction for a partitioned dataset that records its lineage (which inputs and operators produced it), so lost partitions can be recomputed after a failure instead of being stored durably.",
+    "concepts": [
+      "resilient-distributed-dataset"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f39",
+    "front": "What is pipelined execution, and which operators cannot do it?",
+    "back": "Passing an operator's output to the next operator incrementally, without waiting for the input to end, like a Unix pipe. Operators that sort cannot pipeline, since they must see all input first.",
+    "concepts": [
+      "pipelined-execution"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f40",
+    "front": "What does PageRank compute, and why is it iterative?",
+    "back": "A graph algorithm that estimates a web page's importance from the pages linking to it, repeating rounds of propagation until the scores converge. A classic iterative batch graph computation.",
+    "concepts": [
+      "pagerank"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f41",
+    "front": "What is a transitive closure in a graph?",
+    "back": "All the vertices reachable from a starting vertex by repeatedly following edges, such as every place within North America. Computing it means iterating until there are no more edges to follow.",
+    "concepts": [
+      "transitive-closure"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f42",
+    "front": "What is bounded data, and why does it matter for batch jobs?",
+    "back": "Input of known, fixed size, such as a set of log files or a database snapshot. A batch job over bounded input knows when it has read everything, so it eventually finishes; streams are unbounded.",
+    "concepts": [
+      "bounded-data"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f43",
+    "front": "Three ways a dataflow engine can connect operators?",
+    "back": "Repartition and sort by key (sort-merge joins, grouping); partition the same way without sorting (partitioned hash joins); broadcast one output to every partition (broadcast hash joins).",
+    "concepts": [
+      "dataflow-engine"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f44",
+    "front": "Six advantages of dataflow engines over MapReduce?",
+    "back": "Sort only where needed; no redundant map tasks; locality-aware scheduling; intermediate state in memory or on local disk; operators start as soon as input is ready; reused JVM processes.",
+    "concepts": [
+      "dataflow-engine",
+      "materialization"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f45",
+    "front": "Why should batch operators be deterministic?",
+    "back": "If lost data is recomputed and differs from what was already sent downstream, downstream operators must be killed and rerun. Avoid unseeded randomness, hash-table iteration order, the system clock and external lookups.",
+    "concepts": [
+      "resilient-distributed-dataset"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f46",
+    "front": "When is materializing intermediate data better than recomputing it?",
+    "back": "When it is much smaller than its source data, or very CPU-intensive to compute.",
+    "concepts": [
+      "materialization"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f47",
+    "front": "Dataflow DAG vs graph processing?",
+    "back": "In a dataflow engine, the flow of data between operators forms a graph (a DAG), but the data is tuples. In graph processing, the data itself is a graph.",
+    "concepts": [
+      "dataflow-engine",
+      "bulk-synchronous-parallel"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f48",
+    "front": "When should a graph algorithm run on a single machine?",
+    "back": "When the graph fits in one machine's memory (or even on its disks, with frameworks such as GraphChi). Distributed graph jobs spend heavily on cross-machine messages, often bigger than the graph.",
+    "concepts": [
+      "bulk-synchronous-parallel"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f49",
+    "front": "Why do declarative batch APIs run faster than per-record callbacks?",
+    "back": "The optimizer can pick join algorithms and join order, read only the needed columns from columnar storage, and run filters and projections as vectorized, code-generated loops without per-record function calls.",
+    "concepts": [
+      "dataflow-engine",
+      "query-optimizer"
+    ],
+    "section_ref": "ch10.s04"
+  },
+  {
+    "id": "ch10.f50",
+    "front": "The two main problems distributed batch frameworks solve?",
+    "back": "Partitioning: bringing related data, such as records with the same key, to the same place. Fault tolerance: MapReduce writes to disk for easy task recovery; dataflow engines keep more in memory and recompute more.",
+    "concepts": [
+      "batch-processing"
+    ],
+    "section_ref": "ch10.s04"
   }
 ]
