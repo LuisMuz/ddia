@@ -1,0 +1,54 @@
+{
+  "resources": [
+    {
+      "title": "Debezium connector for PostgreSQL (Debezium documentation)",
+      "url": "https://debezium.io/documentation/reference/stable/connectors/postgresql.html",
+      "kind": "docs",
+      "why": "Change data capture in practice: logical decoding, initial snapshots tied to a log position, and the change event format.",
+      "section_refs": [
+        "ch11.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Turning the database inside-out with Apache Samza (Martin Kleppmann, 2015)",
+      "url": "https://www.confluent.io/blog/turning-the-database-inside-out-with-apache-samza/",
+      "kind": "article",
+      "why": "The author's talk on treating the log as the source of truth and databases, caches and indexes as views derived from it.",
+      "section_refs": [
+        "ch11.s02",
+        "ch11.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Event Sourcing (Martin Fowler, 2005)",
+      "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
+      "kind": "article",
+      "why": "A classic description of capturing every state change as an event, rebuilding state by replay, and reversing events.",
+      "section_refs": [
+        "ch11.s03"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "CQRS (Martin Fowler, 2011)",
+      "url": "https://martinfowler.com/bliki/CQRS.html",
+      "kind": "article",
+      "why": "Separate models for writing and reading, when the split pays off, and why to apply it cautiously.",
+      "section_refs": [
+        "ch11.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "Apache Kafka documentation: Design",
+      "kind": "docs",
+      "author": "Apache Software Foundation",
+      "why": "How Kafka uses partitioned, replicated logs, consumer offsets and log compaction (section 11.1 and 11.2).",
+      "note": "kafka.apache.org/documentation/#design returned only a client-side redirect stub on 2026-12-07; find the versioned design page URL and verify."
+    }
+  ]
+}
