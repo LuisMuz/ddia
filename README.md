@@ -13,9 +13,16 @@ Martin Kleppmann or O'Reilly Media. *Designing Data-Intensive Applications* is Â
 O'Reilly Media; the title is used only to say which book this companion follows.
 
 The repository contains none of the book's text or figures. The explanations, quizzes, flashcards, exercises and
-diagrams are written from scratch, and page numbers point you to the book to read. You need your own copy of the book, bought from
-O'Reilly or another bookseller. The PDF extraction step reads your copy locally, and its output stays in `source/`, which is
+diagrams are written from scratch, and page numbers point you to the book to read. You need your own copy of the book, from
+[O'Reilly](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) or another
+bookseller. The PDF extraction step reads your copy locally, and its output stays in `source/`, which is
 never committed.
+
+## License
+
+The application code is under the [MIT license](LICENSE). The study material in `content/` is under
+[CC BY-NC-SA 4.0](content/LICENSE.md): free to share and adapt for non-commercial use, with credit, under the same
+license. Neither license covers the book itself.
 
 ## What it does
 
