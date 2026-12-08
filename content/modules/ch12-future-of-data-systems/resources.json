@@ -40,6 +40,47 @@
         "ch12.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "End-to-End Arguments in System Design (Saltzer, Reed and Clark, 1984)",
+      "url": "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf",
+      "kind": "paper",
+      "why": "The original statement of the end-to-end argument, with duplicate suppression and integrity checking among its examples.",
+      "section_refs": [
+        "ch12.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Idempotent requests (Stripe API documentation)",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "kind": "docs",
+      "why": "A production example of operation identifiers: idempotency keys that make retried payment requests safe.",
+      "section_refs": [
+        "ch12.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Coordination Avoidance in Database Systems (Bailis et al., VLDB 2015)",
+      "url": "https://www.vldb.org/pvldb/vol8/p185-bailis.pdf",
+      "kind": "paper",
+      "why": "When application invariants can be preserved without coordination, the research behind coordination-avoiding systems.",
+      "section_refs": [
+        "ch12.s05"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Jepsen analyses",
+      "url": "https://jepsen.io/analyses",
+      "kind": "article",
+      "why": "Kyle Kingsbury's tests of databases and queues under faults, showing gaps between claimed and actual safety guarantees.",
+      "section_refs": [
+        "ch12.s04",
+        "ch12.s05"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": [
@@ -56,6 +97,13 @@
       "author": "Ink & Switch",
       "why": "Offline-first applications that keep a local replica and sync in the background (section 12.3).",
       "note": "inkandswitch.com/local-first/ returned an empty page to the fetcher on 2026-12-07; recheck."
+    },
+    {
+      "title": "ACM Software Engineering Code of Ethics and Professional Practice",
+      "kind": "docs",
+      "author": "ACM and IEEE Computer Society",
+      "why": "The professional code the chapter cites for ethical choices in software (section 12.6).",
+      "note": "ethics.acm.org redirected to acm.org, which returned 403 to the fetcher on 2026-12-07; recheck."
     }
   ]
 }
