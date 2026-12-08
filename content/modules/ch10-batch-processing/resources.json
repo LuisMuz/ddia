@@ -40,6 +40,47 @@
         "ch10.s03"
       ],
       "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing (Zaharia et al., NSDI 2012)",
+      "url": "https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia",
+      "kind": "paper",
+      "why": "The Spark paper: how recording lineage lets a dataflow engine keep data in memory and recompute it after failures.",
+      "section_refs": [
+        "ch10.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Pregel: A System for Large-Scale Graph Processing (Malewicz et al., SIGMOD 2010)",
+      "url": "https://research.google/pubs/pregel-a-system-for-large-scale-graph-processing/",
+      "kind": "paper",
+      "why": "The paper that popularized the vertex-centric, superstep-based model for iterative graph algorithms.",
+      "section_refs": [
+        "ch10.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Scalability! But at what COST? (McSherry, Isard and Murray, HotOS 2015)",
+      "url": "https://www.usenix.org/conference/hotos15/workshop-program/presentation/mcsherry",
+      "kind": "paper",
+      "why": "Shows that many distributed graph systems are slower than a single thread, the point behind 'stay on one machine if you can'.",
+      "section_refs": [
+        "ch10.s04"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Spark SQL performance tuning (Apache Spark documentation)",
+      "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+      "kind": "docs",
+      "why": "Join strategy hints, the automatic broadcast threshold and adaptive query execution: the chapter's join algorithms chosen by an optimizer.",
+      "section_refs": [
+        "ch10.s02",
+        "ch10.s04"
+      ],
+      "verified_on": "2026-12-07"
     }
   ],
   "resources_todo": [
