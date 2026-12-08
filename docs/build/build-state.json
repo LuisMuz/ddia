@@ -1702,7 +1702,7 @@
       "id": "C12a",
       "phase": 2,
       "title": "Ch 12 Future — data integration, unbundling databases",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C11b"
       ],
@@ -1722,7 +1722,7 @@
       "sub_steps": [
         {
           "name": "sections",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "terms",
@@ -1754,7 +1754,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
