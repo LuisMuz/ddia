@@ -52,14 +52,14 @@ in a serializable transaction that validates the command and publishes the event
 request into a tentative reservation event and a later confirmation event, so validation can run asynchronously (as in
 building linearizable storage on [[total-order-broadcast|total order broadcast]]).
 
-**State, streams and immutability.** Batch processing benefits from immutable inputs, and so do event sourcing and CDC.
+**State, streams and immutability.** [[batch-processing|Batch processing]] benefits from immutable inputs, and so do event sourcing and CDC.
 Databases store current state, optimized for reads, and state changes. But every state is the result of the events
 that changed it: available seats result from processed reservations, an account balance from credits and debits, a
 response-time graph from individual requests. Mutable state and an append-only log of immutable events do not
 contradict each other; they are two sides of the same coin. The *changelog* records how state evolved. Mathematically,
 state is the integral of the event stream over time, and the change stream is the derivative of state (an analogy with
 limits; a second derivative means nothing). Storing the changelog durably makes state reproducible. If you treat the
-log as the system of record and every mutable state as derived from it, dataflow becomes easier to reason about. Pat
+log as the [[system-of-record|system of record]] and every mutable state as derived from it, dataflow becomes easier to reason about. Pat
 Helland's view: the truth is the log, and the database is a cache of its latest values. Log compaction bridges the two
 by keeping only the latest version of each record.
 
@@ -67,7 +67,7 @@ by keeping only the latest version of each record.
 
 - *Auditability.* Accountants have kept append-only ledgers for centuries: transactions are recorded in the ledger, and
   accounts such as profit and loss are derived by adding them up. A mistake is never erased; a
-  [[compensating-transaction|compensating transaction]] (a refund, say) is added, and the error stays for auditing.
+  [[compensating-transaction|compensating transaction]] (a refund, say) is added, and the error stays for [[auditing|auditing]].
   Already-published figures are corrected in the next period.
 - *Recovery from bugs.* As with batch outputs, buggy code that overwrites data destructively is hard to recover from;
   with an append-only log it is much easier to diagnose what happened and repair the derived state
@@ -104,7 +104,7 @@ file histories. Can you keep all history forever?
 
 - It depends on churn. Workloads that mostly add data are easy to keep immutably. Workloads with many updates and
   deletes on a small dataset grow a huge history; fragmentation, compaction and garbage collection then become crucial.
-- Sometimes data must be deleted for administrative reasons: privacy regulations after an account is closed, data
+- Sometimes data must be deleted for administrative reasons: [[privacy|privacy]] regulations after an account is closed, data
   protection law requiring wrong information to be removed, or a leak of sensitive data. Appending a "deleted" event is
   not enough; you must rewrite history as if the data was never written. Datomic calls this
   [[excision|excision]]; Fossil calls it shunning.

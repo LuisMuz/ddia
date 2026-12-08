@@ -11,7 +11,7 @@ reads as events too turns serving a request into a stream join and records what 
 **Write path and read path.** Dataflow systems create derived datasets (search indexes, materialized views, predictive
 models) and keep them current. Call that the [[write-path|write path]]: written information passes through batch and
 stream stages until every derived dataset includes it. You build a derived dataset to query it later; that is the
-[[read-path|read path]]: read from the derived data, perhaps process it further, and build the response. Together they
+[[read-path|read path]]: read from the [[derived-data|derived data]], perhaps process it further, and build the response. Together they
 cover data's whole journey from collection to consumption. The write path is precomputed eagerly, whether or not anyone
 asks (like eager evaluation); the read path runs only on request (like lazy evaluation). The derived dataset is where
 they meet, and it embodies a trade-off between work at write time and work at read time.

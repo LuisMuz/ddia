@@ -33,13 +33,13 @@ transactions, or a charge never paid to the merchant, would be a disaster.
 commit), so the distinction rarely matters there. Event-based dataflow decouples them: there is no timeliness guarantee
 unless consumers explicitly wait, but integrity is central. [[exactly-once-semantics|Exactly-once semantics]] is an
 integrity mechanism, since a lost or doubled event can corrupt the system, so reliable delivery and duplicate
-suppression (idempotence) matter. Reliable stream processing preserves integrity without distributed transactions,
+suppression (idempotence) matter. Reliable [[stream-processing|stream processing]] preserves integrity without distributed transactions,
 potentially with much better performance and robustness, through four mechanisms:
 
 - represent a write as a single message, written atomically (a natural fit for [[event-sourcing|event sourcing]]);
 - derive all other state from it with deterministic functions, much like stored procedures;
 - pass a client-generated request ID through every stage, for end-to-end duplicate suppression;
-- keep messages immutable and reprocess derived data when needed, which makes bugs recoverable.
+- keep messages immutable and reprocess [[derived-data|derived data]] when needed, which makes bugs recoverable.
 
 **Loosely interpreted constraints.** A traditional uniqueness constraint needs consensus, usually by funnelling a
 partition's events through one node, and stream processing cannot avoid that. But many applications can live with weaker
@@ -95,7 +95,7 @@ isolation level unsafely, for example, voids the guarantee.
 
 **Don't blindly trust what they promise.** Since corruption will happen sooner or later, you need a way to detect it,
 fix it and trace its cause. Checking data integrity is [[auditing|auditing]]. Finance values it because everyone knows
-mistakes happen. Mature systems manage unlikely risks too: HDFS and Amazon S3 do not fully trust disks, and continually
+mistakes happen. Mature systems manage unlikely risks too: [[distributed-filesystem|HDFS]] and Amazon S3 do not fully trust disks, and continually
 read back files, compare them with replicas, and move them between disks to catch silent corruption. To be sure data is
 still there, read it and check. Likewise, test restoring from backups occasionally, or you may find a broken backup only
 after losing data.

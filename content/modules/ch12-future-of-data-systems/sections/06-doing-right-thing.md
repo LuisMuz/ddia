@@ -143,7 +143,7 @@ protects it (a tragedy of the commons). Ubiquitous surveillance is not inevitabl
 purge it when no longer needed (in tension with immutability, but solvable, as with [[excision|excision]]), and enforce
 access control with cryptography, not just policy.
 
-**Chapter summary.** No single tool serves every use case, so applications compose several, and batch processing and
+**Chapter summary.** No single tool serves every use case, so applications compose several, and [[batch-processing|batch processing]] and
 event streams let changes flow between them. Some systems are systems of record, and indexes, materialized views,
 models and summaries are derived from them; asynchronous, loosely coupled derivation keeps problems from spreading.
 Dataflows as transformations help applications evolve (rerun new code over all input to rederive output) and recover

@@ -49,7 +49,7 @@ form a cohesive system in two ways:
 
 **Making unbundling work.** Federated reads need mapping one data model to another, which is manageable; keeping writes
 in sync is the harder problem. Distributed transactions across heterogeneous systems are the wrong answer in the
-author's view. Transactions within one storage or stream processing system are feasible (some stream processors use
+author's view. Transactions within one storage or [[stream-processing|stream processing]] system are feasible (some stream processors use
 them for exactly-once), but across technologies built by different groups there is no standard protocol. An
 asynchronous, ordered event log with [[idempotence|idempotent]] consumers is a much simpler abstraction, and feasible
 across heterogeneous systems. Its big advantage is loose coupling:
@@ -116,11 +116,11 @@ about the interplay between state, state changes, and the code that processes th
 one place by triggering state changes in another. This is the idea behind treating a database's change log as a stream,
 behind actors responding to messages, and behind the 1980s *tuple spaces* model; inside a database, it is what triggers
 and index updates do. Unbundling applies it outside the database to caches, search indexes, machine learning and
-analytics, using stream processing and messaging. But maintaining derived data is not the same as running asynchronous
+analytics, using stream processing and messaging. But maintaining [[derived-data|derived data]] is not the same as running asynchronous
 jobs, which traditional messaging was designed for:
 
 - *Order matters.* Views derived from the same log must process events in the same order to stay consistent with each
-  other; many brokers reorder on redelivery, and dual writes are ruled out.
+  other; many brokers reorder on redelivery, and [[dual-writes|dual writes]] are ruled out.
 - *Fault tolerance is essential.* Losing one message leaves a derived dataset permanently out of sync, so delivery and
   state updates must be reliable (many actor systems keep state and messages only in memory).
 

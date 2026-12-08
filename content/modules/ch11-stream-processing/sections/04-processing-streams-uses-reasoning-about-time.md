@@ -1,7 +1,7 @@
 ## Big idea
 
 Once you have a stream, you can store it in a database, push it to people, or process it into new streams. A stream
-processor works like a batch job that never ends: it reads inputs without modifying them and appends outputs, but it
+processor works like a [[batch-processing|batch job]] that never ends: it reads inputs without modifying them and appends outputs, but it
 cannot sort its whole input and cannot restart from the beginning after years of running. Its uses range from
 [[complex-event-processing|complex event processing]] and analytics to maintaining materialized views. The hardest
 part is time: [[event-time|event time]] and [[processing-time|processing time]] differ, events arrive late and out of
@@ -38,7 +38,7 @@ military systems that watch for signs of attack. These need sophisticated patter
   and their [[percentile|99th percentile]] latency; averaging over minutes smooths out second-to-second noise while
   staying timely. Analytics systems sometimes use probabilistic algorithms: [[bloom-filter|Bloom filters]] for set
   membership, [[hyperloglog|HyperLogLog]] for counting distinct items, and percentile estimators. They give approximate
-  answers with far less memory, but stream processing is not inherently approximate; these are just optimizations.
+  answers with far less memory, but [[stream-processing|stream processing]] is not inherently approximate; these are just optimizations.
   Frameworks include Apache Storm, Spark Streaming, Flink, Concord, Samza and Kafka Streams; hosted services include
   Google Cloud Dataflow and Azure Stream Analytics.
 - *Maintaining materialized views.* Keeping caches, indexes and warehouses in sync with a database (via CDC), or

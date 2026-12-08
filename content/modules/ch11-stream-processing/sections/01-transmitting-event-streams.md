@@ -1,6 +1,6 @@
 ## Big idea
 
-Batch jobs assume [[bounded-data|bounded]] input, but most data never stops arriving. Instead of chopping it into daily
+[[batch-processing|Batch jobs]] assume [[bounded-data|bounded]] input, but most data never stops arriving. Instead of chopping it into daily
 or hourly chunks, [[stream-processing|stream processing]] handles each [[event|event]] shortly after it happens. Events
 travel from producers to consumers through messaging systems, and the key design questions are what happens when
 consumers fall behind and what happens when nodes crash. Traditional [[message-broker|message brokers]] delete messages
@@ -103,7 +103,7 @@ does not matter for independent messages, but it does when messages depend causa
 
 **Partitioned logs.** A network packet or a request is transient, and even brokers that write messages to disk delete
 them soon after delivery. Databases and files are the opposite: data stays until someone deletes it. That difference
-matters for derived data. Batch jobs can be rerun freely because their input is read-only, but with AMQP/JMS-style
+matters for [[derived-data|derived data]]. Batch jobs can be rerun freely because their input is read-only, but with AMQP/JMS-style
 messaging, receiving is destructive: acknowledging deletes the message, so rerunning a consumer will not give the same
 result, and a new consumer sees only messages sent after it subscribed. Log-based message brokers combine durable
 storage with low-latency notification.

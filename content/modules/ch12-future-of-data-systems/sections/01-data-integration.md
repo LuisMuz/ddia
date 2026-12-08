@@ -4,7 +4,7 @@ No single tool fits every way an application uses its data, so real systems comb
 [[data-integration|data integration]] (getting data into the right form in all the right places) becomes the central
 problem. The author's view: funnel writes through one system that decides their order, and derive every other
 representation from that log, deterministically and asynchronously, instead of relying on distributed transactions.
-Batch and stream processing are the tools for deriving data, and [[reprocessing|reprocessing]] history lets systems
+Batch and [[stream-processing|stream processing]] are the tools for deriving data, and [[reprocessing|reprocessing]] history lets systems
 evolve gradually. One engine that does both, rather than the two parallel systems of the
 [[lambda-architecture|lambda architecture]], is the way forward.
 
@@ -39,7 +39,7 @@ the order of writes, and concurrent conflicting writes can leave them permanentl
 writes]]). Funnelling all input through one system that decides a total order makes it easy to derive everything else by
 processing writes in that order, which is [[state-machine-replication|state machine replication]] again. Whether the
 log comes from CDC or from [[event-sourcing|event sourcing]] matters less than the principle of deciding on a total
-order. Updating derived data from a log can usually be made deterministic and [[idempotence|idempotent]], which makes
+order. Updating [[derived-data|derived data]] from a log can usually be made deterministic and [[idempotence|idempotent]], which makes
 recovering from faults easy.
 
 **Derived data versus distributed transactions.** Both keep systems consistent, by different means:
@@ -95,8 +95,8 @@ total order broadcast.
 aggregating, training and evaluating models, and writing the outputs: derived datasets such as search indexes,
 materialized views, recommendations and metrics. Batch and stream processors do this. They share most principles and
 differ fundamentally only in bounded versus unbounded input, and even the engines blur: Spark streams by running
-[[microbatching|microbatches]] on a batch engine, while Flink runs batch jobs on a streaming engine. Either can emulate
-the other, though with different performance (microbatching handles hopping and sliding windows poorly).
+[[microbatching|microbatches]] on a batch engine, while Flink runs [[batch-processing|batch jobs]] on a streaming engine. Either can emulate
+the other, though with different performance (microbatching handles hopping and [[sliding-window|sliding windows]] poorly).
 
 **Maintaining derived state.** Batch processing has a functional flavour: deterministic [[pure-function|pure functions]]
 whose output depends only on their input, immutable inputs, append-only outputs, no other side effects. Stream
@@ -133,20 +133,20 @@ immutable events and reprocessing them, but it has practical problems:
 
 - The same logic must be maintained in two frameworks. Libraries such as Summingbird abstract over both, but debugging,
   tuning and operating two systems remains.
-- The two outputs must be merged for each request. That is easy for simple aggregations over a tumbling window and hard
-  for joins, sessionization or outputs that are not time series.
+- The two outputs must be merged for each request. That is easy for simple aggregations over a [[tumbling-window|tumbling window]] and hard
+  for joins, [[sessionization|sessionization]] or outputs that are not time series.
 - Reprocessing all history often is expensive, so the batch layer often processes incremental batches (an hour's data
-  every hour), which brings back stragglers and windows spanning batches. Incrementalizing the batch layer makes it
+  every hour), which brings back stragglers and [[window|windows]] spanning batches. Incrementalizing the batch layer makes it
   more like the streaming layer, defeating the point of keeping it simple.
 
 **Unifying batch and stream processing.** Newer systems give the benefits of lambda without its downsides by running
 both kinds of computation in one system. That needs three increasingly common features:
 
 - replaying historical events through the same engine that handles recent ones (log-based brokers can replay, and some
-  stream processors read from HDFS);
+  stream processors read from [[distributed-filesystem|HDFS]]);
 - [[exactly-once-semantics|exactly-once semantics]] for stream processors, discarding partial output of failed tasks as
   batch processing does;
-- windowing by [[event-time|event time]], since processing time is meaningless when reprocessing history. Apache Beam
+- windowing by [[event-time|event time]], since [[processing-time|processing time]] is meaningless when reprocessing history. Apache Beam
   expresses such computations and runs them on Apache Flink or Google Cloud Dataflow.
 
 ## Diagram

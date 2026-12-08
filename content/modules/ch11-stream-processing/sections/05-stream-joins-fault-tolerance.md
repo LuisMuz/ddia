@@ -26,7 +26,7 @@ continuous job: for each activity event, look up the user ID and add profile dat
 - Querying a remote database per event is slow and can overload it, as in batch.
 - Better, keep a local copy of the database in the processor, an in-memory hash table or an on-disk index, much like a
   [[broadcast-hash-join|map-side hash join]].
-- Unlike a batch job's point-in-time snapshot, the processor runs for a long time while the database changes, so the
+- Unlike a [[batch-processing|batch job]]'s point-in-time snapshot, the processor runs for a long time while the database changes, so the
   local copy must be kept current, by subscribing to the profile database's changelog with
   [[change-data-capture|change data capture]]. It is really a join of two streams: activity events and profile updates.
 - The difference from a stream-stream join: for the table changelog, the window reaches back to the beginning of time,
@@ -50,7 +50,7 @@ with the current tweets.)
 the events that maintain that state matters (follow then unfollow is not unfollow then follow). A partitioned log
 preserves order within a partition, but not across partitions or streams. So if a user updates their profile around the
 time of some activity events, which events join with the old profile and which with the new? If you sell things, the
-tax rate depends on country, product and date of sale, and when reprocessing old sales you want the rate *at the time of
+tax rate depends on country, product and date of sale, and when [[reprocessing|reprocessing]] old sales you want the rate *at the time of
 sale*, not today's. If the interleaving of streams is not determined, the join is nondeterministic: rerunning the job on
 the same input may give a different result. Data warehouses call this a
 [[slowly-changing-dimension|slowly changing dimension]] (SCD). The usual fix is to give each version of the joined
@@ -100,7 +100,7 @@ exactly-once semantics with little overhead.
 indexes for joins) must recover its state.
 
 - Keep the state in a replicated remote datastore, at the cost of a remote query per message, which is slow.
-- Keep it local and replicate it periodically: Flink snapshots operator state to durable storage such as HDFS; Samza and
+- Keep it local and replicate it periodically: Flink snapshots operator state to durable storage such as [[distributed-filesystem|HDFS]]; Samza and
   Kafka Streams send state changes to a dedicated log-compacted Kafka topic, like CDC; VoltDB processes each input on
   several nodes redundantly.
 - Sometimes do not replicate at all: rebuild short-window aggregates by replaying that window's input events, or rebuild
@@ -109,7 +109,7 @@ indexes for joins) must recover its state.
 Which is best depends on the infrastructure (in some systems network latency is lower than disk latency, and network
 bandwidth rivals disk bandwidth), and the balance shifts as hardware evolves.
 
-**Chapter summary.** Stream processing is batch processing done continuously on unbounded input, with brokers and event
+**Chapter summary.** [[stream-processing|Stream processing]] is batch processing done continuously on unbounded input, with brokers and event
 logs as the streaming equivalent of a filesystem. AMQP/JMS brokers assign individual messages to consumers and delete
 them on acknowledgment, which suits task queues and asynchronous RPC where order and rereading do not matter.
 Log-based brokers assign whole partitions to consumers, preserve order, track offsets, and retain messages for replay,
