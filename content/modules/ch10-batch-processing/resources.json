@@ -1,0 +1,54 @@
+{
+  "resources": [
+    {
+      "title": "MapReduce: Simplified Data Processing on Large Clusters (Dean and Ghemawat, OSDI 2004)",
+      "url": "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
+      "kind": "paper",
+      "why": "The original MapReduce paper: the programming model, partitioned execution near the data, and task re-execution on failure.",
+      "section_refs": [
+        "ch10.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "HDFS Architecture (Apache Hadoop documentation)",
+      "url": "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html",
+      "kind": "docs",
+      "why": "How the NameNode and DataNodes form one filesystem from many machines' disks, and how blocks are placed and re-replicated.",
+      "section_refs": [
+        "ch10.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Hadoop Streaming (Apache Hadoop documentation)",
+      "url": "https://hadoop.apache.org/docs/stable/hadoop-streaming/HadoopStreaming.html",
+      "kind": "docs",
+      "why": "Run any program that reads stdin and writes stdout as a mapper or reducer: the Unix philosophy carried over to MapReduce.",
+      "section_refs": [
+        "ch10.s01",
+        "ch10.s02"
+      ],
+      "verified_on": "2026-12-07"
+    },
+    {
+      "title": "Large-scale cluster management at Google with Borg (Verma et al., EuroSys 2015)",
+      "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+      "kind": "paper",
+      "why": "The mixed-use clusters, priorities, over-commitment and preemption that explain why MapReduce retries individual tasks.",
+      "section_refs": [
+        "ch10.s03"
+      ],
+      "verified_on": "2026-12-07"
+    }
+  ],
+  "resources_todo": [
+    {
+      "title": "GNU Coreutils manual: sort invocation",
+      "kind": "docs",
+      "author": "GNU Project",
+      "why": "Documents sort's buffer size, temporary directory and parallel options used in Exercise 1 and section 10.1.",
+      "note": "gnu.org returned HTTP 429 (rate limited) twice on 2026-12-07; retry and verify."
+    }
+  ]
+}
