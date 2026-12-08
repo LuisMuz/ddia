@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 
-from app.api.routers import backup, concepts, course, dashboard, glossary, notes, quiz, review, search
+from app.api.routers import backup, concepts, course, dashboard, glossary, notes, practice, quiz, review, search
 from app.config import Settings, get_settings
 from app.db import make_engine, make_session_factory
 from app.errors import register_exception_handlers
@@ -28,6 +28,6 @@ def create_app(settings: Settings | None = None, migrate: bool = True) -> FastAP
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    for module in (course, glossary, concepts, search, quiz, review, notes, dashboard, backup):
+    for module in (course, glossary, concepts, search, quiz, practice, review, notes, dashboard, backup):
         app.include_router(module.router)
     return app

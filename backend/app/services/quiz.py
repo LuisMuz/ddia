@@ -78,8 +78,9 @@ def get_quiz(session: Session, module_id: str) -> QuizOut:
 
 
 def attempt_out(session: Session, attempt: LearnerQuizAttempt) -> AttemptOut:
-    questions = content_repo.questions(session, attempt.module_id)
     points = {a.question_id: a.points for a in attempt.answers}
+    # Practice attempts span modules, so look questions up by the IDs answered rather than by module.
+    questions = [q for q in content_repo.questions(session) if q.id in points]
     names = {t.slug: t.term for t in content_repo.all_terms(session)}
     return AttemptOut(
         id=attempt.id,
@@ -106,12 +107,24 @@ def attempt_out(session: Session, attempt: LearnerQuizAttempt) -> AttemptOut:
 def submit_attempt(session: Session, settings: Settings, module_id: str, body: AttemptIn) -> AttemptOut:
     _require_module(session, module_id)
     by_id = {q.id: q for q in content_repo.questions(session, module_id)}
+    return store_attempt(session, settings, module_id, by_id, body, f"the {module_id} quiz")
+
+
+def store_attempt(
+    session: Session,
+    settings: Settings,
+    key: str,
+    by_id: dict[str, ContentQuestion],
+    body: AttemptIn,
+    scope: str,
+) -> AttemptOut:
+    """Grade the answers against `by_id` (the questions allowed) and store them as one attempt under `key`."""
     seen: set[str] = set()
     answers: list[LearnerQuizAnswer] = []
     for a in body.answers:
         q = by_id.get(a.question_id)
         if q is None:
-            raise InvalidRequestError(f"question {a.question_id!r} is not part of the {module_id} quiz")
+            raise InvalidRequestError(f"question {a.question_id!r} is not part of {scope}")
         if a.question_id in seen:
             raise InvalidRequestError(f"question {a.question_id!r} answered twice")
         seen.add(a.question_id)
@@ -125,7 +138,7 @@ def submit_attempt(session: Session, settings: Settings, module_id: str, body: A
         )
     attempt = LearnerQuizAttempt(
         user_id=settings.default_user_id,
-        module_id=module_id,
+        module_id=key,
         started_at=body.started_at,
         submitted_at=utcnow(),
         score=sum(a.points for a in answers),

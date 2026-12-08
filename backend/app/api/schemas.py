@@ -286,6 +286,28 @@ class AttemptOut(ApiModel):
     concepts: list[ConceptScore]
 
 
+# --------------------------------------------------------------------------- practice
+
+PracticeMode = Literal["mixed", "exam", "drill"]
+
+
+class PracticeQuestion(QuestionOut):
+    module_id: str
+    module_title: str
+    section_title: str
+    interview_angle: str | None = Field(description="The section's interview angle (markdown), in drills only")
+
+
+class PracticeSet(ApiModel):
+    mode: PracticeMode
+    title: str
+    seed: int = Field(description="Pass back to get the same set again")
+    reveal: Literal["each", "end"] = Field(description="Show answers after each question, or only at the end")
+    minutes: int | None = Field(description="Suggested time for the whole set")
+    modules: list[str] = Field(description="Chapters the questions were drawn from")
+    questions: list[PracticeQuestion]
+
+
 # --------------------------------------------------------------------------- notes
 
 

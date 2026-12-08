@@ -28,6 +28,7 @@ from app.repositories import content as content_repo
 from app.repositories import learner as learner_repo
 from app.services import review as review_service
 from app.services.mastery import LearnerSnapshot, concept_mastery, stats, weak_concepts
+from app.services.practice import TITLES as PRACTICE_TITLES
 
 
 def _plural(n: int, word: str) -> str:
@@ -125,7 +126,7 @@ def dashboard(session: Session, settings: Settings) -> Dashboard:
         )
 
     attempts = learner_repo.attempts(session, user_id)
-    module_titles = {s.module_id: s.module.title for s in ordered}
+    module_titles = {s.module_id: s.module.title for s in ordered} | PRACTICE_TITLES
     weak = weak_concepts(concept_mastery(session, settings), settings.mastery)
     due, new, reviewed_today = review_service.counts(session, settings)
     review = ReviewCounts(due=due, new=new, reviewed_today=reviewed_today)

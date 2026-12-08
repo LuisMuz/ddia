@@ -170,6 +170,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/practice/{mode}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Practice Set
+         * @description A cross-chapter set. Weak and unpractised concepts are drawn first, one chapter at a time.
+         */
+        get: operations["getPracticeSet"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/practice/{mode}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Practice Attempts
+         * @description Attempt history for one mode, newest first.
+         */
+        get: operations["listPracticeAttempts"];
+        put?: never;
+        /** Submit Practice Attempt */
+        post: operations["submitPracticeAttempt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/progress/sections/{section_id}": {
         parameters: {
             query?: never;
@@ -879,6 +920,79 @@ export interface components {
             /** Title */
             title: string;
         };
+        /** PracticeQuestion */
+        PracticeQuestion: {
+            /**
+             * Answer
+             * @description Shown only after the learner commits an answer (UI rule)
+             */
+            answer: boolean | number | number[] | string;
+            /** Concepts */
+            concepts: string[];
+            /** Difficulty */
+            difficulty: number;
+            /** Explanation */
+            explanation: string;
+            /** Id */
+            id: string;
+            /**
+             * Interview Angle
+             * @description The section's interview angle (markdown), in drills only
+             */
+            interview_angle: string | null;
+            /** Module Id */
+            module_id: string;
+            /** Module Title */
+            module_title: string;
+            /** Options */
+            options: string[] | null;
+            /** Prompt */
+            prompt: string;
+            /** Section Ref */
+            section_ref: string;
+            /** Section Title */
+            section_title: string;
+            /** Self Graded */
+            self_graded: boolean;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "single" | "multi" | "true_false" | "short_answer" | "scenario";
+        };
+        /** PracticeSet */
+        PracticeSet: {
+            /**
+             * Minutes
+             * @description Suggested time for the whole set
+             */
+            minutes: number | null;
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "mixed" | "exam" | "drill";
+            /**
+             * Modules
+             * @description Chapters the questions were drawn from
+             */
+            modules: string[];
+            /** Questions */
+            questions: components["schemas"]["PracticeQuestion"][];
+            /**
+             * Reveal
+             * @description Show answers after each question, or only at the end
+             * @enum {string}
+             */
+            reveal: "each" | "end";
+            /**
+             * Seed
+             * @description Pass back to get the same set again
+             */
+            seed: number;
+            /** Title */
+            title: string;
+        };
         /** ProgressStats */
         ProgressStats: {
             /**
@@ -1571,6 +1685,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getPracticeSet: {
+        parameters: {
+            query?: {
+                /** @description Chapters to draw from (ignored by the exam). Default: chapters with a section done. */
+                modules?: string[] | null;
+                /** @description Number of questions (mixed and drill) */
+                count?: number | null;
+                /** @description Repeat a set by passing its seed back */
+                seed?: number | null;
+            };
+            header?: never;
+            path: {
+                mode: "mixed" | "exam" | "drill";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeSet"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listPracticeAttempts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mode: "mixed" | "exam" | "drill";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submitPracticeAttempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                mode: "mixed" | "exam" | "drill";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AttemptIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptOut"];
                 };
             };
             /** @description Validation Error */

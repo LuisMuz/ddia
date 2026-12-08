@@ -14,6 +14,18 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass(frozen=True)
+class PracticeSettings:
+    """Sizes and suggested times for mixed practice, the final exam and the interview drill."""
+
+    mixed_count: int = 12
+    max_count: int = 40
+    exam_per_chapter: int = 3
+    exam_minutes: int = 60
+    drill_count: int = 5
+    drill_minutes_per_question: int = 4
+
+
+@dataclass(frozen=True)
 class MasteryThresholds:
     """When learner progress counts as mastery (spec §5, "Mastery rules")."""
 
@@ -80,6 +92,7 @@ class Settings:
     default_user_id: int = 1
     mastery: MasteryThresholds = field(default_factory=MasteryThresholds)
     review: ReviewSettings = field(default_factory=ReviewSettings)
+    practice: PracticeSettings = field(default_factory=PracticeSettings)
     content_rules: ContentRules = field(default_factory=ContentRules)
     limits: ApiLimits = field(default_factory=ApiLimits)
 

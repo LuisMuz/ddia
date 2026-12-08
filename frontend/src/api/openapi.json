@@ -1448,6 +1448,198 @@
         "title": "PartSummary",
         "type": "object"
       },
+      "PracticeQuestion": {
+        "properties": {
+          "answer": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Shown only after the learner commits an answer (UI rule)",
+            "title": "Answer"
+          },
+          "concepts": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Concepts",
+            "type": "array"
+          },
+          "difficulty": {
+            "title": "Difficulty",
+            "type": "integer"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "interview_angle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The section's interview angle (markdown), in drills only",
+            "title": "Interview Angle"
+          },
+          "module_id": {
+            "title": "Module Id",
+            "type": "string"
+          },
+          "module_title": {
+            "title": "Module Title",
+            "type": "string"
+          },
+          "options": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Options"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "section_ref": {
+            "title": "Section Ref",
+            "type": "string"
+          },
+          "section_title": {
+            "title": "Section Title",
+            "type": "string"
+          },
+          "self_graded": {
+            "title": "Self Graded",
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "single",
+              "multi",
+              "true_false",
+              "short_answer",
+              "scenario"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "prompt",
+          "options",
+          "answer",
+          "explanation",
+          "section_ref",
+          "concepts",
+          "difficulty",
+          "self_graded",
+          "module_id",
+          "module_title",
+          "section_title",
+          "interview_angle"
+        ],
+        "title": "PracticeQuestion",
+        "type": "object"
+      },
+      "PracticeSet": {
+        "properties": {
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Suggested time for the whole set",
+            "title": "Minutes"
+          },
+          "mode": {
+            "enum": [
+              "mixed",
+              "exam",
+              "drill"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "modules": {
+            "description": "Chapters the questions were drawn from",
+            "items": {
+              "type": "string"
+            },
+            "title": "Modules",
+            "type": "array"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/PracticeQuestion"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "reveal": {
+            "description": "Show answers after each question, or only at the end",
+            "enum": [
+              "each",
+              "end"
+            ],
+            "title": "Reveal",
+            "type": "string"
+          },
+          "seed": {
+            "description": "Pass back to get the same set again",
+            "title": "Seed",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "title",
+          "seed",
+          "reveal",
+          "minutes",
+          "modules",
+          "questions"
+        ],
+        "title": "PracticeSet",
+        "type": "object"
+      },
       "ProgressStats": {
         "properties": {
           "percent_done": {
@@ -2934,6 +3126,221 @@
         "summary": "Save Note",
         "tags": [
           "notes"
+        ]
+      }
+    },
+    "/api/practice/{mode}": {
+      "get": {
+        "description": "A cross-chapter set. Weak and unpractised concepts are drawn first, one chapter at a time.",
+        "operationId": "getPracticeSet",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mode",
+            "required": true,
+            "schema": {
+              "enum": [
+                "mixed",
+                "exam",
+                "drill"
+              ],
+              "title": "Mode",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Chapters to draw from (ignored by the exam). Default: chapters with a section done.",
+            "in": "query",
+            "name": "modules",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Chapters to draw from (ignored by the exam). Default: chapters with a section done.",
+              "title": "Modules"
+            }
+          },
+          {
+            "description": "Number of questions (mixed and drill)",
+            "in": "query",
+            "name": "count",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 40,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Number of questions (mixed and drill)",
+              "title": "Count"
+            }
+          },
+          {
+            "description": "Repeat a set by passing its seed back",
+            "in": "query",
+            "name": "seed",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Repeat a set by passing its seed back",
+              "title": "Seed"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PracticeSet"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Practice Set",
+        "tags": [
+          "practice"
+        ]
+      }
+    },
+    "/api/practice/{mode}/attempts": {
+      "get": {
+        "description": "Attempt history for one mode, newest first.",
+        "operationId": "listPracticeAttempts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mode",
+            "required": true,
+            "schema": {
+              "enum": [
+                "mixed",
+                "exam",
+                "drill"
+              ],
+              "title": "Mode",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AttemptOut"
+                  },
+                  "title": "Response Listpracticeattempts",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Practice Attempts",
+        "tags": [
+          "practice"
+        ]
+      },
+      "post": {
+        "operationId": "submitPracticeAttempt",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "mode",
+            "required": true,
+            "schema": {
+              "enum": [
+                "mixed",
+                "exam",
+                "drill"
+              ],
+              "title": "Mode",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttemptIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Submit Practice Attempt",
+        "tags": [
+          "practice"
         ]
       }
     },
