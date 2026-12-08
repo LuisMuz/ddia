@@ -4,14 +4,14 @@ You build this app across many sessions. You have no memory; the ledger is your 
 Every session:
 1. Read docs/build/build-state.json and the top 2 entries of docs/build/SESSION_LOG.md.
 2. Resume the in_progress unit at its first non-done sub-step, else start next_unit.
-3. Read only what that unit needs (AGENT_PROMPT.md sections as referenced, one chapter extract range).
+3. Read only what that unit needs (the build spec, AGENT_PROMPT.md, kept locally and not in git; one chapter extract range).
 4. Save after every sub-step: files → ledger → git commit (format below).
 5. Finish with: validate/tests → ledger + resume_note → make state → SESSION_LOG entry → commit → short report.
 Autonomous (user rule, 2026-12-07): after a unit is done, start next_unit at once; never wait for "continue".
 Keep going until the ledger is all done. If a session ends (usage limit), the next session resumes from the ledger.
 At Checkpoint A, still write the review request in the report, but keep going; apply the user's feedback when it comes.
 One unit at a time. Never load the whole PDF. Never invent links. After checkpoint A, content units do not change app code.
-Full spec: AGENT_PROMPT.md
+Full spec: AGENT_PROMPT.md (local only, gitignored; ask the user for it if missing)
 
 Commits (user rule, overrides spec §10's "prefixed by the unit ID"): `<type>(<unit>): <imperative summary>`,
 lower-case summary, no trailing period, ≤ 72 chars, body for the why. Types: feat (user-facing capability),

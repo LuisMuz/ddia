@@ -87,7 +87,7 @@ Run `make extract` once to build `source/toc.json` and the per-chapter extracts.
 
 ## Docs
 
-- `AGENT_PROMPT.md`: full build spec. `CLAUDE.md`: session protocol.
+- `CLAUDE.md`: the session protocol the build followed. The full build spec it mentions is kept privately, outside the repo.
 - `docs/ARCHITECTURE.md`: how content, app code and learner state fit together, and how to add a chapter.
 - `docs/DESIGN.md`: visual design brief. `docs/ACCESSIBILITY.md`: accessibility audit and accepted exceptions.
 - `docs/build/`: build ledger, session log and decisions.

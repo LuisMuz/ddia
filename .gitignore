@@ -31,3 +31,6 @@ data/
 
 # Backend
 backend/.venv/
+
+# The full build spec, kept locally only.
+AGENT_PROMPT.md

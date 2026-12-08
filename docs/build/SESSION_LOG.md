@@ -95,8 +95,8 @@ Newest first. Each entry: date, unit, what was done, how it was verified, what c
   scenarios), 45 cards, 3 exercises, 8 resources + 3 todo. All 12 chapters are now written.
 - **Verified:** `validate --strict` 0/0; `make test` 111 + 32 passed; the three new diagrams render at 90% or more.
 - **Next:** see `next_unit` in the ledger (Checkpoint D).
-- **Open questions:** the Checkpoint A review request is still open. The quiz commit c464810 says five scenarios but
-  added four; f09d21d added the fifth and records the correction.
+- **Open questions:** the Checkpoint A review request is still open. The quiz commit 3fd256c says five scenarios but
+  added four; b9950b8 added the fifth and records the correction.
 
 ## 2026-12-07 · C12a Chapter 12: data integration, unbundling, derived state
 - **Done:** sections 12.1 (data integration, ordering writes through one log, derived data versus distributed
