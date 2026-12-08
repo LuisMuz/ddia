@@ -2034,7 +2034,7 @@
         },
         {
           "name": "validator",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "audit-report",
