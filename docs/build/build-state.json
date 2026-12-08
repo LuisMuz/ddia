@@ -1433,7 +1433,7 @@
       "sub_steps": [
         {
           "name": "cross-link",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -1448,7 +1448,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "Not started. The user asked to stop after the chapter 9 module (2026-12-07), so the session paused here. Start Checkpoint C next session: cross-link terms within Part II (ch05-ch09), make validate --strict clean across the part, make state, tag v0.3-part2.",
+      "resume_note": "cross-link done (77 links, 24 glossary entries). Next: validate across Part II.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
