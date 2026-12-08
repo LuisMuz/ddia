@@ -1563,14 +1563,14 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "self-review",
           "status": "pending"
         }
       ],
-      "resume_note": "resources done (8 total, 1 todo). Next: validate, browser check of 10.4, finish module.",
+      "resume_note": "validated: strict 0/0, make test passed, all four chapter 10 diagrams checked in the browser. Next: finish.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
