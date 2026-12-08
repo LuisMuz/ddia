@@ -1619,7 +1619,7 @@
         },
         {
           "name": "resources",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "validate",
@@ -1630,7 +1630,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "flashcards done (26). Next: exercises and resources.",
+      "resume_note": "resources done (4 + 1 todo). Next: validate and browser check.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
