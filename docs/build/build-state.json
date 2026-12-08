@@ -1481,7 +1481,7 @@
         },
         {
           "name": "terms",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "quiz",
@@ -1508,7 +1508,7 @@
           "status": "pending"
         }
       ],
-      "resume_note": "sections 10.1-10.3 written (pp. 385-419). Next: 21 glossary terms.",
+      "resume_note": "21 terms added (5 + 13 + 3). Next: quiz for 10.1-10.3.",
       "started": "2026-12-07",
       "completed": null,
       "verified": null
