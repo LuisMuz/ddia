@@ -256,5 +256,219 @@
       "excision"
     ],
     "difficulty": 2
+  },
+  {
+    "id": "ch11.q17",
+    "type": "single",
+    "prompt": "How does a complex event processing engine differ from a normal database?",
+    "options": [
+      "It stores data in columns",
+      "It only supports SQL",
+      "It stores queries persistently and streams data past them",
+      "It cannot run on more than one machine"
+    ],
+    "answer": 2,
+    "explanation": "CEP stores queries long-term and lets events flow past them; a database stores data and runs transient queries.",
+    "section_ref": "ch11.s04",
+    "concepts": [
+      "complex-event-processing"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q18",
+    "type": "single",
+    "prompt": "A stream job counting requests per second by processing time is redeployed and down for one minute. What does the chart show afterwards?",
+    "options": [
+      "A gap and then the true rate",
+      "A spike while the backlog is processed",
+      "Exactly the true rate",
+      "Nothing: the minute is lost"
+    ],
+    "answer": 1,
+    "explanation": "The backlog is processed quickly after restart, so processing-time windows show a spike although the event-time rate was steady.",
+    "section_ref": "ch11.s04",
+    "concepts": [
+      "processing-time",
+      "event-time"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q19",
+    "type": "multi",
+    "prompt": "Which window types have fixed boundaries independent of the data?",
+    "options": [
+      "Tumbling",
+      "Hopping",
+      "Sliding",
+      "Session"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Tumbling and hopping windows have fixed boundaries; sliding windows depend on event spacing and session windows on inactivity.",
+    "section_ref": "ch11.s04",
+    "concepts": [
+      "tumbling-window",
+      "hopping-window",
+      "sliding-window",
+      "session-window"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q20",
+    "type": "true_false",
+    "prompt": "Using HyperLogLog in a stream processor shows that stream processing is inherently approximate.",
+    "answer": false,
+    "explanation": "Probabilistic algorithms are an optimization for memory; exact stream processing is possible.",
+    "section_ref": "ch11.s04",
+    "concepts": [
+      "hyperloglog"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q21",
+    "type": "scenario",
+    "prompt": "A mobile game reports in-app purchases with the device's timestamp. Some events arrive days late (offline play) and some devices have clocks set a year ahead to cheat timers. Hourly revenue dashboards are wrong. Design the timestamping and windowing.",
+    "answer": "Log three timestamps: event time by the device clock, send time by the device clock, and receive time by the server clock. Estimate the device clock offset as receive minus send (network delay is small at this accuracy) and correct the event time with it, so the wrong clocks are fixed. Window by corrected event time, not processing time. For late events, decide how long to keep each hourly window open, emit results then, and publish corrections when stragglers arrive (or drop and count them if the volume is tiny). Watermarks or per-producer 'no earlier than t' markers help decide when an hour is complete.",
+    "explanation": "Correct device clocks and window by event time with a lateness policy.",
+    "section_ref": "ch11.s04",
+    "concepts": [
+      "event-time",
+      "straggler-event"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch11.q22",
+    "type": "scenario",
+    "prompt": "Product managers want 'average checkout duration per user visit' on a website, where a visit ends after 30 minutes of inactivity, and also 'orders per minute, updated every 10 seconds, smoothed over 5 minutes'. Which windows would you use and why?",
+    "answer": "Visits: session windows keyed by user ID with a 30-minute inactivity gap, since visits have no fixed length (sessionization). Orders: a hopping window of 5 minutes with a 10-second hop, which overlaps to smooth the metric; implement it by computing 10-second tumbling counts and combining the last 30 of them. Both should be windowed by event time so that delays and restarts do not distort the results.",
+    "explanation": "Match the window type to the question.",
+    "section_ref": "ch11.s04",
+    "concepts": [
+      "session-window",
+      "hopping-window",
+      "tumbling-window"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q23",
+    "type": "single",
+    "prompt": "Why is embedding search details in the click event not a substitute for a stream-stream join of searches and clicks?",
+    "options": [
+      "Click events are too large",
+      "It breaks ordering within a partition",
+      "It needs two-phase commit",
+      "You lose the searches that got no clicks"
+    ],
+    "answer": 3,
+    "explanation": "Click events only exist for searches that were clicked; click-through rate also needs the searches with no click.",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "stream-stream-join"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q24",
+    "type": "single",
+    "prompt": "How does a stream processor keep its local copy of the user table up to date for a stream-table join?",
+    "options": [
+      "By consuming the table's change stream (CDC)",
+      "By querying the remote database per event",
+      "By reloading a full snapshot every hour",
+      "It does not need to: tables never change"
+    ],
+    "answer": 0,
+    "explanation": "It subscribes to the table's change stream (CDC) and applies each change to the local copy.",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "stream-table-join",
+      "change-data-capture"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q25",
+    "type": "scenario",
+    "prompt": "A job reprocessing last year's sales joins them with a tax-rate table maintained from a changelog. Results differ from the original invoices and from run to run. Explain both problems and a fix.",
+    "answer": "The join uses whatever tax-rate state the processor holds when each sale is processed, which during reprocessing is the current rate, not the rate at the time of sale; and because the order of events across the sales stream and the rates changelog is not determined, different runs interleave them differently, making the join nondeterministic. Fix it as a slowly changing dimension: give every tax-rate version its own ID and record that ID on each sale (or join by validity interval on event time), so the join is deterministic. The cost is keeping all versions, so the rates topic cannot be log-compacted.",
+    "explanation": "Joins with changing state need versioned records to be deterministic.",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "slowly-changing-dimension",
+      "stream-table-join"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch11.q26",
+    "type": "true_false",
+    "prompt": "Exactly-once semantics means each input message is physically processed only once.",
+    "answer": false,
+    "explanation": "Retries do happen; the guarantee is that the visible effect is as if each message were processed once (effectively-once).",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "exactly-once-semantics"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "ch11.q27",
+    "type": "single",
+    "prompt": "A Flink job with checkpointing sends a welcome email per signup event. After a crash and restart, some users get two emails. Why?",
+    "options": [
+      "Checkpoints are written asynchronously",
+      "Kafka delivers duplicates",
+      "Restart replays events since the last checkpoint and external effects cannot be undone",
+      "Flink does not support exactly-once"
+    ],
+    "answer": 2,
+    "explanation": "Restarting from the last checkpoint replays events since then; internal output is discarded, but external side effects like emails cannot be.",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "checkpointing",
+      "exactly-once-semantics"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ch11.q28",
+    "type": "scenario",
+    "prompt": "A consumer reads payment events from Kafka and updates account balances in PostgreSQL with UPDATE balance = balance + amount. After consumer crashes, some balances are wrong. Explain the problem and two ways to make the pipeline effectively-once.",
+    "answer": "The consumer commits offsets separately from the database writes, so after a crash it replays events processed after the last committed offset, and the increment is not idempotent, so amounts are added twice. Fix 1 (idempotence): store, per account or per partition, the last applied Kafka offset in the same database transaction as the balance update, and skip events whose offset is not greater; requires replay in the same order, deterministic processing and no concurrent writers (fence old consumers). Fix 2 (atomic commit): store the consumer offsets in PostgreSQL in the same transaction as the updates and resume from them, or keep the whole pipeline inside a framework with transactions (Kafka Streams exactly_once_v2) that commits state, output and offsets atomically.",
+    "explanation": "Make offsets and effects commit together, or make effects idempotent.",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "idempotence",
+      "exactly-once-semantics",
+      "atomic-commit"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ch11.q29",
+    "type": "single",
+    "prompt": "Which is a way Kafka Streams and Samza recover operator state after a failure?",
+    "options": [
+      "Re-running the job from offset 0 of every input",
+      "Replaying a log-compacted changelog topic of state changes",
+      "Querying the coordinator's memory",
+      "Asking other consumers for their state"
+    ],
+    "answer": 1,
+    "explanation": "They write state changes to a log-compacted changelog topic and rebuild local state from it.",
+    "section_ref": "ch11.s05",
+    "concepts": [
+      "checkpointing",
+      "log-compaction"
+    ],
+    "difficulty": 2
   }
 ]
