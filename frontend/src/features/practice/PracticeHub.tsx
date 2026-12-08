@@ -125,7 +125,7 @@ function MixedForm({
                   key={m.id}
                   title={m.title}
                   className={`flex cursor-pointer items-center gap-1.5 rounded-sm border px-2.5 py-1 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-carmine ${
-                    on ? "border-ink bg-ink text-paper" : "border-water-deep hover:border-ink"
+                    on ? "border-ink bg-ink text-paper" : "border-field hover:border-ink"
                   }`}
                 >
                   <input
@@ -153,7 +153,7 @@ function MixedForm({
               onChange={(e) => {
                 setCount(Number(e.target.value));
               }}
-              className="mt-1 block rounded-sm border border-water-deep bg-paper px-2 py-1.5 font-normal"
+              className="mt-1 block rounded-sm border border-field bg-paper px-2 py-1.5 font-normal"
             >
               {COUNTS.map((n) => (
                 <option key={n} value={n}>

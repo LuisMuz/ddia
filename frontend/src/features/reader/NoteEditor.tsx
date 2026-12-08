@@ -71,7 +71,7 @@ function Editor({ sectionId, initial }: { sectionId: string; initial: string }) 
           if (dirty) persist(draft);
         }}
         placeholder="What would you tell a colleague about this section?"
-        className="mt-2 w-full resize-y rounded-sm border border-water-deep bg-paper p-2.5 text-sm leading-relaxed placeholder:text-ink-soft focus:border-ink"
+        className="mt-2 w-full resize-y rounded-sm border border-field bg-paper p-2.5 text-sm leading-relaxed placeholder:text-ink-soft focus:border-ink"
       />
       <p
         role="status"

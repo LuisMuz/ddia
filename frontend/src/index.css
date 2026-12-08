@@ -12,7 +12,8 @@
   --color-ink-soft: #46566a;
   --color-contour: #8fa89a;
   --color-water: #c9d6de;
-  --color-water-deep: #a9bcc8;
+  --color-water-deep: #a9bcc8; /* dividers only: too faint to mark a form field (1.7:1) */
+  --color-field: #6b8193; /* form field and chip borders, 3.5:1 on paper (WCAG 1.4.11) */
   --color-carmine: #b3264a;
   --color-carmine-deep: #8f1d3a;
   --color-ochre: #c99a2e;
@@ -47,6 +48,7 @@
     --color-contour: #6f8c7e;
     --color-water: #2c4257;
     --color-water-deep: #5d7890;
+    --color-field: #7891a8;
     --color-carmine: #e2587a;
     --color-carmine-deep: #ee7f9b; /* "deep" means more contrast: lighter at night */
     --color-ochre: #d9ae48;
@@ -62,6 +64,7 @@
       --color-contour: #6f8c7e;
       --color-water: #2c4257;
       --color-water-deep: #5d7890;
+      --color-field: #7891a8;
       --color-carmine: #e2587a;
       --color-carmine-deep: #ee7f9b; /* "deep" means more contrast: lighter at night */
       --color-ochre: #d9ae48;

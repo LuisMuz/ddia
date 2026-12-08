@@ -85,7 +85,7 @@ export function QuestionCard({
                 onChange={(e) => {
                   setResponse(e.target.value);
                 }}
-                className="mt-1 w-full rounded-sm border border-water-deep bg-paper p-3 font-read leading-relaxed focus:border-ink disabled:text-ink-soft"
+                className="mt-1 w-full rounded-sm border border-field bg-paper p-3 font-read leading-relaxed focus:border-ink disabled:text-ink-soft"
               />
             </>
           ) : (

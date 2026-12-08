@@ -103,7 +103,7 @@ function FindTerm({ layout: l, onSelect }: { layout: Layout; onSelect: (t: Place
           const match = byName.get(e.target.value.trim().toLowerCase());
           if (match) onSelect(match);
         }}
-        className="mt-1 w-64 rounded-sm border border-water-deep bg-paper px-3 py-1.5 text-sm focus:border-ink focus:outline-none"
+        className="mt-1 w-64 rounded-sm border border-field bg-paper px-3 py-1.5 text-sm focus:border-ink focus:outline-none"
       />
       <datalist id="concept-names">
         {l.terms.map((t) => (

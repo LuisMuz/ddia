@@ -82,7 +82,7 @@ function SearchBox() {
         }}
         placeholder="Search the chart"
         autoComplete="off"
-        className="w-full rounded-sm border border-water-deep bg-paper px-3 py-1.5 pr-8 text-sm placeholder:text-ink-soft focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-carmine"
+        className="w-full rounded-sm border border-field bg-paper px-3 py-1.5 pr-8 text-sm placeholder:text-ink-soft focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-carmine"
       />
       {!value && (
         <kbd

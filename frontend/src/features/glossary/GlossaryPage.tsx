@@ -38,7 +38,7 @@ export function GlossaryPage() {
             onChange={(e) => {
               update("q", e.target.value);
             }}
-            className="mt-1 h-9 w-64 rounded-sm border border-water-deep bg-paper px-3 py-1.5 focus:border-ink"
+            className="mt-1 h-9 w-64 rounded-sm border border-field bg-paper px-3 py-1.5 focus:border-ink"
           />
         </div>
         <div>
@@ -51,7 +51,7 @@ export function GlossaryPage() {
             onChange={(e) => {
               update("module", e.target.value);
             }}
-            className="mt-1 h-9 w-72 rounded-sm border border-water-deep bg-paper px-2 py-1.5 focus:border-ink"
+            className="mt-1 h-9 w-72 rounded-sm border border-field bg-paper px-2 py-1.5 focus:border-ink"
           >
             <option value="">All chapters</option>
             {modules.map((m) => (
