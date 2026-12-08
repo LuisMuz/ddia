@@ -69,3 +69,43 @@ Debezium's change events include `before`, `after` and source metadata such as t
   log consumer uses, so no update is missed or applied twice.
 
 </details>
+
+## Exercise 3: Correct transfers without two-phase commit, then audit them
+
+**Goal:** apply the [[end-to-end-argument|end-to-end argument]] with an [[operation-identifier|operation ID]], enforce a
+constraint through a partitioned log, and check [[integrity|integrity]] by [[auditing|auditing]] the results.
+
+**Steps:**
+
+1. Build a small FastAPI endpoint that transfers money between two accounts in PostgreSQL with the textbook
+   transaction (add to one balance, subtract from the other). Simulate a client that times out after sending the
+   request and retries. Show that some transfers apply twice.
+2. Make the endpoint idempotent: the client generates a UUID when it builds the request and resends it on every retry.
+   Store it in a `requests` table with a `UNIQUE` constraint in the same transaction as the balance updates. Rerun the
+   retry test and show each transfer applies once.
+3. Rebuild it as dataflow with Kafka: the endpoint only appends the transfer request (with its ID) to a `requests`
+   topic partitioned by request ID. A processor emits debit and credit instructions to an `instructions` topic
+   partitioned by account, and an account processor applies them, skipping request IDs it has already applied. Kill the
+   first processor mid-stream and confirm the totals are still right.
+4. Prevent overdrafts: put a validator partitioned by payer account in front of the requests topic that tracks balances
+   and rejects transfers that would overdraw. The client waits on a `responses` topic for its request ID.
+5. Write an audit job that rereads the whole requests log, recomputes every balance from scratch, and compares it with
+   the account processor's state. Also check that the sum of all balances never changes. Inject a bug (skip one
+   credit) and confirm the audit catches it.
+6. Add a hash chain to the requests log: each message stores a hash of its content plus the previous message's hash.
+   Alter one stored message and show that verification finds where the chain breaks.
+
+**Hints:** use `uuid.uuid4()` on the client and `INSERT ... ON CONFLICT DO NOTHING` (checking the row count) for
+deduplication. The audit is a batch job over the same log, so it should be deterministic.
+
+<details><summary>Solution outline</summary>
+
+- Retrying the plain transaction double-applies transfers whose first attempt committed. The unique request ID makes
+  every retry abort, which is end-to-end duplicate suppression.
+- The dataflow version needs no atomic commit. The request is one atomic append, and the derived debit and credit
+  instructions are deduplicated by request ID after a crash.
+- The validator enforces the constraint because every transfer from one payer passes through one partition in order.
+- The audit recomputes derived state from the log and compares it, which catches the injected bug. The hash chain
+  detects tampering or corruption of the log itself.
+
+</details>
