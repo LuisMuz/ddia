@@ -1938,11 +1938,11 @@
         },
         {
           "name": "graph-ui",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "tests",
-          "status": "pending"
+          "status": "done"
         }
       ],
       "resume_note": "",

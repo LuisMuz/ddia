@@ -39,7 +39,7 @@ backend/app/
   content/               schemas (Pydantic), loader, markdown helpers, validator, sync, CLI
   models/                SQLAlchemy: content.py (read-only to the API), learner.py (read-write)
   repositories/          queries, one module per table family
-  services/              course, progress, mastery, quiz, review, glossary, search, notes, dashboard, backup
+  services/              course, progress, mastery, quiz, review, glossary, concepts, search, notes, dashboard, backup
   api/                   schemas.py (API models, separate from content schemas), routers/, deps.py
 backend/alembic/         migrations: 0001 schema, 0002 content_meta + FTS5 tables, 0003 learner_card_reviews
 backend/tests/           content validator, sync, API (pytest)
@@ -112,6 +112,7 @@ are mapped to one JSON error shape `{error: {code, message}}`.
 | `GET /api/search?q=&type=` | FTS5 over sections, terms, questions and your notes, with highlighted snippets |
 | `GET /api/quiz/{module}`, `POST /api/quiz/{module}/attempts`, `GET …/attempts` | quiz, graded attempt, history |
 | `GET/PUT /api/notes/{section}` | one note per section, indexed for search |
+| `GET /api/concepts` | concept map: chapters with prerequisites, every term in course order with mastery, related-term edges |
 | `GET /api/review/due`, `POST /api/review/{card}` | today's review queue (due, then new); record a grade, get the new schedule |
 | `GET /api/dashboard` | progress by part, study next, review counts, weak concepts, quiz summary, recent activity |
 | `GET /api/export`, `POST /api/import[?force=true]` | learner state as one JSON file (version 2 adds card reviews; version 1 still imports); 409 if older than local changes |
@@ -148,6 +149,7 @@ Vite + React 19 + TypeScript (strict), React Router, TanStack Query, Tailwind CS
 | `/read/:sectionId` | reader: route rail, reading column, margin with your note and term sidenotes |
 | `/modules/:moduleId` | chapter overview |
 | `/quiz/:moduleId` | quiz player: commit before reveal, self-grade open answers, results by section and concept |
+| `/concepts` | concept map: a route per chapter, a stop per term, related-term curves, prerequisite arcs; `?term=` selects |
 | `/review` | flashcard review: one card, answer folded until shown, self-grade with interval hints |
 | `/survey` | progress report: reviews, needs work, continue reading, coverage, quiz history, export/import |
 | `/glossary`, `/glossary/:slug` | glossary and term pages |
