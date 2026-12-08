@@ -1858,7 +1858,7 @@
       "id": "X1",
       "phase": 3,
       "title": "Consolidate glossary: dedupe, aliases, related links across chapters",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "D"
       ],
@@ -1866,7 +1866,7 @@
       "sub_steps": [
         {
           "name": "dedupe",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "aliases",
@@ -1882,7 +1882,7 @@
         }
       ],
       "resume_note": "",
-      "started": null,
+      "started": "2026-12-07",
       "completed": null,
       "verified": null
     },
