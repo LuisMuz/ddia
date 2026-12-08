@@ -46,8 +46,8 @@
       ]
     },
     "D": {
-      "status": "pending",
-      "date": null,
+      "status": "done",
+      "date": "2026-12-07",
       "git_tag": "v0.4-part3",
       "depends_on": [
         "C10a",
@@ -1826,7 +1826,7 @@
       "id": "D",
       "phase": 2,
       "title": "Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C12b"
       ],
@@ -1838,21 +1838,21 @@
         },
         {
           "name": "validate",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "state",
-          "status": "pending"
+          "status": "done"
         },
         {
           "name": "git-tag",
-          "status": "pending"
+          "status": "done"
         }
       ],
-      "resume_note": "",
+      "resume_note": "Checkpoint D done: Part III cross-linked (29 links), validator clean, tagged v0.4-part3. Next: X1 (consolidate glossary).",
       "started": "2026-12-07",
-      "completed": null,
-      "verified": null
+      "completed": "2026-12-07",
+      "verified": "Part III (ch10-12) cross-linked; validate --strict 0/0 over all content; make test 111 + 32 passed; tag v0.4-part3."
     },
     {
       "id": "X1",
@@ -2047,10 +2047,10 @@
       "verified": null
     }
   ],
-  "next_unit": "D",
+  "next_unit": "X1",
   "totals": {
     "units": 39,
-    "done": 32
+    "done": 33
   },
   "unit_conventions": {
     "checkpoint_units": "Units A/B/C/D mirror the checkpoints object; when a checkpoint unit finishes, set checkpoints.<id>.status=done and date.",

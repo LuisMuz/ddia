@@ -4,8 +4,8 @@
 
 - **Book:** 1st edition, First Release (O'Reilly, March 2017), 12 chapters (`source/ddia.pdf`)
 - **Current phase:** 1
-- **Units done:** 32 / 39
-- **Next unit:** D
+- **Units done:** 33 / 39
+- **Next unit:** X1
 
 ## Checkpoints
 
@@ -14,7 +14,7 @@
 | A | done | 2026-12-07 | v0.1-architecture | P1.4 |
 | B | done | 2026-12-07 | v0.2-part1 | P1.4, C02a, C02b, C03a, C03b, C04 |
 | C | done | 2026-12-07 | v0.3-part2 | C05a, C05b, C06, C07a, C07b, C08a, C08b, C09a, C09b, C09c |
-| D | pending |  | v0.4-part3 | C10a, C10b, C11a, C11b, C12a, C12b |
+| D | done | 2026-12-07 | v0.4-part3 | C10a, C10b, C11a, C11b, C12a, C12b |
 
 ## Units
 
@@ -52,7 +52,7 @@
 | [x] | C11b | 2 | Ch 11 Streams — processing streams, joins, fault tolerance | 464–480 | done | C11a |
 | [x] | C12a | 2 | Ch 12 Future — data integration, unbundling databases | 490–515 | done | C11b |
 | [x] | C12b | 2 | Ch 12 Future — correctness, integrity, doing the right thing | 515–544 | done | C12a |
-| [ ] | D | 2 | Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3 |  | pending | C12b |
+| [x] | D | 2 | Checkpoint D: cross-link terms within Part III, validator clean across the part, tag v0.4-part3 |  | done | C12b |
 | [ ] | X1 | 3 | Consolidate glossary: dedupe, aliases, related links across chapters |  | pending | D |
 | [ ] | X2 | 3 | Spaced repetition (SM-2) and mastery model |  | pending | X1 |
 | [ ] | X3 | 3 | Concept map: graph of terms and module prerequisites |  | pending | X2 |

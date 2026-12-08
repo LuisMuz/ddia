@@ -2,6 +2,14 @@
 
 Newest first. Each entry: date, unit, what was done, how it was verified, what comes next, open questions.
 
+## 2026-12-07 · D Checkpoint D: Part III cross-linked, tagged v0.4-part3
+- **Done:** 29 cross-chapter glossary links within Part III (first plain mention per section). Skipped generic or
+  ambiguous matches: stream, event, command, HBase's write path, an ACID integrity constraint, stragglers meaning late
+  events, and product names (Spark, Kafka). README status now says all 12 chapters are written. Tag `v0.4-part3`.
+- **Verified:** `validate --strict` 0/0 across all content; `make test` 111 + 32 passed.
+- **Next:** X1 (consolidate glossary: dedupe, aliases, related links across chapters).
+- **Open questions:** the Checkpoint A review request is still open.
+
 ## 2026-12-07 · C12b Chapter 12: correctness, integrity, ethics (module complete)
 - **Done:** sections 12.4 (the end-to-end argument, operation IDs, uniqueness through partitioned logs, transfers
   without 2PC; pp. 515–524), 12.5 (timeliness versus integrity, loosely interpreted constraints, coordination-avoiding
